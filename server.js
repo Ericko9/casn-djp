@@ -241,7 +241,7 @@ if (!IS_VERCEL) {
 
 export default async function requestHandler(req, res) {
   const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-  const pathname = urlObj.pathname;
+  const pathname = (urlObj.searchParams.get('__api_path') || urlObj.pathname).split('?')[0];
   const method = req.method || 'GET';
 
   try {

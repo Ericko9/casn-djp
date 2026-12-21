@@ -70,7 +70,7 @@ function getMateri() {
 
 export default function handler(req, res) {
   const urlObj = new URL(req.url || '/', `https://${req.headers.host || 'localhost'}`);
-  const pathname = urlObj.pathname;
+  const pathname = (urlObj.searchParams.get('__api_path') || urlObj.pathname).split('?')[0];
   const method = req.method || 'GET';
 
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
