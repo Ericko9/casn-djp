@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAT Prep — Penelaah Teknis Kebijakan Kemenkeu (DJP)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#g1)"/>
+            <path d="M18 7L27 12V19C27 24.1 23.1 28.4 18 29.8C12.9 28.4 9 24.1 9 19V12L18 7Z" stroke="#EAB308" stroke-width="2" fill="rgba(255,255,255,0.08)"/>
+            <path d="M13.5 18.5L16.5 21.5L22.5 14.5" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#0F2942"/><stop offset="1" stop-color="#1E4B7A"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>CAT Prep DJP</strong>
+          <span>JP4291044 · Kemenkeu</span>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" title="Tutup menu" aria-label="Tutup menu">✕</button>
+      </div>
+
+      <nav class="nav-list" id="navList" aria-label="Menu utama">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-ic">⌂</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="tryout">
+          <span class="nav-ic">▤</span><span>Simulasi CAT</span>
+        </button>
+        <button class="nav-item" data-view="drill">
+          <span class="nav-ic">◎</span><span>Latihan Fokus</span>
+        </button>
+        <button class="nav-item" data-view="psikotes">
+          <span class="nav-ic">◈</span><span>Lab Psikotes</span>
+        </button>
+        <button class="nav-item" data-view="tkk">
+          <span class="nav-ic">♡</span><span>Kesiapan TKK</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-view="materi">
+          <span class="nav-ic">☰</span><span>Ringkasan Materi</span>
+        </button>
+        <button class="nav-item" data-view="bank">
+          <span class="nav-ic">⊞</span><span>Bank Soal</span>
+        </button>
+        <button class="nav-item" data-view="history">
+          <span class="nav-ic">◷</span><span>Riwayat &amp; Analitik</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="streak-pill" id="streakPill">
+          <span class="streak-dot"></span>
+          <span>Streak: <strong id="streakCount">0 hari</strong></span>
+        </div>
+        <div class="target-mini">
+          <small>Formasi Target</small>
+          <strong>Penelaah Teknis Kebijakan</strong>
+          <span>DJP · Kuota 74 orang</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" title="Buka menu" aria-label="Buka menu">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard Persiapan</h1>
+            <p class="page-subtitle" id="pageSubtitle">Kementerian Keuangan — Direktorat Jenderal Pajak (PENG-1/PANREK/2026)</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="countdown-chip" id="countdownChip" title="Hitung mundur ke pelaksanaan SKD CAT BKN">
+            <span class="cd-label">Menuju SKD</span>
+            <strong id="cdDays">—</strong>
+          </div>
+          <button class="icon-btn" id="themeToggle" title="Ganti tema terang/gelap" aria-label="Ganti tema">☾</button>
+          <button class="btn btn-sm btn-primary" id="quickStartBtn">Mulai Try Out</button>
+        </div>
+      </header>
+
+      <main class="content" id="viewContainer" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Full-screen / focused exam shell rendered when simulation is active -->
+  <div class="exam-overlay hidden" id="examOverlay" role="dialog" aria-modal="true"></div>
+
+  <!-- Generic modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

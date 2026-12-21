@@ -1,0 +1,14 @@
+{
+  "name": "simulasi-cpns-djp",
+  "version": "1.0.0",
+  "description": "Sistem latihan soal dan simulasi ujian CAT CPNS 2026 — Penelaah Teknis Kebijakan Kementerian Keuangan (DJP) Kode JP4291044",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "validate": "node scripts/validate-bank.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,1738 @@
+import { api } from './api.js';
+import { generateTiuQuestions } from './generators.js';
+import { renderLineChart, renderMasteryBars } from './charts.js';
+import { mountPsikotesView } from './psikotes.js';
+
+const CAT_LABELS = {
+  TWK: 'TWK',
+  TIU: 'TIU',
+  TKP: 'TKP',
+  SKB_IT: 'SKB IT',
+  SKB_KEBIJAKAN: 'SKB Kebijakan & DJP'
+};
+const CAT_BADGE = {
+  TWK: 'badge-twk',
+  TIU: 'badge-tiu',
+  TKP: 'badge-tkp',
+  SKB_IT: 'badge-skb',
+  SKB_KEBIJAKAN: 'badge-skb'
+};
+const KEYS = ['A', 'B', 'C', 'D', 'E'];
+
+const VIEW_HEADERS = {
+  dashboard: ['Dashboard Persiapan', 'Kementerian Keuangan — Direktorat Jenderal Pajak (PENG-1/PANREK/2026)'],
+  tryout: ['Simulasi CAT BKN', 'Format ujian realistis dengan timer, ragu-ragu, dan navigasi nomor soal'],
+  drill: ['Latihan Fokus', 'Perdalam sub-topik lemah, ulangi soal salah, atau pelajari soal ditandai'],
+  psikotes: ['Lab Psikotes', 'Komponen 30% SKB (menggugurkan): Kraepelin/Pauli & Tes Kecermatan'],
+  tkk: ['Kesiapan TKK', 'Komponen 20% SKB (menggugurkan): Tes Kesehatan & Kebugaran'],
+  materi: ['Ringkasan Materi', 'Cheat sheet terstruktur untuk SKD, SKB IT, Kebijakan Publik & DJP'],
+  bank: ['Bank Soal & Editor', 'Jelajahi seluruh soal, tambah soal FR pribadi, atau impor/ekspor JSON'],
+  history: ['Riwayat & Analitik', 'Pantau tren skor Try Out dan buka ulang pembahasan kapan saja']
+};
+
+const TKK_CHECKLIST_ITEMS = [
+  { id: 'med_tensi', group: 'Kesehatan', text: 'Cek tekanan darah rutin (target normal ~110–129 / 70–84 mmHg)' },
+  { id: 'med_bmi', group: 'Kesehatan', text: 'Pantau Indeks Massa Tubuh (BMI) ideal pada rentang 18,5 – 24,9' },
+  { id: 'med_mata', group: 'Kesehatan', text: 'Pemeriksaan tajam penglihatan (minus/silinder) & tes buta warna (Ishihara)' },
+  { id: 'med_gigi', group: 'Kesehatan', text: 'Pemeriksaan & perawatan gigi (tambal/scaling bila perlu)' },
+  { id: 'med_lab', group: 'Kesehatan', text: 'Cek lab darah lengkap, gula darah puasa, kolesterol, fungsi hati/ginjal & urine' },
+  { id: 'med_tidur', group: 'Kesehatan', text: 'Pola tidur 7–8 jam teratur, kurangi begadang & kafein berlebih H-7 tes' },
+  { id: 'fit_lari', group: 'Kebugaran', text: 'Latihan lari 12 menit (Cooper Test) minimal 3× seminggu (target ≥ 2.400 m)' },
+  { id: 'fit_push', group: 'Kebugaran', text: 'Latihan push-up 1 menit progresif (target pria ≥ 30, wanita ≥ 20)' },
+  { id: 'fit_sit', group: 'Kebugaran', text: 'Latihan sit-up 1 menit progresif (target ≥ 30 repetisi)' },
+  { id: 'fit_shuttle', group: 'Kebugaran', text: 'Latihan kelincahan shuttle run 4×10m & peregangan dinamis' }
+];
+
+const state = {
+  meta: null,
+  questions: [],
+  materi: [],
+  progress: null,
+  activeView: 'dashboard',
+  cleanupView: null,
+  exam: null,
+  lastReport: null,
+  drillConfig: {
+    mode: 'pool',
+    category: 'ALL',
+    topic: 'ALL',
+    difficulty: 'ALL',
+    count: 10,
+    instant: true
+  },
+  bankFilter: { search: '', category: 'ALL', source: 'ALL', difficulty: 'ALL' },
+  materiFilter: 'ALL'
+};
+
+// ===== UTILS =====
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderStem(text) {
+  const safe = esc(text);
+  // Render fenced code blocks, inline code, bold, and italic safely
+  return safe
+    .replace(/```(\w+)?\n([\s\S]*?)```/g, (_, _lang, code) => `<pre><code>${code.trim()}</code></pre>`)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+}
+
+function renderInline(text) {
+  return esc(text)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+}
+
+function shuffle(arr) {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function formatClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
+
+function daysUntil(dateStr) {
+  const target = new Date(`${dateStr}T00:00:00+07:00`);
+  const now = new Date();
+  const diff = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+  return diff;
+}
+
+function calcStreak(studyDays = []) {
+  if (!studyDays.length) return 0;
+  const set = new Set(studyDays);
+  let streak = 0;
+  const d = new Date();
+  for (let i = 0; i < 365; i++) {
+    const iso = d.toLocaleDateString('en-CA');
+    if (set.has(iso)) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else if (i === 0) {
+      d.setDate(d.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+function toast(msg) {
+  const stack = document.getElementById('toastStack');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  stack.appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+function openModal(html) {
+  const bd = document.getElementById('modalBackdrop');
+  const card = document.getElementById('modalCard');
+  card.innerHTML = html;
+  bd.classList.remove('hidden');
+  return card;
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.add('hidden');
+}
+
+function computeTopicMastery() {
+  const map = new Map();
+  for (const att of state.progress.attempts || []) {
+    for (const out of att.questionOutcomes || []) {
+      const key = `${CAT_LABELS[out.category] || out.category} · ${out.topic || 'Umum'}`;
+      if (!map.has(key)) map.set(key, { label: key, category: out.category, topic: out.topic, correct: 0, total: 0 });
+      const rec = map.get(key);
+      rec.total++;
+      if (out.isCorrect) rec.correct++;
+    }
+  }
+  return [...map.values()]
+    .map((r) => ({ ...r, pct: r.total ? (r.correct / r.total) * 100 : 0 }))
+    .sort((a, b) => a.pct - b.pct);
+}
+
+function getLatestSkdScore() {
+  const skd = (state.progress.attempts || []).find((a) => a.type === 'skd_full' || a.type === 'skd_mini');
+  if (!skd) return null;
+  if (skd.type === 'skd_full') return skd.summary.totalScore;
+  // Normalize mini to 550 scale for estimator
+  return Math.round((skd.summary.totalScore / Math.max(1, skd.summary.maxScore)) * 550);
+}
+
+function getLatestSkbPct() {
+  const skb = (state.progress.attempts || []).find((a) => String(a.type).startsWith('skb_'));
+  if (!skb) return null;
+  return skb.summary.pct;
+}
+
+function evaluateSkdPass(scores, jalur = 'umum') {
+  const { twk, tiu, tkp } = scores;
+  const total = twk + tiu + tkp;
+  if (jalur === 'cumlaude') {
+    const pass = total >= 311 && tiu >= 85;
+    return { pass, detail: `Cumlaude: Total ${total}/311, TIU ${tiu}/85` };
+  }
+  if (jalur === 'disabilitas') {
+    const pass = total >= 286 && tiu >= 60;
+    return { pass, detail: `Disabilitas/Papua: Total ${total}/286, TIU ${tiu}/60` };
+  }
+  const pass = twk >= 65 && tiu >= 80 && tkp >= 166;
+  return { pass, detail: `TWK ${twk}/65 · TIU ${tiu}/80 · TKP ${tkp}/166` };
+}
+
+function pickByCategory(cat, count, excludeIds = new Set()) {
+  const pool = state.questions.filter((q) => q.category === cat && !excludeIds.has(q.id));
+  return shuffle(pool).slice(0, count);
+}
+
+// ===== BOOT =====
+async function init() {
+  bindShellEvents();
+  try {
+    const [meta, qRes, mRes, progress] = await Promise.all([
+      api.getMeta(),
+      api.getQuestions('ALL'),
+      api.getMateri(),
+      api.getProgress()
+    ]);
+    state.meta = meta;
+    state.questions = qRes.questions;
+    state.materi = mRes.modules;
+    state.progress = progress;
+    applyTheme(progress.profile?.theme || 'light');
+    updateChrome();
+    navigate('dashboard');
+  } catch (err) {
+    document.getElementById('viewContainer').innerHTML = `
+      <div class="card">
+        <h3 class="card-title" style="color:var(--red);">Gagal memuat data aplikasi</h3>
+        <p class="muted small mt-1">${esc(err.message)}. Pastikan server Node.js berjalan dengan <code>npm start</code>.</p>
+      </div>`;
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = theme === 'dark' ? '☀' : '☾';
+}
+
+function updateChrome() {
+  const skdDate = state.meta?.formation?.jadwal?.find((j) => j.key === 'skd')?.start || '2027-02-02';
+  const d = daysUntil(skdDate);
+  const cdEl = document.getElementById('cdDays');
+  if (cdEl) cdEl.textContent = d > 0 ? `${d} hari lagi` : d === 0 ? 'Hari ini!' : 'Berlangsung';
+  const streakEl = document.getElementById('streakCount');
+  if (streakEl) streakEl.textContent = `${calcStreak(state.progress?.studyDays)} hari`;
+}
+
+function bindShellEvents() {
+  document.querySelectorAll('#navList .nav-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('open');
+      navigate(btn.dataset.view);
+    });
+  });
+  document.getElementById('openSidebarBtn').addEventListener('click', () => document.getElementById('sidebar').classList.add('open'));
+  document.getElementById('closeSidebarBtn').addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
+  document.getElementById('quickStartBtn').addEventListener('click', () => navigate('tryout'));
+  document.getElementById('themeToggle').addEventListener('click', async () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    if (state.progress) {
+      state.progress.profile.theme = next;
+      try { await api.saveProgress({ profile: state.progress.profile }); } catch { /* ignore */ }
+    }
+  });
+  document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'modalBackdrop') closeModal();
+  });
+}
+
+function navigate(view) {
+  if (typeof state.cleanupView === 'function') {
+    state.cleanupView();
+    state.cleanupView = null;
+  }
+  state.activeView = view;
+  document.querySelectorAll('#navList .nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+  const [title, subtitle] = VIEW_HEADERS[view] || VIEW_HEADERS.dashboard;
+  document.getElementById('pageTitle').textContent = title;
+  document.getElementById('pageSubtitle').textContent = subtitle;
+
+  const container = document.getElementById('viewContainer');
+  if (view === 'dashboard') renderDashboard(container);
+  else if (view === 'tryout') renderTryoutHub(container);
+  else if (view === 'drill') renderDrillHub(container);
+  else if (view === 'psikotes') {
+    state.cleanupView = mountPsikotesView(container, {
+      progress: state.progress,
+      toast,
+      onLogSaved: async (log) => {
+        const res = await api.savePsikotesLog(log);
+        state.progress.psikotesLogs = res.psikotesLogs;
+        updateChrome();
+      }
+    });
+  } else if (view === 'tkk') renderTkkView(container);
+  else if (view === 'materi') renderMateriView(container);
+  else if (view === 'bank') renderBankView(container);
+  else if (view === 'history') renderHistoryView(container);
+}
+
+// ===== 1. DASHBOARD =====
+function renderDashboard(container) {
+  const f = state.meta.formation;
+  const attempts = state.progress.attempts || [];
+  const skdAttempts = attempts.filter((a) => a.type === 'skd_full' || a.type === 'skd_mini');
+  const skbAttempts = attempts.filter((a) => String(a.type).startsWith('skb_'));
+  const latestSkd = getLatestSkdScore();
+  const latestSkb = getLatestSkbPct();
+  const doneChecks = TKK_CHECKLIST_ITEMS.filter((i) => state.progress.tkk?.checklist?.[i.id]).length;
+  const tkkPct = Math.round((doneChecks / TKK_CHECKLIST_ITEMS.length) * 100);
+  const weakTopics = computeTopicMastery().filter((t) => t.total >= 2).slice(0, 5);
+  const wrongCount = (state.progress.wrongIds || []).length;
+  const bmCount = (state.progress.bookmarks || []).length;
+
+  const calcSkd = latestSkd ?? 380;
+  const calcSkbCat = latestSkb ?? 72;
+  const calcPsi = 78;
+  const calcTkk = 80;
+
+  container.innerHTML = `
+    <section class="hero-banner">
+      <div>
+        <div class="hero-kicker">Target Resmi · Kode ${esc(f.kode)}</div>
+        <h2>${esc(f.jabatan)}</h2>
+        <p>${esc(f.instansi)} — <strong>${esc(f.unit)}</strong>. Persiapan terpadu SKD (40%) + SKB CAT BKN (50% dari SKB) + Psikotes (30%, menggugurkan) + TKK (20%, menggugurkan).</p>
+        <div class="hero-meta">
+          <span>👥 Kuota: <strong>${f.kuota} orang</strong> (Umum)</span>
+          <span>📚 Bank Soal: <strong>${state.questions.length} kurasi + generator TIU tak terbatas</strong></span>
+          <span>⚖️ NAB Umum: <strong>TWK 65 · TIU 80 · TKP 166</strong></span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-gold" id="heroStartSkd">Mulai SKD Penuh (110)</button>
+        <button class="btn btn-secondary" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.28);" id="heroStartSkb">Simulasi SKB DJP (60)</button>
+      </div>
+    </section>
+
+    <section class="grid-4 mt-3">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Sesi Selesai</div>
+        <div class="kpi-value">${attempts.length}</div>
+        <div class="kpi-sub">${skdAttempts.length} SKD · ${skbAttempts.length} SKB / Drill</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Estimasi SKD Terakhir</div>
+        <div class="kpi-value" style="color:${latestSkd ? (latestSkd >= 400 ? 'var(--green)' : 'var(--amber)') : 'var(--text-soft)'};">${latestSkd ?? '—'}<span class="xs soft"> /550</span></div>
+        <div class="kpi-sub">Target pribadi: ${state.progress.profile.targetSkd}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Skor SKB Terakhir</div>
+        <div class="kpi-value" style="color:${latestSkb !== null ? (latestSkb >= 75 ? 'var(--green)' : 'var(--amber)') : 'var(--text-soft)'};">${latestSkb !== null ? `${latestSkb}%` : '—'}</div>
+        <div class="kpi-sub">Target pribadi: ${state.progress.profile.targetSkb}%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Kesiapan TKK &amp; Review</div>
+        <div class="kpi-value">${tkkPct}%</div>
+        <div class="kpi-sub">${wrongCount} soal salah · ${bmCount} ditandai</div>
+      </div>
+    </section>
+
+    <section class="grid-asym mt-3">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Kalkulator Integrasi Nilai Akhir (40% SKD + 60% SKB)</h3>
+            <p class="card-desc">Sesuai PermenPANRB 18/2026 &amp; PENG-1/PANREK/2026 untuk memetakan peluang peringkat 74 besar.</p>
+          </div>
+          <span class="badge badge-skb" id="calcFinalBadge">Estimasi: —</span>
+        </div>
+        <div class="calc-row">
+          <span class="small"><strong>SKD</strong> (0–550) · bobot 40%</span>
+          <input type="range" id="calcSkd" min="250" max="550" value="${calcSkd}" />
+          <span class="calc-val" id="calcSkdVal">${calcSkd}</span>
+        </div>
+        <div class="calc-row">
+          <span class="small"><strong>SKB CAT</strong> (0–100) · 50% SKB</span>
+          <input type="range" id="calcSkbCat" min="0" max="100" value="${calcSkbCat}" />
+          <span class="calc-val" id="calcSkbCatVal">${calcSkbCat}</span>
+        </div>
+        <div class="calc-row">
+          <span class="small"><strong>Psikotes</strong> (0–100) · 30% SKB</span>
+          <input type="range" id="calcPsi" min="0" max="100" value="${calcPsi}" />
+          <span class="calc-val" id="calcPsiVal">${calcPsi}</span>
+        </div>
+        <div class="calc-row">
+          <span class="small"><strong>TKK</strong> (0–100) · 20% SKB</span>
+          <input type="range" id="calcTkk" min="0" max="100" value="${calcTkk}" />
+          <span class="calc-val" id="calcTkkVal">${calcTkk}</span>
+        </div>
+        <div class="explain-box mt-2" id="calcSummaryBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Roadmap Jadwal Kemenkeu 2026</h3>
+            <p class="card-desc">Mengacu PENG-1/PANREK/2026 (dapat berubah sesuai sscasn.bkn.go.id)</p>
+          </div>
+        </div>
+        <div class="timeline">
+          ${f.jadwal.map((j) => {
+            const d = daysUntil(j.start);
+            return `<div class="timeline-item ${d > 0 && d <= 50 ? 'upcoming' : ''}">
+              <span class="tl-dot"></span>
+              <div>
+                <div class="tl-label">${esc(j.label)}</div>
+                <div class="tl-date">${j.start} s.d. ${j.end}</div>
+              </div>
+              <div class="tl-days">${d > 0 ? `H-${d}` : 'Aktif'}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2 mt-3">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Fokus Perbaikan Hari Ini</h3>
+            <p class="card-desc">Sub-topik dengan akurasi terendah dari latihan &amp; try out Anda.</p>
+          </div>
+          ${wrongCount ? `<button class="btn btn-sm btn-danger" id="dashRetryWrong">Ulangi ${wrongCount} Salah</button>` : ''}
+        </div>
+        ${weakTopics.length ? renderMasteryBars(weakTopics) : `<p class="muted small">Selesaikan 1 simulasi mini atau latihan fokus untuk memunculkan rekomendasi topik lemah otomatis.</p>`}
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-sm btn-secondary" id="dashGoDrill">Latihan Fokus →</button>
+          ${bmCount ? `<button class="btn btn-sm btn-secondary" id="dashOpenBm">Buka ${bmCount} Bookmark</button>` : ''}
+          <button class="btn btn-sm btn-secondary" id="dashGoPsi">Latih Kraepelin →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Aktivitas Terakhir</h3>
+            <p class="card-desc">Ringkasan 5 sesi try out atau latihan terbaru.</p>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="dashAllHistory">Semua →</button>
+        </div>
+        ${attempts.length ? `<div class="table-wrap"><table class="data-table">
+          <thead><tr><th>Sesi</th><th>Skor</th><th>Status</th><th></th></tr></thead>
+          <tbody>${attempts.slice(0, 5).map((a) => `<tr>
+            <td><strong>${esc(a.title)}</strong><div class="xs muted">${new Date(a.createdAt).toLocaleDateString('id-ID')}</div></td>
+            <td class="mono"><strong>${a.summary.displayScore}</strong></td>
+            <td>${a.summary.pass === true ? '<span class="badge badge-pass">Lulus</span>' : a.summary.pass === false ? '<span class="badge badge-fail">Belum</span>' : '<span class="badge">Latihan</span>'}</td>
+            <td><button class="btn btn-sm btn-ghost" data-open-att="${esc(a.id)}">Pembahasan</button></td>
+          </tr>`).join('')}</tbody>
+        </table></div>` : `<p class="muted small">Belum ada riwayat pengerjaan. Klik <strong>Mulai SKD Penuh</strong> atau <strong>Latihan Fokus</strong> untuk memulai!</p>`}
+      </div>
+    </section>
+  `;
+
+  function updateCalc() {
+    const skd = Number(container.querySelector('#calcSkd').value);
+    const skbCat = Number(container.querySelector('#calcSkbCat').value);
+    const psi = Number(container.querySelector('#calcPsi').value);
+    const tkk = Number(container.querySelector('#calcTkk').value);
+    container.querySelector('#calcSkdVal').textContent = skd;
+    container.querySelector('#calcSkbCatVal').textContent = skbCat;
+    container.querySelector('#calcPsiVal').textContent = psi;
+    container.querySelector('#calcTkkVal').textContent = tkk;
+
+    const skdNorm = (skd / 550) * 100;
+    const skbTotal = skbCat * 0.5 + psi * 0.3 + tkk * 0.2;
+    const finalScore = skdNorm * 0.4 + skbTotal * 0.6;
+    container.querySelector('#calcFinalBadge').textContent = `Nilai Akhir: ${finalScore.toFixed(2)}`;
+    container.querySelector('#calcSummaryBox').innerHTML = `
+      <strong>Rincian Pembobotan</strong>
+      SKD terkonversi: <code class="mono">${skdNorm.toFixed(2)}</code> × 40% = <strong>${(skdNorm * 0.4).toFixed(2)}</strong> &nbsp;|&nbsp;
+      SKB gabungan: <code class="mono">${skbTotal.toFixed(2)}</code> × 60% = <strong>${(skbTotal * 0.6).toFixed(2)}</strong> &nbsp;→&nbsp;
+      <strong>Total Estimasi: ${finalScore.toFixed(2)} / 100</strong>.
+      <div class="xs muted mt-1">Catatan: Setiap 10 poin kenaikan pada SKB CAT memberi dampak ±0,30 poin ke Nilai Akhir — setara ±4,1 poin SKD!</div>
+    `;
+  }
+  ['#calcSkd', '#calcSkbCat', '#calcPsi', '#calcTkk'].forEach((sel) => container.querySelector(sel).addEventListener('input', updateCalc));
+  updateCalc();
+
+  container.querySelector('#heroStartSkd').addEventListener('click', () => startPreset('skd_full'));
+  container.querySelector('#heroStartSkb').addEventListener('click', () => startPreset('skb_60'));
+  container.querySelector('#dashGoDrill').addEventListener('click', () => navigate('drill'));
+  container.querySelector('#dashGoPsi').addEventListener('click', () => navigate('psikotes'));
+  container.querySelector('#dashAllHistory').addEventListener('click', () => navigate('history'));
+  container.querySelector('#dashRetryWrong')?.addEventListener('click', () => {
+    state.drillConfig.mode = 'wrong';
+    navigate('drill');
+  });
+  container.querySelector('#dashOpenBm')?.addEventListener('click', () => {
+    state.drillConfig.mode = 'bookmark';
+    navigate('drill');
+  });
+  container.querySelectorAll('[data-open-att]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const att = attempts.find((x) => x.id === b.dataset.openAtt);
+      if (att) openReportModal(att);
+    });
+  });
+}
+
+// ===== 2. TRY OUT HUB =====
+function renderTryoutHub(container) {
+  container.innerHTML = `
+    <div class="card mb-2">
+      <div class="flex-between">
+        <div>
+          <h3 class="card-title">Pengaturan Simulasi Ujian</h3>
+          <p class="card-desc">Jalur NAB digunakan untuk evaluasi lulus/tidak lulus otomatis pada SKD.</p>
+        </div>
+        <div class="flex-center gap-2">
+          <label class="small muted">Jalur:</label>
+          <select id="simJalur" style="width:auto;">
+            <option value="umum" ${state.progress.profile.jalur === 'umum' ? 'selected' : ''}>Umum (TWK≥65, TIU≥80, TKP≥166)</option>
+            <option value="cumlaude" ${state.progress.profile.jalur === 'cumlaude' ? 'selected' : ''}>Cumlaude (Total≥311, TIU≥85)</option>
+            <option value="disabilitas" ${state.progress.profile.jalur === 'disabilitas' ? 'selected' : ''}>Disabilitas/Papua (Total≥286, TIU≥60)</option>
+          </select>
+          <label class="flex-center small" style="cursor:pointer;">
+            <input type="checkbox" id="simStrict" /> Mode Ketat (tanpa jeda)
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3 mt-2">
+      <div class="preset-card featured">
+        <span class="badge badge-tiu" style="width:fit-content;">Rekomendasi Utama</span>
+        <h3>Try Out SKD Penuh (Standar BKN)</h3>
+        <p class="small muted">Komposisi resmi KepmenPANRB 674/2026: 30 TWK + 35 TIU (gabungan kurasi &amp; generator fresh) + 45 TKP.</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>110</b><small>Soal</small></div>
+          <div class="spec-box"><b>100</b><small>Menit</small></div>
+          <div class="spec-box"><b>550</b><small>Skor Maks</small></div>
+        </div>
+        <button class="btn btn-gold" data-preset="skd_full">Mulai SKD Penuh</button>
+      </div>
+
+      <div class="preset-card">
+        <span class="badge badge-twk" style="width:fit-content;">Latihan Cepat</span>
+        <h3>Try Out SKD Mini (Sprint)</h3>
+        <p class="small muted">Ideal untuk pemanasan harian 30 menit: 9 TWK + 10 TIU + 14 TKP dengan estimasi skor terkonversi.</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>33</b><small>Soal</small></div>
+          <div class="spec-box"><b>30</b><small>Menit</small></div>
+          <div class="spec-box"><b>165</b><small>Skor Maks</small></div>
+        </div>
+        <button class="btn btn-primary" data-preset="skd_mini">Mulai SKD Mini</button>
+      </div>
+
+      <div class="preset-card featured">
+        <span class="badge badge-skb" style="width:fit-content;">Khusus JP4291044 DJP</span>
+        <h3>Try Out SKB CAT BKN (Terpadu)</h3>
+        <p class="small muted">Bobot seimbang 50% Teknis IT (SPBE, SQL, Cloud, Cyber/PDP) + 50% Kebijakan, Keuangan Negara &amp; DJP Coretax.</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>60</b><small>Soal</small></div>
+          <div class="spec-box"><b>60</b><small>Menit</small></div>
+          <div class="spec-box"><b>100</b><small>Skor %</small></div>
+        </div>
+        <button class="btn btn-gold" data-preset="skb_60">Mulai SKB Terpadu (60)</button>
+      </div>
+
+      <div class="preset-card featured">
+        <span class="badge badge-skb" style="width:fit-content;">Standar CAT BKN</span>
+        <h3>Try Out SKB Full (100 Soal)</h3>
+        <p class="small muted">Simulasi penuh standar SKB CAT BKN: 50 soal Teknis IT + 50 soal Kebijakan Publik, Fiskal &amp; Perpajakan DJP (mayoritas HOTS).</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>100</b><small>Soal</small></div>
+          <div class="spec-box"><b>90</b><small>Menit</small></div>
+          <div class="spec-box"><b>100</b><small>Skor %</small></div>
+        </div>
+        <button class="btn btn-primary" data-preset="skb_100">Mulai SKB Full (100)</button>
+      </div>
+
+      <div class="preset-card">
+        <span class="badge badge-skb" style="width:fit-content;">Spesialis IT</span>
+        <h3>Try Out SKB IT &amp; Sistem Informasi</h3>
+        <p class="small muted">Seluruh 70 soal: COBIT/ITIL, SPBE/SPLP, SQL Window/Anti-Join, CDC, API Idempotency, DRP, IDOR/PKI/SIEM &amp; UU PDP.</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>70</b><small>Soal</small></div>
+          <div class="spec-box"><b>65</b><small>Menit</small></div>
+          <div class="spec-box"><b>100</b><small>Skor %</small></div>
+        </div>
+        <button class="btn btn-secondary" data-preset="skb_it">Mulai SKB IT (70)</button>
+      </div>
+
+      <div class="preset-card">
+        <span class="badge badge-tkp" style="width:fit-content;">Spesialis DJP</span>
+        <h3>Try Out SKB Kebijakan &amp; Perpajakan</h3>
+        <p class="small muted">Seluruh 70 soal: RIA, Sandbox, Telaahan Staf, PBJ, SAKIP, UU 17/2003, Coretax/TAM, Tax Gap, BEPS &amp; PPh 21 TER.</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>70</b><small>Soal</small></div>
+          <div class="spec-box"><b>65</b><small>Menit</small></div>
+          <div class="spec-box"><b>100</b><small>Skor %</small></div>
+        </div>
+        <button class="btn btn-secondary" data-preset="skb_keb">Mulai SKB Kebijakan (70)</button>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <h3 class="card-title">Pintasan Keyboard di Dalam Simulasi CAT</h3>
+      <div class="flex flex-wrap gap-2 mt-2 small muted">
+        <span><code>A</code>–<code>E</code> atau <code>1</code>–<code>5</code> Pilih jawaban</span> ·
+        <span><code>←</code> / <code>→</code> Pindah soal</span> ·
+        <span><code>R</code> Tandai Ragu-ragu</span> ·
+        <span><code>B</code> Simpan Bookmark</span>
+      </div>
+    </div>
+  `;
+
+  container.querySelector('#simJalur').addEventListener('change', async (e) => {
+    state.progress.profile.jalur = e.target.value;
+    try { await api.saveProgress({ profile: state.progress.profile }); } catch { /* ignore */ }
+  });
+
+  container.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const strict = container.querySelector('#simStrict').checked;
+      startPreset(btn.dataset.preset, { strict });
+    });
+  });
+}
+
+function startPreset(presetKey, { strict = false } = {}) {
+  let questions = [];
+  let title = '';
+  let durationSec = 0;
+
+  if (presetKey === 'skd_full') {
+    const twk = pickByCategory('TWK', 30);
+    const tiuCurated = pickByCategory('TIU', 27);
+    const tiuGen = generateTiuQuestions(8);
+    const tkp = pickByCategory('TKP', 45);
+    questions = [...twk, ...shuffle([...tiuCurated, ...tiuGen]), ...tkp];
+    title = 'Try Out SKD Penuh (Standar BKN)';
+    durationSec = 100 * 60;
+  } else if (presetKey === 'skd_mini') {
+    const twk = pickByCategory('TWK', 9);
+    const tiu = shuffle([...pickByCategory('TIU', 7), ...generateTiuQuestions(3)]);
+    const tkp = pickByCategory('TKP', 14);
+    questions = [...twk, ...tiu, ...tkp];
+    title = 'Try Out SKD Mini (Sprint 30 mnt)';
+    durationSec = 30 * 60;
+  } else if (presetKey === 'skb_60') {
+    questions = shuffle([...pickByCategory('SKB_IT', 30), ...pickByCategory('SKB_KEBIJAKAN', 30)]);
+    title = 'Try Out SKB Terpadu — JP4291044 DJP (60 Soal)';
+    durationSec = 60 * 60;
+  } else if (presetKey === 'skb_100') {
+    questions = shuffle([...pickByCategory('SKB_IT', 50), ...pickByCategory('SKB_KEBIJAKAN', 50)]);
+    title = 'Try Out SKB Full — Standar CAT BKN (100 Soal)';
+    durationSec = 90 * 60;
+  } else if (presetKey === 'skb_it') {
+    questions = shuffle(pickByCategory('SKB_IT', 70));
+    title = 'Try Out SKB IT & Sistem Informasi (70 Soal)';
+    durationSec = 65 * 60;
+  } else if (presetKey === 'skb_keb') {
+    questions = shuffle(pickByCategory('SKB_KEBIJAKAN', 70));
+    title = 'Try Out SKB Kebijakan, Fiskal & DJP (70 Soal)';
+    durationSec = 65 * 60;
+  }
+
+  launchExam({ type: presetKey, title, questions, durationSec, instant: false, strict });
+}
+
+// ===== 3. DRILL / LATIHAN FOKUS =====
+function renderDrillHub(container) {
+  const cfg = state.drillConfig;
+  const wrongIds = new Set(state.progress.wrongIds || []);
+  const bmIds = new Set(state.progress.bookmarks || []);
+
+  const topicsForCat = (cat) => {
+    const src = cat === 'ALL' ? state.questions : state.questions.filter((q) => q.category === cat);
+    return [...new Set(src.map((q) => q.topic))].sort();
+  };
+
+  function getFiltered() {
+    if (cfg.mode === 'wrong') return state.questions.filter((q) => wrongIds.has(q.id));
+    if (cfg.mode === 'bookmark') return state.questions.filter((q) => bmIds.has(q.id));
+    if (cfg.mode === 'gen_tiu') return generateTiuQuestions(Number(cfg.count));
+    return state.questions.filter((q) => {
+      if (cfg.category !== 'ALL' && q.category !== cfg.category) return false;
+      if (cfg.topic !== 'ALL' && q.topic !== cfg.topic) return false;
+      if (cfg.difficulty !== 'ALL' && q.difficulty !== cfg.difficulty) return false;
+      return true;
+    });
+  }
+
+  const matched = getFiltered();
+  const topics = topicsForCat(cfg.category);
+
+  container.innerHTML = `
+    <div class="tabs">
+      <button class="tab-btn ${cfg.mode === 'pool' ? 'active' : ''}" data-dmode="pool">Pilih Topik &amp; Kategori</button>
+      <button class="tab-btn ${cfg.mode === 'wrong' ? 'active' : ''}" data-dmode="wrong">Ulangi Soal Salah (${wrongIds.size})</button>
+      <button class="tab-btn ${cfg.mode === 'bookmark' ? 'active' : ''}" data-dmode="bookmark">Soal Ditandai (${bmIds.size})</button>
+      <button class="tab-btn ${cfg.mode === 'gen_tiu' ? 'active' : ''}" data-dmode="gen_tiu">Generator TIU Tak Terbatas (Math + SVG)</button>
+    </div>
+
+    <div class="card">
+      <div class="grid-4">
+        ${cfg.mode === 'pool' ? `
+          <div>
+            <label class="field-label">Kategori</label>
+            <select id="drCat">
+              <option value="ALL">Semua Kategori</option>
+              ${Object.entries(CAT_LABELS).map(([k, v]) => `<option value="${k}" ${cfg.category === k ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Sub-Topik</label>
+            <select id="drTopic">
+              <option value="ALL">Semua Sub-Topik</option>
+              ${topics.map((t) => `<option value="${esc(t)}" ${cfg.topic === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Tingkat Kesulitan</label>
+            <select id="drDiff">
+              <option value="ALL" ${cfg.difficulty === 'ALL' ? 'selected' : ''}>Semua Level</option>
+              <option value="dasar" ${cfg.difficulty === 'dasar' ? 'selected' : ''}>Dasar</option>
+              <option value="menengah" ${cfg.difficulty === 'menengah' ? 'selected' : ''}>Menengah</option>
+              <option value="hots" ${cfg.difficulty === 'hots' ? 'selected' : ''}>HOTS</option>
+            </select>
+          </div>
+        ` : `<div style="grid-column: span 3;">
+          <label class="field-label">Mode Aktif</label>
+          <p class="small muted" style="padding-top:6px;">
+            ${cfg.mode === 'wrong' ? 'Menampilkan soal-soal yang sebelumnya pernah salah dijawab (atau TKP bukan skor 5).' : ''}
+            ${cfg.mode === 'bookmark' ? 'Menampilkan soal-soal yang Anda tandai dengan tombol Bookmark.' : ''}
+            ${cfg.mode === 'gen_tiu' ? 'Setiap sesi menghasilkan soal baru terverifikasi otomatis: deret angka, pecahan istimewa, pekerja-hari, kecepatan, perbandingan P vs Q, dan figural SVG!' : ''}
+          </p>
+        </div>`}
+        <div>
+          <label class="field-label">Jumlah Soal</label>
+          <select id="drCount">
+            ${[5, 10, 15, 20, 30, 50].map((n) => `<option value="${n}" ${Number(cfg.count) === n ? 'selected' : ''}>${n} soal</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="flex-between mt-3" style="padding-top:14px;border-top:1px solid var(--border);">
+        <label class="flex-center small" style="cursor:pointer;">
+          <input type="checkbox" id="drInstant" ${cfg.instant ? 'checked' : ''} />
+          <strong>Mode Belajar Instan</strong> <span class="muted">(tampilkan kunci &amp; pembahasan langsung setelah memilih jawaban)</span>
+        </label>
+        <div class="flex-center gap-2">
+          <span class="small muted">Tersedia: <strong>${cfg.mode === 'gen_tiu' ? '∞' : matched.length}</strong> soal</span>
+          <button class="btn btn-primary" id="drStartBtn" ${matched.length === 0 && cfg.mode !== 'gen_tiu' ? 'disabled' : ''}>Mulai Latihan Fokus</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-dmode]').forEach((b) => {
+    b.addEventListener('click', () => {
+      cfg.mode = b.dataset.dmode;
+      renderDrillHub(container);
+    });
+  });
+  container.querySelector('#drCat')?.addEventListener('change', (e) => {
+    cfg.category = e.target.value;
+    cfg.topic = 'ALL';
+    renderDrillHub(container);
+  });
+  container.querySelector('#drTopic')?.addEventListener('change', (e) => {
+    cfg.topic = e.target.value;
+    renderDrillHub(container);
+  });
+  container.querySelector('#drDiff')?.addEventListener('change', (e) => {
+    cfg.difficulty = e.target.value;
+    renderDrillHub(container);
+  });
+  container.querySelector('#drCount').addEventListener('change', (e) => {
+    cfg.count = Number(e.target.value);
+  });
+  container.querySelector('#drInstant').addEventListener('change', (e) => {
+    cfg.instant = e.target.checked;
+  });
+  container.querySelector('#drStartBtn').addEventListener('click', () => {
+    const selected = cfg.mode === 'gen_tiu'
+      ? generateTiuQuestions(Number(cfg.count))
+      : shuffle(getFiltered()).slice(0, Number(cfg.count));
+    if (!selected.length) return toast('Tidak ada soal yang cocok dengan filter.');
+    const label = cfg.mode === 'wrong'
+      ? 'Review Soal Salah'
+      : cfg.mode === 'bookmark'
+        ? 'Review Soal Ditandai'
+        : cfg.mode === 'gen_tiu'
+          ? 'Latihan TIU Generator'
+          : `Latihan ${cfg.category === 'ALL' ? 'Campuran' : CAT_LABELS[cfg.category]}${cfg.topic !== 'ALL' ? ` · ${cfg.topic}` : ''}`;
+    launchExam({
+      type: `drill_${cfg.mode}`,
+      title: label,
+      questions: selected,
+      durationSec: Math.max(300, selected.length * 60),
+      instant: cfg.instant,
+      strict: false
+    });
+  });
+}
+
+// ===== 4. CAT EXAM ENGINE =====
+function launchExam({ type, title, questions, durationSec, instant = false, strict = false }) {
+  const overlay = document.getElementById('examOverlay');
+  overlay.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  state.exam = {
+    type,
+    title,
+    questions,
+    answers: new Array(questions.length).fill(null),
+    doubts: new Set(),
+    idx: 0,
+    totalSec: durationSec,
+    leftSec: durationSec,
+    paused: false,
+    instant,
+    strict,
+    startedAt: Date.now(),
+    timerId: null
+  };
+
+  function tick() {
+    if (!state.exam || state.exam.paused) return;
+    state.exam.leftSec--;
+    const tEl = overlay.querySelector('#examTimer');
+    if (tEl) {
+      tEl.textContent = formatClock(state.exam.leftSec);
+      const ratio = state.exam.leftSec / Math.max(1, state.exam.totalSec);
+      tEl.classList.toggle('danger', state.exam.leftSec <= 120 || ratio <= 0.05);
+      tEl.classList.toggle('warn', state.exam.leftSec > 120 && ratio <= 0.15);
+    }
+    if (state.exam.leftSec <= 0) {
+      toast('Waktu habis! Jawaban dikirim otomatis.');
+      finishExam();
+    }
+  }
+
+  function onKey(e) {
+    if (!state.exam || document.getElementById('modalBackdrop').classList.contains('hidden') === false) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const k = e.key.toUpperCase();
+    if (KEYS.includes(k)) { selectAnswer(KEYS.indexOf(k)); }
+    else if (k >= '1' && k <= '5') { selectAnswer(Number(k) - 1); }
+    else if (e.key === 'ArrowRight') { moveTo(state.exam.idx + 1); }
+    else if (e.key === 'ArrowLeft') { moveTo(state.exam.idx - 1); }
+    else if (k === 'R') { toggleDoubt(); }
+    else if (k === 'B') { toggleExamBookmark(); }
+  }
+
+  state.exam.onKey = onKey;
+  state.exam.timerId = setInterval(tick, 1000);
+  window.addEventListener('keydown', onKey);
+  renderExam();
+}
+
+function selectAnswer(optIdx) {
+  const ex = state.exam;
+  if (!ex) return;
+  if (ex.instant && ex.answers[ex.idx] !== null) return; // lock after reveal in instant mode
+  ex.answers[ex.idx] = optIdx;
+  renderExam();
+}
+
+function moveTo(nextIdx) {
+  const ex = state.exam;
+  if (!ex || nextIdx < 0 || nextIdx >= ex.questions.length) return;
+  ex.idx = nextIdx;
+  renderExam();
+}
+
+function toggleDoubt() {
+  const ex = state.exam;
+  if (!ex) return;
+  if (ex.doubts.has(ex.idx)) ex.doubts.delete(ex.idx);
+  else ex.doubts.add(ex.idx);
+  renderExam();
+}
+
+async function toggleExamBookmark() {
+  const ex = state.exam;
+  if (!ex) return;
+  const q = ex.questions[ex.idx];
+  if (String(q.id).startsWith('GEN-')) return toast('Soal generator acak tidak dapat di-bookmark.');
+  try {
+    const res = await api.toggleBookmark(q.id);
+    state.progress.bookmarks = res.bookmarks;
+    toast(res.bookmarked ? 'Soal ditambahkan ke Bookmark' : 'Bookmark dihapus');
+    renderExam();
+  } catch (err) {
+    toast(err.message);
+  }
+}
+
+function renderExam() {
+  const ex = state.exam;
+  if (!ex) return;
+  const overlay = document.getElementById('examOverlay');
+  const q = ex.questions[ex.idx];
+  const chosen = ex.answers[ex.idx];
+  const reveal = ex.instant && chosen !== null;
+  const isBm = (state.progress.bookmarks || []).includes(q.id);
+  const answeredCount = ex.answers.filter((a) => a !== null).length;
+  const doubtCount = ex.doubts.size;
+  const emptyCount = ex.questions.length - answeredCount;
+  const ratio = ex.leftSec / Math.max(1, ex.totalSec);
+
+  overlay.innerHTML = `
+    <div class="exam-header">
+      <div class="exam-title">
+        <strong>${esc(ex.title)}</strong>
+        <span>${esc(state.progress.profile?.name || 'Peserta')} · ${esc(state.meta.formation.kode)} · Soal ${ex.idx + 1} dari ${ex.questions.length}</span>
+      </div>
+      <div class="flex-center gap-2">
+        <div class="exam-timer ${ex.leftSec <= 120 || ratio <= 0.05 ? 'danger' : ratio <= 0.15 ? 'warn' : ''}" id="examTimer">${formatClock(ex.leftSec)}</div>
+        ${!ex.strict ? `<button class="btn btn-sm btn-secondary" id="pauseBtn">${ex.paused ? 'Lanjut' : 'Jeda'}</button>` : ''}
+        <button class="btn btn-sm btn-danger" id="exitExamBtn">Keluar</button>
+        <button class="btn btn-sm btn-gold" id="submitExamBtn">Selesai &amp; Nilai</button>
+      </div>
+    </div>
+    <div class="exam-body">
+      <section class="question-pane">
+        <div class="q-head">
+          <div class="flex-center flex-wrap">
+            <span class="q-num">No. ${ex.idx + 1}</span>
+            <span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category] || q.category}</span>
+            <span class="badge">${esc(q.topic)}</span>
+            ${q.difficulty ? `<span class="badge">${esc(q.difficulty.toUpperCase())}</span>` : ''}
+          </div>
+          <button class="btn btn-sm ${isBm ? 'btn-gold' : 'btn-secondary'}" id="bmBtn" title="Bookmark (B)">
+            ${isBm ? '★ Ditandai' : '☆ Tandai'}
+          </button>
+        </div>
+
+        <div class="q-stem">${renderStem(q.question)}</div>
+        ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ''}
+
+        <div class="options-list">
+          ${q.options.map((opt, oi) => {
+            let cls = 'option-item';
+            if (chosen === oi) cls += ' selected';
+            if (reveal) {
+              if (q.category === 'TKP') {
+                if (q.scores[oi] === 5) cls += ' correct';
+                else if (chosen === oi && q.scores[oi] < 5) cls += ' wrong';
+              } else {
+                if (oi === q.answer) cls += ' correct';
+                else if (chosen === oi && oi !== q.answer) cls += ' wrong';
+              }
+            }
+            const scoreBadge = reveal && q.category === 'TKP'
+              ? `<span class="opt-score-pill">Skor ${q.scores[oi]}</span>`
+              : '';
+            return `<button class="${cls}" data-opt="${oi}" type="button">
+              <span class="opt-key">${KEYS[oi]}</span>
+              <span class="opt-text">${renderInline(opt)}</span>
+              ${scoreBadge}
+            </button>`;
+          }).join('')}
+        </div>
+
+        ${reveal ? `<div class="explain-box">
+          <strong>Pembahasan ${q.category === 'TKP' ? `(Skor Anda: ${q.scores[chosen]}/5)` : (chosen === q.answer ? '· Jawaban Benar!' : `· Kunci: ${KEYS[q.answer]}`)}</strong>
+          ${esc(q.explanation)}
+          ${q.ref ? `<div class="xs muted mt-1">Referensi: ${esc(q.ref)}</div>` : ''}
+        </div>` : ''}
+
+        <div class="q-footer">
+          <div class="flex-center gap-2">
+            <button class="btn btn-secondary" id="prevBtn" ${ex.idx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+            <button class="btn ${ex.doubts.has(ex.idx) ? 'btn-gold' : 'btn-secondary'}" id="doubtBtn">
+              ${ex.doubts.has(ex.idx) ? '✓ Ragu-ragu' : 'Ragu-ragu (R)'}
+            </button>
+          </div>
+          <div class="flex-center gap-2">
+            ${ex.idx < ex.questions.length - 1
+              ? `<button class="btn btn-primary" id="nextBtn">Simpan &amp; Lanjut →</button>`
+              : `<button class="btn btn-gold" id="nextFinishBtn">Selesai Ujian →</button>`}
+          </div>
+        </div>
+      </section>
+
+      <aside class="nav-pane">
+        <div class="nav-stats">
+          <div class="nav-stat answered"><b>${answeredCount}</b><small>Dijawab</small></div>
+          <div class="nav-stat doubt"><b>${doubtCount}</b><small>Ragu</small></div>
+          <div class="nav-stat"><b>${emptyCount}</b><small>Kosong</small></div>
+        </div>
+        <div class="num-grid">
+          ${ex.questions.map((_, i) => {
+            let cls = 'num-btn';
+            if (ex.doubts.has(i)) cls += ' doubt';
+            else if (ex.answers[i] !== null) cls += ' answered';
+            if (i === ex.idx) cls += ' active';
+            return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+          }).join('')}
+        </div>
+        <div class="legend-row">
+          <span><i class="legend-dot" style="background:var(--green);"></i>Dijawab</span>
+          <span><i class="legend-dot" style="background:#eab308;"></i>Ragu-ragu</span>
+          <span><i class="legend-dot" style="background:var(--surface-alt);border:1px solid var(--border-strong);"></i>Kosong</span>
+        </div>
+        <div class="xs muted" style="margin-top:auto;">
+          Tips: Gunakan <code>A–E</code> / <code>1–5</code> untuk memilih, <code>← →</code> navigasi cepat, <code>R</code> ragu-ragu.
+        </div>
+      </aside>
+    </div>
+  `;
+
+  overlay.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => selectAnswer(Number(b.dataset.opt))));
+  overlay.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => moveTo(Number(b.dataset.jump))));
+  overlay.querySelector('#prevBtn').addEventListener('click', () => moveTo(ex.idx - 1));
+  overlay.querySelector('#nextBtn')?.addEventListener('click', () => moveTo(ex.idx + 1));
+  overlay.querySelector('#nextFinishBtn')?.addEventListener('click', confirmSubmitExam);
+  overlay.querySelector('#doubtBtn').addEventListener('click', toggleDoubt);
+  overlay.querySelector('#bmBtn').addEventListener('click', toggleExamBookmark);
+  overlay.querySelector('#submitExamBtn').addEventListener('click', confirmSubmitExam);
+  overlay.querySelector('#pauseBtn')?.addEventListener('click', () => {
+    ex.paused = !ex.paused;
+    renderExam();
+  });
+  overlay.querySelector('#exitExamBtn').addEventListener('click', () => {
+    openModal(`
+      <h3 class="card-title">Keluar dari simulasi?</h3>
+      <p class="small muted mt-1">Progres sesi ini belum disimpan sebagai hasil ujian selesai.</p>
+      <div class="flex-between mt-3">
+        <button class="btn btn-secondary" id="mCancel">Lanjut Ujian</button>
+        <button class="btn btn-danger" id="mQuit">Ya, Keluar</button>
+      </div>
+    `);
+    document.getElementById('mCancel').onclick = closeModal;
+    document.getElementById('mQuit').onclick = () => { closeModal(); teardownExam(); };
+  });
+}
+
+function confirmSubmitExam() {
+  const ex = state.exam;
+  if (!ex) return;
+  const empty = ex.answers.filter((a) => a === null).length;
+  const doubt = ex.doubts.size;
+  openModal(`
+    <h3 class="card-title">Akhiri &amp; Hitung Nilai?</h3>
+    <p class="small muted mt-1">Pastikan Anda sudah memeriksa jawaban. Ringkasan sesi ini:</p>
+    <div class="modal-stats-3 mt-2">
+      <div class="spec-box"><b>${ex.questions.length - empty}</b><small>Dijawab</small></div>
+      <div class="spec-box"><b style="color:var(--amber);">${doubt}</b><small>Ragu-ragu</small></div>
+      <div class="spec-box"><b style="color:${empty ? 'var(--red)' : 'var(--green)'};">${empty}</b><small>Kosong</small></div>
+    </div>
+    <div class="flex-between mt-3">
+      <button class="btn btn-secondary" id="mKeep">Periksa Lagi</button>
+      <button class="btn btn-gold" id="mSubmit">Kirim &amp; Lihat Pembahasan</button>
+    </div>
+  `);
+  document.getElementById('mKeep').onclick = closeModal;
+  document.getElementById('mSubmit').onclick = () => { closeModal(); finishExam(); };
+}
+
+function teardownExam() {
+  if (state.exam) {
+    clearInterval(state.exam.timerId);
+    window.removeEventListener('keydown', state.exam.onKey);
+    state.exam = null;
+  }
+  document.getElementById('examOverlay').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+async function finishExam() {
+  const ex = state.exam;
+  if (!ex) return;
+  const elapsedSec = Math.max(1, Math.round((Date.now() - ex.startedAt) / 1000));
+  const isSkd = ex.type === 'skd_full' || ex.type === 'skd_mini';
+  const isSkb = String(ex.type).startsWith('skb_');
+
+  const catScores = { TWK: 0, TIU: 0, TKP: 0, SKB_IT: 0, SKB_KEBIJAKAN: 0 };
+  const catMax = { TWK: 0, TIU: 0, TKP: 0, SKB_IT: 0, SKB_KEBIJAKAN: 0 };
+  let totalScore = 0;
+  let maxScore = 0;
+  let correctCount = 0;
+
+  const questionOutcomes = ex.questions.map((q, i) => {
+    const chosen = ex.answers[i];
+    const isTkp = q.category === 'TKP';
+    let score = 0;
+    let isCorrect = false;
+    if (isTkp) {
+      maxScore += 5;
+      catMax.TKP += 5;
+      if (chosen !== null) {
+        score = q.scores[chosen];
+        isCorrect = score === 5;
+      }
+    } else {
+      maxScore += 5;
+      catMax[q.category] = (catMax[q.category] || 0) + 5;
+      if (chosen !== null && chosen === q.answer) {
+        score = 5;
+        isCorrect = true;
+      }
+    }
+    totalScore += score;
+    catScores[q.category] = (catScores[q.category] || 0) + score;
+    if (isCorrect) correctCount++;
+
+    return {
+      id: q.id,
+      category: q.category,
+      topic: q.topic,
+      difficulty: q.difficulty,
+      question: q.question,
+      svg: q.svg || null,
+      options: q.options,
+      answer: q.answer,
+      scores: q.scores,
+      chosen,
+      score,
+      isCorrect,
+      doubt: ex.doubts.has(i),
+      explanation: q.explanation,
+      ref: q.ref
+    };
+  });
+
+  const pct = maxScore ? Math.round((totalScore / maxScore) * 100) : 0;
+  let pass = null;
+  let passDetail = '';
+  if (ex.type === 'skd_full') {
+    const ev = evaluateSkdPass({ twk: catScores.TWK, tiu: catScores.TIU, tkp: catScores.TKP }, state.progress.profile?.jalur || 'umum');
+    pass = ev.pass;
+    passDetail = ev.detail;
+  } else if (ex.type === 'skd_mini') {
+    const scaled = {
+      twk: Math.round((catScores.TWK / Math.max(1, catMax.TWK)) * 150),
+      tiu: Math.round((catScores.TIU / Math.max(1, catMax.TIU)) * 175),
+      tkp: Math.round((catScores.TKP / Math.max(1, catMax.TKP)) * 225)
+    };
+    const ev = evaluateSkdPass(scaled, state.progress.profile?.jalur || 'umum');
+    pass = ev.pass;
+    passDetail = `Konversi skala 550 → ${ev.detail}`;
+  } else if (isSkb) {
+    pass = pct >= (state.progress.profile?.targetSkb || 75);
+    passDetail = `Skor SKB ${pct}% (Target: ${state.progress.profile?.targetSkb || 75}%)`;
+  }
+
+  const attempt = {
+    type: ex.type,
+    title: ex.title,
+    elapsedSec,
+    summary: {
+      totalScore,
+      maxScore,
+      pct,
+      correctCount,
+      totalQuestions: ex.questions.length,
+      catScores,
+      catMax,
+      pass,
+      passDetail,
+      displayScore: isSkd ? `${totalScore}/${maxScore}` : `${pct}% (${correctCount}/${ex.questions.length})`
+    },
+    questionOutcomes
+  };
+
+  teardownExam();
+
+  try {
+    const res = await api.saveAttempt(attempt);
+    state.progress = res.progress;
+    updateChrome();
+    openReportModal(res.attempt);
+  } catch (err) {
+    toast(`Gagal menyimpan riwayat: ${err.message}`);
+    openReportModal(attempt);
+  }
+  navigate(state.activeView);
+}
+
+// ===== 5. POST-EXAM REPORT & REVIEW MODAL =====
+function openReportModal(attempt) {
+  const s = attempt.summary;
+  const isSkd = attempt.type === 'skd_full' || attempt.type === 'skd_mini';
+  let reviewFilter = 'all';
+
+  // Compute sub-topic breakdown for this attempt
+  const subMap = new Map();
+  for (const out of attempt.questionOutcomes || []) {
+    const key = `${CAT_LABELS[out.category] || out.category} · ${out.topic}`;
+    if (!subMap.has(key)) subMap.set(key, { label: key, correct: 0, total: 0 });
+    const r = subMap.get(key);
+    r.total++;
+    if (out.isCorrect) r.correct++;
+  }
+  const subItems = [...subMap.values()].map((r) => ({ ...r, pct: (r.correct / r.total) * 100 })).sort((a, b) => a.pct - b.pct);
+
+  const bd = document.getElementById('modalBackdrop');
+  const card = document.getElementById('modalCard');
+  card.style.width = 'min(940px, 100%)';
+
+  function render() {
+    const items = (attempt.questionOutcomes || []).filter((o) => {
+      if (reviewFilter === 'wrong') return !o.isCorrect;
+      if (reviewFilter === 'doubt') return o.doubt;
+      if (reviewFilter === 'empty') return o.chosen === null;
+      return true;
+    });
+
+    card.innerHTML = `
+      <div class="flex-between mb-2">
+        <div>
+          <h2 style="font-size:1.25rem;font-weight:800;">${esc(attempt.title)}</h2>
+          <p class="xs muted">Selesai ${new Date(attempt.createdAt || Date.now()).toLocaleString('id-ID')} · Durasi ${formatClock(attempt.elapsedSec)}</p>
+        </div>
+        <div class="flex-center gap-2">
+          ${s.pass === true ? '<span class="badge badge-pass">LULUS AMBANG BATAS</span>' : s.pass === false ? '<span class="badge badge-fail">BELUM LULUS</span>' : '<span class="badge badge-skb">LATIHAN</span>'}
+          <button class="icon-btn" id="repCloseBtn">✕</button>
+        </div>
+      </div>
+
+      <div class="grid-4 mt-2">
+        <div class="kpi-card"><div class="kpi-label">Skor Total</div><div class="kpi-value">${s.totalScore}<span class="xs soft">/${s.maxScore}</span></div><div class="kpi-sub">${s.pct}% capaian</div></div>
+        ${isSkd ? `
+          <div class="kpi-card"><div class="kpi-label">TWK</div><div class="kpi-value" style="color:var(--blue);">${s.catScores.TWK}<span class="xs soft">/${s.catMax.TWK}</span></div><div class="kpi-sub">NAB Umum: 65</div></div>
+          <div class="kpi-card"><div class="kpi-label">TIU</div><div class="kpi-value" style="color:var(--amber);">${s.catScores.TIU}<span class="xs soft">/${s.catMax.TIU}</span></div><div class="kpi-sub">NAB Umum: 80</div></div>
+          <div class="kpi-card"><div class="kpi-label">TKP</div><div class="kpi-value" style="color:var(--green);">${s.catScores.TKP}<span class="xs soft">/${s.catMax.TKP}</span></div><div class="kpi-sub">NAB Umum: 166</div></div>
+        ` : `
+          <div class="kpi-card"><div class="kpi-label">Benar / Total</div><div class="kpi-value" style="color:var(--green);">${s.correctCount}<span class="xs soft">/${s.totalQuestions}</span></div><div class="kpi-sub">Akurasi</div></div>
+          <div class="kpi-card"><div class="kpi-label">SKB IT</div><div class="kpi-value">${s.catMax.SKB_IT ? `${Math.round((s.catScores.SKB_IT / s.catMax.SKB_IT) * 100)}%` : '—'}</div><div class="kpi-sub">${s.catScores.SKB_IT || 0}/${s.catMax.SKB_IT || 0} poin</div></div>
+          <div class="kpi-card"><div class="kpi-label">Kebijakan &amp; DJP</div><div class="kpi-value">${s.catMax.SKB_KEBIJAKAN ? `${Math.round((s.catScores.SKB_KEBIJAKAN / s.catMax.SKB_KEBIJAKAN) * 100)}%` : '—'}</div><div class="kpi-sub">${s.catScores.SKB_KEBIJAKAN || 0}/${s.catMax.SKB_KEBIJAKAN || 0} poin</div></div>
+        `}
+      </div>
+      ${s.passDetail ? `<div class="explain-box mt-2"><strong>Evaluasi NAB</strong>${esc(s.passDetail)}</div>` : ''}
+
+      <div class="mt-3">
+        <h4 class="card-title mb-2">Evaluasi per Sub-Topik</h4>
+        ${renderMasteryBars(subItems.slice(0, 8))}
+      </div>
+
+      <div class="tabs mt-3">
+        <button class="tab-btn ${reviewFilter === 'all' ? 'active' : ''}" data-rf="all">Semua (${attempt.questionOutcomes.length})</button>
+        <button class="tab-btn ${reviewFilter === 'wrong' ? 'active' : ''}" data-rf="wrong">Salah / Non-5 (${attempt.questionOutcomes.filter((o) => !o.isCorrect).length})</button>
+        <button class="tab-btn ${reviewFilter === 'doubt' ? 'active' : ''}" data-rf="doubt">Ragu-ragu (${attempt.questionOutcomes.filter((o) => o.doubt).length})</button>
+        <button class="tab-btn ${reviewFilter === 'empty' ? 'active' : ''}" data-rf="empty">Kosong (${attempt.questionOutcomes.filter((o) => o.chosen === null).length})</button>
+      </div>
+
+      <div>
+        ${items.map((o, idx) => `
+          <div class="review-card ${o.isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div class="flex-between mb-2">
+              <div class="flex-center flex-wrap">
+                <strong class="mono">#${idx + 1}</strong>
+                <span class="badge ${CAT_BADGE[o.category] || ''}">${CAT_LABELS[o.category] || o.category}</span>
+                <span class="badge">${esc(o.topic)}</span>
+                ${o.doubt ? '<span class="badge badge-warn">Ragu-ragu</span>' : ''}
+              </div>
+              <span class="badge ${o.isCorrect ? 'badge-pass' : 'badge-fail'}">${o.category === 'TKP' ? `Skor ${o.score}/5` : (o.isCorrect ? 'Benar (+5)' : (o.chosen === null ? 'Kosong (0)' : 'Salah (0)'))}</span>
+            </div>
+            <div class="small" style="white-space:pre-wrap;margin-bottom:10px;">${renderStem(o.question)}</div>
+            ${o.svg ? `<div class="q-svg" style="padding:10px;">${o.svg}</div>` : ''}
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              ${o.options.map((opt, oi) => {
+                const isBest = o.category === 'TKP' ? o.scores[oi] === 5 : oi === o.answer;
+                const isPicked = oi === o.chosen;
+                const bg = isBest ? 'var(--green-bg)' : (isPicked && !isBest ? 'var(--red-bg)' : 'var(--surface-alt)');
+                const bc = isBest ? 'var(--green-border)' : (isPicked && !isBest ? 'var(--red-border)' : 'var(--border)');
+                return `<div class="small" style="display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;background:${bg};border:1px solid ${bc};">
+                  <span><strong class="mono">${KEYS[oi]}.</strong> ${esc(opt)} ${isPicked ? '<em>(Pilihan Anda)</em>' : ''}</span>
+                  ${o.category === 'TKP' ? `<span class="mono xs" style="font-weight:700;">${o.scores[oi]} pt</span>` : (isBest ? '<span class="xs" style="color:var(--green);font-weight:700;">Kunci</span>' : '')}
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="explain-box mt-2" style="font-size:0.84rem;">
+              <strong>Pembahasan</strong>${esc(o.explanation)}
+              ${o.ref ? `<div class="xs muted mt-1">Ref: ${esc(o.ref)}</div>` : ''}
+            </div>
+          </div>
+        `).join('') || `<p class="muted small">Tidak ada soal pada filter ini.</p>`}
+      </div>
+    `;
+
+    card.querySelector('#repCloseBtn').onclick = () => {
+      card.style.width = '';
+      closeModal();
+    };
+    card.querySelectorAll('[data-rf]').forEach((b) => {
+      b.onclick = () => { reviewFilter = b.dataset.rf; render(); };
+    });
+  }
+
+  bd.classList.remove('hidden');
+  render();
+}
+
+// ===== 6. KESIAPAN TKK =====
+function renderTkkView(container) {
+  const checklist = state.progress.tkk?.checklist || {};
+  const logs = state.progress.tkk?.logs || [];
+  const doneCount = TKK_CHECKLIST_ITEMS.filter((i) => checklist[i.id]).length;
+  const pct = Math.round((doneCount / TKK_CHECKLIST_ITEMS.length) * 100);
+
+  container.innerHTML = `
+    <div class="grid-asym">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Checklist Kesehatan &amp; Kebugaran Kemenkeu</h3>
+            <p class="card-desc">TKK berbobot 20% dari SKB dan bersifat <strong>menggugurkan</strong> bila tidak memenuhi kriteria.</p>
+          </div>
+          <span class="badge badge-pass">${doneCount}/${TKK_CHECKLIST_ITEMS.length} (${pct}%)</span>
+        </div>
+        <div class="progress-track mb-2"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        <div style="display:flex;flex-direction:column;gap:8px;" class="mt-2">
+          ${TKK_CHECKLIST_ITEMS.map((item) => `
+            <label class="check-item ${checklist[item.id] ? 'done' : ''}">
+              <input type="checkbox" data-chk="${item.id}" ${checklist[item.id] ? 'checked' : ''} />
+              <div>
+                <div class="xs soft" style="font-weight:700;text-transform:uppercase;">${item.group}</div>
+                <span class="small">${esc(item.text)}</span>
+              </div>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <h3 class="card-title mb-2">Kalkulator BMI Ideal</h3>
+          <div class="grid-2">
+            <div><label class="field-label">Tinggi (cm)</label><input type="number" id="bmiH" value="170" min="120" max="220"/></div>
+            <div><label class="field-label">Berat (kg)</label><input type="number" id="bmiW" value="65" min="30" max="180"/></div>
+          </div>
+          <div class="explain-box mt-2" id="bmiResult"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-2">Catat Latihan Fisik (Cooper Test / Kekuatan)</h3>
+          <div class="grid-2">
+            <div><label class="field-label">Tanggal</label><input type="date" id="tkkDate" value="${new Date().toLocaleDateString('en-CA')}"/></div>
+            <div><label class="field-label">Lari 12 Menit (meter)</label><input type="number" id="tkkRun" placeholder="mis. 2400"/></div>
+            <div><label class="field-label">Push-up (1 mnt)</label><input type="number" id="tkkPush" placeholder="mis. 32"/></div>
+            <div><label class="field-label">Sit-up (1 mnt)</label><input type="number" id="tkkSit" placeholder="mis. 35"/></div>
+          </div>
+          <button class="btn btn-primary mt-2" style="width:100%;" id="tkkSaveLog">Simpan Catatan Latihan</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <h3 class="card-title mb-2">Riwayat Log Kebugaran</h3>
+      ${logs.length ? `<div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Tanggal</th><th>Lari 12 mnt</th><th>Predikat Cooper</th><th>Push-up</th><th>Sit-up</th><th></th></tr></thead>
+        <tbody>${logs.map((l) => {
+          const dist = Number(l.run || 0);
+          const pred = dist >= 2800 ? 'Sangat Baik' : dist >= 2400 ? 'Baik' : dist >= 2200 ? 'Cukup' : dist > 0 ? 'Perlu Ditingkatkan' : '—';
+          return `<tr>
+            <td class="mono small">${esc(l.date)}</td>
+            <td class="mono">${dist ? `${dist} m` : '—'}</td>
+            <td><span class="badge ${dist >= 2400 ? 'badge-pass' : dist >= 2200 ? 'badge-warn' : ''}">${pred}</span></td>
+            <td class="mono">${l.pushup || '—'}</td>
+            <td class="mono">${l.situp || '—'}</td>
+            <td><button class="btn btn-sm btn-ghost" data-del-tkk="${esc(l.id)}">Hapus</button></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>` : `<p class="muted small">Belum ada catatan latihan fisik. Mulai catat lari 12 menit pertamamu hari ini!</p>`}
+    </div>
+  `;
+
+  function updateBmi() {
+    const h = Number(container.querySelector('#bmiH').value) / 100;
+    const w = Number(container.querySelector('#bmiW').value);
+    if (!h || !w) return;
+    const bmi = w / (h * h);
+    const status = bmi < 18.5 ? 'Kurus (di bawah ideal)' : bmi < 25 ? 'Normal / Ideal' : bmi < 30 ? 'Berlebih (Overweight)' : 'Obesitas';
+    container.querySelector('#bmiResult').innerHTML = `<strong>BMI: ${bmi.toFixed(1)} — ${status}</strong>Rentang aman pemeriksaan kesehatan umumnya 18,5 – 24,9.`;
+  }
+  container.querySelector('#bmiH').addEventListener('input', updateBmi);
+  container.querySelector('#bmiW').addEventListener('input', updateBmi);
+  updateBmi();
+
+  container.querySelectorAll('[data-chk]').forEach((cb) => {
+    cb.addEventListener('change', async () => {
+      const patch = { [cb.dataset.chk]: cb.checked };
+      const res = await api.updateTkk({ checklist: patch });
+      state.progress.tkk = res.tkk;
+      renderTkkView(container);
+    });
+  });
+
+  container.querySelector('#tkkSaveLog').addEventListener('click', async () => {
+    const newLog = {
+      date: container.querySelector('#tkkDate').value,
+      run: Number(container.querySelector('#tkkRun').value) || 0,
+      pushup: Number(container.querySelector('#tkkPush').value) || 0,
+      situp: Number(container.querySelector('#tkkSit').value) || 0
+    };
+    const res = await api.updateTkk({ newLog });
+    state.progress.tkk = res.tkk;
+    toast('Log latihan TKK tersimpan!');
+    renderTkkView(container);
+  });
+
+  container.querySelectorAll('[data-del-tkk]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const res = await api.updateTkk({ deleteLogId: b.dataset.delTkk });
+      state.progress.tkk = res.tkk;
+      renderTkkView(container);
+    });
+  });
+}
+
+// ===== 7. RINGKASAN MATERI =====
+function renderMateriView(container) {
+  const mods = state.materiFilter === 'ALL'
+    ? state.materi
+    : state.materi.filter((m) => m.category === state.materiFilter);
+
+  container.innerHTML = `
+    <div class="tabs">
+      ${['ALL', 'TWK', 'TIU', 'TKP', 'SKB_IT', 'SKB_KEBIJAKAN', 'NON_CAT'].map((k) =>
+        `<button class="tab-btn ${state.materiFilter === k ? 'active' : ''}" data-mf="${k}">${k === 'ALL' ? 'Semua Modul' : (CAT_LABELS[k] || 'Psikotes & TKK')}</button>`
+      ).join('')}
+    </div>
+    <div class="grid-2">
+      ${mods.map((m) => `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="badge ${CAT_BADGE[m.category] || 'badge-warn'} mb-2">${CAT_LABELS[m.category] || 'SKB Non-CAT'}</span>
+              <h3 class="card-title mt-1">${esc(m.title)}</h3>
+              <p class="card-desc">${esc(m.summary)}</p>
+            </div>
+          </div>
+          <ul class="small" style="padding-left:18px;display:flex;flex-direction:column;gap:8px;margin:0;">
+            ${m.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  container.querySelectorAll('[data-mf]').forEach((b) => {
+    b.addEventListener('click', () => { state.materiFilter = b.dataset.mf; renderMateriView(container); });
+  });
+}
+
+// ===== 8. BANK SOAL & EDITOR =====
+function renderBankView(container) {
+  const bf = state.bankFilter;
+  const list = state.questions.filter((q) => {
+    if (bf.category !== 'ALL' && q.category !== bf.category) return false;
+    if (bf.source !== 'ALL' && q.source !== bf.source) return false;
+    if (bf.difficulty !== 'ALL' && q.difficulty !== bf.difficulty) return false;
+    if (bf.search && !(`${q.question} ${q.topic} ${q.ref}`.toLowerCase().includes(bf.search.toLowerCase()))) return false;
+    return true;
+  });
+
+  container.innerHTML = `
+    <div class="card mb-2">
+      <div class="flex-between gap-2">
+        <div class="flex-center flex-wrap gap-2" style="flex:1;">
+          <input type="text" id="bkSearch" placeholder="Cari soal, topik, atau pasal..." value="${esc(bf.search)}" style="max-width:250px;"/>
+          <select id="bkCat" style="width:auto;">
+            <option value="ALL">Semua Kategori (${state.questions.length})</option>
+            ${Object.entries(CAT_LABELS).map(([k, v]) => `<option value="${k}" ${bf.category === k ? 'selected' : ''}>${v}</option>`).join('')}
+          </select>
+          <select id="bkDiff" style="width:auto;">
+            <option value="ALL" ${bf.difficulty === 'ALL' ? 'selected' : ''}>Semua Level</option>
+            <option value="hots" ${bf.difficulty === 'hots' ? 'selected' : ''}>HOTS</option>
+            <option value="menengah" ${bf.difficulty === 'menengah' ? 'selected' : ''}>Menengah</option>
+            <option value="dasar" ${bf.difficulty === 'dasar' ? 'selected' : ''}>Dasar</option>
+          </select>
+          <select id="bkSrc" style="width:auto;">
+            <option value="ALL" ${bf.source === 'ALL' ? 'selected' : ''}>Semua Sumber</option>
+            <option value="bawaan" ${bf.source === 'bawaan' ? 'selected' : ''}>Bawaan</option>
+            <option value="kustom" ${bf.source === 'kustom' ? 'selected' : ''}>Kustom / FR</option>
+          </select>
+        </div>
+        <div class="flex-center gap-2">
+          <button class="btn btn-sm btn-secondary" id="bkImportBtn">Impor JSON</button>
+          <button class="btn btn-sm btn-secondary" id="bkExportBtn">Ekspor</button>
+          <button class="btn btn-sm btn-primary" id="bkAddBtn">+ Tambah Soal</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="small muted mb-2">Menampilkan <strong>${list.length}</strong> soal (HOTS: <strong>${list.filter((q) => q.difficulty === 'hots').length}</strong>).</p>
+      <div class="table-wrap"><table class="data-table">
+        <thead><tr><th>ID</th><th>Kategori</th><th>Level</th><th>Topik</th><th>Cuplikan Soal</th><th></th></tr></thead>
+        <tbody>${list.slice(0, 350).map((q) => `<tr>
+          <td class="mono xs nowrap">${esc(q.id)}</td>
+          <td><span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category] || q.category}</span></td>
+          <td><span class="badge ${q.difficulty === 'hots' ? 'badge-fail' : q.difficulty === 'menengah' ? 'badge-warn' : ''}">${esc((q.difficulty || 'menengah').toUpperCase())}</span></td>
+          <td class="small">${esc(q.topic)}</td>
+          <td class="small">${esc(q.question.slice(0, 105))}${q.question.length > 105 ? '…' : ''}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-ghost" data-view-q="${esc(q.id)}">Lihat</button>
+            ${q.source === 'kustom' ? `<button class="btn btn-sm btn-ghost" style="color:var(--red);" data-del-q="${esc(q.id)}">Hapus</button>` : ''}
+          </td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+      ${list.length > 350 ? `<p class="xs muted mt-2">Menampilkan 350 pertama. Gunakan pencarian untuk mempersempit.</p>` : ''}
+    </div>
+  `;
+
+  container.querySelector('#bkSearch').addEventListener('input', (e) => {
+    bf.search = e.target.value;
+    clearTimeout(container._st);
+    container._st = setTimeout(() => renderBankView(container), 180);
+  });
+  container.querySelector('#bkCat').addEventListener('change', (e) => { bf.category = e.target.value; renderBankView(container); });
+  container.querySelector('#bkDiff').addEventListener('change', (e) => { bf.difficulty = e.target.value; renderBankView(container); });
+  container.querySelector('#bkSrc').addEventListener('change', (e) => { bf.source = e.target.value; renderBankView(container); });
+
+  container.querySelectorAll('[data-view-q]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const q = state.questions.find((x) => x.id === b.dataset.viewQ);
+      if (!q) return;
+      openModal(`
+        <div class="flex-between mb-2">
+          <div class="flex-center"><span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category]}</span><span class="badge">${esc(q.topic)}</span></div>
+          <button class="icon-btn" id="mClose">✕</button>
+        </div>
+        <div class="small" style="white-space:pre-wrap;margin-bottom:12px;">${renderStem(q.question)}</div>
+        ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ''}
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${q.options.map((opt, i) => `<div class="small" style="padding:7px 10px;border-radius:8px;background:${(q.category === 'TKP' ? q.scores[i] === 5 : i === q.answer) ? 'var(--green-bg)' : 'var(--surface-alt)'};border:1px solid var(--border);display:flex;justify-content:space-between;">
+            <span><strong class="mono">${KEYS[i]}.</strong> ${esc(opt)}</span>
+            ${q.category === 'TKP' ? `<strong class="mono xs">${q.scores[i]} pt</strong>` : (i === q.answer ? '<strong class="xs" style="color:var(--green);">Kunci</strong>' : '')}
+          </div>`).join('')}
+        </div>
+        <div class="explain-box mt-2"><strong>Pembahasan</strong>${esc(q.explanation)}<div class="xs muted mt-1">${esc(q.ref || '')}</div></div>
+      `);
+      document.getElementById('mClose').onclick = closeModal;
+    });
+  });
+
+  container.querySelectorAll('[data-del-q]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try {
+        await api.deleteCustomQuestion(b.dataset.delQ);
+        state.questions = state.questions.filter((q) => q.id !== b.dataset.delQ);
+        toast('Soal kustom dihapus.');
+        renderBankView(container);
+      } catch (err) { toast(err.message); }
+    });
+  });
+
+  container.querySelector('#bkAddBtn').addEventListener('click', openAddQuestionModal);
+  container.querySelector('#bkExportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state.questions, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `bank-soal-cpns-djp-${new Date().toLocaleDateString('en-CA')}.json`;
+    a.click();
+  });
+  container.querySelector('#bkImportBtn').addEventListener('click', () => {
+    const card = openModal(`
+      <h3 class="card-title mb-2">Impor Soal JSON (Array)</h3>
+      <p class="xs muted mb-2">Format tiap item: <code>{ category, topic, question, options[5], answer (0..4) atau scores[5] untuk TKP, explanation, ref }</code>.</p>
+      <textarea id="impArea" style="min-height:180px;font-family:var(--mono);font-size:0.78rem;" placeholder='[{"category":"SKB_KEBIJAKAN","topic":"Coretax","question":"...","options":["A","B","C","D","E"],"answer":0,"explanation":"..."}]'></textarea>
+      <div class="flex-between mt-3">
+        <button class="btn btn-secondary" id="mCancel">Batal</button>
+        <button class="btn btn-primary" id="mImpGo">Impor Sekarang</button>
+      </div>
+    `);
+    card.querySelector('#mCancel').onclick = closeModal;
+    card.querySelector('#mImpGo').onclick = async () => {
+      try {
+        const items = JSON.parse(card.querySelector('#impArea').value);
+        if (!Array.isArray(items)) throw new Error('JSON harus berupa array [...]');
+        const res = await api.importCustomQuestions(items);
+        const qRes = await api.getQuestions('ALL');
+        state.questions = qRes.questions;
+        closeModal();
+        toast(`Berhasil mengimpor ${res.added} soal baru!`);
+        renderBankView(container);
+      } catch (err) { toast(`Gagal impor: ${err.message}`); }
+    };
+  });
+}
+
+function openAddQuestionModal() {
+  const card = openModal(`
+    <div class="flex-between mb-2">
+      <h3 class="card-title">Tambah Soal Pribadi / Catatan FR</h3>
+      <button class="icon-btn" id="mClose">✕</button>
+    </div>
+    <div class="grid-3">
+      <div><label class="field-label">Kategori</label>
+        <select id="nqCat">${Object.entries(CAT_LABELS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>
+      </div>
+      <div><label class="field-label">Topik</label><input type="text" id="nqTopic" value="Coretax & DJP"/></div>
+      <div><label class="field-label">Level</label>
+        <select id="nqDiff"><option value="dasar">Dasar</option><option value="menengah" selected>Menengah</option><option value="hots">HOTS</option></select>
+      </div>
+    </div>
+    <div class="mt-2"><label class="field-label">Pertanyaan</label><textarea id="nqQ" placeholder="Tulis pertanyaan lengkap..."></textarea></div>
+    <div class="mt-2" style="display:flex;flex-direction:column;gap:6px;">
+      ${KEYS.map((k, i) => `<input type="text" id="nqOpt${i}" placeholder="Pilihan ${k}"/>`).join('')}
+    </div>
+    <div class="grid-2 mt-2" id="nqKeyWrap">
+      <div><label class="field-label">Kunci Jawaban</label>
+        <select id="nqAns">${KEYS.map((k, i) => `<option value="${i}">${k}</option>`).join('')}</select>
+      </div>
+      <div><label class="field-label">Referensi / Sumber</label><input type="text" id="nqRef" placeholder="mis. UU HPP / FR"/></div>
+    </div>
+    <div class="mt-2"><label class="field-label">Pembahasan</label><textarea id="nqExp" placeholder="Jelaskan alasan jawaban benar..."></textarea></div>
+    <div class="flex-between mt-3">
+      <button class="btn btn-secondary" id="mCancel">Batal</button>
+      <button class="btn btn-primary" id="nqSave">Simpan Soal</button>
+    </div>
+  `);
+  card.querySelector('#mClose').onclick = closeModal;
+  card.querySelector('#mCancel').onclick = closeModal;
+  card.querySelector('#nqCat').addEventListener('change', (e) => {
+    const isTkp = e.target.value === 'TKP';
+    card.querySelector('#nqKeyWrap').firstElementChild.innerHTML = isTkp
+      ? `<label class="field-label">Skor TKP (A,B,C,D,E)</label><input type="text" id="nqScores" value="5,4,3,2,1"/>`
+      : `<label class="field-label">Kunci Jawaban</label><select id="nqAns">${KEYS.map((k, i) => `<option value="${i}">${k}</option>`).join('')}</select>`;
+  });
+  card.querySelector('#nqSave').onclick = async () => {
+    const category = card.querySelector('#nqCat').value;
+    const payload = {
+      category,
+      topic: card.querySelector('#nqTopic').value,
+      difficulty: card.querySelector('#nqDiff').value,
+      question: card.querySelector('#nqQ').value,
+      options: KEYS.map((_, i) => card.querySelector(`#nqOpt${i}`).value),
+      explanation: card.querySelector('#nqExp').value,
+      ref: card.querySelector('#nqRef').value
+    };
+    if (category === 'TKP') {
+      payload.scores = card.querySelector('#nqScores').value.split(',').map((s) => Number(s.trim()));
+    } else {
+      payload.answer = Number(card.querySelector('#nqAns').value);
+    }
+    try {
+      const res = await api.addCustomQuestion(payload);
+      state.questions.push(res.item);
+      closeModal();
+      toast('Soal kustom berhasil ditambahkan!');
+      navigate('bank');
+    } catch (err) {
+      toast(err.message);
+    }
+  };
+}
+
+// ===== 9. RIWAYAT & ANALITIK =====
+function renderHistoryView(container) {
+  const attempts = state.progress.attempts || [];
+  const skdPts = [...attempts].filter((a) => a.type === 'skd_full' || a.type === 'skd_mini').reverse().map((a, i) => ({
+    label: `#${i + 1}`,
+    value: a.type === 'skd_full' ? a.summary.totalScore : Math.round((a.summary.totalScore / Math.max(1, a.summary.maxScore)) * 550)
+  }));
+  const skbPts = [...attempts].filter((a) => String(a.type).startsWith('skb_')).reverse().map((a, i) => ({
+    label: `#${i + 1}`,
+    value: a.summary.pct
+  }));
+  const mastery = computeTopicMastery();
+
+  container.innerHTML = `
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div><h3 class="card-title">Tren Skor SKD (Skala 550)</h3><p class="card-desc">Garis putus = total NAB minimum umum (311).</p></div>
+        </div>
+        ${renderLineChart(skdPts, { maxVal: 550, minVal: 200, threshold: 311, thresholdLabel: 'Min 311', color: '#19446e' })}
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div><h3 class="card-title">Tren Akurasi SKB (%)</h3><p class="card-desc">Target aman persaingan Kemenkeu DJP: ≥ 75%.</p></div>
+        </div>
+        ${renderLineChart(skbPts, { maxVal: 100, minVal: 0, threshold: 75, thresholdLabel: 'Target 75%', color: '#c9972c', unit: '%' })}
+      </div>
+    </div>
+
+    <div class="card mt-3">
+      <h3 class="card-title mb-2">Penguasaan per Sub-Topik (Dari Terlemah ke Terkuat)</h3>
+      ${renderMasteryBars(mastery)}
+    </div>
+
+    <div class="card mt-3">
+      <div class="card-header">
+        <div><h3 class="card-title">Daftar Riwayat Ujian (${attempts.length})</h3><p class="card-desc">Klik "Pembahasan" untuk meninjau ulang jawaban dan penjelasan.</p></div>
+        <button class="btn btn-sm btn-danger" id="resetAllBtn">Reset Semua Progres</button>
+      </div>
+      ${attempts.length ? `<div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Tanggal</th><th>Judul Sesi</th><th>Durasi</th><th>Skor</th><th>Status</th><th></th></tr></thead>
+        <tbody>${attempts.map((a) => `<tr>
+          <td class="xs muted">${new Date(a.createdAt).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</td>
+          <td><strong>${esc(a.title)}</strong></td>
+          <td class="mono small">${formatClock(a.elapsedSec)}</td>
+          <td class="mono"><strong>${esc(a.summary.displayScore)}</strong></td>
+          <td>${a.summary.pass === true ? '<span class="badge badge-pass">Lulus</span>' : a.summary.pass === false ? '<span class="badge badge-fail">Belum</span>' : '<span class="badge">Latihan</span>'}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-secondary" data-open-h="${esc(a.id)}">Pembahasan</button>
+            <button class="btn btn-sm btn-ghost" style="color:var(--red);" data-del-h="${esc(a.id)}">Hapus</button>
+          </td>
+        </tr>`).join('')}</tbody>
+      </table></div>` : `<p class="muted small">Belum ada riwayat ujian.</p>`}
+    </div>
+  `;
+
+  container.querySelectorAll('[data-open-h]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const att = attempts.find((x) => x.id === b.dataset.openH);
+      if (att) openReportModal(att);
+    });
+  });
+  container.querySelectorAll('[data-del-h]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      await api.deleteAttempt(b.dataset.delH);
+      state.progress.attempts = state.progress.attempts.filter((x) => x.id !== b.dataset.delH);
+      toast('Riwayat dihapus.');
+      renderHistoryView(container);
+    });
+  });
+  container.querySelector('#resetAllBtn').addEventListener('click', () => {
+    openModal(`
+      <h3 class="card-title">Reset seluruh progres belajar?</h3>
+      <p class="small muted mt-1">Riwayat try out, bookmark, daftar soal salah, log Psikotes, dan checklist TKK akan dihapus (bank soal tetap aman).</p>
+      <div class="flex-between mt-3">
+        <button class="btn btn-secondary" id="mCancel">Batal</button>
+        <button class="btn btn-danger" id="mReset">Ya, Reset</button>
+      </div>
+    `);
+    document.getElementById('mCancel').onclick = closeModal;
+    document.getElementById('mReset').onclick = async () => {
+      state.progress = await api.resetProgress();
+      closeModal();
+      updateChrome();
+      toast('Progres berhasil direset.');
+      renderHistoryView(container);
+    };
+  });
+}
+
+init();
