@@ -233,16 +233,24 @@ function serveStatic(reqPath, res) {
   fs.createReadStream(target).pipe(res);
 }
 
-ensureDataFiles();
+const IS_VERCEL = Boolean(process.env.VERCEL);
 
-const server = http.createServer(async (req, res) => {
+if (!IS_VERCEL) {
+  ensureDataFiles();
+}
+
+export default async function requestHandler(req, res) {
   const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   const pathname = urlObj.pathname;
   const method = req.method || 'GET';
 
   try {
     if (pathname === '/api/health' && method === 'GET') {
-      return sendJson(res, 200, { ok: true, time: new Date().toISOString() });
+      return sendJson(res, 200, {
+        ok: true,
+        mode: IS_VERCEL ? 'vercel-server' : 'local-server',
+        time: new Date().toISOString()
+      });
     }
 
     if (pathname === '/api/meta' && method === 'GET') {
@@ -251,7 +259,12 @@ const server = http.createServer(async (req, res) => {
         acc[q.category] = (acc[q.category] || 0) + 1;
         return acc;
       }, {});
-      return sendJson(res, 200, { formation: FORMATION_META, counts, totalQuestions: questions.length });
+      return sendJson(res, 200, {
+        formation: FORMATION_META,
+        counts,
+        totalQuestions: questions.length,
+        ...(IS_VERCEL ? { storageMode: 'browser' } : {})
+      });
     }
 
     if (pathname === '/api/questions' && method === 'GET') {
@@ -261,6 +274,17 @@ const server = http.createServer(async (req, res) => {
         questions = questions.filter((q) => q.category === category);
       }
       return sendJson(res, 200, { questions });
+    }
+
+    if (pathname === '/api/materi' && method === 'GET') {
+      return sendJson(res, 200, { modules: readJson(MATERI_FILE, []) });
+    }
+
+    if (IS_VERCEL && pathname.startsWith('/api/')) {
+      return sendJson(res, 501, {
+        error: 'Mode serverless (Vercel): progres dan soal kustom disimpan otomatis di browser (localStorage).',
+        useLocalStorage: true
+      });
     }
 
     if (pathname === '/api/questions/custom' && method === 'POST') {
@@ -429,8 +453,11 @@ const server = http.createServer(async (req, res) => {
     console.error('Server error:', err);
     sendJson(res, 400, { error: err.message || 'Terjadi kesalahan server.' });
   }
-});
+}
 
-server.listen(PORT, HOST, () => {
-  console.log(`\n🚀 CAT Prep Kemenkeu DJP (JP4291044) berjalan di: http://${HOST}:${PORT}\n`);
-});
+if (!IS_VERCEL) {
+  const server = http.createServer(requestHandler);
+  server.listen(PORT, HOST, () => {
+    console.log(`\n🚀 CAT Prep Kemenkeu DJP (JP4291044) berjalan di: http://${HOST}:${PORT}\n`);
+  });
+}
