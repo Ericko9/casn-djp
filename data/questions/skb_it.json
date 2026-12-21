@@ -6,13 +6,13 @@
     "difficulty": "menengah",
     "question": "Dalam kerangka kerja COBIT 2019, pemisahan tegas antara domain tata kelola (governance) dan domain manajemen (management) diwujudkan dengan menempatkan proses evaluasi, arahan, dan pemantauan strategis pada domain...",
     "options": [
+      "MEA (Monitor, Evaluate and Assess)",
+      "DSS (Deliver, Service and Support)",
       "APO (Align, Plan and Organize)",
       "BAI (Build, Acquire and Implement)",
-      "EDM (Evaluate, Direct and Monitor)",
-      "DSS (Deliver, Service and Support)",
-      "MEA (Monitor, Evaluate and Assess)"
+      "EDM (Evaluate, Direct and Monitor)"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "Pada COBIT 2019, governance diwakili oleh 1 domain: EDM (Evaluate, Direct and Monitor). Sementara management terdiri dari 4 domain: APO, BAI, DSS, dan MEA.",
     "ref": "COBIT 2019 Governance Framework"
   },
@@ -23,13 +23,13 @@
     "difficulty": "menengah",
     "question": "Peraturan Presiden yang menjadi landasan utama penyelenggaraan Sistem Pemerintahan Berbasis Elektronik (SPBE) di Indonesia adalah...",
     "options": [
-      "Perpres No. 39 Tahun 2019",
       "Perpres No. 95 Tahun 2018",
-      "Perpres No. 132 Tahun 2022",
+      "Perpres No. 16 Tahun 2018",
       "Perpres No. 82 Tahun 2023",
-      "Perpres No. 16 Tahun 2018"
+      "Perpres No. 39 Tahun 2019",
+      "Perpres No. 132 Tahun 2022"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Perpres No. 95 Tahun 2018 mengatur tentang SPBE. Perpres No. 39 Tahun 2019 mengatur Satu Data Indonesia; Perpres No. 132 Tahun 2022 mengatur Arsitektur SPBE Nasional; Perpres No. 16 Tahun 2018 mengatur Pengadaan Barang/Jasa Pemerintah.",
     "ref": "Perpres No. 95 Tahun 2018 tentang SPBE"
   },
@@ -40,13 +40,13 @@
     "difficulty": "menengah",
     "question": "Dalam manajemen layanan TI berbasis ITIL v4, perbedaan mendasar antara 'Incident Management' dan 'Problem Management' adalah...",
     "options": [
-      "Incident Management hanya menangani perangkat keras, sedangkan Problem Management hanya perangkat lunak",
-      "Incident Management berfokus memulihkan layanan normal secepat mungkin, sedangkan Problem Management menganalisis akar penyebab (root cause) untuk mencegah insiden berulang",
-      "Problem Management dilakukan oleh pengguna akhir, sedangkan Incident Management oleh auditor eksternal",
-      "Incident Management bertujuan mengubah anggaran tahunan TI",
-      "Tidak ada perbedaan; keduanya istilah sinonim dalam ITIL v4"
+      "Incident Management bertujuan melakukan perubahan skema basis data produksi tanpa melalui mekanisme evaluasi risiko dari Change Advisory Board (CAB)",
+      "Problem Management menerima tiket keluhan awal pengguna akhir, sedangkan Incident Management bertugas melakukan audit kepatuhan tahunan TI",
+      "Incident Management berfokus memulihkan layanan secepat mungkin, sedangkan Problem Management menyelidiki akar penyebab agar gangguan tidak berulang",
+      "Problem Management selalu dijalankan sebelum terjadi gangguan operasional guna menyusun rencana anggaran belanja modal dan lisensi perangkat TI",
+      "Incident Management menangani gangguan perangkat keras pusat data, sedangkan Problem Management hanya menangani kesalahan kode aplikasi internal"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Incident Management meminimalkan dampak gangguan dengan memulihkan layanan secepat mungkin (termasuk workaround). Problem Management mengidentifikasi root cause dari satu atau lebih insiden agar gangguan serupa tidak terjadi kembali.",
     "ref": "ITIL v4 Service Management Practices"
   },
@@ -57,13 +57,13 @@
     "difficulty": "hots",
     "question": "Dalam manajemen risiko TI, organisasi memutuskan untuk mengasuransikan risiko gangguan pusat data akibat bencana alam besar dan mengikat SLA ketat dengan penyedia cloud pihak ketiga. Strategi penanganan risiko ini disebut...",
     "options": [
+      "Risk Exploitation (Pemanfaatan Peluang Positif)",
+      "Risk Mitigation (Pengurangan Kemungkinan dan Dampak)",
       "Risk Avoidance (Penghindaran Risiko)",
-      "Risk Transfer / Sharing (Pengalihan Risiko)",
       "Risk Acceptance (Penerimaan Risiko)",
-      "Risk Ignoring (Pengabaian Risiko)",
-      "Risk Escalation tanpa kontrol"
+      "Risk Transfer / Sharing (Pengalihan Risiko)"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Memindahkan sebagian konsekuensi finansial/operasional risiko kepada pihak ketiga (asuransi, vendor SLA) merupakan strategi Risk Transfer / Sharing.",
     "ref": "ISO 31000 / Manajemen Risiko TI"
   },
@@ -74,13 +74,13 @@
     "difficulty": "dasar",
     "question": "Dalam Arsitektur SPBE (Perpres 95/2018), berikut ini yang BUKAN merupakan bagian dari 6 domain arsitektur SPBE adalah...",
     "options": [
-      "Proses Bisnis",
-      "Data dan Informasi",
-      "Infrastruktur SPBE",
-      "Aplikasi SPBE",
-      "Pemasaran Produk Komersial"
+      "Arsitektur Aset Fisik dan Tata Ruang Gedung",
+      "Arsitektur Aplikasi SPBE",
+      "Arsitektur Infrastruktur SPBE",
+      "Arsitektur Proses Bisnis",
+      "Arsitektur Data dan Informasi"
     ],
-    "answer": 4,
+    "answer": 0,
     "explanation": "Enam domain Arsitektur SPBE meliputi: Proses Bisnis, Data dan Informasi, Infrastruktur SPBE, Aplikasi SPBE, Keamanan SPBE, dan Layanan SPBE.",
     "ref": "Perpres No. 95/2018 & Perpres No. 132/2022"
   },
@@ -91,13 +91,13 @@
     "difficulty": "menengah",
     "question": "Dokumen kesepakatan formal antara penyedia layanan TI dan unit pengguna yang mencantumkan target ketersediaan (misal uptime 99,9%), waktu respon tiket, serta mekanisme eskalasi disebut...",
     "options": [
-      "SOP Arsip",
+      "Service Request Catalog (SRC)",
+      "Configuration Management Database (CMDB)",
       "Service Level Agreement (SLA)",
-      "Entity Relationship Diagram (ERD)",
-      "Data Flow Diagram (DFD)",
-      "Source Code Repository"
+      "Operational Level Agreement (OLA)",
+      "Underpinning Contract (UC)"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "SLA (Service Level Agreement) mendefinisikan tingkat layanan terukur yang disepakati antara penyedia layanan TI dan pelanggan/unit bisnis.",
     "ref": "ITIL — Service Level Management"
   },
@@ -108,13 +108,13 @@
     "difficulty": "hots",
     "question": "Indikator 'uptime 99,9%' (three nines) dalam SLA sebuah layanan publik digital setara dengan toleransi downtime maksimal sekitar ... per tahun.",
     "options": [
-      "52,6 menit per tahun",
+      "43 jam 48 menit setahun",
+      "5,26 menit per tahun",
       "8 jam 46 menit per tahun",
-      "3,65 hari per tahun",
-      "24 jam per tahun",
-      "5,26 menit per tahun"
+      "3 hari 15 jam per tahun",
+      "52,6 menit per tahun"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Downtime 0,1% × 365 hari × 24 jam × 60 menit = 525,6 menit ≈ 8 jam 45,6 menit per tahun. (99,99% ≈ 52,6 menit; 99,999% ≈ 5,26 menit.)",
     "ref": "Reliability Engineering & SLA"
   },
@@ -125,13 +125,13 @@
     "difficulty": "menengah",
     "question": "Prinsip utama kebijakan 'Satu Data Indonesia' berdasarkan Perpres No. 39 Tahun 2019 mencakup empat hal berikut, yaitu...",
     "options": [
+      "Pembina Data, Walidata, Produsen Data, dan Forum Satu Data Indonesia",
+      "Arsitektur Proses Bisnis, Aplikasi SPBE, Infrastruktur SPBE, dan Keamanan Informasi",
+      "Integrasi API Nasional, Pusat Data Nasional, dan Jaringan Intra Pemerintah",
       "Standar Data, Metadata, Interoperabilitas Data, serta Kode Referensi dan Data Induk",
-      "Enkripsi, Firewall, Virtualisasi, dan Backup",
-      "HTML, CSS, JavaScript, dan SQL",
-      "Budgeting, Procurement, Auditing, dan Taxation",
-      "Agile, Scrum, Kanban, dan Waterfall"
+      "Klasifikasi Data, Enkripsi End-to-End, Pencadangan Terjadwal, dan Retensi Log Audit"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Pasal 3 Perpres No. 39 Tahun 2019 menetapkan empat prinsip Satu Data Indonesia: (1) Standar Data, (2) Metadata, (3) Interoperabilitas Data, dan (4) Kode Referensi dan/atau Data Induk.",
     "ref": "Perpres No. 39 Tahun 2019 Pasal 3"
   },
@@ -142,11 +142,11 @@
     "difficulty": "menengah",
     "question": "Dalam normalisasi basis data relasional, suatu tabel dikatakan memenuhi Bentuk Normal Ketiga (3NF) apabila telah memenuhi 2NF dan tidak memiliki...",
     "options": [
-      "Primary key gabungan",
-      "Ketergantungan transitif (transitive dependency) atribut non-kunci terhadap atribut non-kunci lainnya",
-      "Tipe data integer",
-      "Foreign key ke tabel lain",
-      "Indeks unik (unique index)"
+      "Kolom bernilai jamak (repeating group) yang belum bersifat atomik pada tabel",
+      "Ketergantungan transitif atribut non-kunci terhadap atribut non-kunci lainnya",
+      "Penentu (determinant) yang bukan merupakan superkey atau candidate key pada relasi",
+      "Ketergantungan bernilai banyak (multivalued dependency) di dalam skema tabel relasi",
+      "Ketergantungan parsial atribut non-kunci pada bagian primary key gabungan"
     ],
     "answer": 1,
     "explanation": "1NF: nilai atomik. 2NF: lulus 1NF & tidak ada partial dependency. 3NF: lulus 2NF & tidak ada transitive dependency (atribut non-kunci bergantung pada atribut non-kunci lain).",
@@ -159,11 +159,11 @@
     "difficulty": "menengah",
     "question": "Pada properti transaksi basis data ACID, huruf 'I' (Isolation) menjamin bahwa...",
     "options": [
-      "Perubahan transaksi yang telah di-commit tetap tersimpan meski listrik padam",
-      "Seluruh operasi dalam transaksi berhasil bersama atau dibatalkan bersama",
-      "Eksekusi beberapa transaksi secara konkuren menghasilkan keadaan akhir yang seolah-olah dieksekusi berurutan tanpa saling mengganggu",
-      "Data disimpan secara terisolasi pada server fisik berbeda di luar negeri",
-      "Basis data hanya dapat diakses oleh satu pengguna per hari"
+      "Transaksi menjaga seluruh aturan integritas skema dari satu keadaan valid menuju keadaan valid berikutnya",
+      "Perubahan transaksi yang telah di-commit tetap permanen meski daya listrik padam",
+      "Eksekusi transaksi konkuren menghasilkan keadaan akhir setara eksekusi berurutan tanpa saling mengganggu",
+      "Penulisan dipaksa lewat replika baca terpisah agar indeks unik tidak perlu diperbarui",
+      "Seluruh operasi transaksi berhasil bersama atau dibatalkan seluruhnya tanpa sisa parsial"
     ],
     "answer": 2,
     "explanation": "ACID: Atomicity (all-or-nothing), Consistency (aturan integritas terjaga), Isolation (transaksi konkuren tidak saling merusak hasil antara), Durability (data commit permanen).",
@@ -176,13 +176,13 @@
     "difficulty": "hots",
     "question": "Perhatikan kueri SQL berikut:\n```sql\nSELECT unit, COUNT(*) AS jml\nFROM transaksi\nWHERE status = 'VALID'\nGROUP BY unit\nHAVING COUNT(*) > 100;\n```\nMengapa filter `COUNT(*) > 100` harus ditulis pada klausa `HAVING`, bukan pada `WHERE`?",
     "options": [
-      "Karena `WHERE` tidak mendukung tanda lebih besar (`>`)",
-      "Karena `WHERE` menyaring baris sebelum pengelompokan (GROUP BY), sedangkan `HAVING` menyaring hasil fungsi agregat setelah pengelompokan",
-      "Karena `HAVING` selalu berjalan lebih cepat daripada `WHERE` pada semua kasus",
-      "Karena `WHERE` hanya bisa dipakai untuk tipe data teks",
-      "Karena SQL standar melarang penggunaan `WHERE` bersamaan dengan `GROUP BY`"
+      "Karena WHERE hanya dapat memfilter kolom bertipe teks atau tanggal dan dilarang digabungkan bersama GROUP BY dalam kueri",
+      "Karena klausa WHERE tidak mendukung operator perbandingan numerik pada SQL",
+      "Karena WHERE menyaring baris sebelum GROUP BY, sedangkan HAVING menyaring hasil agregat setelah pengelompokan",
+      "Karena HAVING otomatis menghapus nilai NULL dan menduplikasi agregat sebelum tahap proyeksi SELECT",
+      "Karena HAVING selalu dieksekusi memakai indeks B-Tree di awal kueri sehingga performanya selalu lebih cepat pada tabel besar"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Urutan logis eksekusi SQL: FROM → WHERE (filter baris mentah) → GROUP BY → HAVING (filter grup/agregat) → SELECT → ORDER BY. Fungsi agregat seperti COUNT(*) tidak dapat difilter di klausa WHERE.",
     "ref": "SQL Standard — Filtering & Aggregation"
   },
@@ -193,13 +193,13 @@
     "difficulty": "menengah",
     "question": "Perbedaan utama antara sistem OLTP (Online Transaction Processing) dan OLAP (Online Analytical Processing) adalah...",
     "options": [
-      "OLTP dirancang untuk kueri analitik historis kompleks, sedangkan OLAP untuk input transaksi harian cepat",
-      "OLTP dioptimalkan untuk transaksi harian bervolume tinggi yang ternormalisasi (CRUD cepat), sedangkan OLAP/Data Warehouse dioptimalkan untuk analisis agregasi data historis (misal Star/Snowflake Schema)",
-      "OLTP hanya memakai NoSQL, sedangkan OLAP hanya memakai spreadsheet lokal",
-      "OLAP tidak boleh berisi data yang berasal dari OLTP",
-      "Keduanya wajib menggunakan satu tabel tunggal tanpa relasi"
+      "OLTP dioptimalkan untuk transaksi harian ternormalisasi, sedangkan OLAP dioptimalkan untuk analitik agregat historis (misal Star Schema)",
+      "Keduanya wajib berbagi satu skema tabel dengan penguncian tabel penuh agar laporan dan transaksi berjalan bersamaan",
+      "OLTP melarang penggunaan indeks maupun foreign key pada tabel transaksi, sedangkan OLAP wajib memakai bentuk normal ketiga secara ketat untuk efisiensi",
+      "OLAP tidak boleh memuat data dari replika OLTP dan hanya memproses berkas log mentah tanpa transformasi",
+      "OLTP dirancang khusus untuk kueri analitik historis kompleks lintas tahun, sedangkan OLAP dipakai untuk pencatatan transaksi CRUD harian cepat"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Sistem operasional (OLTP) mengutamakan konsistensi transaksi dan normalisasi; Data Warehouse/OLAP mengutamakan kecepatan baca/analitik (Business Intelligence) dengan skema denormalisasi seperti Star Schema.",
     "ref": "Data Warehousing & Business Intelligence"
   },
@@ -210,13 +210,13 @@
     "difficulty": "dasar",
     "question": "Dalam alur integrasi Data Warehouse, singkatan ETL merujuk pada proses...",
     "options": [
-      "Encrypt, Transfer, Lock",
-      "Extract, Transform, Load",
-      "Evaluate, Test, Launch",
       "Execute, Trace, Log",
-      "Export, Tabulate, Link"
+      "Export, Tabulate, Link",
+      "Encrypt, Transfer, Lock",
+      "Evaluate, Test, Launch",
+      "Extract, Transform, Load"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "ETL = Extract (ambil data dari berbagai sumber), Transform (bersihkan, standarkan, agregasikan), dan Load (muat ke Data Warehouse/target analitik).",
     "ref": "Data Engineering — ETL Pipeline"
   },
@@ -227,13 +227,13 @@
     "difficulty": "hots",
     "question": "Dalam SQL, perbedaan antara `INNER JOIN` dan `LEFT JOIN` ketika menggabungkan tabel `wajib_pajak` (kiri) dan `laporan_spt` (kanan) adalah...",
     "options": [
-      "`INNER JOIN` menampilkan semua wajib pajak termasuk yang belum melapor",
-      "`LEFT JOIN` menampilkan seluruh baris dari tabel `wajib_pajak` beserta data pasangannya di `laporan_spt` (NULL jika belum ada), sedangkan `INNER JOIN` hanya menampilkan baris yang cocok di kedua tabel",
-      "`INNER JOIN` menghapus baris duplikat secara otomatis sedangkan `LEFT JOIN` tidak",
-      "`LEFT JOIN` hanya bisa digunakan jika ada lebih dari tiga tabel",
-      "`INNER JOIN` mengurutkan hasil secara otomatis dari nilai terbesar"
+      "LEFT JOIN menjaga semua baris wajib_pajak (NULL jika tak ada pasangan di laporan_spt), sedangkan INNER JOIN hanya menampilkan baris yang cocok di kedua tabel",
+      "INNER JOIN secara otomatis menghapus seluruh baris duplikat hasil penggabungan sebagaimana DISTINCT, sedangkan LEFT JOIN selalu mempertahankan duplikasi",
+      "INNER JOIN menampilkan seluruh baris wajib_pajak termasuk yang belum memiliki laporan di laporan_spt, sedangkan LEFT JOIN membuang baris tanpa pasangan",
+      "INNER JOIN mengembalikan hasil perkalian silang (Cartesian product) kedua tabel lalu memfilternya berdasarkan urutan nilai indeks terbesar di sisi kanan",
+      "LEFT JOIN hanya dapat digunakan ketika kueri menggabungkan minimal tiga tabel sekaligus dengan klausa agregasi GROUP BY pada kolom kunci primer"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Untuk mendeteksi wajib pajak yang BELUM melapor SPT, LEFT JOIN dipakai agar seluruh baris wajib_pajak tetap tampil lalu difilter `WHERE laporan_spt.id IS NULL`.",
     "ref": "SQL — Relational Joins"
   },
@@ -244,13 +244,13 @@
     "difficulty": "menengah",
     "question": "Konsep '5V' pada Big Data terdiri dari Volume, Velocity, Variety, Veracity, dan Value. Yang dimaksud dengan 'Veracity' adalah...",
     "options": [
-      "Kecepatan aliran data yang masuk secara real-time",
-      "Keragaman format data (terstruktur, semi-terstruktur, tidak terstruktur)",
       "Tingkat keakuratan, keandalan, dan kualitas kebenaran data",
       "Besarnya kapasitas penyimpanan disk dalam satuan petabyte",
+      "Keragaman format data (terstruktur, semi-terstruktur, tidak terstruktur)",
+      "Kecepatan aliran data yang masuk secara real-time",
       "Nilai bisnis/kebijakan yang dapat dihasilkan dari pengolahan data"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Volume (ukuran), Velocity (kecepatan), Variety (ragam format), Veracity (kebenaran/kualitas data), Value (nilai manfaat pengambilan keputusan).",
     "ref": "Big Data Fundamentals"
   },
@@ -261,13 +261,13 @@
     "difficulty": "menengah",
     "question": "Jenis basis data NoSQL yang menyimpan pasangan data JSON/BSON fleksibel dan cocok untuk katalog layanan atau profil dinamis adalah...",
     "options": [
-      "Relational Table Database",
+      "Key-Value Store (Redis/Memcached)",
+      "Time-Series DB (InfluxDB)",
       "Document Store (contoh: MongoDB)",
-      "Flat CSV Archive",
-      "Domain Name System (DNS)",
-      "SMTP Relay"
+      "Graph Database (Neo4j)",
+      "Wide-Column Store (Apache Cassandra)"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Empat keluarga utama NoSQL: Key-Value (Redis), Document (MongoDB), Wide-Column (Cassandra), dan Graph (Neo4j).",
     "ref": "NoSQL Database Types"
   },
@@ -278,13 +278,13 @@
     "difficulty": "menengah",
     "question": "Dalam pengembangan perangkat lunak metode Agile Scrum, artefak yang berisi daftar terurut seluruh fitur, perbaikan, dan kebutuhan produk yang dikelola oleh Product Owner disebut...",
     "options": [
-      "Sprint Burndown Chart",
+      "Sprint Retrospective Log",
+      "Product Increment",
       "Product Backlog",
-      "Test Case Report",
-      "Entity Diagram",
-      "Deployment Runbook"
+      "Sprint Backlog",
+      "Sprint Burndown Chart"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Tiga artefak utama Scrum: Product Backlog (dikelola Product Owner), Sprint Backlog (dikelola Developers untuk 1 Sprint), dan Increment (hasil jadi bernilai).",
     "ref": "Scrum Guide"
   },
@@ -295,13 +295,13 @@
     "difficulty": "menengah",
     "question": "Kapan model pengembangan SDLC Waterfall lebih tepat dipertimbangkan dibandingkan pendekatan iteratif/Agile murni?",
     "options": [
-      "Ketika kebutuhan pengguna sangat tidak pasti dan berubah setiap minggu",
-      "Ketika persyaratan sistem sangat jelas, stabil, terdokumentasi ketat, dan terikat regulasi/audit formal sejak awal",
-      "Ketika tim belum mengetahui tujuan proyek sama sekali",
-      "Ketika produk harus dirilis ke pasar dalam 3 hari tanpa spesifikasi",
-      "Ketika pengguna menolak adanya dokumentasi tertulis"
+      "Ketika persyaratan sistem jelas, stabil, terdokumentasi ketat, dan terikat regulasi atau audit formal sejak awal",
+      "Ketika kebutuhan sangat dinamis dan menuntut validasi prototipe cepat setiap dua minggu sekali",
+      "Ketika tim belum menyepakati lingkup akhir dan masih mengeksplorasi riset pengguna secara iteratif",
+      "Ketika arsitektur microservices membutuhkan siklus deployment harian dan umpan balik langsung dari operasional produksi",
+      "Ketika produk digital baru dirilis bertahap sebagai MVP untuk menguji hipotesis perilaku pengguna secara berkelanjutan"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Waterfall unggul saat spesifikasi stabil, jelas, dan regulatif (low uncertainty). Agile unggul saat kebutuhan dinamis dan butuh umpan balik cepat.",
     "ref": "Software Engineering — SDLC"
   },
@@ -314,9 +314,9 @@
     "options": [
       "POST",
       "GET",
-      "DELETE",
       "PATCH",
-      "CONNECT"
+      "CONNECT",
+      "DELETE"
     ],
     "answer": 1,
     "explanation": "GET bersifat safe dan idempotent (hanya membaca data). POST membuat sumber daya baru (non-idempotent). PUT mengganti keseluruhan data (idempotent). PATCH memodifikasi sebagian. DELETE menghapus (idempotent).",
@@ -329,13 +329,13 @@
     "difficulty": "hots",
     "question": "Dalam komunikasi antar layanan pada arsitektur Microservices, mengapa pola 'API Gateway' umum diterapkan di depan layanan-layanan internal?",
     "options": [
-      "Agar setiap klien eksternal wajib mengetahui alamat IP fisik seluruh basis data internal",
-      "Sebagai pintu masuk tunggal untuk routing, autentikasi/otorisasi terpusat, rate limiting, logging, dan menyembunyikan topologi layanan internal",
-      "Untuk menggantikan seluruh protokol HTTPS menjadi HTTP polos",
-      "Supaya semua microservices digabung kembali menjadi satu berkas biner tunggal",
-      "Untuk menghapus kebutuhan pencatatan audit transaksi"
+      "Sebagai pintu masuk tunggal untuk routing, autentikasi/otorisasi terpusat, rate limiting, serta menyembunyikan topologi internal",
+      "Sebagai pengganti basis data relasional agar microservices menjalankan transaksi ACID langsung di atas satu berkas biner bersama",
+      "Sebagai resolver DNS eksternal yang mendaftarkan domain publik baru dan mengekspos IP fisik setiap server basis data",
+      "Sebagai mesin orkestrasi kontainer yang menjadwalkan pod ke seluruh node server fisik berdasarkan kapasitas CPU dan memori host",
+      "Sebagai broker pesan asinkron yang menyimpan antrean event secara persisten selama berminggu-minggu"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "API Gateway menyederhanakan akses klien sekaligus memusatkan cross-cutting concerns (auth, throttling, SSL termination, observability, routing).",
     "ref": "Enterprise & Microservices Architecture"
   },
@@ -346,13 +346,13 @@
     "difficulty": "menengah",
     "question": "Tahap pengujian perangkat lunak yang dilakukan langsung oleh perwakilan pengguna akhir/unit bisnis untuk memastikan aplikasi memenuhi kebutuhan proses bisnis sebelum go-live disebut...",
     "options": [
-      "Unit Testing",
+      "Integration Testing",
+      "Penetration & Fuzz Testing",
       "User Acceptance Testing (UAT)",
-      "Mutation Testing",
       "Static Code Analysis",
-      "Fuzz Testing"
+      "Automated Regression Testing"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Urutan umum V-Model/pengujian: Unit Test (oleh developer) → Integration Test → System Test → User Acceptance Testing (UAT, oleh bisnis/end-user).",
     "ref": "Software Quality Assurance"
   },
@@ -363,13 +363,13 @@
     "difficulty": "menengah",
     "question": "Dalam kerangka TOGAF (The Open Group Architecture Framework), empat domain arsitektur utama pada ADM (Architecture Development Method) adalah...",
     "options": [
+      "Evaluate, Direct, Monitor, Align (EDMA)",
+      "Planning, Organizing, Actuating, Controlling (POAC)",
+      "Strategy, Design, Transition, Operation (SDTO)",
       "Business, Data, Application, Technology (BDAT)",
-      "CPU, RAM, Disk, Network",
-      "Planning, Doing, Checking, Acting",
-      "Hardware, Software, Brainware, Firmware",
-      "Input, Process, Output, Feedback"
+      "People, Process, Technology, Governance (PPTG)"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "TOGAF membagi Enterprise Architecture menjadi empat domain: Business Architecture, Data Architecture, Application Architecture, dan Technology Architecture.",
     "ref": "TOGAF Standard — Enterprise Architecture"
   },
@@ -380,13 +380,13 @@
     "difficulty": "hots",
     "question": "Pada protokol HTTP, kode status `401 Unauthorized` dan `403 Forbidden` memiliki perbedaan makna yaitu...",
     "options": [
-      "401 berarti halaman tidak ditemukan; 403 berarti server penuh",
-      "401 berarti identitas pengguna belum terautentikasi dengan valid (login/token tidak ada atau salah); 403 berarti pengguna sudah terautentikasi tetapi tidak memiliki izin (otorisasi) mengakses sumber daya tersebut",
-      "401 adalah error sisi server; 403 adalah respon sukses",
-      "Keduanya hanya terjadi ketika kabel jaringan terputus",
-      "403 hanya digunakan pada metode DELETE"
+      "401 berarti pengguna belum memiliki izin akses sumber daya; 403 berarti kredensial atau token autentikasi belum valid sama sekali",
+      "401 merupakan kesalahan internal server basis data; 403 menandakan pengalihan sementara ke alamat baru",
+      "401 berarti alamat URL tidak ditemukan pada server tujuan; 403 berarti jumlah permintaan klien melampaui batas rate limiting sementara",
+      "401 menandakan sintaks JSON tidak valid; 403 menunjukkan konflik versi data saat pembaruan konkuren",
+      "401 berarti identitas belum terautentikasi valid; 403 berarti sudah terautentikasi tetapi tidak memiliki izin mengakses sumber daya"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "401 = gagal autentikasi (who are you?). 403 = gagal otorisasi (I know who you are, but you're not allowed).",
     "ref": "RFC 9110 — HTTP Status Codes"
   },
@@ -397,13 +397,13 @@
     "difficulty": "menengah",
     "question": "Praktik CI/CD (Continuous Integration / Continuous Delivery) dalam DevOps bertujuan utama untuk...",
     "options": [
-      "Menunda rilis fitur baru selama minimal dua tahun sekali",
-      "Mengotomasi penggabungan kode, pengujian, dan pengiriman rilis secara cepat, konsisten, dan minim kesalahan manual",
-      "Menghapus peran pengujian keamanan sebelum aplikasi diluncurkan",
-      "Menyimpan seluruh kode sumber hanya pada laptop masing-masing programmer",
-      "Mengganti seluruh basis data relasional dengan berkas teks"
+      "Memusatkan persetujuan perubahan darurat infrastruktur lewat rapat CAB tahunan tanpa otomatisasi build server",
+      "Mengelola pencadangan off-site dan replikasi sinkron antar pusat data utama dan cadangan untuk target RTO nol detik",
+      "Menghapus tahap pemindaian kerentanan kode (SAST/DAST) agar perubahan langsung aktif di produksi",
+      "Menyeragamkan normalisasi basis data serta menggantikan pengujian UAT sebelum aplikasi dirilis",
+      "Mengotomasi integrasi kode, pengujian, dan pengiriman rilis secara cepat, konsisten, serta minim kesalahan manual"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "CI mengotomasi build & test setiap perubahan kode. CD memastikan perangkat lunak selalu siap dirilis ke produksi secara andal dan berulang.",
     "ref": "DevOps & Modern SDLC"
   },
@@ -414,11 +414,11 @@
     "difficulty": "menengah",
     "question": "Instansi pemerintah menyewa infrastruktur server virtual, storage, dan jaringan di cloud, namun tetap mengelola sendiri sistem operasi, runtime, serta aplikasi yang dijalankan. Model layanan cloud ini adalah...",
     "options": [
-      "SaaS (Software as a Service)",
+      "FaaS (Function as a Service / Serverless)",
       "PaaS (Platform as a Service)",
       "IaaS (Infrastructure as a Service)",
-      "On-Premises Traditional",
-      "Edge Caching"
+      "CaaS (Container as a Service Terkelola)",
+      "SaaS (Software as a Service)"
     ],
     "answer": 2,
     "explanation": "IaaS: penyedia kelola fisik/virtualisasi, pengguna kelola OS, middleware, aplikasi, data. PaaS: pengguna fokus pada aplikasi & data. SaaS: pengguna langsung memakai aplikasi jadi.",
@@ -431,11 +431,11 @@
     "difficulty": "hots",
     "question": "Dalam Disaster Recovery Plan (DRP), sebuah sistem perpajakan menetapkan target **RTO = 2 jam** dan **RPO = 15 menit**. Makna kedua parameter tersebut adalah...",
     "options": [
-      "Data harus diarsipkan 2 jam dan dihapus setelah 15 menit",
-      "Layanan harus pulih beroperasi paling lambat dalam 2 jam setelah gangguan, dan kehilangan data maksimal setara transaksi 15 menit terakhir",
-      "Backup dilakukan setiap 2 jam dengan ukuran maksimal 15 MB",
-      "RTO adalah jumlah server cadangan dan RPO adalah kecepatan jaringan",
-      "Pengguna hanya boleh mengakses sistem selama 2 jam per hari"
+      "Waktu rata-rata antar kegagalan perangkat keras adalah 2 jam dengan latensi replikasi 15 menit",
+      "Layanan harus pulih paling lambat dalam 2 jam setelah gangguan, dan kehilangan data maksimal setara transaksi 15 menit terakhir",
+      "Bandwidth replikasi sinkron wajib menampung trafik 2 jam dengan antre permintaan klien 15 menit",
+      "Cadangan penuh wajib dijalankan tiap 2 jam dan seluruh log perubahan basis data langsung dihapus setelah 15 menit",
+      "Kehilangan data maksimal setara transaksi 2 jam terakhir, sedangkan waktu pemulihan layanan paling lambat 15 menit sejak gangguan"
     ],
     "answer": 1,
     "explanation": "RTO (Recovery Time Objective) = batas waktu maksimal downtime pemulihan layanan. RPO (Recovery Point Objective) = batas maksimal usia data yang boleh hilang (menentukan frekuensi backup/replikasi).",
@@ -449,10 +449,10 @@
     "question": "Perangkat atau komponen jaringan yang berfungsi membagi beban trafik permintaan pengguna ke beberapa server backend agar aplikasi tetap responsif dan tersedia tinggi adalah...",
     "options": [
       "Load Balancer",
-      "Switch Hub Unmanaged",
-      "Repeater Analog",
-      "Kabel Konsol",
-      "Modem Dial-up"
+      "Web Application Firewall",
+      "IDS/IPS Sensor",
+      "NAT Gateway",
+      "DHCP Relay Agent"
     ],
     "answer": 0,
     "explanation": "Load Balancer mendistribusikan beban trafik (round-robin, least-connections, dll.) serta melakukan health check untuk menyingkirkan server yang bermasalah.",
@@ -465,13 +465,13 @@
     "difficulty": "menengah",
     "question": "Perbedaan utama antara Virtual Machine (VM) dan Container (misal Docker) terletak pada...",
     "options": [
-      "Container membutuhkan hypervisor terpisah dengan salinan Guest OS penuh untuk setiap aplikasi",
-      "Container berbagi kernel OS host dan mengisolasi ruang pengguna (user-space) sehingga lebih ringan dan cepat dijalankan dibanding VM yang memuat Guest OS penuh",
-      "VM tidak dapat dijalankan di lingkungan cloud",
-      "Container hanya mampu menjalankan berkas HTML statis",
-      "VM selalu berukuran lebih kecil dalam hitungan megabyte dibanding container"
+      "Virtual Machine berbagi kernel OS host yang sama tanpa isolasi memori sehingga tidak dapat menjalankan sistem operasi berbeda",
+      "Container hanya berjalan di on-premises dan tidak mendukung deployment pada klaster cloud publik",
+      "Container berbagi kernel OS host dengan isolasi user-space sehingga lebih ringan dan cepat dibanding VM yang memuat Guest OS penuh",
+      "Virtual Machine selalu memiliki waktu boot lebih singkat dan ukuran citra lebih kecil dari container",
+      "Container membutuhkan hypervisor tipe-1 tersendiri beserta salinan Guest OS lengkap pada setiap aplikasi sehingga lebih boros memori"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "VM memvirtualisasikan perangkat keras melalui hypervisor + Guest OS penuh. Container memvirtualisasikan level OS (berbagi kernel host), sehingga start-up jauh lebih cepat dan hemat sumber daya.",
     "ref": "Virtualization & Containerization"
   },
@@ -482,13 +482,13 @@
     "difficulty": "menengah",
     "question": "Model penempatan cloud yang memadukan Pusat Data Privat instansi (untuk data sangat sensitif/regulasi ketat) dengan layanan Public Cloud (untuk beban trafik elastis layanan publik) disebut...",
     "options": [
-      "Hybrid Cloud",
       "Community Cloud",
-      "Shadow IT",
-      "Single-Tenant Bare Metal",
-      "Peer-to-Peer LAN"
+      "Private Cloud",
+      "Public Cloud",
+      "Virtual Private Cloud",
+      "Hybrid Cloud"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Hybrid Cloud mengintegrasikan infrastruktur on-premises/private cloud dengan public cloud untuk menyeimbangkan kepatuhan kedaulatan data dan skalabilitas.",
     "ref": "NIST Cloud Deployment Models"
   },
@@ -499,11 +499,11 @@
     "difficulty": "menengah",
     "question": "Dalam jaringan komputer TCP/IP, layanan standar yang menerjemahkan nama domain seperti `pajak.go.id` menjadi alamat IP numerik adalah...",
     "options": [
-      "DHCP",
+      "SSH (Secure Shell)",
       "DNS (Domain Name System)",
-      "FTP",
-      "SNMP",
-      "SSH"
+      "DHCP (Dynamic Host Config)",
+      "SNMP (Network Management)",
+      "FTP (File Transfer Protocol)"
     ],
     "answer": 1,
     "explanation": "DNS memetakan nama domain ke alamat IP (record A/AAAA, CNAME, MX, dll.). DHCP mengalokasikan IP dinamis; SSH untuk akses remote aman; SNMP untuk pemantauan perangkat.",
@@ -516,13 +516,13 @@
     "difficulty": "menengah",
     "question": "Tiga pilar utama keamanan informasi (CIA Triad) terdiri dari Confidentiality, Integrity, dan Availability. Serangan DDoS (Distributed Denial of Service) secara langsung mengancam pilar...",
     "options": [
-      "Confidentiality (Kerahasiaan)",
-      "Integrity (Keutuhan)",
-      "Availability (Ketersediaan)",
       "Non-repudiation (Nir-sangkal)",
-      "Usability (Kenyamanan Antarmuka)"
+      "Confidentiality (Kerahasiaan)",
+      "Authentication (Autentikasi)",
+      "Integrity (Keutuhan Data)",
+      "Availability (Ketersediaan)"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "DDoS membanjiri server/bandwidth sehingga layanan menjadi tidak dapat diakses oleh pengguna yang sah → mengganggu Availability.",
     "ref": "Cybersecurity Fundamentals — CIA Triad"
   },
@@ -533,13 +533,13 @@
     "difficulty": "hots",
     "question": "Cara mitigasi PALING efektif dan mendasar untuk mencegah serangan SQL Injection pada aplikasi web yang mengakses basis data relasional adalah...",
     "options": [
-      "Menyembunyikan warna teks pesan error dengan CSS",
-      "Menggunakan Parameterized Queries / Prepared Statements sehingga input pengguna diperlakukan murni sebagai data, bukan kode SQL",
-      "Membatasi panjang kata sandi maksimal 6 karakter",
-      "Menghapus index pada tabel basis data",
-      "Mengganti nama domain situs setiap bulan"
+      "Membatasi hak baca pengguna anonim di antarmuka dan mengganti nama kolom tiap bulan",
+      "Menyaring daftar hitam kata kunci SELECT dan OR dengan regex di sisi peramban saja",
+      "Melakukan encoding Base64 pada seluruh parameter kueri sebelum dirangkai langsung ke dalam string perintah SQL dinamis tanpa sanitasi",
+      "Menggunakan Parameterized Queries / Prepared Statements agar input pengguna diperlakukan murni sebagai data, bukan kode SQL",
+      "Mengaktifkan protokol HTTPS TLS 1.3 dan menyembunyikan pesan error server tanpa mengubah cara aplikasi menyusun string kueri SQL dinamis"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Prepared Statements/Parameterized Queries memisahkan struktur perintah SQL dari parameter input pengguna sehingga karakter khusus SQL tidak dapat mengubah logika kueri.",
     "ref": "OWASP Top 10 — Injection"
   },
@@ -551,12 +551,12 @@
     "question": "Dalam UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP), apabila terjadi kegagalan pelindungan data pribadi (kebocoran data), Pengendali Data Pribadi wajib menyampaikan pemberitahuan tertulis paling lambat...",
     "options": [
       "1 × 24 jam",
-      "3 × 24 jam",
+      "30 hari kerja",
       "7 × 24 jam",
-      "14 hari kerja",
-      "30 hari kerja"
+      "3 × 24 jam",
+      "14 hari kerja"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Pasal 46 ayat (1) UU No. 27 Tahun 2022 mengatur bahwa Pengendali Data Pribadi wajib menyampaikan pemberitahuan secara tertulis paling lambat 3 × 24 jam sejak terjadinya kegagalan pelindungan Data Pribadi kepada Subjek Data Pribadi dan lembaga.",
     "ref": "UU No. 27 Tahun 2022 Pasal 46"
   },
@@ -567,11 +567,11 @@
     "difficulty": "menengah",
     "question": "Untuk menyimpan kata sandi (password) pengguna secara aman di basis data, praktik terbaik kriptografi yang benar adalah...",
     "options": [
-      "Menyimpannya dalam bentuk plaintext agar mudah dibantu jika pengguna lupa",
-      "Mengenkripsinya menggunakan Base64 encoding",
-      "Melakukan hashing satu arah menggunakan algoritma lambat khusus password (seperti Argon2id atau bcrypt) dengan salt unik per pengguna",
-      "Menggunakan MD5 tanpa salt",
-      "Menyimpannya di dalam berkas JavaScript sisi klien"
+      "Algoritma MD5 atau SHA-1 dikombinasikan satu salt global identik untuk seluruh akun sistem basis data",
+      "Encoding Base64 berlapis ganda dan pembalikan karakter sebelum disimpan di kolom teks",
+      "Hashing satu arah dengan algoritma lambat khusus password (Argon2id/bcrypt) dan salt unik per pengguna",
+      "Hash cepat SHA-256 tanpa salt acak agar verifikasi login berjalan sangat cepat di server produksi",
+      "Enkripsi simetris AES-256 memakai satu kunci statis di dalam berkas konfigurasi aplikasi web maupun server"
     ],
     "answer": 2,
     "explanation": "Base64 adalah encoding (bukan keamanan). MD5 cepat dan rentan brute-force/rainbow table. Password wajib di-hash satu arah dengan salt unik menggunakan algoritma adaptif (Argon2id/bcrypt/scrypt).",
@@ -584,13 +584,13 @@
     "difficulty": "menengah",
     "question": "Perbedaan kriptografi simetris (misal AES) dan asimetris (misal RSA/ECC) adalah...",
     "options": [
-      "Simetris menggunakan satu kunci rahasia yang sama untuk enkripsi dan dekripsi; asimetris menggunakan pasangan kunci publik dan kunci privat",
-      "Simetris lebih lambat daripada asimetris untuk enkripsi berkas berukuran besar",
-      "Asimetris tidak dapat digunakan untuk tanda tangan digital",
-      "Simetris tidak membutuhkan kunci sama sekali",
-      "Keduanya adalah fungsi hash satu arah"
+      "Asimetris tidak dapat dipakai untuk tanda tangan digital karena kedua kuncinya bersifat identik",
+      "Asimetris memakai satu kunci bersama untuk enkripsi/dekripsi, sedangkan simetris tidak menjaga integritas",
+      "Simetris jauh lebih lambat dari asimetris sehingga hanya dipakai untuk pertukaran kunci sesi TLS",
+      "Simetris memakai satu kunci rahasia bersama; asimetris memakai pasangan kunci publik dan kunci privat",
+      "Keduanya adalah fungsi hash satu arah tanpa kunci yang menghasilkan digest berpanjang tetap"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Kriptografi simetris (AES) sangat cepat namun menantang pada distribusi kunci; asimetris (RSA/ECC) memakai public/private key sehingga ideal untuk pertukaran kunci dan digital signature.",
     "ref": "Applied Cryptography Fundamentals"
   },
@@ -601,13 +601,13 @@
     "difficulty": "hots",
     "question": "Prinsip utama dalam arsitektur keamanan **Zero Trust** ('Never Trust, Always Verify') adalah...",
     "options": [
-      "Mempercayai seluruh perangkat yang terhubung dari jaringan Wi-Fi internal kantor tanpa autentikasi ulang",
-      "Memverifikasi identitas, konteks perangkat, dan hak akses minimum (least privilege) secara berkelanjutan untuk setiap permintaan akses, baik dari dalam maupun luar jaringan",
-      "Menutup akses internet seluruh pegawai secara permanen",
-      "Mengizinkan seluruh akun memiliki hak administrator agar pekerjaan cepat selesai",
-      "Menonaktifkan enkripsi TLS pada lalu lintas internal antar server"
+      "Mengizinkan komunikasi HTTP polos antar layanan mikro selama berasal dari blok IP pusat data yang sama",
+      "Membatasi akses jaringan hanya lewat daftar putih IP statis di firewall perimeter tanpa autentikasi multifaktor maupun pemantauan telemetri sesi aktif",
+      "Memberikan kepercayaan implisit penuh kepada seluruh perangkat yang masuk lewat VPN korporasi atau VLAN internal kantor tanpa pemeriksaan autentikasi ulang",
+      "Memverifikasi identitas, konteks perangkat, dan hak akses minimum secara berkelanjutan pada setiap permintaan, baik dari dalam maupun luar jaringan",
+      "Mengandalkan pemisahan subnet fisik tunggal dan rotasi kata sandi admin 90 hari tanpa inspeksi enkripsi internal"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Zero Trust menghapus asumsi bahwa jaringan internal otomatis aman. Setiap akses diverifikasi eksplisit, memakai least privilege, dan menganalisis asumsi pelanggaran (assume breach).",
     "ref": "NIST SP 800-207 Zero Trust Architecture"
   },
@@ -618,13 +618,13 @@
     "difficulty": "dasar",
     "question": "Standar internasional paling luas digunakan untuk membangun, menerapkan, dan mengaudit Sistem Manajemen Keamanan Informasi (SMKI / ISMS) adalah...",
     "options": [
-      "ISO/IEC 27001",
+      "ISO/IEC 20000-1",
+      "ISO 22301",
+      "ISO 31000",
       "ISO 9001",
-      "IEEE 802.11",
-      "ISO 14001",
-      "RFC 2616"
+      "ISO/IEC 27001"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "ISO/IEC 27001 mengatur persyaratan ISMS/SMKI (dan diadopsi dalam kebijakan keamanan SPBE). ISO 9001 untuk manajemen mutu; ISO 14001 untuk lingkungan.",
     "ref": "ISO/IEC 27001 — ISMS"
   },
@@ -635,13 +635,13 @@
     "difficulty": "menengah",
     "question": "Serangan keamanan web di mana penyerang menyisipkan skrip berbahaya (misal JavaScript) ke halaman web yang kemudian dieksekusi di peramban korban untuk mencuri token sesi disebut...",
     "options": [
+      "Server-Side Request Forgery (SSRF)",
       "Cross-Site Scripting (XSS)",
-      "ARP Spoofing",
-      "Buffer Overflow Hardware",
-      "Brute Force Fisik",
-      "IPv6 Neighbor Discovery"
+      "XML External Entity (XXE)",
+      "Structured Query Language Injection",
+      "Cross-Site Request Forgery (CSRF)"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "XSS mengeksekusi skrip sisi klien di browser korban. Mitigasi utamanya: contextual output encoding, validasi/sanitasi input, Content Security Policy (CSP), dan cookie `HttpOnly`.",
     "ref": "OWASP — Cross-Site Scripting (XSS)"
   },
@@ -652,13 +652,13 @@
     "difficulty": "menengah",
     "question": "Pengendalian akses berbasis peran (Role-Based Access Control / RBAC) yang dikombinasikan dengan prinsip 'Least Privilege' berarti...",
     "options": [
-      "Semua pegawai mendapat akses penuh ke seluruh modul agar fleksibel saat ada rotasi",
-      "Hak akses diberikan berdasarkan peran jabatan dan hanya sebatas kebutuhan minimum untuk menjalankan tugas resminya",
-      "Kata sandi tidak perlu diganti apabila pegawai berganti jabatan",
-      "Hanya satu akun administrator bersama yang dipakai bergantian oleh satu tim",
-      "Hak akses diberikan secara permanen seumur hidup meskipun pegawai telah pindah unit"
+      "Akses penuh sementara (break-glass) dijadikan pengaturan bawaan selama belum ada insiden keamanan",
+      "Otorisasi akses memakai satu akun layanan bersama yang dipakai bergantian oleh seluruh anggota tim operasional TI",
+      "Pencabutan akses jabatan lama cukup ditinjau sekali setahun saat audit keamanan internal berlangsung",
+      "Hak akses diberikan sesuai peran jabatan dan dibatasi hanya sebatas kebutuhan minimum untuk menjalankan tugas resmi",
+      "Setiap pegawai dalam satu direktorat memperoleh hak transaksi dan persetujuan penuh demi memudahkan rotasi mendadak"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "RBAC + Least Privilege mencegah penyalahgunaan kewenangan dan membatasi dampak (blast radius) bila sebuah akun berhasil dikompromikan.",
     "ref": "Access Control & Identity Governance"
   },
@@ -669,13 +669,13 @@
     "difficulty": "hots",
     "question": "Dalam konteks penegakan keamanan informasi dan UU PDP, perbedaan antara Data Pribadi **Umum** dan Data Pribadi **Spesifik** yang tepat adalah...",
     "options": [
-      "Data nama lengkap termasuk spesifik, sedangkan data kesehatan termasuk umum",
-      "Data pribadi spesifik mencakup data yang pemrosesannya berpotensi dampak lebih besar seperti data kesehatan, biometrik, genetika, catatan kejahatan, data anak, dan data keuangan pribadi",
-      "Data pribadi umum tidak dilindungi sama sekali oleh UU PDP",
-      "NIK dan kewarganegaraan tidak termasuk data pribadi",
-      "UU PDP hanya berlaku bagi perusahaan swasta asing, tidak bagi instansi publik"
+      "Kewajiban perlindungan kategori data pribadi umum maupun spesifik dalam UU PDP hanya berlaku bagi pengendali data sektor swasta berbadan hukum asing",
+      "Data keuangan pribadi serta catatan kejahatan wajib diklasifikasikan sebagai data umum apabila disimpan pada sistem pelayanan publik elektronik",
+      "Data nama lengkap, jenis kelamin, dan kewarganegaraan termasuk kategori spesifik, sedangkan data kesehatan dan biometrik tergolong data umum",
+      "Data pribadi umum tidak masuk cakupan kewajiban pengamanan UU PDP sehingga dapat dibagikan lintas instansi tanpa dasar pemrosesan yang sah",
+      "Data spesifik mencakup data berdampak risiko lebih tinggi seperti kesehatan, biometrik, genetika, catatan kejahatan, anak, dan keuangan pribadi"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Pasal 4 UU No. 27 Tahun 2022 membagi data pribadi menjadi Spesifik (kesehatan, biometrik, genetika, catatan kejahatan, data anak, keuangan pribadi, dll.) dan Umum (nama lengkap, jenis kelamin, kewarganegaraan, agama, status perkawinan, dan data yang dikombinasikan).",
     "ref": "UU No. 27 Tahun 2022 Pasal 4"
   },
@@ -686,11 +686,11 @@
     "difficulty": "hots",
     "question": "Dalam penerapan ITIL v4 pada instansi pelayanan pajak berskala nasional, sebuah perubahan skema basis data inti berisiko mengganggu layanan e-Faktur apabila gagal. Praktik tata kelola yang memastikan perubahan tersebut dinilai risikonya dan disetujui sebelum diterapkan ke produksi adalah...",
     "options": [
-      "Direct-to-Production Hotfix tanpa catatan",
-      "Change Enablement melalui peninjauan Change Advisory Board (CAB) atau otoritas perubahan, lengkap dengan rollback plan",
-      "Incident Logging pasca-bencana saja",
-      "Capacity Planning tahunan",
-      "Asset Disposal Management"
+      "Capacity and Performance Management dalam evaluasi kebutuhan perangkat keras",
+      "Change Enablement melalui tinjauan Change Advisory Board beserta rollback plan",
+      "Incident Management melalui eskalasi cepat ke meja layanan tingkat pertama",
+      "Problem Management untuk menutup catatan insiden minor secara administratif",
+      "IT Asset Management untuk penelusuran siklus hidup lisensi perangkat lunak"
     ],
     "answer": 1,
     "explanation": "Change Enablement (dulu Change Management) mengevaluasi risiko, dampak bisnis, jadwal uji, serta rencana rollback melalui Change Authority/CAB untuk perubahan normal/berisiko tinggi.",
@@ -703,11 +703,11 @@
     "difficulty": "hots",
     "question": "Dalam dokumen perjanjian layanan TI pemerintah, perbedaan tepat antara **SLA**, **OLA**, dan **UC (Underpinning Contract)** adalah...",
     "options": [
-      "Ketiganya merupakan dokumen hukum yang identik untuk pengguna akhir",
-      "SLA = kesepakatan penyedia TI dengan unit bisnis/pengguna; OLA = kesepakatan antar tim internal TI; UC = kontrak penyedia TI dengan vendor pihak ketiga",
-      "OLA dibuat bersama DPR sedangkan UC dibuat bersama masyarakat umum",
-      "SLA hanya mengatur keamanan fisik gedung sedangkan OLA mengatur harga lisensi",
-      "UC selalu memiliki prioritas lebih rendah daripada catatan rapat harian"
+      "SLA hanya mengatur keamanan fisik gedung, sedangkan OLA menetapkan tarif lisensi dan denda vendor",
+      "SLA = penyedia TI dengan unit bisnis; OLA = antar tim internal TI; UC = penyedia TI dengan vendor pihak ketiga",
+      "OLA mengikat kontrak dukungan vendor cloud eksternal, sedangkan UC mengatur kesepakatan operasional antar tim internal",
+      "Ketiganya merupakan dokumen hukum eksternal identik yang wajib ditandatangani bersama pengguna akhir layanan",
+      "UC dibuat sepihak oleh unit pengguna untuk membatalkan kewajiban ketersediaan pada dokumen SLA"
     ],
     "answer": 1,
     "explanation": "SLA (eksternal ke bisnis/user), OLA (internal antar tim TI, misal tim Jaringan & tim Aplikasi), UC (kontrak vendor eksternal pendukung agar SLA dapat dipenuhi).",
@@ -720,13 +720,13 @@
     "difficulty": "hots",
     "question": "Dalam penentuan prioritas tiket insiden (Priority Matrix) pada sistem layanan SPT daring, dua faktor utama yang dikalikan/dikombinasikan untuk menentukan level P1 (Kritis) adalah...",
     "options": [
-      "Umur pelapor dan merek laptop pelapor",
-      "Impact (dampak terhadap luas layanan/wajib pajak) dan Urgency (tingkat kedaruratan waktu batas pelaporan)",
-      "Jumlah halaman dokumentasi dan biaya langganan domain",
-      "Tingkat kepuasan tahun lalu dan jumlah server cadangan",
-      "Lokasi geografis tim programmer dan warna antarmuka"
+      "Kategori kontrak vendor cloud dan jadwal pencadangan basis data mingguan",
+      "Severity historis dan biaya pemeliharaan tahunan server produksi",
+      "Impact (dampak terhadap luas layanan) dan Urgency (tingkat kedaruratan waktu)",
+      "Tingkat kepuasan pengguna tahun lalu dan jumlah server cadangan aktif",
+      "Jumlah tiket tertutup bulan lalu dan rata-rata waktu respons meja layanan"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Priority = Impact × Urgency. Contoh: gangguan submit SPT pada 31 Maret memiliki Impact tinggi (jutaan WP) dan Urgency tinggi (deadline hari ini) → P1 Kritis.",
     "ref": "ITIL v4 — Incident Priority Matrix"
   },
@@ -737,11 +737,11 @@
     "difficulty": "hots",
     "question": "Pada evaluasi kematangan **SPBE** (Indeks SPBE sesuai PermenPANRB 59/2020), penggunaan **SPLP (Sistem Penghubung Layanan Pemerintah)** bertujuan utama untuk...",
     "options": [
-      "Menyimpan seluruh berkas fisik arsip kementerian dalam satu gudang",
-      "Menyediakan pertukaran data dan interoperabilitas layanan antar instansi pusat/daerah secara terstandar, aman, dan terkelola (API-driven)",
-      "Menggantikan seluruh fungsi pengadilan tata usaha negara",
-      "Membatasi instansi pemerintah agar tidak menggunakan layanan berbasis web",
-      "Mewajibkan seluruh masyarakat membeli perangkat server pribadi"
+      "Menggantikan wewenang pembina data dalam menetapkan standar, metadata, dan kode referensi Satu Data",
+      "Menyediakan pertukaran data dan interoperabilitas layanan antar instansi secara terstandar, aman, dan terkelola berbasis API",
+      "Menyediakan komputasi awan terpusat untuk menggantikan seluruh server fisik instansi sebagai Pusat Data Nasional",
+      "Membangun jaringan komunikasi privat tertutup yang menghubungkan simpul instansi pemerintah tanpa melalui internet publik terbuka",
+      "Mengelola portal autentikasi tunggal ASN nasional untuk seluruh aplikasi internal kepegawaian pemerintah"
     ],
     "answer": 1,
     "explanation": "SPLP adalah platform integrasi/penghubung layanan nasional dalam Arsitektur SPBE agar K/L dan Pemda tidak membangun koneksi point-to-point yang rapuh dan duplikatif.",
@@ -754,13 +754,13 @@
     "difficulty": "hots",
     "question": "Dalam COBIT 2019, faktor yang digunakan organisasi untuk menyesuaikan sistem tata kelola TI agar relevan dengan konteks spesifiknya (misal profil risiko, ukuran instansi, lanskap ancaman, dan strategi TI) disebut...",
     "options": [
+      "Control Components",
+      "Governance Objectives",
+      "Capability Levels",
       "Design Factors",
-      "Foreign Keys",
-      "Stored Procedures",
-      "Load Balancers",
-      "Unit Tests"
+      "Performance Domains"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "COBIT 2019 memperkenalkan 11 Design Factors agar setiap organisasi merancang tailored governance system sesuai strategi, profil risiko, kepatuhan regulasi, dan ukuran organisasinya.",
     "ref": "COBIT 2019 — Design Factors"
   },
@@ -771,13 +771,13 @@
     "difficulty": "hots",
     "question": "Seorang auditor TI melakukan pengujian terhadap proses otorisasi pembayaran tagihan dan akses hak admin basis data. Pengendalian yang mewajibkan bahwa pembuat perintah transaksi TIDAK BOLEH sekaligus menyetujui/mengesahkan transaksi yang sama disebut...",
     "options": [
-      "Single Sign-On (SSO)",
       "Segregation of Duties (Pemisahan Tugas)",
-      "Horizontal Scaling",
-      "Blue-Green Deployment",
-      "Data Denormalization"
+      "Single Sign-On Terfederasi (SSO)",
+      "Accountability Audit Trail (Jejak Audit Sistem)",
+      "Non-Repudiation (Nir-sangkal Transaksi Digital)",
+      "Principle of Least Privilege (Hak Akses Minimum)"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Segregation of Duties (SoD) adalah pengendalian kunci pencegahan fraud dan kesalahan fatal: satu individu tidak boleh menguasai seluruh rantai eksekusi dan persetujuan.",
     "ref": "IT Audit & Internal Control (COBIT/COSO)"
   },
@@ -788,14 +788,14 @@
     "difficulty": "hots",
     "question": "Untuk mengidentifikasi Wajib Pajak yang terdaftar di tabel `wajib_pajak` tetapi BELUM PERNAH menyampaikan laporan pada tabel `spt_tahunan` di tahun 2026, kueri SQL mana yang PALING tepat dan bebas jebakan NULL?",
     "options": [
-      "SELECT wp.npwp FROM wajib_pajak wp INNER JOIN spt_tahunan s ON wp.npwp = s.npwp WHERE s.tahun = 2026;",
       "SELECT wp.npwp FROM wajib_pajak wp LEFT JOIN spt_tahunan s ON wp.npwp = s.npwp AND s.tahun = 2026 WHERE s.npwp IS NULL;",
-      "SELECT wp.npwp FROM wajib_pajak wp RIGHT JOIN spt_tahunan s ON wp.npwp = s.npwp WHERE wp.npwp IS NULL;",
+      "SELECT wp.npwp FROM wajib_pajak wp INNER JOIN spt_tahunan s ON wp.npwp = s.npwp WHERE s.tahun = 2026 ORDER BY wp.npwp;",
+      "SELECT wp.npwp FROM wajib_pajak wp RIGHT JOIN spt_tahunan s ON wp.npwp = s.npwp AND s.tahun = 2026 WHERE wp.npwp IS NULL;",
       "SELECT wp.npwp FROM wajib_pajak wp LEFT JOIN spt_tahunan s ON wp.npwp = s.npwp WHERE s.tahun = 2026 AND s.npwp IS NULL;",
-      "SELECT npwp FROM spt_tahunan WHERE tahun <> 2026;"
+      "SELECT wp.npwp FROM wajib_pajak wp INNER JOIN spt_tahunan s ON wp.npwp = s.npwp WHERE s.tahun <> 2026 ORDER BY wp.npwp;"
     ],
-    "answer": 1,
-    "explanation": "Perhatikan jebakan klasik SQL pada opsi D: filter `s.tahun = 2026` di klausa WHERE mengubah LEFT JOIN menjadi INNER JOIN secara efektif! Syarat tahun wajib diletakkan pada klausa `ON`, lalu `WHERE s.npwp IS NULL` menangkap baris tanpa pasangan.",
+    "answer": 0,
+    "explanation": "Perhatikan jebakan klasik SQL: meletakkan filter `s.tahun = 2026` di klausa `WHERE` (bukan `ON`) mengubah LEFT JOIN menjadi INNER JOIN secara efektif! Syarat tahun wajib diletakkan pada klausa `ON`, lalu `WHERE s.npwp IS NULL` menangkap baris tanpa pasangan. Sementara `INNER JOIN ... WHERE s.tahun <> 2026` keliru karena tetap menampilkan WP yang lapor di 2025 maupun 2026, serta menghilangkan WP yang belum pernah lapor sama sekali.",
     "ref": "SQL HOTS — LEFT JOIN Anti-Join Pattern"
   },
   {
@@ -805,13 +805,13 @@
     "difficulty": "hots",
     "question": "Mengapa penggunaan indeks B-Tree secara berlebihan pada tabel transaksi `faktur_pajak` yang menerima jutaan operasi `INSERT/UPDATE` per hari dapat menurunkan performa sistem?",
     "options": [
-      "Karena indeks B-Tree menghapus data historis secara otomatis setiap malam",
-      "Karena setiap operasi tulis (`INSERT/UPDATE/DELETE`) harus memperbarui struktur pohon seluruh indeks terkait sehingga menambah overhead I/O dan latensi tulis",
-      "Karena indeks hanya berfungsi pada berkas JSON di browser",
-      "Karena indeks B-Tree menonaktifkan klausa PRIMARY KEY",
-      "Karena SQL melarang lebih dari satu indeks per basis data"
+      "Indeks B-Tree memaksa setiap kueri SELECT melakukan penguncian tabel penuh (full table lock) sehingga pembacaan konkuren jauh melambat",
+      "Indeks B-Tree mempercepat operasi bulk insert massal tetapi menghilangkan dukungan constraint PRIMARY KEY pada kolom unik",
+      "Lebih dari tiga indeks pada satu tabel otomatis menonaktifkan Durability di log transaksi basis data",
+      "Indeks B-Tree hanya mengurutkan kolom teks panjang sehingga menyebabkan scan penuh pada kolom numerik",
+      "Karena setiap operasi tulis (INSERT/UPDATE/DELETE) ikut memperbarui seluruh pohon indeks sehingga menambah overhead I/O dan latensi"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Indeks mempercepat pembacaan (SELECT/WHERE/JOIN), tetapi memperlambat operasi tulis (write amplification) dan memakan ruang penyimpanan. Strategi indexing harus menyeimbangkan pola read vs write.",
     "ref": "Database Performance & Indexing"
   },
@@ -822,11 +822,11 @@
     "difficulty": "hots",
     "question": "Perhatikan kueri SQL analitik berikut:\n```sql\nSELECT kanwil, npwp, setoran,\n       RANK() OVER (PARTITION BY kanwil ORDER BY setoran DESC) AS rnk\nFROM penerimaan;\n```\nApa hasil utama fungsi window `RANK() OVER (...)` tersebut?",
     "options": [
-      "Menghapus seluruh baris selain nilai tertinggi di masing-masing kanwil",
-      "Memberikan peringkat penerimaan wajib pajak di dalam setiap kanwil tanpa menggabungkan/mengurangi jumlah baris asli (baris dengan nilai sama mendapat peringkat sama dengan lompatan angka berikutnya)",
-      "Mengubah struktur tabel permanen menjadi tabel ringkasan",
-      "Menjumlahkan seluruh setoran secara acak lintas kanwil",
-      "Menghitung rata-rata pajak tahunan nasional"
+      "Memberi nomor urut unik berbeda tiap baris (1, 2, 3) walau nilai seri sebagaimana ROW_NUMBER()",
+      "Memberi peringkat per kanwil tanpa mengurangi baris asli; nilai seri memperoleh peringkat sama dengan lompatan angka berikutnya",
+      "Memberi peringkat berurutan tanpa celah (1, 1, 2) bagi nilai setoran yang sama lintas seluruh kanwil sebagaimana DENSE_RANK()",
+      "Membagi seluruh wajib pajak ke kelompok kuantil seragam secara global tanpa memperhatikan partisi kanwil",
+      "Meringkas seluruh baris menjadi satu baris agregat per kanwil dengan nilai setoran tertinggi sebagaimana perilaku GROUP BY"
     ],
     "answer": 1,
     "explanation": "Berbeda dengan GROUP BY yang meringkas baris, Window Function mempertahankan seluruh baris detail. RANK() memberi gap saat seri (1, 1, 3); DENSE_RANK() tidak memberi gap (1, 1, 2).",
@@ -839,13 +839,13 @@
     "difficulty": "hots",
     "question": "Sebuah tabel transaksi menyimpan kolom `(id_faktur, tanggal, id_wp, nama_wp, alamat_wp, total)`. Apabila `nama_wp` dan `alamat_wp` bergantung secara fungsional pada `id_wp` (bukan langsung pada `id_faktur`), pelanggaran normalisasi yang terjadi adalah...",
     "options": [
-      "Ketergantungan parsial (melanggar 1NF)",
-      "Ketergantungan transitif (melanggar 3NF) yang berpotensi menimbulkan anomali update jika alamat wajib pajak berubah",
-      "Pelanggaran aturan ACID Durability",
-      "Duplikasi indeks hash",
-      "Kesalahan tipe data foreign key"
+      "Pelanggaran Boyce-Codd Normal Form (BCNF) akibat adanya dua candidate key tumpang tindih",
+      "Ketergantungan bernilai banyak (multivalued dependency) yang melanggar 4NF pada tabel relasi",
+      "Ketergantungan transitif (melanggar 3NF) yang memicu anomali update jika alamat berubah",
+      "Ketergantungan parsial terhadap sebagian kolom primary key gabungan (melanggar 2NF)",
+      "Pelanggaran bentuk normal pertama (1NF) karena kolom masih berisi nilai non-atomik"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Karena PK adalah `id_faktur` (tunggal), ketergantungan `id_faktur → id_wp → {nama_wp, alamat_wp}` adalah transitive dependency (melanggar 3NF). Solusi: pisahkan atribut wajib pajak ke tabel master `wajib_pajak`.",
     "ref": "Database Design — 3NF & Anomaly"
   },
@@ -856,11 +856,11 @@
     "difficulty": "hots",
     "question": "Untuk menyinkronkan perubahan data operasional dari basis data transaksional (OLTP) ke Data Lakehouse analitik secara hampir *real-time* tanpa membebani kueri penuh berulang (`SELECT *`), teknik modern yang paling efektif adalah...",
     "options": [
-      "Manual copy-paste berkas CSV setiap akhir tahun",
+      "Polling SELECT * penuh setiap beberapa detik langsung dari aplikasi analitik ke OLTP tanpa watermark",
       "Change Data Capture (CDC) berbasis log transaksi basis data (WAL/binlog) ke pipeline streaming",
-      "Menonaktifkan transaksi harian setiap kali laporan dibuat",
-      "Menghapus tabel lama lalu membuat ulang dari nol",
-      "Menggunakan tangkapan layar layar monitor server"
+      "Batch ETL full-load yang mengosongkan lalu memuat ulang seluruh tabel target setiap tengah malam",
+      "Dump dan restore basis data produksi ke penyimpanan objek setiap akhir pekan",
+      "Dual-write sinkron dari klien ke OLTP dan Lakehouse tanpa antrean maupun transaksi"
     ],
     "answer": 1,
     "explanation": "CDC membaca perubahan inkremental (INSERT/UPDATE/DELETE) langsung dari transaction log (seperti Debezium/Kafka) sehingga latensi rendah dan dampak beban ke OLTP minimal.",
@@ -873,13 +873,13 @@
     "difficulty": "hots",
     "question": "Dalam pengembangan model *Machine Learning* untuk mendukung *Compliance Risk Management (CRM)* perpajakan, seorang penelaah kebijakan wajib mewaspadai **data leakage** dan **algorithmic bias**. Dampak kebijakan paling berbahaya dari bias model tersebut adalah...",
     "options": [
-      "Ukuran layar monitor menjadi terlalu terang",
-      "Model secara tidak adil menargetkan pemeriksaan berlebihan terhadap segmen/wilayah wajib pajak tertentu akibat ketidakseimbangan data historis, sehingga melanggar prinsip keadilan dan AUPB",
-      "Kecepatan internet kantor menjadi dua kali lebih cepat",
-      "Basis data otomatis terenkripsi AES-256",
-      "Kapasitas penyimpanan hard disk bertambah otomatis"
+      "Model secara tidak adil menargetkan pemeriksaan berlebihan pada segmen tertentu akibat bias data historis, melanggar keadilan dan AUPB",
+      "Ketidakmampuan pipeline analitik mengekspor keluaran skor risiko numerik ke dalam tabel basis data relasional maupun dasbor pelaporan",
+      "Terjadinya underfitting parah pada data latih semata yang hanya menurunkan akurasi teknis tanpa berdampak pada hak atau perlakuan wajib pajak",
+      "Tingginya nilai akurasi global otomatis menjamin kepatuhan terhadap asas ketidakberpihakan sehingga audit manusia dan explainability tidak diperlukan",
+      "Meningkatnya penggunaan memori dan latensi inferensi harian karena ukuran artefak bobot model menjadi terlalu besar untuk kontainer"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Tata kelola AI publik menuntut fairness, explainability, human-in-the-loop, dan audit berkala agar rekomendasi risiko kepatuhan tidak menghasilkan diskriminasi historis (unfair targeting).",
     "ref": "Data Governance & Responsible AI in Public Sector"
   },
@@ -890,13 +890,13 @@
     "difficulty": "menengah",
     "question": "Dokumentasi menyeluruh yang melacak asal-usul data, setiap transformasi/agregasi ETL yang dilalui, hingga laporan akhir mana yang menggunakannya disebut...",
     "options": [
+      "Data Dictionary",
+      "Master Data Management",
+      "Data Catalog",
       "Data Lineage",
-      "Data Silo",
-      "Buffer Cache",
-      "Port Forwarding",
-      "DNS Propagation"
+      "Data Quality Profiling"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Data Lineage krusial bagi auditabilitas kebijakan publik dan Satu Data Indonesia karena menjawab 'dari mana angka ini berasal dan bagaimana perubahannya?'.",
     "ref": "DAMA-DMBOK — Data Governance & Lineage"
   },
@@ -907,13 +907,13 @@
     "difficulty": "hots",
     "question": "Dalam arsitektur *Star Schema* pada Data Warehouse perpajakan, tabel pusat yang menyimpan metrik numerik terukur (misal nilai pembayaran, denda, jumlah faktur) serta foreign key ke tabel referensi disebut...",
     "options": [
+      "Staging Table",
+      "Audit Log Table",
       "Dimension Table",
       "Fact Table",
-      "Staging View",
-      "Log Table",
-      "Trigger Table"
+      "Bridge Table"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Star Schema terdiri dari 1 Fact Table di pusat (metrik kuantitatif & FK) yang dikelilingi beberapa Dimension Table (konteks: waktu, wilayah KPP, jenis pajak, sektor usaha).",
     "ref": "Data Warehousing — Dimensional Modeling"
   },
@@ -924,13 +924,13 @@
     "difficulty": "hots",
     "question": "Saat pembayaran pajak dilakukan melalui API oleh ribuan wajib pajak bersamaan pada jaringan yang kadang tidak stabil (sehingga klien dapat melakukan *retry* permintaan `POST /pembayaran`), mekanisme desain API PALING penting untuk mencegah pendebetan ganda adalah...",
     "options": [
-      "Mengubah seluruh metode API menjadi DELETE",
-      "Menerapkan **Idempotency Key** unik per transaksi sehingga pengiriman ulang permintaan dengan kunci sama menghasilkan respons asli tanpa menciptakan transaksi ganda",
-      "Mematikan pencatatan log server selama jam sibuk",
-      "Meminta wajib pajak hanya mengakses API pada tengah malam",
-      "Menyimpan token pembayaran di URL query string"
+      "Menonaktifkan tombol bayar di antarmuka peramban klien saja tanpa memerlukan verifikasi keunikan transaksi di sisi server",
+      "Mengirimkan nominal dan referensi bayar di query string metode GET agar bisa di-cache proxy",
+      "Menaikkan timeout klien hingga beberapa menit sambil mengulang panggilan POST otomatis saat putus",
+      "Mengandalkan sifat metode POST yang diklaim idempotent menurut standar HTTP sehingga retry jaringan tidak membuat transaksi baru",
+      "Menerapkan Idempotency Key unik per transaksi agar retry dengan kunci sama mengembalikan respons asli tanpa pendebetan ganda"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Karena POST secara default tidak idempotent, Idempotency Key (disimpan/dicek secara atomik di server) adalah standar emas API finansial dan pembayaran negara agar retry aman.",
     "ref": "API Architecture — Idempotency & Payment Safety"
   },
@@ -941,13 +941,13 @@
     "difficulty": "hots",
     "question": "Setiap akhir Maret (batas pelaporan SPT Tahunan Orang Pribadi), trafik sistem melonjak 15× lipat. Pola arsitektur mana yang PALING efektif mencegah *cascading failure* ketika salah satu layanan hilir melambat?",
     "options": [
-      "Menggabungkan seluruh proses sinkron dalam satu thread tunggal tanpa timeout",
-      "Kombinasi **Message Queue (asynchronous processing)** untuk beban berat (validasi/email bukti lapor), **Auto-Scaling**, **Rate Limiting**, dan pola **Circuit Breaker**",
-      "Menghapus seluruh Load Balancer agar pengguna langsung terhubung ke basis data",
-      "Mematikan seluruh fitur backup selama satu bulan",
-      "Menurunkan timeout basis data menjadi 0 ms"
+      "Vertical scaling satu server tunggal tanpa timeout, isolasi beban, maupun load shedding",
+      "Replikasi cold standby tanpa antrean pesan serta menurunkan timeout basis data menjadi 0 ms",
+      "Menghapus Load Balancer dan API Gateway agar klien terhubung langsung ke basis data utama",
+      "Memproses seluruh validasi dan email bukti lapor secara sinkron dengan retry tanpa batas",
+      "Kombinasi Message Queue asinkron, Auto-Scaling, Rate Limiting, dan pola Circuit Breaker"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Queue meratakan lonjakan trafik (load leveling), auto-scaling menambah kapasitas elastis, rate limiting mencegah overload, dan circuit breaker memutus panggilan ke layanan bermasalah agar kegagalan tidak merembet.",
     "ref": "Resilient Distributed Systems"
   },
@@ -958,13 +958,13 @@
     "difficulty": "hots",
     "question": "Dalam integrasi autentikasi modern antarportal layanan pemerintah (**Single Sign-On**), protokol yang dirancang khusus untuk **delegasi otorisasi** dan lapisan **identitas autentikasi** di atasnya secara berurutan adalah...",
     "options": [
-      "FTP dan Telnet",
+      "LDAP (token stateless) dan RADIUS (sertifikat SSL/TLS)",
+      "SAML 2.0 (enkripsi disk) dan Kerberos (otorisasi REST API)",
+      "TLS 1.3 (otorisasi objek) dan mTLS (federasi identitas web)",
       "OAuth 2.0 (otorisasi) dan OpenID Connect / OIDC (autentikasi)",
-      "SMTP dan IMAP",
-      "SNMP dan NTP",
-      "HTML dan CSS"
+      "OpenID Connect (otorisasi) dan OAuth 2.0 (autentikasi)"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "OAuth 2.0 mengatur delegated authorization (access token); OpenID Connect (OIDC) dibangun di atas OAuth 2.0 untuk autentikasi identitas pengguna (ID Token berbentuk JWT).",
     "ref": "Identity & Access Management — OAuth 2.0 / OIDC"
   },
@@ -975,13 +975,13 @@
     "difficulty": "hots",
     "question": "Strategi deployment aplikasi kritis pemerintah yang menjalankan dua lingkungan produksi identik secara paralel (versi lama dan versi baru), lalu mengalihkan trafik secara instan setelah *smoke test* lulus sehingga *rollback* bisa dilakukan dalam hitungan detik disebut...",
     "options": [
-      "Big-Bang Offline Cutover",
-      "Blue-Green Deployment",
-      "Manual FTP Overwrite",
-      "Single-Server Restart",
-      "Waterfall Freeze"
+      "Rolling Update",
+      "In-Place Big-Bang Cutover",
+      "Canary Deployment",
+      "Shadow Deployment",
+      "Blue-Green Deployment"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Blue-Green meminimalkan downtime dan risiko rilis karena lingkungan lama (Blue) tetap siap siaga bila versi baru (Green) memunculkan masalah produksi.",
     "ref": "DevOps — Release Strategies"
   },
@@ -992,13 +992,13 @@
     "difficulty": "hots",
     "question": "Pada *JWT (JSON Web Token)* yang digunakan untuk sesi API, pernyataan keamanan yang BENAR adalah...",
     "options": [
-      "Payload JWT secara default terenkripsi rahasia sehingga aman diisi kata sandi dan NIK plaintext",
-      "Payload JWT standar hanya di-encode Base64URL (terbaca publik) tetapi ditandatangani secara kriptografis (signed) untuk menjamin integritas; jangan menaruh rahasia sensitif di payload JWT",
-      "JWT tidak pernah memerlukan waktu kedaluwarsa (`exp`)",
-      "Siapa pun boleh mengubah isi payload tanpa merusak verifikasi tanda tangan",
-      "JWT hanya bisa digunakan melalui protokol HTTP tanpa TLS"
+      "Payload JWT standar hanya di-encode Base64URL (terbaca) dan ditandatangani untuk integritas, sehingga rahasia sensitif tidak boleh disimpan di dalamnya",
+      "Pengkodean Base64URL pada payload JWT sudah cukup mencegah modifikasi isi token oleh penyerang walaupun server tidak memverifikasi tanda tangan",
+      "JWT hanya dirancang untuk dikirimkan melalui parameter URL pada koneksi HTTP polos karena tanda tangannya tidak kompatibel dengan header Authorization",
+      "Payload JWT standar otomatis terenkripsi rahasia secara bawaan sehingga aman menyimpan kata sandi, NIK, dan nomor rekening dalam bentuk plaintext",
+      "Token JWT yang sudah ditandatangani dengan algoritma asimetris tidak memerlukan klaim kedaluwarsa (exp) maupun mekanisme rotasi kunci penanda tangan"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "JWS (signed JWT) menjaga integritas (tamper-evident), BUKAN kerahasiaan isi payload. Rahasia/PII sensitif tidak boleh dimasukkan ke payload JWT biasa (gunakan JWE bila butuh enkripsi atau simpan di sisi server).",
     "ref": "RFC 7519 — JSON Web Token Security"
   },
@@ -1009,11 +1009,11 @@
     "difficulty": "menengah",
     "question": "Mengapa arsitektur *API versioning* (misal `/api/v1/spt` ke `/api/v2/spt`) sangat penting pada ekosistem integrasi antarlembaga seperti SPLP?",
     "options": [
-      "Agar semua klien lama langsung rusak setiap kali ada perubahan kecil",
-      "Untuk menjaga kompatibilitas mundur (*backward compatibility*) sehingga mitra eksternal punya masa transisi aman saat skema data diperbarui",
-      "Supaya ukuran payload JSON meningkat tiga kali lipat",
-      "Untuk menyembunyikan bug keamanan tanpa perlu diperbaiki",
-      "Agar server hanya melayani satu pengguna dalam satu waktu"
+      "Untuk menggantikan mekanisme autentikasi OAuth 2.0 dan verifikasi sertifikat mutual TLS pada pertukaran data lintas kementerian melalui SPLP",
+      "Untuk menjaga kompatibilitas mundur sehingga mitra eksternal punya masa transisi aman saat skema data atau kontrak API diperbarui",
+      "Untuk memperkecil ukuran payload JSON secara otomatis melalui kompresi skema serta menyamarkan daftar endpoint dari pemindaian pihak luar",
+      "Untuk menyatukan skema basis data fisik milik seluruh microservices dan sistem mitra eksternal ke dalam satu repositori tabel terpusat",
+      "Untuk memastikan seluruh perubahan kecil pada layanan internal langsung memutus koneksi klien lama agar semua mitra segera melakukan pembaruan hari itu juga"
     ],
     "answer": 1,
     "explanation": "Versioning mencegah breaking changes mendadak bagi sistem terhubung (bank persepsi, PJAP, Dukcapil, K/L lain) selama proses evolusi layanan.",
@@ -1026,13 +1026,13 @@
     "difficulty": "hots",
     "question": "Sebuah sistem inti perpajakan menuntut pemulihan mendekati nol detik (**RTO ≈ 0, RPO ≈ 0**) saat salah satu Data Center utama mengalami bencana. Arsitektur Disaster Recovery (DR) yang paling tepat (meski berbiaya tertinggi) adalah...",
     "options": [
-      "Backup & Restore Cold Archive di pita magnetik luar kota",
-      "Pilot Light (hanya DB minimal yang aktif, server aplikasi mati)",
-      "Active-Active Multi-Site / Multi-Region dengan replikasi data sinkron dan load balancing global",
-      "Menyalin berkas ke flashdisk mingguan",
-      "Server tunggal tanpa UPS"
+      "Warm Standby berisi salinan lingkungan berskala kecil aktif dengan replikasi data asinkron berkala",
+      "Backup & Restore berbasis cold storage lintas wilayah dengan prosedur pemulihan manual terjadwal",
+      "Pilot Light di mana hanya replika basis data minimal yang berjalan sementara server aplikasi mati",
+      "Active-Active Multi-Site / Multi-Region dengan replikasi sinkron dan global load balancing",
+      "Cold Standby Multi-Region dengan perangkat server terpasang namun menunggu provisioning manual saat bencana"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Spektrum DR dari termurah/terlambat hingga termahal/tercepat: Backup & Restore → Pilot Light → Warm Standby → Active-Active Multi-Site (RTO/RPO mendekati 0).",
     "ref": "Cloud DRP Architectures"
   },
@@ -1043,13 +1043,13 @@
     "difficulty": "hots",
     "question": "Strategi pencadangan data **Aturan 3-2-1** yang banyak direkomendasikan untuk ketahanan terhadap *ransomware* dan bencana fisik berarti...",
     "options": [
-      "3 server, 2 password, 1 ruang server yang sama",
-      "Memiliki minimal 3 salinan data, disimpan pada 2 jenis media berbeda, dan minimal 1 salinan berada di lokasi terpisah (off-site / offline immutable)",
-      "3 kali reboot per hari, 2 firewall, 1 akun admin bersama",
-      "Menghapus 3 berkas lama setiap 2 hari di 1 folder",
-      "3 penyedia internet dari 2 gedung berbeda untuk 1 laptop"
+      "Menjalankan 3 full backup per minggu dengan retensi 2 bulan yang seluruhnya berada di 1 akun penyimpanan cloud aktif yang sama",
+      "Memakai 3 media berbeda, 2 salinan inkremental, dan 1 salinan langsung di tabel produksi",
+      "Memiliki minimal 3 salinan data, pada 2 jenis media berbeda, dengan 1 salinan berada di lokasi terpisah (off-site/immutable)",
+      "Menerapkan 3 tingkat otorisasi, 2 kunci enkripsi, dan 1 pusat data utama tanpa off-site",
+      "Menyimpan 3 salinan data pada 2 direktori terpisah di dalam 1 server produksi yang sama agar proses pemulihan berjalan instan"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Backup 3-2-1 (diperkuat dengan salinan immutable/air-gapped di aturan 3-2-1-1-0) adalah pertahanan paling ampuh menghadapi ransomware dan kegagalan perangkat keras.",
     "ref": "Cyber Resilience & Backup Standards"
   },
@@ -1060,13 +1060,13 @@
     "difficulty": "hots",
     "question": "Tiga pilar utama **Observability** pada sistem terdistribusi modern yang membantu tim operasional mendiagnosis lambatnya layanan secara cepat adalah...",
     "options": [
+      "Backups, Snapshots, Replication Logs",
       "Logs, Metrics, dan Distributed Traces",
-      "RAM, SSD, dan GPU",
-      "HTML, SQL, dan PDF",
-      "Wi-Fi, Bluetooth, dan NFC",
-      "SOP, SKP, dan MOU"
+      "Confidentiality, Integrity, Availability",
+      "Alerts, Dashboards, dan Runbooks",
+      "Unit, Integration, dan Load Tests"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Logs (catatan kejadian diskrit), Metrics (angka agregat seperti CPU/latensi/error rate), dan Distributed Traces (alur permintaan melintasi banyak microservices) mempercepat Mean Time to Detect & Recover (MTTD/MTTR).",
     "ref": "SRE & Cloud-Native Observability"
   },
@@ -1077,13 +1077,13 @@
     "difficulty": "menengah",
     "question": "Pada *shared responsibility model* komputasi awan, aspek keamanan mana yang SELALU menjadi tanggung jawab **organisasi pengguna (instansi)** bahkan saat memakai layanan **SaaS** sekalipun?",
     "options": [
-      "Keamanan fisik gedung pusat data cloud provider",
-      "Pendingin ruangan dan catu daya listrik rak server cloud",
-      "Pengelolaan identitas/hak akses pengguna, konfigurasi keamanan data yang disimpan, serta kepatuhan klasifikasi/privasi data",
-      "Penggantian hard disk fisik rusak milik vendor cloud",
-      "Pembaruan firmware router fisik di jaringan backbone vendor"
+      "Pengelolaan identitas dan akses pengguna, konfigurasi keamanan data, serta kepatuhan klasifikasi dan privasi data",
+      "Pemeliharaan runtime, perbaikan celah mesin basis data terkelola, serta pembaruan aplikasi SaaS",
+      "Pembaruan firmware router jaringan backbone dan mitigasi DDoS volumetrik pada infrastruktur cloud",
+      "Pembaruan patch keamanan sistem operasi host, kernel hypervisor, serta perangkat keras virtualisasi milik cloud provider",
+      "Keamanan fisik pusat data, kontrol akses biometrik gedung, pendingin ruangan, serta catu daya rak server penyedia layanan"
     ],
-    "answer": 2,
+    "answer": 0,
     "explanation": "Pada IaaS, PaaS, maupun SaaS, pengguna selalu bertanggung jawab atas data, identitas/akses (IAM/MFA), dan tata kelola perangkat endpoint pengguna.",
     "ref": "Cloud Security — Shared Responsibility Model"
   },
@@ -1094,11 +1094,11 @@
     "difficulty": "hots",
     "question": "Seorang pengguna terautentikasi berhasil melihat data bukti potong pajak milik wajib pajak lain hanya dengan mengganti angka parameter URL dari `/dokumen?id=1042` menjadi `/dokumen?id=1043`. Kerentanan kritis OWASP Top 10 ini disebut...",
     "options": [
-      "Cross-Site Scripting (XSS)",
-      "Broken Object Level Authorization / IDOR (Insecure Direct Object Reference)",
-      "Denial of Service (DoS)",
-      "SQL Truncation",
-      "DNS Cache Poisoning"
+      "XML External Entity (XXE) Injection saat parsing dokumen",
+      "Broken Object Level Authorization / IDOR",
+      "Cross-Site Scripting (XSS) tipe Stored",
+      "Server-Side Request Forgery (SSRF) melalui parameter URL",
+      "Cross-Site Request Forgery (CSRF) pada endpoint GET"
     ],
     "answer": 1,
     "explanation": "IDOR/BOLA terjadi ketika server tidak memverifikasi kepemilikan/otorisasi objek di sisi backend pada setiap request. Mitigasi: selalu validasi `user.id === resource.owner_id` (atau cek hak RBAC/ABAC) di server.",
@@ -1111,13 +1111,13 @@
     "difficulty": "hots",
     "question": "Dalam **Public Key Infrastructure (PKI)** yang mendasari sertifikat digital layanan perpajakan (seperti tanda tangan elektronik dan faktur pajak), fungsi utama **Digital Signature** yang dibuat memakai *private key* pengirim adalah...",
     "options": [
-      "Menyembunyikan seluruh isi dokumen agar tidak bisa dibaca oleh siapa pun termasuk penerima",
+      "Mempercepat distribusi kunci sesi tanpa memerlukan verifikasi Certificate Authority (CA)",
+      "Menggantikan sepenuhnya kebutuhan enkripsi jalur komunikasi TLS maupun enkripsi penyimpanan data ketika dikirim via internet",
+      "Menyembunyikan seluruh isi dokumen dari pihak penerima dengan mengenkripsi plaintext memakai public key penerima",
       "Menjamin keaslian pengirim (authenticity), keutuhan isi dokumen (integrity), dan nir-sangkal (non-repudiation)",
-      "Mempercepat kompresi ukuran berkas PDF hingga 90%",
-      "Menghapus keharusan mencadangkan data",
-      "Menggantikan firewall jaringan"
+      "Menjamin kerahasiaan absolut isi pesan agar penyadap jaringan tidak membaca plaintext"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Tanda tangan digital mengenkripsi nilai hash dokumen menggunakan private key penanda tangan dan diverifikasi dengan public key-nya → membuktikan identitas, mendeteksi modifikasi sekecil apa pun, dan mencegah penyangkalan.",
     "ref": "PKI & Digital Signature (UU ITE)"
   },
@@ -1128,13 +1128,13 @@
     "difficulty": "hots",
     "question": "Perbedaan antara **Anonimisasi** dan **Pseudonimisasi** dalam perlindungan data pribadi wajib pajak (misal untuk kebutuhan riset kebijakan akademis) adalah...",
     "options": [
-      "Pseudonimisasi bersifat permanen tanpa bisa dikembalikan, sedangkan anonimisasi mudah dikembalikan",
-      "Pada pseudonimisasi, pengidentifikasi langsung (seperti NIK/NPWP) diganti token/kode sehingga masih mungkin dihubungkan kembali dengan kunci pemetaan rahasia; pada anonimisasi, data dihapus/diagregasi secara ireversibel sehingga individu tidak lagi dapat diidentifikasi kembali",
-      "Keduanya sama-sama melanggar UU PDP",
-      "Anonimisasi cukup dilakukan dengan mengganti warna huruf nama menjadi putih",
-      "Pseudonimisasi hanya berlaku pada berkas kertas"
+      "Menghitung hash SHA-256 langsung atas nilai NIK tanpa salt acak sudah memadai sebagai anonimisasi ireversibel untuk publikasi data terbuka",
+      "Enkripsi kolom basis data memakai kunci simetris yang dikelola oleh KMS internal secara hukum dianggap setara penuh dengan proses anonimisasi permanen",
+      "Data yang telah melalui proses pseudonimisasi otomatis kehilangan status sebagai Data Pribadi sehingga bebas dari seluruh ketentuan pengamanan UU PDP",
+      "Pseudonimisasi bersifat permanen dan ireversibel tanpa cara pemulihan identitas, sedangkan anonimisasi dapat dibalik kembali memakai kunci pemetaan",
+      "Pseudonimisasi mengganti pengidentifikasi langsung dengan token (masih bisa dikaitkan via kunci rahasia); anonimisasi menghapus jejak identitas secara ireversibel"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Data terpseudonimisasi masih dianggap Data Pribadi karena masih dapat di-reidentify dengan informasi tambahan. Data yang benar-benar teranonimisasi secara ireversibel sangat ideal untuk riset dan publikasi statistik terbuka.",
     "ref": "UU PDP & Privacy Engineering"
   },
@@ -1145,13 +1145,13 @@
     "difficulty": "hots",
     "question": "Konsep **Defense in Depth** (pertahanan berlapis) dalam keamanan siber infrastruktur pemerintah diterapkan dengan alasan...",
     "options": [
-      "Membeli satu merek firewall termahal saja sudah menjamin keamanan 100%",
-      "Tidak ada satu kontrol keamanan tunggal yang sempurna; penggabungan kontrol berlapis (identitas, endpoint, jaringan, aplikasi, data, fisik, dan pemantauan) mencegah kegagalan satu titik melumpuhkan seluruh sistem",
-      "Supaya pengguna harus memasukkan 10 password berbeda untuk membuka satu halaman statis",
-      "Untuk menggantikan pelatihan kesadaran keamanan bagi pegawai",
-      "Agar tim keamanan tidak perlu melakukan penetration testing"
+      "Memusatkan seluruh anggaran keamanan pada satu perangkat firewall perimeter tercanggih agar akses internal dapat dipercaya sepenuhnya tanpa pengawasan",
+      "Menggantikan pemantauan log SIEM serta pengujian penetrasi berkala dengan kewajiban rotasi kata sandi panjang secara statis setiap tiga puluh hari",
+      "Menegakkan kontrol akses hanya pada lapisan jaringan luar sembari menonaktifkan enkripsi dan validasi otorisasi antar layanan mikro internal",
+      "Menggabungkan kontrol keamanan berlapis (identitas, endpoint, jaringan, aplikasi, data, pemantauan) agar kegagalan satu lapisan tidak melumpuhkan sistem",
+      "Menempatkan seluruh fungsi pencegahan, deteksi, dan respons insiden di dalam satu gateway monolitik tunggal agar konfigurasi keamanan mudah dipelihara"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Defense in Depth memperlambat penyerang dan membatasi dampak jika satu lapisan ditembus (assume breach).",
     "ref": "Cybersecurity Architecture — Defense in Depth"
   },
@@ -1162,13 +1162,13 @@
     "difficulty": "hots",
     "question": "Dalam UU No. 27 Tahun 2022 (UU PDP), peran **Pejabat atau Petugas Pelindungan Data Pribadi (PPDP / DPO)** wajib ditunjuk oleh Pengendali Data Pribadi apabila memenuhi kriteria tertentu, antara lain...",
     "options": [
-      "Hanya jika perusahaan menjual produk makanan ringan",
-      "Pemrosesan data pribadi untuk kepentingan pelayanan publik, pemrosesan berskala besar yang melibatkan pemantauan sistematis, atau pemrosesan berskala besar data pribadi spesifik",
-      "Hanya apabila jumlah pegawai kurang dari lima orang",
-      "Hanya untuk situs blog pribadi non-komersial",
-      "Hanya bila terjadi kebocoran data lebih dari tiga kali"
+      "Pemrosesan untuk kepentingan pelayanan publik, pemantauan sistematis berskala besar, atau pemrosesan berskala besar data pribadi spesifik",
+      "Hanya berlaku bagi entitas bisnis komersial berjumlah lebih dari seratus pegawai tanpa mempertimbangkan tingkat sensitivitas data yang diproses",
+      "Hanya diwajibkan bagi penyelenggara sistem elektronik swasta asing yang menempatkan seluruh pusat data fisiknya di luar wilayah yurisdiksi Indonesia",
+      "Baru wajib ditunjuk setelah terjadi kegagalan pelindungan data pribadi terkonfirmasi yang berdampak kepada lebih dari sepuluh ribu subjek data",
+      "Hanya diwajibkan bagi institusi perbankan yang memanfaatkan perangkat lunak sumber terbuka pada pemrosesan transaksi keuangan lintas batas"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Pasal 53 UU PDP mewajibkan penunjukan PPDP/DPO untuk pemrosesan data guna kepentingan pelayanan publik, pemrosesan berskala besar yang memantau subjek secara sistematis, dan pemrosesan data spesifik/tindak pidana berskala besar — sangat relevan bagi Kemenkeu/DJP!",
     "ref": "UU No. 27 Tahun 2022 Pasal 53"
   },
@@ -1179,11 +1179,11 @@
     "difficulty": "hots",
     "question": "Sistem **SIEM (Security Information and Event Management)** yang digunakan oleh tim SOC/CSIRT kementerian berfungsi utama untuk...",
     "options": [
-      "Mengedit video sosialisasi pajak",
-      "Mengumpulkan, mengorelasi, dan menganalisis log keamanan lintas perangkat/aplikasi secara terpusat untuk mendeteksi anomali, ancaman siber, dan mempercepat respon insiden serta audit forensik",
-      "Mengganti sistem penggajian pegawai negeri",
-      "Menyimpan dokumen PDF panduan pengguna",
-      "Menghapus riwayat akses agar hard disk tetap kosong"
+      "Mengelola inventaris aset perangkat keras, lisensi perangkat lunak, serta relasi konfigurasi komponen dalam layanan TI organisasi",
+      "Mengumpulkan, mengorelasi, dan menganalisis log keamanan terpusat untuk deteksi ancaman, respons insiden, dan audit forensik",
+      "Memantau serta memblokir perpindahan data sensitif keluar melalui email, USB, atau cloud publik",
+      "Menyaring lalu lintas HTTP berbahaya seperti SQL Injection dan XSS secara inline tepat di depan aplikasi web sebelum masuk server",
+      "Mengotomasi penyediaan akun pegawai baru, kebijakan SSO, autentikasi multifaktor, dan pencabutan akses"
     ],
     "answer": 1,
     "explanation": "SIEM menggabungkan log dari firewall, server, IAM, dan aplikasi guna menghasilkan korelasi alert real-time serta jejak audit bagi CSIRT/SOC.",

@@ -627,18 +627,18 @@ function startPreset(presetKey, { strict = false } = {}) {
 
   if (presetKey === 'skd_full') {
     const twk = pickByCategory('TWK', 30);
-    const tiuCurated = pickByCategory('TIU', 27);
-    const tiuGen = generateTiuQuestions(8);
+    const tiuCurated = pickByCategory('TIU', 20);
+    const tiuGen = generateTiuQuestions(15);
     const tkp = pickByCategory('TKP', 45);
     questions = [...twk, ...shuffle([...tiuCurated, ...tiuGen]), ...tkp];
-    title = 'Try Out SKD Penuh (Standar BKN)';
+    title = 'Try Out SKD Penuh (Standar BKN HOTS)';
     durationSec = 100 * 60;
   } else if (presetKey === 'skd_mini') {
     const twk = pickByCategory('TWK', 9);
-    const tiu = shuffle([...pickByCategory('TIU', 7), ...generateTiuQuestions(3)]);
+    const tiu = shuffle([...pickByCategory('TIU', 5), ...generateTiuQuestions(5)]);
     const tkp = pickByCategory('TKP', 14);
     questions = [...twk, ...tiu, ...tkp];
-    title = 'Try Out SKD Mini (Sprint 30 mnt)';
+    title = 'Try Out SKD Mini (Sprint HOTS 30 mnt)';
     durationSec = 30 * 60;
   } else if (presetKey === 'skb_60') {
     questions = shuffle([...pickByCategory('SKB_IT', 30), ...pickByCategory('SKB_KEBIJAKAN', 30)]);
@@ -798,17 +798,35 @@ function renderDrillHub(container) {
   });
 }
 
+function shuffleQuestionOptions(q) {
+  if (!Array.isArray(q.options) || q.options.length !== 5) return q;
+  // Don't shuffle if options or explanation depend on fixed A-E letter references
+  const combined = `${q.options.join(' ')} ${q.explanation || ''}`;
+  if (/\b(opsi [a-e]|pilihan [a-e]|a dan b|b dan c|semua jawaban|keduanya benar|di atas benar|tidak ada jawaban|p > q|q > p|p = q|kotak [1-4]|kalimat \([1-5]\))\b/i.test(combined)) {
+    return q;
+  }
+  const indices = shuffle([0, 1, 2, 3, 4]);
+  const options = indices.map((i) => q.options[i]);
+  if (q.category === 'TKP' && Array.isArray(q.scores)) {
+    const scores = indices.map((i) => q.scores[i]);
+    return { ...q, options, scores };
+  }
+  return { ...q, options, answer: indices.indexOf(q.answer) };
+}
+
 // ===== 4. CAT EXAM ENGINE =====
 function launchExam({ type, title, questions, durationSec, instant = false, strict = false }) {
   const overlay = document.getElementById('examOverlay');
   overlay.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 
+  const preparedQuestions = questions.map((q) => shuffleQuestionOptions(q));
+
   state.exam = {
     type,
     title,
-    questions,
-    answers: new Array(questions.length).fill(null),
+    questions: preparedQuestions,
+    answers: new Array(preparedQuestions.length).fill(null),
     doubts: new Set(),
     idx: 0,
     totalSec: durationSec,

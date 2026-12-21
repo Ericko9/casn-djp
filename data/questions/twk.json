@@ -3,255 +3,255 @@
     "id": "TWK-001",
     "category": "TWK",
     "topic": "Nasionalisme",
-    "difficulty": "menengah",
-    "question": "Dalam menghadapi arus globalisasi digital, banyak pelaku UMKM dalam negeri kesulitan bersaing dengan produk impor murah di lokapasar (marketplace). Sebagai bentuk implementasi semangat nasionalisme dalam ruang lingkup kebijakan publik, sikap paling tepat yang seharusnya diambil pemerintah adalah...",
+    "difficulty": "hots",
+    "question": "Dalam menghadapi derasnya arus perdagangan lintas negara di lokapasar digital, banyak produk UMKM dalam negeri kalah saing dari barang impor berharga sangat murah yang kerap memicu keluhan asosiasi pengrajin lokal. Sebagian kalangan mengusulkan pemblokiran permanen seluruh platform asing, sedangkan kalangan lain menuntut pembebasan pasar sepenuhnya tanpa intervensi negara. Sebagai bentuk penerapan nasionalisme rasional dalam kebijakan publik, langkah pemerintah yang paling tepat adalah...",
     "options": [
-      "Melarang seluruh platform perdagangan digital asing beroperasi di wilayah Indonesia",
-      "Menutup keran impor seluruh barang konsumsi tanpa melihat kesiapan produksi nasional",
-      "Merumuskan regulasi perlindungan UMKM yang adil, mendorong literasi digital, dan memperkuat standar produk lokal",
-      "Membiarkan mekanisme pasar bebas berjalan penuh karena persaingan selalu menguntungkan konsumen",
-      "Memberikan subsidi tunai tanpa batas kepada seluruh UMKM tanpa evaluasi kinerja"
+      "Memblokir sementara seluruh platform niaga digital asing hingga produk UMKM domestik menguasai pasar nasional",
+      "Menerapkan bea masuk sangat tinggi secara seragam atas seluruh produk luar negeri termasuk bahan baku industri",
+      "Menyusun regulasi niaga digital yang adil, meningkatkan literasi digital, dan memperkuat standardisasi mutu produk lokal",
+      "Membiarkan persaingan harga berlangsung terbuka tanpa regulasi khusus agar konsumen memperoleh harga termurah",
+      "Menyalurkan bantuan tunai merata ke seluruh pelaku usaha tanpa syarat peningkatan kualitas maupun evaluasi kinerja"
     ],
     "answer": 2,
-    "explanation": "Nasionalisme modern bersifat proporsional dan rasional (bukan chauvinisme atau isolasionisme). Kebijakan yang melindungi UMKM melalui regulasi adil, peningkatan daya saing digital, dan standardisasi produk mencerminkan keberpihakan pada kepentingan bangsa tanpa mengorbankan ekosistem ekonomi nasional.",
-    "ref": "Kisi-kisi TWK BKN — Nasionalisme"
+    "explanation": "Nasionalisme modern bersifat proporsional, konstruktif, dan tetap terbuka pada kerja sama global. Distraktor terdekat—menerapkan tarif sangat tinggi secara seragam termasuk atas bahan baku—justru melukai industri domestik yang masih bergantung pada input impor serta memicu isolasionisme ekonomi, sedangkan regulasi adil dan penguatan daya saing menjaga kepentingan bangsa tanpa mengorbankan ekosistem ekonomi.",
+    "ref": "Kisi-kisi TWK BKN — Nasionalisme Ekonomi"
   },
   {
     "id": "TWK-002",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "hots",
-    "question": "Seorang pegawai DJP menemukan bahwa banyak masyarakat daerah perbatasan lebih memilih menggunakan mata uang negara tetangga untuk transaksi sehari-hari karena akses layanan perbankan nasional yang terbatas. Tindakan yang paling mencerminkan nasionalisme konstruktif adalah...",
+    "question": "Saat melakukan pemetaan layanan di wilayah perbatasan darat, seorang analis kebijakan DJP mendapati sebagian pedagang lokal lebih memilih menggunakan mata uang negara tetangga untuk transaksi harian karena kantor bank nasional dan sinyal pembayaran digital belum memadai. Tindakan yang paling mencerminkan nasionalisme konstruktif sekaligus kepatuhan terhadap peran jabatan ASN adalah...",
     "options": [
-      "Memberikan sanksi pidana langsung kepada seluruh warga yang bertransaksi dengan mata uang asing",
-      "Melaporkan kondisi tersebut sebagai bahan telaahan lintas instansi untuk memperluas inklusi keuangan dan akses rupiah",
-      "Mengabaikan fenomena tersebut karena merupakan kewenangan penuh Bank Indonesia semata",
-      "Memasang spanduk larangan penggunaan mata uang asing tanpa menyediakan solusi layanan keuangan",
-      "Mengusulkan penutupan total aktivitas perdagangan lintas batas masyarakat setempat"
+      "Menyusun telaahan lintas instansi untuk memperluas akses inklusi keuangan, layanan kas nasional, dan edukasi penggunaan rupiah",
+      "Mengusulkan penindakan pidana langsung bagi seluruh warga perbatasan agar efek jera segera terbentuk sesuai aturan mata uang nasional",
+      "Menyerahkan persoalan itu kepada Bank Indonesia tanpa laporan tertulis karena sistem pembayaran bukan merupakan kewenangan utama DJP",
+      "Mewajibkan pemerintah daerah menutup jalur perdagangan lintas batas sampai jaringan bank nasional tuntas dibangun",
+      "Menggelar kampanye spanduk cinta rupiah secara rutin meski layanan penukaran mata uang resmi belum tersedia bagi warga setempat"
     ],
-    "answer": 1,
-    "explanation": "Nasionalisme konstruktif memadukan kepatuhan terhadap simbol kedaulatan (Rupiah sesuai UU Mata Uang) dengan pemecahan masalah struktural. Menyampaikan telaahan lintas instansi untuk memperluas inklusi keuangan adalah solusi efektif dan sesuai peran ASN.",
+    "answer": 0,
+    "explanation": "Nasionalisme konstruktif memadukan penghormatan terhadap simbol kedaulatan (Rupiah sesuai UU No. 7 Tahun 2011) dengan penyelesaian akar masalah struktural sesuai batas kewenangan ASN. Distraktor terdekat—kampanye spanduk cinta rupiah—terdengar patriotik namun tidak menyelesaikan keterbatasan akses layanan keuangan, sedangkan penindakan langsung melampaui wewenang analis kebijakan DJP.",
     "ref": "UU No. 7 Tahun 2011 tentang Mata Uang"
   },
   {
     "id": "TWK-003",
     "category": "TWK",
     "topic": "Nasionalisme",
-    "difficulty": "dasar",
-    "question": "Sumpah Pemuda tanggal 28 Oktober 1928 merupakan tonggak sejarah nasionalisme Indonesia karena berhasil mengubah pola perjuangan bangsa dari...",
+    "difficulty": "hots",
+    "question": "Menjelang peringatan Kongres Pemuda II, sebuah forum lintas daerah di media sosial terbelah akibat perdebatan mengenai penggunaan bahasa dan identitas etnis dalam layanan publik daerah. Satu pihak mendesak agar identitas suku mayoritas dijadikan acuan resmi satu-satunya, sedangkan pihak lain mengusulkan agar setiap daerah hanya mengutamakan bahasa daerah masing-masing tanpa kewajiban bahasa persatuan. Makna Sumpah Pemuda 1928 yang paling relevan untuk menjembatani dilema tersebut adalah...",
     "options": [
-      "Perjuangan bersenjata menjadi perjuangan ekonomi semata",
-      "Perjuangan yang bersifat kedaerahan menjadi perjuangan yang bersifat nasional dan terpadu",
-      "Perjuangan diplomatik menjadi perjuangan gerilya di seluruh pulau",
-      "Perjuangan golongan bangsawan menjadi perjuangan kaum tani",
-      "Perjuangan berbasis ideologi luar menjadi perjuangan monarki konstitusional"
+      "Menetapkan dialek kelompok etnis berpenutur terbesar sebagai standar tunggal demi mempercepat efisiensi administrasi seluruh wilayah",
+      "Mengutamakan otonomi kebahasaan penuh sehingga dokumen resmi antarinstansi cukup memakai bahasa lokal daerah pengirim surat",
+      "Menyeragamkan seluruh tradisi lisan maupun tulisan daerah ke satu format budaya nasional tunggal agar tidak muncul perbedaan persepsi",
+      "Menggantikan peran bahasa persatuan dalam forum akademik dengan bahasa internasional agar daya saing generasi muda segera meningkat",
+      "Menempatkan bahasa Indonesia sebagai pemersatu yang setara tanpa menghapus hak hidup dan kelestarian bahasa serta budaya daerah"
     ],
-    "answer": 1,
-    "explanation": "Sumpah Pemuda menyatukan berbagai organisasi pemuda kedaerahan (Jong Java, Jong Sumatranen Bond, Jong Celebes, dll.) ke dalam satu kesadaran kebangsaan: satu tanah air, satu bangsa, dan satu bahasa Indonesia.",
-    "ref": "Sejarah Pergerakan Nasional"
+    "answer": 4,
+    "explanation": "Inti Sumpah Pemuda 1928 adalah transformasi dari perjuangan kedaerahan menuju kesadaran kebangsaan kolektif yang inklusif tanpa meniadakan keragaman lokal. Distraktor terdekat—menyeragamkan seluruh tradisi daerah ke satu budaya tunggal—justru bertentangan dengan prinsip Bhinneka Tunggal Ika karena menghapus kekayaan kultural Nusantara, sedangkan otonomi kebahasaan penuh memicu fragmentasi nasional.",
+    "ref": "Sejarah Pergerakan Nasional — Kongres Pemuda II 1928"
   },
   {
     "id": "TWK-004",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "menengah",
-    "question": "Konsep nasionalisme Pancasila menolak paham chauvinisme karena...",
+    "question": "Sebuah komunitas anak muda mempromosikan gerakan boikot terhadap seluruh produk, karya seni, dan kerja sama riset dari negara lain dengan narasi bahwa peradaban bangsa Indonesia jauh lebih unggul sehingga tidak layak bermitra dengan bangsa mana pun. Dalam perspektif wawasan kebangsaan Pancasila, sikap komunitas tersebut perlu diluruskan karena telah bergeser dari nasionalisme menjadi...",
     "options": [
-      "Chauvinisme mengutamakan kerja sama internasional di atas hukum nasional",
-      "Chauvinisme mengagungkan bangsa sendiri secara berlebihan sambil merendahkan bangsa lain",
-      "Chauvinisme mengharuskan setiap warga negara menguasai bahasa asing",
-      "Chauvinisme menekankan pentingnya pelestarian budaya daerah",
-      "Chauvinisme melarang warga negara membayar pajak kepada negara"
+      "Patriotisme, yakni kesediaan warga negara berkorban demi mempertahankan martabat budaya bangsa dari pengaruh luar negeri",
+      "Chauvinisme, yakni rasa kebangsaan sempit yang mengagungkan bangsa sendiri secara berlebihan sambil merendahkan bangsa lain",
+      "Kosmopolitanisme, yakni kecenderungan menempatkan identitas bangsa dalam tatanan global tanpa batas kedaulatan teritorial negara",
+      "Primordialisme, yakni keterikatan emosional terlalu kuat pada adat dan wilayah asal sehingga menghambat integrasi nasional",
+      "Etnosentrisme, yakni penilaian mutlak terhadap masyarakat berbeda dengan memakai ukuran norma serta kebiasaan satu suku tertentu"
     ],
     "answer": 1,
-    "explanation": "Sila ke-2 dan ke-3 Pancasila menempatkan nasionalisme Indonesia dalam bingkai kemanusiaan yang adil dan beradab, sehingga menolak chauvinisme (rasa cinta tanah air yang sempit dan merendahkan bangsa lain).",
-    "ref": "Pilar Negara — Pancasila & Nasionalisme"
+    "explanation": "Nasionalisme Pancasila (Sila ke-2 dan ke-3) menolak chauvinisme yang memuja bangsa sendiri sambil merendahkan bangsa lain. Distraktor terdekat adalah etnosentrisme dan patriotisme: etnosentrisme berpusat pada superioritas satu suku/kelompok budaya (bukan negara-bangsa secara keseluruhan), sedangkan patriotisme adalah kerelaan berkorban membela tanah air tanpa sikap merendahkan bangsa lain.",
+    "ref": "Pilar Negara — Pancasila, Nasionalisme, dan Chauvinisme"
   },
   {
     "id": "TWK-005",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "hots",
-    "question": "Sebagai pengembang kebijakan berbasis data di instansi pemerintah, Anda diminta menyusun laporan kajian strategis terkait tingkat kepatuhan wajib pajak di wilayah kepulauan. Prinsip nasionalisme dalam pelaksanaan tugas tersebut diwujudkan melalui...",
+    "question": "Sebagai penelaah kebijakan berbasis data di instansi pusat, Anda menyusun kajian strategis kepatuhan wajib pajak yang hasilnya akan menentukan prioritas perluasan kantor layanan. Data menunjukkan daerah kepulauan terpencil memiliki biaya survei tinggi serta rasio penerimaan kecil, sementara daerah asal Anda berpotensi memperoleh tambahan alokasi anggaran apabila sampel daerah terpencil dikeluarkan. Wujud nasionalisme profesional yang paling tepat adalah...",
     "options": [
-      "Menampilkan data daerah asal Anda lebih baik agar citra daerah terjaga",
-      "Mengabaikan sampel daerah terpencil karena biaya pengumpulan data tinggi",
-      "Menyajikan analisis objektif yang mempertimbangkan keadilan akses layanan bagi wilayah 3T",
-      "Menyalin laporan negara lain tanpa menyesuaikan dengan kondisi sosio-ekonomi Indonesia",
-      "Menyederhanakan temuan agar cepat disetujui pimpinan tanpa mengkaji akar masalah"
+      "Memprioritaskan sampel kota besar berbiaya survei rendah agar rekomendasi kebijakan cepat selesai dan efisiensi anggaran kajian langsung tercapai",
+      "Menonjolkan potensi daerah asal secara proporsional dengan mengganti metode pembobotan agar pertumbuhan layanan di kampung halaman lebih terdorong",
+      "Mengadaptasi langsung indikator kajian kepatuhan negara maju berpenduduk padat tanpa melakukan penyesuaian geografis terhadap kondisi kepulauan Indonesia",
+      "Menyajikan analisis objektif yang tetap menyertakan wilayah 3T sebagai pertimbangan pemerataan layanan dan keadilan fiskal nasional",
+      "Menyederhanakan tabel temuan wilayah terpencil ke dalam lampiran terpisah supaya ringkasan eksekutif tetap berfokus pada penyumbang penerimaan terbesar"
     ],
-    "answer": 2,
-    "explanation": "Wujud nasionalisme bagi seorang ASN analis/penelaah adalah mengedepankan objektivitas data dan keadilan sosial bagi seluruh rakyat Indonesia, termasuk masyarakat di wilayah 3T (Tertinggal, Terdepan, Terluar).",
-    "ref": "Nilai Nasionalisme & Keadilan Sosial"
+    "answer": 3,
+    "explanation": "Nasionalisme bagi ASN analis kebijakan menuntut kesetiaan pada kepentingan seluruh bangsa Indonesia, bukan daerah asal (primordialisme) ataupun bias efisiensi semu. Distraktor terdekat—mengutamakan efisiensi survei kota besar atau menaruh data 3T di lampiran terpisah—secara teknis terlihat rapi, tetapi mengabaikan asas keadilan layanan bagi masyarakat wilayah 3T yang menjadi bagian utuh NKRI.",
+    "ref": "Nilai Nasionalisme & Keadilan Akses Layanan Publik"
   },
   {
     "id": "TWK-006",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "menengah",
-    "question": "Boedi Oetomo yang berdiri pada 20 Mei 1908 diperingati sebagai Hari Kebangkitan Nasional karena menjadi pelopor...",
+    "question": "Menjelang Hari Kebangkitan Nasional, sebuah organisasi mahasiswa berdebat mengenai strategi paling bermakna dalam meneladani semangat berdirinya Boedi Oetomo tahun 1908 untuk mengatasi ketimpangan literasi digital di daerah terpencil. Mengacu pada ciri khas perjuangan pergerakan nasional yang dipelopori Boedi Oetomo, pendekatan yang paling selaras adalah...",
     "options": [
-      "Proklamasi kemerdekaan secara de facto di Jakarta",
-      "Organisasi modern pertama yang menggunakan jalur pendidikan, kebudayaan, dan kesadaran kolektif",
-      "Perang kemerdekaan melawan kekuatan militer Sekutu",
-      "Pembentukan konstitusi negara Indonesia merdeka",
-      "Penyatuan bahasa Melayu menjadi bahasa resmi PBB"
+      "Menggelar aksi unjuk rasa massal berulang di ibu kota provinsi tanpa menyusun program pendampingan nyata bagi masyarakat terdampak",
+      "Membentuk komunitas eksklusif yang hanya menghimpun mahasiswa berprestasi dari kampus tertentu agar arah gerakan mudah dikendalikan",
+      "Membangun gerakan pendidikan dan pemberdayaan kolektif yang terorganisasi serta berkelanjutan demi kemajuan kualitas sumber daya manusia bangsa",
+      "Mengandalkan inisiatif sporadis sukarelawan secara perorangan di media sosial agar gerakan bebas dari struktur koordinasi formal",
+      "Menunggu seluruh program peningkatan literasi dituntaskan pemerintah pusat tanpa mendorong partisipasi masyarakat terdidik lainnya"
     ],
-    "answer": 1,
-    "explanation": "Berdirinya Boedi Oetomo menandai lahirnya kesadaran berorganisasi modern di Hindia Belanda yang menjadi awal babak perjuangan nasional melalui pendidikan dan kemajuan bangsa.",
-    "ref": "Sejarah Nasional Indonesia"
+    "answer": 2,
+    "explanation": "Tonggak Boedi Oetomo (20 Mei 1908) menandai pergeseran ke perjuangan modern berbasis organisasi terstruktur, pendidikan, dan kesadaran kolektif. Distraktor terdekat—membentuk komunitas eksklusif agar mudah dikendalikan—meniru sifat awal keterbatasan keanggotaan elite terdidik di masa lalu, padahal nilai kebangsaan modern menuntut inklusivitas yang melampaui sekat golongan.",
+    "ref": "Sejarah Nasional — Semangat Kebangkitan Nasional 1908"
   },
   {
     "id": "TWK-007",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "hots",
-    "question": "Seorang pegawai pajak baru menerima undangan makan malam mewah dari konsultan pajak yang kebetulan menangani sengketa perusahaan tempat saudaranya bekerja. Tidak ada pembicaraan langsung tentang pekerjaan dalam undangan tersebut. Sikap berintegritas yang paling tepat adalah...",
+    "question": "Seorang pegawai pajak baru menerima undangan makan malam mewah dari konsultan pajak yang kebetulan menangani sengketa perusahaan tempat saudaranya bekerja. Pengirim undangan menegaskan tidak ada pembahasan pekerjaan maupun pemberian fasilitas lain dalam pertemuan itu. Sikap berintegritas yang paling tepat adalah...",
     "options": [
-      "Menghadiri acara karena tidak ada transaksi uang tunai yang ditawarkan",
-      "Menghadiri acara asalkan membayar sendiri makanannya tanpa melapor ke atasan",
-      "Menolak secara sopan karena berpotensi menimbulkan benturan kepentingan (conflict of interest) dan melaporkannya bila perlu",
-      "Menyuruh rekan kerja menggantikan kehadirannya agar tidak terlihat mencolok",
-      "Menghadiri acara lalu mendokumentasikannya di media sosial sebagai bukti keterbukaan"
+      "Menghadiri undangan tersebut selama seluruh biaya makan ditanggung sendiri agar tidak menimbulkan beban moral maupun kewajiban timbal balik",
+      "Meminta rekan kerja satu divisi menghadiri undangan tersebut menggantikan dirinya supaya relasi profesional tetap terjaga tanpa melibatkan namanya",
+      "Menghadiri acara itu lalu mengunggah dokumentasi pertemuan secara terbuka di media sosial pribadi sebagai bentuk transparansi kepada pimpinan",
+      "Menerima undangan hanya pada awal pertemuan untuk bertukar sapa tanpa memesan hidangan mahal guna menunjukkan itikad baik menjaga hubungan sosial",
+      "Menolak secara sopan demi menghindari potensi benturan kepentingan serta menjaga persepsi objektivitas institusi, lalu melapor bila diperlukan"
     ],
-    "answer": 2,
-    "explanation": "Integritas ASN dan Kode Etik Kementerian Keuangan menuntut penghindaran terhadap segala situasi yang berpotensi menimbulkan benturan kepentingan (conflict of interest), baik aktual maupun potensial. Penolakan sopan dan pelaporan menjaga objektivitas serta kepercayaan publik.",
-    "ref": "Nilai Integritas Kemenkeu & UU Tipikor"
+    "answer": 4,
+    "explanation": "Integritas ASN dan Kode Etik Kemenkeu menuntut penghindaran terhadap benturan kepentingan baik aktual maupun potensial (perceived conflict of interest). Distraktor terdekat—hadir sambil membayar sendiri—tetap berisiko merusak kepercayaan publik karena pertemuan pribadi dengan pihak berkepentingan dalam sengketa aktif memunculkan persepsi ketidaknetralan institusi.",
+    "ref": "Kode Etik Kemenkeu & Pengendalian Benturan Kepentingan"
   },
   {
     "id": "TWK-008",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "menengah",
-    "question": "Dalam UU No. 20 Tahun 2001 tentang Pemberantasan Tindak Pidana Korupsi, setiap gratifikasi kepada pegawai negeri atau penyelenggara negara dianggap pemberian suap apabila...",
+    "question": "Dalam pembahasan internal mengenai kepatuhan antikorupsi, seorang pegawai berpendapat bahwa pemberian hadiah dari wajib pajak kepada pemeriksa tidak termasuk kategori gratifikasi yang dianggap suap selama diberikan setelah pemeriksaan selesai dan tanpa permintaan. Mengacu pada Pasal 12B ayat (1) UU No. 20 Tahun 2001, tolok ukur utama suatu gratifikasi dianggap pemberian suap adalah...",
     "options": [
-      "Nilainya lebih dari Rp500.000 meskipun diberikan oleh keluarga inti",
-      "Berhubungan dengan jabatannya dan berlawanan dengan kewajiban atau tugasnya",
-      "Diberikan dalam bentuk barang elektronik selain buku dan alat tulis",
-      "Tidak diumumkan secara terbuka di laman web instansi pemerintah",
-      "Diberikan setelah pegawai tersebut resmi pensiun selama lebih dari lima tahun"
+      "Berhubungan dengan jabatan serta berlawanan dengan kewajiban atau tugas penerima sebagai pegawai negeri atau penyelenggara negara",
+      "Memiliki nilai nominal lebih dari Rp500.000 meskipun diberikan oleh anggota keluarga inti yang tidak terkait sama sekali dengan jabatan penerima",
+      "Diserahkan dalam bentuk uang tunai atau barang elektronik mewah di luar lokasi kantor resmi pada saat proses layanan belum tuntas dilaksanakan",
+      "Tidak diumumkan secara terbuka kepada publik melalui laman resmi instansi pemerintah dalam waktu tujuh hari setelah barang diterima pegawai",
+      "Diterima dari pihak swasta asing oleh pejabat yang menduduki jabatan struktural pimpinan tinggi tanpa melalui persetujuan tertulis dari atasan langsung"
     ],
-    "answer": 1,
-    "explanation": "Pasal 12B ayat (1) UU No. 31/1999 jo. UU No. 20/2001 menyatakan bahwa setiap gratifikasi kepada pegawai negeri/penyelenggara negara dianggap suap apabila berhubungan dengan jabatannya dan berlawanan dengan kewajiban atau tugasnya. Penerima wajib melapor ke KPK paling lambat 30 hari kerja.",
-    "ref": "UU No. 20 Tahun 2001 Pasal 12B"
+    "answer": 0,
+    "explanation": "Pasal 12B ayat (1) UU No. 31/1999 jo. UU No. 20/2001 menetapkan unsur kunci gratifikasi dianggap suap: berhubungan dengan jabatan dan berlawanan dengan kewajiban atau tugasnya, terlepas diberikan sebelum maupun sesudah layanan selesai. Distraktor terdekat—nominal di atas Rp500.000 dari keluarga inti—keliru karena hadiah keluarga inti tanpa benturan kepentingan justru dikecualikan.",
+    "ref": "UU No. 20 Tahun 2001 Pasal 12B ayat (1)"
   },
   {
     "id": "TWK-009",
     "category": "TWK",
     "topic": "Integritas",
-    "difficulty": "dasar",
-    "question": "Batas waktu paling lambat bagi ASN atau penyelenggara negara untuk melaporkan dugaan penerimaan gratifikasi yang tidak dapat ditolak kepada KPK adalah...",
+    "difficulty": "hots",
+    "question": "Saat dinas luar kota selama lima hari, seorang analis di DJP menerima kabar dari keluarganya bahwa sebuah parsel bernilai tinggi dikirim kurir tanpa identitas lengkap dari mitra proyek TI ke rumahnya sehingga tidak sempat ditolak langsung. Setelah kembali bekerja, langkah prosedural dan tenggat hukum paling tepat menurut UU No. 20 Tahun 2001 adalah...",
     "options": [
-      "7 hari kerja sejak tanggal penerimaan",
-      "14 hari kalender sejak tanggal penerimaan",
-      "30 hari kerja sejak tanggal penerimaan",
-      "60 hari kerja sejak tanggal penerimaan",
-      "Akhir tahun anggaran berjalan"
+      "Mengembalikan sendiri parsel melalui kurir ke alamat pengirim tanpa laporan karena belum sempat dibuka",
+      "Melapor kepada KPK paling lambat 30 hari kalender terhitung sejak tanggal pegawai kembali dari dinas luar",
+      "Menyimpan barang itu di ruang arsip kantor sambil menunggu jadwal pemeriksaan rutin pada akhir tahun",
+      "Menyimpan bukti kirim dan melapor kepada KPK paling lambat 30 hari kerja sejak tanggal penerimaan",
+      "Membagikan isi parsel ke panti asuhan dengan kuitansi sumbangan sebagai pengganti laporan resmi KPK"
     ],
-    "answer": 2,
-    "explanation": "Sesuai Pasal 12C ayat (2) UU No. 20 Tahun 2001, laporan gratifikasi wajib disampaikan kepada KPK paling lambat 30 hari kerja terhitung sejak tanggal gratifikasi tersebut diterima.",
-    "ref": "UU No. 20 Tahun 2001 Pasal 12C"
+    "answer": 3,
+    "explanation": "Sesuai Pasal 12C ayat (2) UU No. 20 Tahun 2001, penerima wajib melapor kepada KPK paling lambat 30 hari kerja (bukan 30 hari kalender sejak selesai dinas!) terhitung sejak tanggal gratifikasi diterima (di Kemenkeu juga difasilitasi melalui UPG untuk diteruskan ke KPK). Distraktor terdekat—melapor 30 hari kalender setelah kembali dinas—keliru baik dari jenis hari (kerja vs kalender) maupun titik hitung waktunya.",
+    "ref": "UU No. 20 Tahun 2001 Pasal 12C ayat (2)"
   },
   {
     "id": "TWK-010",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "menengah",
-    "question": "Salah satu dari 9 nilai antikorupsi menurut KPK adalah 'sederhana'. Makna praktis dari nilai kesederhanaan bagi seorang ASN adalah...",
+    "question": "Seorang pejabat muda memiliki penghasilan sah yang cukup besar dan baru memperoleh tambahan tunjangan kinerja sesuai capaian resmi. Ia rutin mengunggah gaya hidup mewah berupa jam tangan edisi terbatas dan liburan kelas utama ke media sosial sambil berdalih seluruhnya dibeli dengan uang halal. Dalam perspektif nilai antikorupsi KPK tentang \"sederhana\", sikap paling tepat yang seharusnya ditunjukkan pejabat tersebut adalah...",
     "options": [
-      "Tidak mau membeli perangkat kerja modern meskipun sangat menunjang produktivitas",
-      "Hidup sesuai kemampuan yang sah, tidak bergaya hidup mewah (hedonistik), dan menjauhkan diri dari sikap pamer",
-      "Menolak seluruh tunjangan kinerja yang diberikan pemerintah secara resmi",
-      "Membatasi interaksi sosial agar tidak diketahui kondisi ekonominya",
-      "Menggunakan pakaian dinas yang sudah rusak sebagai simbol kerendahan hati"
+      "Menolak sebagian tunjangan kinerja resmi pemerintah agar persepsi masyarakat terhadap aparatur negara selalu tampak bersahaja",
+      "Menjalani hidup wajar sesuai kebutuhan dan kemampuan yang sah, menghindari pola hidup hedonistik, serta tidak memamerkan kekayaan",
+      "Membatasi pembelian perangkat kerja modern meski perangkat lama menghambat penyelesaian tugas rutin pelayanan publik",
+      "Menghindari interaksi sosial dengan tetangga maupun rekan kerja supaya kondisi ekonomi keluarga tidak menjadi perbincangan warga",
+      "Tetap menampilkan kemewahan di media sosial selama bukti kuitansi pembelian disimpan rapi untuk keperluan pemeriksaan pajak"
     ],
     "answer": 1,
-    "explanation": "Kesederhanaan adalah hidup wajar sesuai penghasilan sah dan tidak berlebihan/hedonistik. Gaya hidup mewah sering menjadi pemicu perilaku koruptif dan menggerus kepercayaan masyarakat terhadap institusi negara.",
-    "ref": "9 Nilai Antikorupsi KPK (Jupe Mandi Tangker Seberad)"
+    "explanation": "Nilai kesederhanaan menurut KPK bukan berarti menolak hak penghasilan sah atau hidup serba kekurangan hingga menurunkan kinerja, melainkan hidup proporsional, tidak hedonistik, dan menjauhi sikap pamer (flexing) yang dapat menggerus kepercayaan publik serta memicu perilaku koruptif. Distraktor terdekat—tetap memamerkan kemewahan asal ada kuitansi—keliru karena mengabaikan dimensi keteladanan etik pejabat publik.",
+    "ref": "9 Nilai Antikorupsi KPK — Nilai Sederhana"
   },
   {
     "id": "TWK-011",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "hots",
-    "question": "Anda diminta atasan menandatangani berita acara serah terima aplikasi internal padahal pengujian keamanan (UAT & security test) belum selesai dilakukan agar anggaran tahun berjalan bisa segera terserap. Tindakan berintegritas yang tepat adalah...",
+    "question": "Menjelang akhir tahun anggaran, atasan meminta Anda segera menandatangani berita acara serah terima sebuah aplikasi internal agar pembayaran kepada rekanan dapat dicairkan tepat waktu. Padahal hasil pengujian keamanan dan uji penerimaan pengguna (UAT) masih menyisakan kerentanan kritis yang belum diperbaiki vendor. Sikap berintegritas yang paling tepat adalah...",
     "options": [
-      "Menandatangani berita acara agar target penyerapan anggaran unit kerja tercapai 100%",
-      "Meminta rekan sejawat menandatangani menggantikan Anda untuk menghindari tanggung jawab",
-      "Menolak menandatangani secara profesional, menjelaskan risiko hukum dan teknisnya, serta mengusulkan mekanisme sesuai aturan",
-      "Menandatangani dengan catatan pribadi di buku agenda harian tanpa mengubah isi berita acara",
-      "Melaporkan langsung ke media massa sebelum berkomunikasi dengan atasan atau unit pengawasan intern"
+      "Menandatangani berita acara dengan janji lisan rekanan akan memperbaiki celah keamanan dalam tiga puluh hari kerja",
+      "Menandatangani dokumen demi target serapan anggaran sambil menyimpan catatan keberatan di buku harian pribadi",
+      "Menolak menandatangani secara profesional, memaparkan risiko hukum tertulis, lalu mengusulkan solusi sesuai aturan",
+      "Menyarankan rekan sejawat satu tim menandatangani menggantikan dirinya supaya proses administrasi tetap lancar",
+      "Menyebarkan rincian kerentanan aplikasi dan tekanan atasan ke media sosial sebelum menempuh jalur internal resmi"
     ],
     "answer": 2,
-    "explanation": "Integritas berarti konsisten bertindak sesuai nilai kebenaran dan regulasi meskipun ada tekanan. Menolak menandatangani dokumen fiktif/belum lengkap secara profesional dan memberikan solusi patuh aturan mencerminkan akuntabilitas dan keberanian moral.",
-    "ref": "Kode Etik & Nilai Integritas ASN"
+    "explanation": "Integritas berarti konsisten mematuhi aturan dan kebenaran meskipun menghadapi tekanan target kinerja maupun atasan. Distraktor terdekat—menandatangani dengan janji lisan perbaikan atau catatan keberatan pribadi—tetap melegitimasi dokumen serah terima yang tidak sesuai fakta dan membuka risiko kerugian negara serta kebocoran data.",
+    "ref": "Kode Etik & Nilai Integritas ASN — Keberanian Moral"
   },
   {
     "id": "TWK-012",
     "category": "TWK",
     "topic": "Integritas",
-    "difficulty": "menengah",
-    "question": "Perbedaan utama antara suap (bribery) dan pemerasan (extortion) dalam tindak pidana korupsi terletak pada...",
+    "difficulty": "hots",
+    "question": "Dalam suatu perkara, oknum petugas menawarkan percepatan izin apabila pengusaha bersedia menyerahkan sejumlah uang, lalu pengusaha menyetujui tanpa tekanan ancaman. Sementara pada perkara lain, oknum pejabat mengancam akan membekukan izin resmi pengusaha secara tidak sah jika tidak menyetor uang setiap triwulan. Perbedaan mendasar kualifikasi kedua tindak pidana korupsi tersebut menurut UU Tipikor adalah...",
     "options": [
-      "Besarnya nominal uang yang berpindah tangan",
-      "Adanya kesepakatan bersama pada suap, sedangkan pada pemerasan terdapat paksaan dari pejabat/penyelenggara negara",
-      "Lokasi terjadinya transaksi di dalam atau di luar kantor pemerintah",
-      "Status pelaku yang hanya bisa dilakukan oleh pejabat eselon I pada kasus pemerasan",
-      "Suap hanya berbentuk uang tunai sedangkan pemerasan hanya berbentuk barang"
+      "Perkara pertama tergolong gratifikasi yang wajib dilaporkan penerima, sedangkan perkara kedua merupakan pelanggaran kode etik kepegawaian non-pidana",
+      "Perkara pertama hanya menjerat pegawai penerima uang, sedangkan perkara kedua hanya terjadi apabila pelaku memegang jabatan struktural minimal eselon II",
+      "Perkara pertama merupakan penggelapan dalam jabatan, sedangkan perkara kedua tergolong benturan kepentingan dalam proses pengadaan barang dan jasa",
+      "Perkara pertama adalah suap karena lahir dari kesepakatan timbal balik, sedangkan perkara kedua pemerasan karena ada paksaan penyalahgunaan wewenang",
+      "Perkara pertama dinilai dari besarnya nilai uang yang berpindah tangan, sedangkan perkara kedua ditentukan semata-mata oleh lokasi penyerahan dana"
     ],
-    "answer": 1,
-    "explanation": "Pada suap, pemberi dan penerima memiliki kehendak/kesepakatan bersama (transaksional). Pada pemerasan, penyelenggara negara secara aktif memaksa pihak lain memberikan sesuatu dengan menyalahgunakan kekuasaannya.",
-    "ref": "Tipologi Tindak Pidana Korupsi — KPK"
+    "answer": 3,
+    "explanation": "Suap bersifat transaksional dengan pertemuan kehendak (meeting of minds) antara pemberi dan penerima, sehingga kedua pihak dapat dipidana. Pada pemerasan (Pasal 12 huruf e), penyelenggara negara secara aktif memaksa pihak lain memberikan sesuatu dengan menyalahgunakan kekuasaan. Distraktor terdekat—gratifikasi vs pelanggaran etik—keliru karena keduanya merupakan tindak pidana korupsi berat.",
+    "ref": "Tipologi Tindak Pidana Korupsi — UU No. 31/1999 jo. UU No. 20/2001"
   },
   {
     "id": "TWK-013",
     "category": "TWK",
     "topic": "Integritas",
-    "difficulty": "dasar",
-    "question": "Dalam kerangka whistleblower system (WBS) di Kementerian Keuangan, tujuan utama sistem tersebut adalah...",
+    "difficulty": "menengah",
+    "question": "Seorang pegawai menyaksikan indikasi manipulasi laporan perjalanan dinas oleh rekan senior yang memiliki pengaruh kuat di unit kerjanya. Pegawai tersebut khawatir akan mengalami intimidasi karier apabila menyampaikan keluhan secara langsung kepada pihak unit. Sarana tata kelola integritas Kementerian Keuangan yang paling tepat dimanfaatkan beserta prinsip kerjanya adalah...",
     "options": [
-      "Menjadi wadah pengaduan masyarakat terkait kendala teknis jaringan internet kantor",
-      "Menyediakan saluran pelaporan yang aman dan rahasia bagi pelapor dugaan pelanggaran atau fraud internal",
-      "Mempublikasikan identitas terduga pelanggar sebelum proses pemeriksaan selesai",
-      "Menggantikan seluruh fungsi pengawasan Badan Pemeriksa Keuangan (BPK)",
-      "Menilai kinerja tahunan pegawai berdasarkan jumlah laporan rekan kerja"
+      "Whistleblowing System (WISE) karena menyediakan kanal pelaporan dugaan pelanggaran dengan jaminan kerahasiaan identitas pelapor",
+      "Kanal pengaduan layanan masyarakat umum agar publik turut memantau serta menilai rekam jejak terduga sebelum proses pemeriksaan",
+      "Forum rapat evaluasi kinerja bulanan terbuka supaya pimpinan dapat menurunkan nilai SKP berdasarkan laporan lisan rekan kerja",
+      "Laporan langsung ke Badan Pemeriksa Keuangan agar seluruh fungsi pengawasan internal Inspektorat Jenderal dapat diambil alih",
+      "Penyampaian informasi anonim kepada media massa nasional guna mempercepat penjatuhan sanksi administratif sebelum pemeriksaan awal"
     ],
-    "answer": 1,
-    "explanation": "Whistleblowing System (WISE di Kemenkeu) memberikan perlindungan kerahasiaan identitas pelapor agar pegawai maupun masyarakat berani melaporkan indikasi pelanggaran etik, kecurangan, atau korupsi.",
-    "ref": "Tata Kelola Integritas Kemenkeu (WISE)"
+    "answer": 0,
+    "explanation": "Whistleblowing System (WISE) di Kementerian Keuangan dirancang khusus sebagai kanal pelaporan indikasi fraud/pelanggaran etik yang aman, terverifikasi, dan melindungi kerahasiaan identitas pelapor. Distraktor terdekat—kanal pengaduan layanan publik—berfungsi menampung keluhan mutu layanan atau aduan umum, dan tidak tepat dipakai untuk memublikasikan identitas terduga sebelum proses pemeriksaan selesai.",
+    "ref": "Tata Kelola Integritas Kemenkeu — WISE"
   },
   {
     "id": "TWK-014",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "menengah",
-    "question": "Tindakan menggunakan kendaraan dinas operasional kantor untuk keperluan liburan pribadi keluarga di akhir pekan tanpa izin kedinasan termasuk bentuk penyimpangan terhadap prinsip...",
+    "question": "Menjelang libur panjang, seorang pejabat memanfaatkan kendaraan dinas operasional kantor untuk mengantar keluarga berlibur ke luar kota dengan alasan bahan bakar dibeli menggunakan uang pribadi dan kegiatan kantor sedang tidak berlangsung. Ditinjau dari prinsip tata kelola integritas ASN dan PP No. 94 Tahun 2021 tentang Disiplin PNS, kelemahan utama argumentasi tersebut adalah...",
     "options": [
-      "Efisiensi waktu dan fleksibilitas kerja",
-      "Akuntabilitas dan pemisahan tegas antara aset negara dengan kepentingan pribadi",
-      "Kesejahteraan aparatur negara",
-      "Desentralisasi pengelolaan barang milik negara",
-      "Keadilan distributif bagi pegawai negeri"
+      "Mengurangi efisiensi jadwal pemakaian kendaraan dinas meski seluruh biaya operasional perjalanan sudah ditanggung mandiri",
+      "Menimbulkan kesenjangan kesejahteraan karena fasilitas kantor tidak digilir bagi seluruh pegawai untuk rekreasi akhir pekan",
+      "Menghambat desentralisasi pengelolaan aset pemerintah daerah akibat pemakaian kendaraan pusat di luar wilayah kerja resmi",
+      "Mengabaikan pelaporan pajak atas manfaat natura kendaraan dinas yang seharusnya dihitung sebagai tambahan penghasilan tetap",
+      "Melanggar akuntabilitas dan pemisahan tegas antara pemakaian aset milik negara untuk kedinasan dengan kepentingan pribadi"
     ],
-    "answer": 1,
-    "explanation": "Aset/Barang Milik Negara (BMN) hanya boleh digunakan untuk menunjang tugas dan fungsi kedinasan. Memakainya untuk kepentingan pribadi melanggar disiplin PNS (PP 94/2021) dan prinsip integritas.",
+    "answer": 4,
+    "explanation": "Barang Milik Negara (BMN) hanya diperuntukkan bagi pelaksanaan tugas dan fungsi kedinasan. Menanggung bensin sendiri tidak membenarkan pemakaian aset negara untuk kepentingan pribadi karena melanggar pemisahan aset publik–privat serta menimbulkan risiko penyusutan dan tanggung jawab negara bila terjadi insiden. Distraktor terdekat—mengurangi efisiensi penjadwalan—terlalu dangkal dan melewatkan pelanggaran disiplin PNS.",
     "ref": "PP No. 94 Tahun 2021 tentang Disiplin PNS"
   },
   {
     "id": "TWK-015",
     "category": "TWK",
     "topic": "Bela Negara",
-    "difficulty": "menengah",
-    "question": "Berdasarkan UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, berikut ini yang BUKAN termasuk nilai dasar bela negara adalah...",
+    "difficulty": "hots",
+    "question": "Berdasarkan UU No. 23 Tahun 2019, salah satu nilai dasar bela negara adalah \"sadar berbangsa dan bernegara\". Manakah tindakan di bawah ini yang PALING mencerminkan pengamalan nilai tersebut secara tepat sekaligus membedakannya dari sekadar loyalitas sempit kelompok?",
     "options": [
-      "Cinta tanah air",
-      "Sadar berbangsa dan bernegara",
-      "Setia pada Pancasila sebagai ideologi negara",
-      "Mengutamakan kepentingan kelompok profesi di atas kepentingan umum",
-      "Memiliki kemampuan awal bela negara"
+      "Membela rekan satu ikatan profesi agar terbebas dari pemeriksaan disiplin meski ditemukan bukti kelalaian prosedural tugas",
+      "Mematuhi aturan hukum dan menghormati keberagaman hak warga negara dalam layanan publik tanpa membeda-bedakan latar sosial",
+      "Mengutamakan capaian target kelompok kerja internal di atas kepatuhan terhadap peraturan perundang-undangan nasional",
+      "Memilih diam atas penyimpangan layanan di instansi lain karena solidaritas korps pegawai dinilai lebih utama daripada laporan",
+      "Mengajukan tuntutan revisi kebijakan hanya bila aturan baru berdampak langsung pada penurunan penghasilan organisasi profesi"
     ],
-    "answer": 3,
-    "explanation": "Lima nilai dasar bela negara menurut UU No. 23 Tahun 2019 meliputi: (1) cinta tanah air, (2) sadar berbangsa dan bernegara, (3) setia pada Pancasila sebagai ideologi negara, (4) rela berkorban untuk bangsa dan negara, dan (5) kemampuan awal bela negara.",
+    "answer": 1,
+    "explanation": "Lima nilai dasar bela negara menurut Pasal 7 ayat (3) UU No. 23/2019 adalah cinta tanah air, sadar berbangsa dan bernegara, setia pada Pancasila, rela berkorban untuk bangsa dan negara, serta kemampuan awal bela negara. Distraktor terdekat—membela rekan profesi atau menjaga solidaritas korps—tampak seperti kepedulian, padahal justru merusak kesadaran berbangsa dan bernegara karena menempatkan loyalitas kelompok di atas hukum nasional.",
     "ref": "UU No. 23 Tahun 2019 Pasal 7 ayat (3)"
   },
   {
@@ -259,101 +259,101 @@
     "category": "TWK",
     "topic": "Bela Negara",
     "difficulty": "hots",
-    "question": "Di era modern, ancaman non-militer terhadap kedaulatan negara di sektor keuangan mencakup serangan siber terhadap sistem perpajakan dan kebocoran data wajib pajak. Wujud bela negara yang paling relevan bagi seorang Penelaah Teknis Kebijakan berlatar belakang TI di DJP adalah...",
+    "question": "Ancaman non-militer terhadap kedaulatan negara di sektor fiskal kini mencakup serangan ransomware terhadap sistem perpajakan dan upaya pencurian data wajib pajak. Bagi seorang Penelaah Teknis Kebijakan berlatar belakang TI di DJP, bentuk pengabdian bela negara sesuai profesi yang paling tepat adalah...",
     "options": [
-      "Mendaftar wajib militer untuk mengawasi perbatasan fisik negara",
-      "Memperkuat kepatuhan keamanan informasi, menelaah kerentanan kebijakan digital, dan menjaga kerahasiaan data negara",
-      "Mengunggah laporan kerentanan sistem ke forum publik agar segera viral",
-      "Menolak seluruh pemanfaatan teknologi cloud agar data cukup disimpan dalam kertas arsip",
-      "Menyerahkan sepenuhnya urusan keamanan data kepada penyedia jasa pihak ketiga tanpa pengawasan"
+      "Mendaftar pelatihan wajib militer penuh waktu untuk menggantikan peran prajurit pengawas perbatasan fisik negara",
+      "Memublikasikan temuan kerentanan keamanan sistem pajak di forum terbuka agar publik mendesak perbaikan segera",
+      "Mengusulkan penghentian total penggunaan komputasi awan supaya arsip wajib pajak kembali dicatat memakai kertas",
+      "Memperkuat standar keamanan informasi, menelaah celah risiko kebijakan digital, dan menjaga kerahasiaan data fiskal negara",
+      "Mengalihkan seluruh tanggung jawab pengamanan data serta pemantauan siber kepada vendor pihak ketiga tanpa evaluasi"
     ],
-    "answer": 1,
-    "explanation": "Bela negara sesuai profesi (pengabdian sesuai profesi) bagi ASN berlatar belakang TI di Kemenkeu/DJP adalah melindungi kedaulatan data fiskal negara melalui tata kelola keamanan informasi dan kebijakan digital yang tangguh.",
-    "ref": "UU No. 23/2019 & Pasal 27 ayat (3) UUD 1945"
+    "answer": 3,
+    "explanation": "Salah satu bentuk keikutsertaan bela negara dalam UU No. 23/2019 adalah pengabdian sesuai profesi. Bagi ASN TI di DJP, menjaga ketahanan siber dan data fiskal melalui tata kelola keamanan informasi adalah inti bela negara modern. Distraktor terdekat—mendaftar pelatihan militer penuh atau mengalihkan tanggung jawab ke vendor—tidak sesuai dengan peran strategis profesi dan justru melemahkan kendali negara atas data rahasia.",
+    "ref": "UU No. 23 Tahun 2019 & Pasal 27 ayat (3) UUD NRI 1945"
   },
   {
     "id": "TWK-017",
     "category": "TWK",
     "topic": "Bela Negara",
-    "difficulty": "dasar",
-    "question": "Dasar hukum konstitusional dalam UUD NRI Tahun 1945 yang menegaskan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara terdapat pada...",
+    "difficulty": "menengah",
+    "question": "Seorang warga negara menyatakan menolak terlibat dalam kegiatan kesiapsiagaan bencana maupun edukasi literasi siber masyarakat karena berpendapat bela negara hanya menjadi tugas anggota TNI dan Polri. Untuk meluruskan pandangan tersebut secara konstitusional, pasal UUD NRI 1945 yang paling tepat dirujuk sebagai landasan hak dan kewajiban pembelaan negara adalah...",
     "options": [
-      "Pasal 26 ayat (1)",
-      "Pasal 27 ayat (3)",
-      "Pasal 28A",
-      "Pasal 29 ayat (2)",
-      "Pasal 31 ayat (1)"
+      "Pasal 27 ayat (1), yang mengatur kesamaan kedudukan warga negara dalam hukum dan pemerintahan tanpa kecuali",
+      "Pasal 28J ayat (2), yang menetapkan pembatasan hak demi menjaga moral, keamanan, dan ketertiban umum",
+      "Pasal 31 ayat (1), yang menjamin hak warga negara memperoleh pendidikan dasar untuk mencerdaskan bangsa",
+      "Pasal 30 ayat (3), yang menetapkan tugas pokok Tentara Nasional Indonesia mempertahankan kedaulatan negara",
+      "Pasal 27 ayat (3), yang menegaskan hak dan kewajiban warga negara ikut serta dalam upaya pembelaan negara"
     ],
-    "answer": 1,
-    "explanation": "Pasal 27 ayat (3) UUD NRI 1945 berbunyi: 'Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.' Sedangkan Pasal 30 ayat (1) mengatur usaha pertahanan dan keamanan negara.",
+    "answer": 4,
+    "explanation": "Pasal 27 ayat (3) UUD NRI 1945 merupakan dasar konstitusional spesifik bagi hak dan kewajiban setiap warga negara ikut serta dalam upaya pembelaan negara (baik fisik maupun non-fisik seperti kesiapsiagaan bencana dan ketahanan siber). Distraktor terdekat—Pasal 30 ayat (3)—justru mengatur tugas TNI dalam mempertahankan kedaulatan, bukan kewajiban bela negara seluruh warga negara.",
     "ref": "UUD NRI 1945 Pasal 27 ayat (3)"
   },
   {
     "id": "TWK-018",
     "category": "TWK",
     "topic": "Bela Negara",
-    "difficulty": "menengah",
-    "question": "Sistem Pertahanan dan Keamanan Rakyat Semesta (Sishankamrata) yang diatur dalam Pasal 30 ayat (2) UUD NRI 1945 menempatkan TNI dan Polri sebagai..., sedangkan rakyat sebagai...",
+    "difficulty": "hots",
+    "question": "Ketika terjadi eskalasi serangan siber dan bencana alam berskala luas di suatu provinsi, pemerintah mengoordinasikan TNI dan Polri untuk operasi pengamanan serta evakuasi, sementara relawan warga, tenaga medis sipil, dan pakar TI nasional turut membantu pemulihan layanan publik. Pembagian peran ini sesuai dengan prinsip Sishankamrata pada Pasal 30 ayat (2) UUD NRI 1945 karena...",
     "options": [
-      "Kekuatan cadangan; kekuatan utama",
-      "Kekuatan utama; kekuatan pendukung",
-      "Kekuatan pendukung; kekuatan utama",
-      "Kekuatan ekonomi; kekuatan teritorial",
-      "Kekuatan sosial; kekuatan diplomatik"
+      "Rakyat berkedudukan sebagai kekuatan utama di garis depan, sedangkan TNI dan Polri hanya kekuatan pendukung teknis",
+      "TNI berperan tunggal sebagai kekuatan utama, sedangkan Polri disamakan statusnya dengan relawan masyarakat sipil",
+      "TNI dan Polri berkedudukan sebagai kekuatan utama, sedangkan rakyat menjalankan peran sebagai kekuatan pendukung",
+      "Seluruh warga negara otomatis berstatus personel aktif militer di bawah komando tempur saat status darurat berlaku",
+      "Pengamanan wilayah hanya berlaku bagi TNI dan Polri tanpa melibatkan partisipasi terstruktur dari unsur sipil"
     ],
-    "answer": 1,
-    "explanation": "Pasal 30 ayat (2) UUD 1945 menyebutkan usaha pertahanan dan keamanan negara dilaksanakan melalui Sishankamrata oleh TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung.",
-    "ref": "UUD NRI 1945 Pasal 30 ayat (2)"
+    "answer": 2,
+    "explanation": "Pasal 30 ayat (2) UUD NRI 1945 menegaskan Sishankamrata menempatkan TNI dan Polri sebagai kekuatan utama serta rakyat sebagai kekuatan pendukung. Distraktor terdekat—TNI tunggal sebagai kekuatan utama dan Polri disamakan relawan—keliru karena mencampuradukkan istilah Komponen Utama dalam UU PSDN (TNI saja untuk pertahanan negara) dengan kekuatan utama dalam Pasal 30 ayat (2) UUD 1945 (TNI dan Polri).",
+    "ref": "UUD NRI 1945 Pasal 30 ayat (2) — Sishankamrata"
   },
   {
     "id": "TWK-019",
     "category": "TWK",
     "topic": "Bela Negara",
     "difficulty": "menengah",
-    "question": "Upaya bela negara tidak selalu dilakukan dengan mengangkat senjata. Contoh tindakan nyata bela negara dalam aspek ekonomi bagi warga negara biasa adalah...",
+    "question": "Di tengah ketidakpastian ekonomi global yang menekan nilai tukar rupiah, beberapa kelompok masyarakat memperdebatkan tindakan paling bermakna sebagai wujud bela negara di bidang ekonomi. Pilihan perilaku warga negara yang PALING selaras dengan nilai rela berkorban dan cinta tanah air adalah...",
     "options": [
-      "Menimbun bahan pokok saat terjadi kelangkaan agar aman untuk keluarga sendiri",
-      "Menghindari kewajiban pelaporan SPT tahunan selama penghasilan masih di bawah rata-rata nasional",
-      "Taat membayar pajak tepat waktu serta memprioritaskan penggunaan produk dalam negeri yang berkualitas",
-      "Membeli mata uang asing secara spekulatif setiap kali kurs melemah",
-      "Memakai barang bajakan agar pengeluaran rumah tangga lebih hemat"
+      "Melaksanakan kewajiban perpajakan secara jujur tepat waktu serta memprioritaskan produk dalam negeri yang bermutu",
+      "Menukarkan seluruh tabungan rupiah ke mata uang asing agar nilai kekayaan keluarga terlindungi dari gejolak kurs",
+      "Mengurangi pelaporan penghasilan usaha daring selama pemerintah belum menuntaskan perbaikan seluruh fasilitas publik",
+      "Membeli persediaan kebutuhan pokok jauh melebihi keperluan rumah tangga untuk mengantisipasi lonjakan harga pasar",
+      "Mengutamakan barang tiruan berharga sangat rendah dari luar negeri supaya pengeluaran keluarga tetap hemat"
     ],
-    "answer": 2,
-    "explanation": "Pajak adalah tulang punggung pembiayaan pembangunan dan kedaulatan negara. Membayar pajak secara jujur dan mendukung produk lokal adalah bentuk nyata rela berkorban dan cinta tanah air di bidang ekonomi.",
-    "ref": "Implementasi Nilai Dasar Bela Negara"
+    "answer": 0,
+    "explanation": "Pajak merupakan fondasi kemandirian fiskal yang membiayai pertahanan, pendidikan, dan infrastruktur nasional. Membayar pajak secara jujur dan mendukung produk lokal berkualitas mencerminkan bela negara ekonomi tanpa merugikan stabilitas nasional. Distraktor terdekat—menunda pelaporan penghasilan sampai layanan publik sempurna—bertentangan dengan kewajiban warga negara karena perbaikan layanan justru dibiayai oleh pajak.",
+    "ref": "Implementasi Nilai Dasar Bela Negara — Bidang Ekonomi"
   },
   {
     "id": "TWK-020",
     "category": "TWK",
     "topic": "Bela Negara",
     "difficulty": "hots",
-    "question": "Di media sosial beredar informasi hoaks yang menyatakan bahwa dana pajak masyarakat dialihkan untuk kepentingan kelompok tertentu sehingga memicu ajakan boikot pajak. Respon paling tepat yang mencerminkan bela negara dan profesionalisme ASN adalah...",
+    "question": "Sebuah video manipulasi (deepfake) yang viral di media sosial mengklaim dana pajak masyarakat dipakai membiayai kepentingan kelompok tertentu dan mengajak publik memboikot pelaporan SPT. Sebagai ASN yang memahami bela negara di ruang siber sekaligus etika komunikasi publik, respon paling tepat adalah...",
     "options": [
-      "Ikut menyebarkan ulang sambil menulis komentar bernada sindiran",
-      "Menghapus akun media sosial agar tidak terpapar isu sensitif",
-      "Menangkal hoaks dengan menyebarkan informasi resmi, faktual, transparan, dan tetap tenang serta tidak provokatif",
-      "Melakukan serangan verbal terhadap akun-akun penyebar hoaks dengan kata-kata kasar",
-      "Mengancam masyarakat yang mempertanyakan kebijakan pajak dengan sanksi pidana langsung"
+      "Membalas unggahan provokatif secara tegas dengan nada emosional di kolom komentar agar para penyebar kabar palsu segera jera dan berhenti",
+      "Meluruskan informasi melalui rujukan data resmi, transparan, dan menyejukkan tanpa memicu polemik atau polarisasi baru di masyarakat",
+      "Menutup seluruh akun media sosial pribadi dan menolak menjawab pertanyaan kerabat supaya tidak terseret dalam perdebatan kebijakan sensitif",
+      "Menyampaikan peringatan terbuka bahwa siapa pun yang mempertanyakan alokasi pajak akan diproses pidana dengan tuduhan penghasutan makar",
+      "Meneruskan video tersebut ke berbagai grup obrolan warga disertai kalimat sindiran ringan agar masyarakat bisa menilai sendiri kebenaran isinya"
     ],
-    "answer": 2,
-    "explanation": "Menghadapi ancaman informasi (disinformasi/hoaks), sikap bela negara diwujudkan dengan literasi digital yang kuat, komunikasi publik yang transparan, faktual, dan menyejukkan tanpa memperkeruh polarisasi sosial.",
-    "ref": "Bela Negara — Ruang Siber & Literasi Digital"
+    "answer": 1,
+    "explanation": "Menghadapi ancaman disinformasi di ruang siber, bela negara diwujudkan melalui literasi digital, penyampaian fakta resmi yang transparan, dan komunikasi tenang sesuai etika ASN. Distraktor terdekat—menghapus akun agar tak terlibat atau membalas keras—masing-masing gagal berperan aktif menangkal hoaks atau justru memperkeruh polarisasi sosial; kritik masyarakat yang wajar tidak boleh diancam pidana.",
+    "ref": "Bela Negara — Ketahanan Informasi & Literasi Digital"
   },
   {
     "id": "TWK-021",
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "menengah",
-    "question": "Dalam UUD NRI Tahun 1945, ketentuan bahwa 'Pajak dan pungutan lain yang bersifat memaksa untuk keperluan negara diatur dengan undang-undang' tercantum secara tegas dalam...",
+    "question": "Untuk menutupi kekurangan kas dalam waktu cepat, seorang pejabat eksekutif mengusulkan pemberlakuan pungutan wajib baru bagi seluruh transaksi perdagangan digital hanya dengan menerbitkan peraturan menteri tanpa payung undang-undang. Ditinjau dari konstitusi, usulan tersebut bertentangan dengan prinsip legalitas perpajakan yang ditegaskan secara khusus dalam...",
     "options": [
-      "Pasal 23 ayat (1)",
-      "Pasal 23A",
-      "Pasal 23B",
-      "Pasal 23C",
-      "Pasal 23D"
+      "Pasal 23 ayat (1), yang mengatur penetapan APBN setiap tahun secara terbuka dan bertanggung jawab lewat UU",
+      "Pasal 23B UUD NRI 1945, yang menetapkan macam serta nilai mata uang negara diatur dengan undang-undang",
+      "Pasal 23C UUD NRI 1945, yang mengatur hal-hal lain tentang keuangan negara di luar penetapan jenis pajak",
+      "Pasal 23D UUD NRI 1945, yang menegaskan keberadaan bank sentral dan independensi kelembagaan lewat UU",
+      "Pasal 23A UUD NRI 1945, yang mewajibkan pajak dan pungutan bersifat memaksa diatur dengan undang-undang"
     ],
-    "answer": 1,
-    "explanation": "Pasal 23A UUD NRI 1945 (hasil Amandemen Ketiga) secara khusus menegaskan prinsip legalitas perpajakan: pajak dan pungutan lain yang bersifat memaksa untuk keperluan negara wajib diatur dengan undang-undang.",
+    "answer": 4,
+    "explanation": "Pasal 23A UUD NRI 1945 menegaskan prinsip \"no taxation without representation\": pajak dan pungutan lain yang bersifat memaksa untuk keperluan negara wajib diatur melalui undang-undang (persetujuan DPR bersama Presiden). Distraktor terdekat—Pasal 23 ayat (1) dan Pasal 23C—masing-masing mengatur APBN dan ketentuan umum lain keuangan negara, bukan syarat legalitas pajak secara khusus.",
     "ref": "UUD NRI 1945 Pasal 23A"
   },
   {
@@ -361,33 +361,33 @@
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "menengah",
-    "question": "Makna Pancasila sebagai ideologi terbuka adalah...",
+    "question": "Ketika menyusun regulasi pemajakan ekonomi digital berbasis kecerdasan buatan yang belum dikenal pada tahun 1945, tim perancang tetap mengacu pada prinsip keadilan sosial dan perlindungan martabat manusia dalam Pancasila. Kemampuan Pancasila beradaptasi menjawab persoalan kontemporer tanpa kehilangan hakikatnya mencerminkan ciri ideologi terbuka, yaitu...",
     "options": [
-      "Nilai-nilai dasarnya dapat diganti kapan saja mengikuti tren global",
-      "Bebas mengadopsi ideologi komunisme maupun liberalisme penuh tanpa penyaringan",
-      "Nilai dasarnya bersifat tetap, sedangkan nilai instrumental dan praksisnya dapat berkembang dinamis sesuai kebutuhan zaman",
-      "Hanya berlaku bagi generasi pendiri bangsa dan bersifat opsional bagi generasi muda",
-      "Merupakan hasil kompromi sementara sebelum lahirnya ideologi negara yang permanen"
+      "Nilai dasar dapat direvisi berkala lewat undang-undang agar selaras dengan konsensus politik dan tren global",
+      "Mengizinkan adopsi penuh liberalisme maupun komunisme asalkan mampu meningkatkan pertumbuhan ekonomi nasional",
+      "Nilai dasarnya tetap, sedangkan nilai instrumental dan praksisnya berkembang dinamis mengikuti tuntutan zaman",
+      "Nilai praksisnya bersifat kaku sehingga setiap inovasi digital wajib menunggu amandemen undang-undang dasar",
+      "Nilai instrumentalnya hanya menjadi pedoman moral tidak mengikat yang diterapkan sukarela oleh pembentuk UU"
     ],
     "answer": 2,
-    "explanation": "Sebagai ideologi terbuka, Pancasila memiliki tiga dimensi: nilai dasar (tetap dan tidak berubah), nilai instrumental (penjabaran dalam peraturan perundang-undangan), dan nilai praksis (penerapan nyata dalam kehidupan sehari-hari) yang luwes terhadap perkembangan zaman.",
-    "ref": "Pilar Negara — Pancasila"
+    "explanation": "Sebagai ideologi terbuka, Pancasila memiliki tiga lapis nilai: nilai dasar (tetap dan tak berubah), nilai instrumental (penjabaran dalam regulasi/kebijakan yang dinamis), dan nilai praksis (penerapan nyata di masyarakat). Distraktor terdekat—nilai dasar dapat direvisi lewat UU—keliru karena mengubah nilai dasar berarti mengganti identitas dan dasar negara.",
+    "ref": "Pilar Negara — Pancasila sebagai Ideologi Terbuka"
   },
   {
     "id": "TWK-023",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "dasar",
-    "question": "Badan yang bertugas memeriksa pengelolaan dan tanggung jawab tentang keuangan negara menurut Pasal 23E UUD NRI 1945 adalah...",
+    "difficulty": "menengah",
+    "question": "Dalam pembahasan tata kelola fiskal, seorang staf baru kesulitan membedakan lembaga yang berwenang melakukan pemeriksaan eksternal bebas dan mandiri atas pengelolaan serta tanggung jawab keuangan negara dengan unit pengawasan internal pemerintah. Berdasarkan Pasal 23E UUD NRI 1945, lembaga yang mengemban mandat konstitusional tersebut adalah...",
     "options": [
-      "Komisi Pemberantasan Korupsi (KPK)",
-      "Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
-      "Badan Pemeriksa Keuangan (BPK)",
-      "Otoritas Jasa Keuangan (OJK)",
-      "Inspektorat Jenderal Kementerian Keuangan"
+      "Badan Pengawasan Keuangan dan Pembangunan (BPKP), selaku pengawas intern pemerintah di bawah koordinasi Presiden",
+      "Badan Pemeriksa Keuangan (BPK), yang bertugas memeriksa keuangan negara dan menyerahkan hasilnya ke lembaga perwakilan",
+      "Inspektorat Jenderal Kemenkeu, sebagai lini ketiga pengawasan internal terhadap kepatuhan dan akuntabilitas unit kerja",
+      "Komisi Pemberantasan Korupsi (KPK), sebagai lembaga yang berfokus pada pencegahan serta penindakan tindak pidana korupsi",
+      "Otoritas Jasa Keuangan (OJK), sebagai pengatur dan pengawas independen sektor perbankan serta industri jasa keuangan"
     ],
-    "answer": 2,
-    "explanation": "Pasal 23E ayat (1) UUD NRI 1945 menyatakan: 'Untuk memeriksa pengelolaan dan tanggung jawab tentang keuangan negara diadakan satu Badan Pemeriksa Keuangan yang bebas dan mandiri.'",
+    "answer": 1,
+    "explanation": "Pasal 23E ayat (1) UUD NRI 1945 mengamanatkan BPK sebagai satu lembaga pemeriksa eksternal yang bebas dan mandiri atas pengelolaan keuangan negara. Distraktor terdekat adalah BPKP dan Itjen: keduanya merupakan Aparat Pengawasan Intern Pemerintah (APIP) yang melakukan audit internal untuk mendukung manajemen eksekutif, bukan pemeriksa eksternal konstitusional.",
     "ref": "UUD NRI 1945 Pasal 23E"
   },
   {
@@ -395,135 +395,135 @@
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "menengah",
-    "question": "Pembukaan UUD NRI 1945 alinea keempat memuat tujuan negara Indonesia. Di bawah ini yang BUKAN merupakan bagian dari tujuan negara tersebut adalah...",
+    "question": "Dalam perancangan dokumen strategi diplomasi fiskal dan kerja sama internasional Indonesia lima tahun ke depan, terdapat beberapa usulan prioritas kebijakan. Berdasarkan empat tujuan negara pada alinea keempat Pembukaan UUD NRI 1945, arah kebijakan yang TIDAK selaras dengan amanat konstitusi tersebut adalah...",
     "options": [
-      "Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia",
-      "Memajukan kesejahteraan umum",
-      "Mencerdaskan kehidupan bangsa",
-      "Mewujudkan dominasi ekonomi nasional di kawasan Asia Pasifik",
-      "Ikut melaksanakan ketertiban dunia yang berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial"
+      "Memperluas perlindungan keselamatan serta hak hukum warga negara Indonesia yang berada atau bekerja di luar negeri",
+      "Menyusun skema pertukaran informasi perpajakan antarnegara guna menjaga basis penerimaan bagi kesejahteraan rakyat",
+      "Mengoptimalkan program beasiswa riset dan kolaborasi kampus internasional demi meningkatkan mutu SDM nasional",
+      "Bergabung dalam pakta aliansi militer sepihak guna menggalang blok tertentu menghadapi negara pesaing kawasan",
+      "Berpartisipasi aktif dalam misi perdamaian dunia berdasarkan prinsip keadilan sosial serta kemerdekaan bangsa"
     ],
     "answer": 3,
-    "explanation": "Empat tujuan negara dalam Pembukaan UUD 1945 alinea IV: melindungi segenap bangsa dan seluruh tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.",
+    "explanation": "Alinea IV Pembukaan UUD NRI 1945 menetapkan empat tujuan negara: melindungi segenap bangsa dan seluruh tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial. Distraktor terdekat—pakta aliansi militer sepihak—bertentangan dengan politik luar negeri bebas aktif dan cita-cita perdamaian abadi.",
     "ref": "Pembukaan UUD NRI 1945 Alinea IV"
   },
   {
     "id": "TWK-025",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "hots",
-    "question": "Dalam perumusan Rancangan Undang-Undang tentang APBN, Presiden mengajukannya untuk dibahas bersama DPR. Apabila DPR tidak menyetujui rancangan APBN yang diusulkan Presiden, maka sesuai Pasal 23 ayat (3) UUD NRI 1945, pemerintah...",
+    "difficulty": "menengah",
+    "question": "Dalam pembahasan Rancangan Undang-Undang APBN, terjadi perbedaan pandangan tajam sehingga DPR akhirnya menolak menyetujui rancangan anggaran yang diajukan oleh Presiden untuk tahun mendatang. Agar pelayanan publik dan roda pemerintahan tidak lumpuh, mekanisme konstitusional yang wajib dijalankan berdasarkan Pasal 23 ayat (3) UUD NRI 1945 adalah...",
     "options": [
-      "Membekukan seluruh pengeluaran negara sampai tercapai kesepakatan baru",
-      "Menjalankan APBN tahun yang lalu",
-      "Mengeluarkan Peraturan Presiden yang memaksa pemberlakuan RAPBN baru",
-      "Menyerahkan penetapan APBN kepada Mahkamah Konstitusi",
-      "Mengambil alih seluruh anggaran pemerintah daerah untuk pusat"
+      "Pemerintah menjalankan Anggaran Pendapatan dan Belanja Negara tahun yang lalu sebagai dasar belanja sementara",
+      "Presiden menerbitkan Perppu guna memberlakukan seluruh pos rancangan APBN yang baru secara sepihak",
+      "Pemerintah membekukan seluruh belanja operasional dan transfer daerah hingga tercapai kesepakatan politik baru",
+      "Mahkamah Konstitusi mengambil alih kewenangan penetapan pagu anggaran guna mencegah kekosongan hukum keuangan",
+      "Pemerintah pusat mengambil alih sementara sisa anggaran provinsi guna membiayai seluruh program prioritas nasional"
     ],
-    "answer": 1,
-    "explanation": "Pasal 23 ayat (3) UUD NRI 1945 mengatur: 'Apabila Dewan Perwakilan Rakyat tidak menyetujui rancangan anggaran pendapatan dan belanja negara yang diusulkan oleh Presiden, Pemerintah menjalankan Anggaran Pendapatan dan Belanja Negara tahun yang lalu.'",
+    "answer": 0,
+    "explanation": "Pasal 23 ayat (3) UUD NRI 1945 secara tegas mengatur bahwa bila DPR tidak menyetujui RAPBN usulan Presiden, pemerintah menjalankan APBN tahun yang lalu. Distraktor terdekat—menerbitkan Perppu untuk memaksakan RAPBN baru—melanggar prinsip checks and balances karena fungsi anggaran memerlukan persetujuan DPR sesuai Pasal 23 ayat (1)–(2).",
     "ref": "UUD NRI 1945 Pasal 23 ayat (3)"
   },
   {
     "id": "TWK-026",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "menengah",
-    "question": "Semboyan 'Bhinneka Tunggal Ika' diambil dari kitab Sutasoma karangan Mpu Tantular pada masa Kerajaan Majapahit. Secara substantif, prinsip ini menolak dua ekstrem sikap dalam bernegara, yaitu...",
+    "difficulty": "hots",
+    "question": "Di sebuah kantor pelayanan publik wilayah majemuk, sebagian pegawai mengusulkan penyeragaman seluruh ekspresi budaya daerah menjadi satu kebiasaan seragam demi kesatuan tim, sementara kelompok lain ingin membentuk ruang layanan terpisah khusus bagi warga dari latar belakang budaya tertentu. Dalam perspektif Bhinneka Tunggal Ika, kedua usulan tersebut harus ditolak karena...",
     "options": [
-      "Gotong royong dan musyawarah",
-      "Sinkretisme ekstrem dan intoleransi/sektarianisme yang memecah belah",
-      "Desentralisasi dan otonomi daerah",
-      "Keterbukaan budaya dan inovasi teknologi",
-      "Kerukunan umat beragama dan kesetaraan hukum"
+      "Pelayanan publik modern wajib menghapus seluruh unsur budaya lokal agar berfokus pada standar teknologi global",
+      "Semboyan Bhinneka Tunggal Ika menolak penyeragaman paksa maupun sektarianisme yang memecah belah persatuan bangsa",
+      "Pembentukan layanan berdasarkan asal budaya diperbolehkan asal tidak mengganggu capaian target penerimaan kantor",
+      "Penyatuan budaya melalui asimilasi paksa menjadi syarat mutlak terciptanya ketertiban administrasi negara kesatuan",
+      "Keberagaman sosial tidak relevan dengan desain layanan karena pegawai cukup menguasai aspek teknis jabatan saja"
     ],
     "answer": 1,
-    "explanation": "Bhinneka Tunggal Ika mengajarkan kesatuan dalam keberagaman: menghargai perbedaan identitas (tidak memaksakan penyeragaman tunggal) sekaligus menolak sektarianisme/intoleransi yang memisahkan persatuan bangsa.",
+    "explanation": "Prinsip Bhinneka Tunggal Ika menjaga keseimbangan antara persatuan dan kemajemukan: menolak penyeragaman paksa (uniformitas/asimilasi ekstrem) sekaligus menolak eksklusivisme atau sektarianisme yang memisahkan warga. Distraktor terdekat—layanan terpisah asal tidak mengganggu target—tetap melanggar asas kesetaraan dan keadilan layanan publik.",
     "ref": "Pilar Negara — Bhinneka Tunggal Ika"
   },
   {
     "id": "TWK-027",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "dasar",
-    "question": "Sesuai Pasal 1 ayat (1) UUD NRI 1945, bentuk negara Indonesia adalah Negara Kesatuan yang berbentuk...",
+    "difficulty": "hots",
+    "question": "Sebuah pemerintah provinsi mengusulkan agar kewenangan pemungutan pajak penghasilan nasional dan perjanjian perdagangan luar negeri dialihkan sepenuhnya kepada provinsi tersebut karena merasa menyumbang ekonomi terbesar. Jika dikaji berdasarkan konsep NKRI dalam Pasal 1 ayat (1), Pasal 18, dan Pasal 37 ayat (5) UUD NRI 1945 serta UU Pemda, usulan itu tidak dapat dibenarkan karena...",
     "options": [
-      "Federasi",
-      "Republik",
-      "Serikat",
-      "Konfederasi",
-      "Monarki Konstitusional"
+      "Desentralisasi hanya mengizinkan provinsi mengelola sektor wisata daerah tanpa hak mengatur retribusi atau pendapatan asli daerah",
+      "Perubahan bentuk negara dari kesatuan menjadi negara serikat dapat diputuskan lewat suara mayoritas dalam sidang paripurna DPR",
+      "Provinsi penghasil terbesar wajib mendanai seluruh belanja rutin provinsi lain secara langsung tanpa mekanisme perimbangan APBN",
+      "Seluruh peraturan daerah terbitan gubernur berkedudukan sejajar undang-undang apabila mengatur kepentingan fiskal wilayahnya",
+      "Indonesia adalah negara kesatuan sehingga fiskal nasional dan hubungan luar negeri menjadi kewenangan mutlak pemerintah pusat"
     ],
-    "answer": 1,
-    "explanation": "Pasal 1 ayat (1) UUD NRI 1945 berbunyi: 'Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.' Pasal 37 ayat (5) juga menegaskan bahwa bentuk NKRI tidak dapat dilakukan perubahan.",
-    "ref": "UUD NRI 1945 Pasal 1 ayat (1) & Pasal 37 ayat (5)"
+    "answer": 4,
+    "explanation": "Pasal 1 ayat (1) UUD NRI 1945 menegaskan Indonesia adalah Negara Kesatuan berbentuk Republik yang menurut Pasal 37 ayat (5) tidak dapat diubah. Dalam UU No. 23/2014 (turunan Pasal 18), moneter–fiskal nasional dan politik luar negeri merupakan urusan absolut Pemerintah Pusat. Distraktor terdekat—perubahan ke serikat melalui DPR biasa—keliru karena bentuk NKRI justru dikunci tidak dapat diubah.",
+    "ref": "UUD NRI 1945 Pasal 1(1), Pasal 18, Pasal 37(5) & UU No. 23/2014"
   },
   {
     "id": "TWK-028",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "menengah",
-    "question": "Dalam ketatanegaraan Indonesia pasca-amandemen UUD 1945, lembaga negara yang berwenang menguji undang-undang terhadap Undang-Undang Dasar adalah...",
+    "difficulty": "hots",
+    "question": "Sebuah asosiasi pengusaha menilai ketentuan teknis dalam suatu Peraturan Menteri Keuangan (PMK) bertentangan dengan pasal yang terdapat pada Undang-Undang Harmonisasi Peraturan Perpajakan. Lembaga kekuasaan kehakiman yang berwenang memeriksa dan memutus permohonan pengujian peraturan perundang-undangan di bawah undang-undang terhadap undang-undang tersebut adalah...",
     "options": [
-      "Mahkamah Agung (MA)",
-      "Mahkamah Konstitusi (MK)",
-      "Komisi Yudisial (KY)",
-      "Majelis Permusyawaratan Rakyat (MPR)",
-      "Dewan Perwakilan Daerah (DPD)"
+      "Mahkamah Agung (MA), sesuai kewenangan menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang",
+      "Mahkamah Konstitusi (MK), karena berwenang membatalkan seluruh jenis peraturan negara yang dianggap merugikan hak warga negara",
+      "Komisi Yudisial (KY), yang menjalankan fungsi pengawasan atas keselarasan substansi peraturan menteri dengan putusan hakim",
+      "Majelis Permusyawaratan Rakyat (MPR), selaku lembaga yang berhak mengoreksi peraturan eksekutif bila menyimpang dari undang-undang",
+      "Badan Pemeriksa Keuangan (BPK), sepanjang peraturan menteri tersebut berkaitan langsung dengan potensi penerimaan kas negara"
     ],
-    "answer": 1,
-    "explanation": "Pasal 24C ayat (1) UUD 1945 memberikan kewenangan kepada Mahkamah Konstitusi (MK) untuk menguji UU terhadap UUD. Adapun pengujian peraturan perundang-undangan di bawah UU terhadap UU merupakan kewenangan Mahkamah Agung (MA).",
-    "ref": "UUD NRI 1945 Pasal 24C & Pasal 24A"
+    "answer": 0,
+    "explanation": "Ini pembeda klasik FR CPNS: Pasal 24A ayat (1) UUD NRI 1945 memberikan kewenangan uji materi peraturan di bawah UU (seperti PP, Perpres, PMK, Perda) terhadap UU kepada Mahkamah Agung (MA). Distraktor terdekat—Mahkamah Konstitusi—sangat menjebak, namun MK (Pasal 24C ayat (1)) berwenang menguji Undang-Undang terhadap UUD 1945, bukan PMK terhadap UU.",
+    "ref": "UUD NRI 1945 Pasal 24A ayat (1) & Pasal 24C ayat (1)"
   },
   {
     "id": "TWK-029",
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "hots",
-    "question": "Sebuah kebijakan transformasi digital layanan publik diwajibkan tetap menyediakan kanal layanan tatap muka yang ramah bagi warga lanjut usia dan penyandang disabilitas yang kesulitan mengakses internet. Hal tersebut merupakan perwujudan utama nilai Pancasila sila...",
+    "question": "Meskipun pemerintah gencar mendorong layanan perpajakan berbasis aplikasi digital, suatu kantor pelayanan tetap mempertahankan loket tatap muka khusus berakses kursi roda dan pendampingan ramah bagi warga lanjut usia yang kesulitan mengoperasikan gawai. Perpaduan nilai Pancasila yang paling tepat tercermin dari kebijakan inklusif tersebut adalah...",
     "options": [
-      "Pertama",
-      "Kedua dan Kelima",
-      "Ketiga saja",
-      "Keempat saja",
-      "Pertama dan Ketiga"
+      "Sila Pertama dan Sila Ketiga, karena menumbuhkan ketenteraman batin sekaligus mempererat solidaritas warga perkotaan",
+      "Sila Keempat semata, karena kebijakan loket ramah lansia ditetapkan lewat musyawarah pimpinan unit pelayanan publik",
+      "Sila Kedua dan Sila Kelima, karena menghormati martabat manusia sekaligus menjamin keadilan akses bagi kelompok rentan",
+      "Sila Ketiga semata, karena penyediaan layanan seragam di seluruh kantor bertujuan menjaga integrasi wilayah nasional",
+      "Sila Kedua semata, sebab penghormatan martabat lansia tidak berkaitan langsung dengan prinsip keadilan distribusi layanan"
     ],
-    "answer": 1,
-    "explanation": "Memberikan layanan tanpa diskriminasi dan menjamin kesetaraan akses bagi kelompok rentan (lansia/disabilitas) mencerminkan penghormatan martabat kemanusiaan (sila ke-2) dan keadilan sosial (sila ke-5).",
-    "ref": "Implementasi Sila ke-2 & ke-5 Pancasila"
+    "answer": 2,
+    "explanation": "Penyediaan akses non-diskriminatif bagi lansia dan disabilitas memadukan penghormatan harkat dan martabat kemanusiaan (Sila ke-2) dengan pemerataan keadilan sosial atas pelayanan publik (Sila ke-5). Distraktor terdekat—Sila Kedua semata—kurang tepat karena menafikan dimensi keadilan distribusi layanan publik yang menjadi inti Sila ke-5.",
+    "ref": "Implementasi Sila ke-2 & Sila ke-5 Pancasila"
   },
   {
     "id": "TWK-030",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "menengah",
-    "question": "Pasal 33 ayat (3) UUD NRI 1945 menegaskan bahwa bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk...",
+    "difficulty": "hots",
+    "question": "Sebuah perusahaan multinasional mengusulkan hak penguasaan penuh tanpa batas waktu atas kawasan tambang mineral strategis dengan kompensasi royalti sangat kecil, namun sebagian tokoh daerah justru menuntut seluruh hasil tambang hanya boleh digunakan bagi penduduk asli provinsi tersebut. Mengacu pada Pasal 33 ayat (3) UUD NRI 1945, penafsiran konstitusional \"dikuasai oleh negara\" yang paling tepat adalah...",
     "options": [
-      "Peningkatan pendapatan pejabat daerah penghasil",
-      "Sebesar-besar kemakmuran rakyat",
-      "Pembiayaan utama partai politik peserta pemilu",
-      "Swastanisasi menyeluruh guna mempercepat investasi asing",
-      "Pembentukan cadangan devisa semata"
+      "Pemerintah wajib membubarkan seluruh kemitraan swasta agar pengelolaan alam dimonopoli penuh birokrasi kementerian",
+      "Sumber daya alam wilayah otonom menjadi milik eksklusif warga penghasil sehingga hasilnya tidak dibagi ke daerah lain",
+      "Negara menyerahkan kepemilikan penuh dan harga mineral ke mekanisme pasar global demi mempercepat investasi asing",
+      "Negara mengatur, mengelola, dan mengawasi sumber daya alam secara berkeadilan bagi sebesar-besar kemakmuran rakyat",
+      "Kekayaan alam strategis cukup disimpan sebagai cadangan pasif tanpa dimanfaatkan guna menopang kesejahteraan publik"
     ],
-    "answer": 1,
-    "explanation": "Pasal 33 ayat (3) UUD 1945 menjadi landasan konstitusional pengelolaan sumber daya alam negara demi sebesar-besar kemakmuran rakyat, bukan untuk kepentingan segelintir golongan.",
-    "ref": "UUD NRI 1945 Pasal 33 ayat (3)"
+    "answer": 3,
+    "explanation": "Mahkamah Konstitusi menafsirkan frasa \"dikuasai oleh negara\" pada Pasal 33 ayat (3) sebagai fungsi kebijakan (beleid), pengurusan (bestuursdaad), pengaturan (regelendaad), pengelolaan (beheersdaad), dan pengawasan (toezichthoudensdaad) demi sebesar-besar kemakmuran seluruh rakyat Indonesia. Distraktor terdekat—monopoli penuh birokrasi tanpa kemitraan swasta—tidak tepat karena swasta tetap dapat dilibatkan sepanjang kendali negara dan manfaat rakyat terjaga.",
+    "ref": "UUD NRI 1945 Pasal 33 ayat (3) & Putusan MK"
   },
   {
     "id": "TWK-031",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "dasar",
-    "question": "Sila keempat Pancasila 'Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan' mengedepankan pengambilan keputusan bersama melalui...",
+    "difficulty": "hots",
+    "question": "Dalam rapat perumusan penyesuaian jam layanan publik yang melibatkan perwakilan warga, pejabat daerah, dan petugas operasional, terjadi kebuntuan pendapat meski diskusi berlangsung panjang. Sebagian peserta senior mendesak keputusan segera ditetapkan sepihak oleh pemimpin rapat, sementara kelompok lain mengancam keluar ruangan. Tindakan yang paling tepat sesuai Sila Keempat Pancasila adalah...",
     "options": [
-      "Pemungutan suara tertutup sebagai pilihan pertama",
-      "Instruksi sepihak dari anggota paling senior",
-      "Musyawarah untuk mencapai mufakat dengan semangat kekeluargaan",
-      "Keputusan berdasarkan besarnya kontribusi finansial peserta rapat",
-      "Penundaan keputusan hingga semua pihak sepakat tanpa batas waktu"
+      "Mengupayakan musyawarah mufakat; jika buntu, menempuh pemungutan suara sah lalu menerima hasilnya bersama",
+      "Langsung membuka pemungutan suara tertutup sejak awal agar perbedaan pendapat tidak memperlama jalannya rapat",
+      "Mengikuti seluruh arahan anggota senior tanpa menampung masukan teknis demi menjaga suasana tetap kondusif",
+      "Menunda keputusan tanpa batas waktu sampai seluruh pihak yang berbeda pendapat bersedia berubah sukarela",
+      "Menetapkan hasil keputusan menurut besarnya kontribusi anggaran masing-masing instansi yang hadir di forum"
     ],
-    "answer": 2,
-    "explanation": "Ciri khas demokrasi Pancasila adalah musyawarah untuk mufakat sebagai mekanisme utama; pemungutan suara (voting) ditempuh secara sah apabila musyawarah mufakat benar-benar tidak tercapai.",
+    "answer": 0,
+    "explanation": "Demokrasi Pancasila (Sila ke-4) mendahulukan musyawarah untuk mufakat dengan hikmat kebijaksanaan. Apabila mufakat sungguh-sungguh tidak tercapai, pemungutan suara (voting) ditempuh secara sah lalu seluruh peserta menerima dan melaksanakan hasil bersama dengan lapang dada. Distraktor terdekat—langsung voting sejak awal atau menunda tanpa batas—mengabaikan semangat musyawarah maupun tanggung jawab pelayanan publik.",
     "ref": "Pilar Negara — Sila ke-4 Pancasila"
   },
   {
@@ -531,203 +531,203 @@
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "menengah",
-    "question": "Peraturan perundang-undangan yang menempati kedudukan paling tinggi dalam hierarki menurut Pasal 7 ayat (1) UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022 setelah UUD NRI 1945 adalah...",
+    "question": "Dalam suatu evaluasi regulasi ditemukan ketidaksesuaian substansi antara Peraturan Daerah Provinsi, Undang-Undang, Peraturan Pemerintah, dan Ketetapan MPR. Untuk menerapkan asas lex superior derogat legi inferiori berdasarkan Pasal 7 ayat (1) UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022, urutan kekuatan hukum tertinggi setelah UUD NRI 1945 untuk lima tingkatan berikutnya secara berurutan adalah...",
     "options": [
-      "Undang-Undang / Perppu",
-      "Ketetapan Majelis Permusyawaratan Rakyat (Tap MPR)",
-      "Peraturan Pemerintah",
-      "Peraturan Presiden",
-      "Peraturan Menteri"
+      "Undang-Undang/Perppu, Ketetapan MPR, Peraturan Presiden, Peraturan Pemerintah, lalu Peraturan Daerah Provinsi",
+      "Peraturan Pemerintah, Undang-Undang/Perppu, Ketetapan MPR, Peraturan Presiden, lalu Peraturan Daerah Provinsi",
+      "Ketetapan MPR, Peraturan Pemerintah, Undang-Undang/Perppu, Peraturan Presiden, lalu Peraturan Daerah Provinsi",
+      "Undang-Undang/Perppu, Peraturan Pemerintah, Peraturan Menteri, Peraturan Presiden, lalu Peraturan Daerah Provinsi",
+      "Ketetapan MPR, Undang-Undang/Perppu, Peraturan Pemerintah, Peraturan Presiden, lalu Peraturan Daerah Provinsi"
     ],
-    "answer": 1,
-    "explanation": "Hierarki sesuai Pasal 7 ayat (1) UU 12/2011: (1) UUD NRI 1945, (2) Tap MPR, (3) UU/Perppu, (4) PP, (5) Perpres, (6) Perda Provinsi, (7) Perda Kabupaten/Kota.",
-    "ref": "UU No. 12 Tahun 2011 Pasal 7"
+    "answer": 4,
+    "explanation": "Hierarki resmi Pasal 7 ayat (1) UU No. 12/2011 jo. UU No. 13/2022 menempatkan: (1) UUD NRI 1945, (2) Ketetapan MPR, (3) UU/Perppu, (4) PP, (5) Perpres, (6) Perda Provinsi, (7) Perda Kabupaten/Kota. Distraktor terdekat menukar posisi Tap MPR dengan UU/Perppu atau memasukkan Peraturan Menteri (yang berada pada ketentuan Pasal 8, bukan daftar hierarki Pasal 7 ayat (1)).",
+    "ref": "UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022 Pasal 7"
   },
   {
     "id": "TWK-033",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
-    "difficulty": "menengah",
-    "question": "Manakah kalimat berikut yang merupakan kalimat efektif sesuai kaidah bahasa Indonesia baku (EYD V)?",
+    "difficulty": "hots",
+    "question": "Dalam penyusunan nota dinas pengumuman pelaksanaan evaluasi sistem, penulis perlu memilih kalimat yang efektif sesuai kaidah bahasa Indonesia baku (EYD V) dengan kejelasan subjek dan kehematan kata. Manakah kalimat yang PALING tepat digunakan?",
     "options": [
-      "Bagi semua peserta ujian diharapkan memasuki ruangan sepuluh menit sebelum dimulai.",
-      "Para pegawai-pegawai diwajibkan untuk hadir dalam rapat evaluasi besok pagi.",
-      "Semua peserta ujian diwajibkan hadir di ruangan sepuluh menit sebelum tes dimulai.",
-      "Tujuan daripada penelitian ini adalah untuk menganalisis kepatuhan wajib pajak.",
-      "Demi untuk kelancaran sistem, server akan dimatikan sementara waktu."
+      "Bagi seluruh peserta evaluasi diharapkan agar segera memasuki ruang rapat sebelum kegiatan resmi dimulai.",
+      "Para pegawai-pegawai diwajibkan menghadiri rapat evaluasi sistem sejak pukul delapan pagi tepat waktu.",
+      "Tujuan daripada rapat evaluasi ini ialah untuk meningkatkan kecepatan layanan sistem perpajakan daerah.",
+      "Seluruh peserta evaluasi diwajibkan memasuki ruang rapat sepuluh menit sebelum kegiatan resmi dimulai.",
+      "Demi untuk kelancaran evaluasi sistem, server aplikasi internal akan kami nonaktifkan sementara waktu."
     ],
-    "answer": 2,
-    "explanation": "Opsi C memiliki subjek jelas ('Semua peserta ujian'), predikat tepat ('diwajibkan'), dan tanpa pemborosan kata. Opsi A menghilangkan subjek karena kata 'Bagi'; B pleonasme ('Para pegawai-pegawai'); D memakai kata 'daripada' yang tidak tepat; E pleonasme ('Demi untuk').",
-    "ref": "EYD V — Kalimat Efektif"
+    "answer": 3,
+    "explanation": "Kalimat baku efektif harus memiliki subjek–predikat jelas dan hemat kata (\"Seluruh peserta evaluasi diwajibkan...\"). Distraktor terdekat—\"Bagi seluruh peserta evaluasi diharapkan...\"—menghilangkan fungsi subjek karena diawali preposisi \"Bagi\"; kesalahan lain meliputi pleonasme (\"Para pegawai-pegawai\", \"Demi untuk\", \"adalah untuk\") serta penggunaan \"daripada\" yang seharusnya untuk perbandingan.",
+    "ref": "EYD V — Kalimat Efektif Naskah Dinas"
   },
   {
     "id": "TWK-034",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
-    "difficulty": "dasar",
-    "question": "Penulisan gabungan kata dan kata serapan berikut yang SEMUANYA baku menurut KBBI dan EYD V adalah...",
+    "difficulty": "menengah",
+    "question": "Manakah kalimat dalam draf laporan kajian kebijakan berikut yang seluruh kata serapan dan pilihan kata bakunya BENAR sesuai KBBI dan EYD V?",
     "options": [
-      "analisis, apotek, risiko, sistem, kualitas",
-      "analisa, apotik, resiko, sistim, kwalitas",
-      "analisis, apotik, risiko, sistem, kualitas",
-      "analisa, apotek, risiko, sistem, kwalitas",
-      "analisis, apotek, resiko, sistim, kualitas"
+      "Tim menyusun analisa risiko sistem untuk meningkatkan kualitas layanan serta standarisasi prosedur operasional.",
+      "Tim menyusun analisis resiko sistim untuk meningkatkan kualitas layanan serta standardisasi prosedur operasional.",
+      "Tim menyusun analisis risiko sistem untuk meningkatkan kualitas layanan serta standardisasi prosedur operasional.",
+      "Tim menyusun analisis risiko sistem untuk meningkatkan kwalitas layanan serta standarisasi prosedur operasional.",
+      "Tim menyusun analisa resiko sistem untuk meningkatkan kualitas layanan serta standardisasi prosedur operasional."
     ],
-    "answer": 0,
-    "explanation": "Bentuk baku sesuai KBBI: analisis (bukan analisa), apotek (bukan apotik), risiko (bukan resiko), sistem (bukan sistim), dan kualitas (bukan kwalitas).",
-    "ref": "KBBI & EYD V — Kata Baku"
+    "answer": 2,
+    "explanation": "Bentuk baku KBBI adalah \"analisis\" (bukan analisa), \"risiko\" (bukan resiko), \"sistem\" (bukan sistim), \"kualitas\" (bukan kwalitas), dan \"standardisasi\" (bukan standarisasi). Distraktor terdekat hanya memuat satu hingga dua bentuk tak baku (\"analisa\" dan \"standarisasi\") yang kerap lolos dalam naskah dinas sehari-hari.",
+    "ref": "KBBI VI & EYD V — Kata Baku"
   },
   {
     "id": "TWK-035",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
     "difficulty": "menengah",
-    "question": "Penggunaan kata depan 'di' dan awalan 'di-' yang SELURUHNYA tepat terdapat pada kalimat...",
+    "question": "Perhatikan penggunaan awalan \"di-\" dan kata depan \"di\" dalam kalimat berita acara pemeriksaan arsip berikut! Kalimat yang SELURUH penulisannya tepat sesuai EYD V adalah...",
     "options": [
-      "Dokumen itu disimpan didalam lemari dan akan di periksa besok.",
-      "Dokumen itu di simpan di dalam lemari dan akan diperiksa besok.",
-      "Dokumen itu disimpan di dalam lemari dan akan diperiksa besok.",
-      "Dokumen itu di simpan didalam lemari dan akan di periksa besok.",
-      "Dokumen itu disimpan di dalam lemari dan akan di periksa besok."
+      "Seluruh arsip pajak di simpan di dalam lemari besi kantor dan akan diperiksa kembali pada pekan depan.",
+      "Seluruh arsip pajak disimpan di dalam lemari besi kantor dan akan diperiksa kembali pada pekan depan.",
+      "Seluruh arsip pajak disimpan didalam lemari besi kantor dan akan di periksa kembali pada pekan depan.",
+      "Seluruh arsip pajak di simpan didalam lemari besi kantor dan akan diperiksa kembali pada pekan depan.",
+      "Seluruh arsip pajak disimpan di dalam lemari besi kantor dan akan di periksa kembali pada pekan depan."
     ],
-    "answer": 2,
-    "explanation": "Awalan 'di-' ditulis serangkai dengan kata kerja pasif ('disimpan', 'diperiksa'). Kata depan 'di' yang menunjukkan tempat ditulis terpisah ('di dalam').",
-    "ref": "EYD V — Penulisan Kata Depan & Imbuhan"
+    "answer": 1,
+    "explanation": "Awalan pembentuk kata kerja pasif \"di-\" ditulis serangkai (\"disimpan\", \"diperiksa\"), sedangkan kata depan penunjuk tempat/posisi \"di\" ditulis terpisah (\"di dalam\"). Distraktor terdekat hanya keliru pada satu titik (\"di simpan\" atau \"di periksa\"), kesalahan yang paling sering terjadi dalam penulisan surat resmi.",
+    "ref": "EYD V — Kata Depan dan Imbuhan di-"
   },
   {
     "id": "TWK-036",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
     "difficulty": "hots",
-    "question": "Bacalah paragraf berikut!\n\"Integrasi data kependudukan dengan administrasi perpajakan mempercepat validasi identitas wajib pajak. Selain itu, interoperabilitas sistem memungkinkan pengurangan duplikasi data serta meminimalkan beban pelaporan manual bagi masyarakat. Langkah ini juga mendukung analisis risiko kepatuhan secara lebih akurat oleh otoritas fiskal.\"\n\nGagasan utama paragraf tersebut adalah...",
+    "question": "Bacalah paragraf berikut dengan saksama!\n\"Integrasi data kependudukan dengan administrasi perpajakan mempercepat proses validasi identitas wajib pajak baru secara menyeluruh. Selain itu, interoperabilitas lintas sistem mampu menekan duplikasi pencatatan sekaligus memangkas beban pelaporan manual bagi masyarakat. Langkah strategis ini pada akhirnya memperkuat ketepatan analisis risiko kepatuhan oleh otoritas fiskal dalam memetakan potensi penerimaan negara.\"\n\nIde pokok paragraf tersebut adalah...",
     "options": [
-      "Masyarakat masih enggan melaporkan pajak secara manual",
-      "Validasi identitas penduduk hanya bisa dilakukan oleh pemerintah daerah",
-      "Manfaat integrasi data dan interoperabilitas sistem dalam administrasi perpajakan",
-      "Analisis risiko fiskal merupakan tugas utama kementerian dalam negeri",
-      "Duplikasi data tidak dapat dicegah dengan teknologi informasi"
+      "Keterbatasan kapasitas masyarakat dalam mengurangi beban pelaporan identitas wajib pajak secara manual",
+      "Peran utama analisis risiko kepatuhan dalam menentukan proyeksi penerimaan fiskal tahunan pemerintah",
+      "Kewajiban otoritas kependudukan pusat dalam mempercepat pemutakhiran seluruh data wajib pajak baru",
+      "Penghapusan sistem pelaporan manual sebagai satu-satunya solusi mengatasi duplikasi data penduduk",
+      "Manfaat strategis integrasi data kependudukan dan interoperabilitas sistem bagi administrasi perpajakan"
     ],
-    "answer": 2,
-    "explanation": "Seluruh kalimat dalam paragraf merinci manfaat dari integrasi data kependudukan dan interoperabilitas sistem (mempercepat validasi, mengurangi duplikasi, memudahkan pelaporan, dan meningkatkan akurasi analisis risiko).",
-    "ref": "Penalaran Wacana Bahasa Indonesia"
+    "answer": 4,
+    "explanation": "Seluruh kalimat merinci ragam manfaat dari integrasi data kependudukan dan interoperabilitas sistem (mempercepat validasi, menekan duplikasi, memangkas beban manual, dan memperkuat analisis risiko). Distraktor terdekat—\"peran utama analisis risiko kepatuhan\"—hanya merupakan gagasan penjelas pada kalimat terakhir, bukan ide pokok keseluruhan paragraf.",
+    "ref": "Penalaran Wacana Bahasa Indonesia — Ide Pokok"
   },
   {
     "id": "TWK-037",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
-    "difficulty": "menengah",
-    "question": "Penulisan tanda koma yang PALING tepat dalam kalimat naskah dinas berikut adalah...",
+    "difficulty": "hots",
+    "question": "Manakah kalimat dalam surat edaran dinas berikut yang menerapkan penggunaan tanda koma secara PALING tepat sesuai kaidah EYD V?",
     "options": [
-      "Oleh karena itu seluruh unit kerja wajib menyampaikan laporan sebelum tanggal 10 setiap bulan.",
-      "Oleh karena itu, seluruh unit kerja wajib menyampaikan laporan sebelum tanggal 10 setiap bulan.",
-      "Oleh, karena itu seluruh unit kerja wajib menyampaikan laporan sebelum tanggal 10 setiap bulan.",
-      "Oleh karena itu seluruh unit kerja, wajib menyampaikan laporan sebelum tanggal 10 setiap bulan.",
-      "Oleh karena itu seluruh unit kerja wajib menyampaikan laporan, sebelum tanggal 10 setiap bulan."
+      "Oleh karena itu seluruh unit kerja, wajib menyampaikan laporan bulanan paling lambat tanggal sepuluh.",
+      "Oleh karena itu, seluruh unit kerja wajib menyampaikan laporan bulanan paling lambat tanggal sepuluh.",
+      "Oleh, karena itu seluruh unit kerja wajib menyampaikan laporan bulanan paling lambat tanggal sepuluh.",
+      "Oleh karena itu seluruh unit kerja wajib menyampaikan laporan bulanan, paling lambat tanggal sepuluh.",
+      "Oleh karena itu seluruh unit kerja wajib menyampaikan laporan, bulanan paling lambat tanggal sepuluh."
     ],
     "answer": 1,
-    "explanation": "Menurut EYD V, tanda koma wajib dipakai di belakang kata atau ungkapan penghubung antarkalimat yang terdapat di awal kalimat, seperti 'Oleh karena itu,', 'Jadi,', 'Dengan demikian,', dan 'Akan tetapi,'.",
-    "ref": "EYD V — Tanda Koma"
+    "explanation": "EYD V mewajibkan tanda koma diletakkan di belakang ungkapan penghubung antarkalimat pada awal kalimat (seperti \"Oleh karena itu,\", \"Dengan demikian,\", \"Selain itu,\"). Distraktor terdekat memisahkan subjek dan predikat (\"seluruh unit kerja, wajib\") atau memenggal frasa keterangan yang tidak memerlukan koma sebelum batas waktu.",
+    "ref": "EYD V — Penggunaan Tanda Koma"
   },
   {
     "id": "TWK-038",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
-    "difficulty": "menengah",
-    "question": "Bentuk penulisan kata yang tepat dalam penulisan nama jabatan, instansi, atau sapaan resmi adalah...",
+    "difficulty": "hots",
+    "question": "Perhatikan kaidah penggunaan huruf kapital untuk nama jabatan, instansi, dan sapaan dalam naskah dinas menurut EYD V! Kalimat yang penulisannya PALING benar adalah...",
     "options": [
-      "Ia diangkat menjadi menteri keuangan pada tahun lalu.",
-      "Rapat tersebut dihadiri oleh para Gubernur dari seluruh Indonesia.",
-      "Surat ditujukan kepada Direktur Jenderal Pajak di Jakarta.",
-      "Setiap Pegawai Negeri Sipil wajib menjaga kode etik.",
-      "Beliau menyampaikan terima kasih kepada bapak-bapak dan ibu-ibu."
+      "Pada rapat evaluasi itu, beberapa Menteri menyampaikan laporan penyerapan anggaran triwulan.",
+      "Rapat koordinasi nasional tersebut turut dihadiri oleh seluruh para Gubernur se-Indonesia.",
+      "Setiap Pegawai Negeri Sipil wajib menjaga rahasia jabatan serta mematuhi kode etik instansi.",
+      "Surat permohonan izin tersebut ditujukan kepada Direktur Jenderal Pajak di Jakarta Selatan.",
+      "Kepala kantor menanyakan jadwal keberangkatan kepada seluruh Kepala Seksi di ruang rapat."
     ],
-    "answer": 2,
-    "explanation": "Huruf kapital dipakai pada huruf pertama unsur nama jabatan dan pangkat yang diikuti nama orang/instansi/tempat tertentu ('Direktur Jenderal Pajak'). Kata jabatan yang tidak diikuti nama orang/instansi ('para gubernur', 'pegawai negeri sipil') ditulis huruf kecil.",
-    "ref": "EYD V — Huruf Kapital"
+    "answer": 3,
+    "explanation": "Huruf kapital dipakai pada huruf pertama unsur nama jabatan dan pangkat bila diikuti nama orang, instansi, atau merujuk jabatan spesifik dalam alamat surat resmi (\"Direktur Jenderal Pajak\"). Kata jabatan umum tanpa rujukan nama/instansi tertentu (\"beberapa menteri\", \"para gubernur\", \"pegawai negeri sipil\", \"seluruh kepala seksi\") ditulis huruf kecil.",
+    "ref": "EYD V — Huruf Kapital Jabatan dan Instansi"
   },
   {
     "id": "TWK-039",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "hots",
-    "question": "Peristiwa Rengasdengklok pada 16 Agustus 1945 dilatarbelakangi oleh perbedaan pandangan antara golongan muda dan golongan tua terkait...",
+    "question": "Dalam peristiwa Rengasdengklok menjelang Proklamasi 17 Agustus 1945, golongan muda mendesak kemerdekaan segera dinyatakan di luar skenario PPKI bentukan Jepang, sedangkan golongan tua memilih langkah terukur untuk menghindari pertumpahan darah dan memastikan kesiapan politik. Akhirnya keduanya menyepakati proklamasi tanpa campur tangan asing di Jakarta. Pelajaran kebangsaan paling utama dari dinamika tersebut adalah...",
     "options": [
-      "Pemilihan lokasi ibu kota negara setelah kemerdekaan",
-      "Waktu dan cara pelaksanaan proklamasi kemerdekaan Indonesia",
-      "Penentuan bentuk negara antara serikat dan kesatuan",
-      "Penunjukan komandan tertinggi tentara kebangsaan",
-      "Penyusunan pasal-pasal ekonomi dalam UUD 1945"
+      "Keberanian progresif dan kehati-hatian strategis harus disinergikan melalui kompromi demi mengutamakan kedaulatan bangsa di atas ego kelompok",
+      "Desakan kelompok pemuda selalu menjadi satu-satunya jalan paling benar sehingga pertimbangan pengalaman pemimpin senior sebaiknya diabaikan",
+      "Pengambilan keputusan nasional besar harus selalu menunggu persetujuan pihak luar agar stabilitas politik domestik tetap terjamin sepenuhnya",
+      "Konflik internal antargenerasi dalam perumusan strategi kenegaraan wajar diselesaikan dengan memisahkan kedua kubu ke wilayah berbeda sementara",
+      "Pertimbangan kesiapan kelembagaan selalu mengharuskan penundaan kedaulatan walaupun momentum sejarah yang menentukan sedang terbuka sangat luas"
     ],
-    "answer": 1,
-    "explanation": "Golongan muda mendesak agar proklamasi segera dilaksanakan tanpa campur tangan PPKI/Jepang setelah mendengar kabar menyerahnya Jepang kepada Sekutu, sedangkan golongan tua ingin memastikannya secara hati-hati melalui sidang PPKI.",
-    "ref": "Sejarah Kemerdekaan Indonesia"
+    "answer": 0,
+    "explanation": "Esensi peristiwa Rengasdengklok adalah kemampuan golongan tua dan muda menyatukan keberanian progresif dengan kehati-hatian taktis demi kemerdekaan yang bermartabat dan berdaulat. Distraktor terdekat—mengabaikan pengalaman senior atau menunda momentum—sama-sama ekstrem dan gagal menangkap sintesis kebangsaan yang lahir pada malam perumusan proklamasi.",
+    "ref": "Sejarah Kemerdekaan Indonesia — Peristiwa Rengasdengklok"
   },
   {
     "id": "TWK-040",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
-    "difficulty": "dasar",
-    "question": "Manakah kata majemuk/gabungan kata yang penulisannya SALAH menurut kaidah EYD V?",
+    "difficulty": "hots",
+    "question": "Dalam surat perjanjian kerja sama lintas instansi, ketepatan penulisan gabungan kata dan kata berimbuhan sangat menentukan kejelasan naskah dinas. Manakah kalimat berikut yang penulisannya SELURUHNYA sesuai kaidah EYD V?",
     "options": [
-      "tanggung jawab",
-      "kerja sama",
-      "tanda tangan",
-      "bertanggungjawab",
-      "menandatangani"
+      "Kedua instansi bekerjasama menandatangani nota kesepahaman serta menyusun laporan pertanggungjawaban secara berkala.",
+      "Kedua instansi bekerja sama menanda tangani nota kesepahaman serta menyusun laporan pertanggungjawaban secara berkala.",
+      "Kedua instansi bekerja sama menandatangani nota kesepahaman serta menyusun laporan pertanggungjawaban secara berkala.",
+      "Kedua instansi bekerja sama menandatangani nota kesepahaman serta menyusun laporan pertanggung jawaban secara berkala.",
+      "Kedua instansi bekerja sama menandatangani nota kesepahaman serta bertanggungjawab atas seluruh proses evaluasi berkala."
     ],
-    "answer": 3,
-    "explanation": "Gabungan kata yang hanya mendapat awalan atau akhiran tetap ditulis terpisah: 'bertanggung jawab' (bukan bertanggungjawab). Jika mendapat awalan dan akhiran sekaligus (konfiks), ditulis serangkai: 'pertanggungjawaban', 'menandatangani'.",
-    "ref": "EYD V — Gabungan Kata"
+    "answer": 2,
+    "explanation": "Menurut EYD V, gabungan kata yang hanya mendapat awalan atau akhiran tetap ditulis terpisah (\"bekerja sama\", \"bertanggung jawab\"), sedangkan yang mendapat awalan dan akhiran sekaligus (konfiks) ditulis serangkai (\"menandatangani\", \"pertanggungjawaban\"). Distraktor terdekat hanya memuat satu kesalahan halus (\"bekerjasama\", \"menanda tangani\", \"pertanggung jawaban\", atau \"bertanggungjawab\").",
+    "ref": "EYD V — Penulisan Gabungan Kata & Konfiks"
   },
   {
     "id": "TWK-041",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "hots",
-    "question": "Pemerintah mempertimbangkan kebijakan pembatasan ekspor bahan mentah mineral (hilirisasi) guna meningkatkan nilai tambah ekonomi dalam negeri, meskipun langkah tersebut sempat memicu gugatan dagang dari negara mitra di WTO. Secara ideologis dan konstitusional, kebijakan hilirisasi tersebut paling tepat dimaknai sebagai...",
+    "question": "Pemerintah menerapkan kebijakan hilirisasi dan pembatasan ekspor bahan mentah mineral agar tercipta nilai tambah industri serta lapangan kerja domestik, meskipun langkah itu menghadapi gugatan dagang dari negara mitra di WTO. Secara ideologis dan konstitusional, kebijakan tersebut paling tepat dimaknai sebagai...",
     "options": [
-      "Bentuk chauvinisme ekonomi yang menolak seluruh bentuk kerja sama internasional",
-      "Perwujudan nasionalisme ekonomi dan amanat Pasal 33 ayat (3) UUD 1945 untuk mengoptimalkan kekayaan alam bagi kemakmuran rakyat",
-      "Upaya memutus hubungan diplomatik dengan negara-negara industri maju",
-      "Tindakan pelanggaran terhadap prinsip Bhinneka Tunggal Ika dalam perdagangan",
-      "Strategi proteksionisme jangka pendek yang tidak memperhitungkan kapasitas industri nasional"
+      "Chauvinisme ekonomi yang menolak seluruh perdagangan bebas dan memutus keanggotaan Indonesia dalam forum internasional",
+      "Nasionalisme ekonomi sesuai amanat Pasal 33 ayat (3) UUD NRI 1945 guna mengoptimalkan kekayaan alam bagi rakyat",
+      "Proteksionisme jangka pendek yang mengabaikan hukum dagang global tanpa membangun kesiapan industri pengolahan lokal",
+      "Pengingkaran semangat Bhinneka Tunggal Ika karena membatasi hak daerah penghasil mengekspor mineral secara mandiri",
+      "Upaya menyerahkan pengelolaan tambang ke modal swasta asing agar gugatan dagang negara mitra dapat segera dihentikan"
     ],
     "answer": 1,
-    "explanation": "Nasionalisme ekonomi menempatkan kepentingan kesejahteraan bangsa sebagai prioritas utama sesuai Pasal 33 ayat (3) UUD 1945, bukan isolasi/chauvinisme. Hilirisasi meningkatkan nilai tambah, lapangan kerja, dan penerimaan fiskal negara.",
-    "ref": "UUD NRI 1945 Pasal 33 ayat (3) & Nasionalisme"
+    "explanation": "Nasionalisme ekonomi Indonesia mengutamakan kemandirian dan nilai tambah nasional berdasarkan Pasal 33 ayat (3) UUD NRI 1945 tanpa menutup diri dari diplomasi hukum internasional. Distraktor terdekat—proteksionisme jangka pendek tanpa kesiapan teknologi—tidak akurat karena hilirisasi justru dibangun untuk memperkuat struktur industri pengolahan dan kapasitas teknologi dalam negeri.",
+    "ref": "UUD NRI 1945 Pasal 33 ayat (3) & Nasionalisme Ekonomi"
   },
   {
     "id": "TWK-042",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "hots",
-    "question": "Dalam menyusun kajian insentif pajak bagi industri energi baru terbarukan, Anda menemukan bahwa komponen impor mendominasi 85% rantai pasok saat ini. Sebagai bentuk penerapan nasionalisme yang rasional dan berbasis kebijakan publik, rekomendasi paling tepat adalah...",
+    "question": "Dalam kajian pemberian insentif fiskal bagi industri energi baru terbarukan, Anda menemukan bahwa sekitar 85% komponen rantai pasok saat ini masih berasal dari impor. Sebagai wujud nasionalisme yang realistis dan berbasis kebijakan publik, rekomendasi paling tepat adalah...",
     "options": [
-      "Menghapus seluruh target transisi energi bersih hingga 100% komponen diproduksi di dalam negeri",
-      "Memberikan insentif penuh tanpa syarat apa pun bagi seluruh produk impor energi terbarukan",
-      "Merancang skema insentif bertahap yang dikaitkan dengan peningkatan Tingkat Komponen Dalam Negeri (TKDN) dan alih teknologi secara realistis",
-      "Melarang perusahaan asing berinvestasi di sektor energi di seluruh wilayah Indonesia",
-      "Menyerahkan seluruh kebijakan transisi energi kepada lembaga donor internasional"
+      "Merancang insentif bertahap yang dikaitkan dengan peningkatan TKDN serta alih teknologi secara realistis",
+      "Menunda seluruh agenda transisi energi bersih sampai semua komponen dibuat industri dalam negeri",
+      "Memberikan insentif fiskal penuh permanen bagi perangkat impor tanpa syarat pengembangan lokal",
+      "Melarang badan usaha asing berinvestasi di sektor ketenagalistrikan hingga kemandirian tercapai",
+      "Menyerahkan perumusan skema subsidi energi sepenuhnya kepada lembaga pendanaan internasional"
     ],
-    "answer": 2,
-    "explanation": "Nasionalisme modern tidak bersifat reaktif atau menutup diri, melainkan pragmatis-strategis: mendorong percepatan transisi energi sekaligus membangun kemandirian industri nasional melalui syarat TKDN bertahap dan alih teknologi.",
+    "answer": 0,
+    "explanation": "Nasionalisme kebijakan publik bersifat pragmatis-strategis: menjaga kelancaran transisi energi sembari membangun kapasitas industri domestik melalui syarat TKDN bertahap dan alih teknologi. Distraktor terdekat—insentif permanen tanpa syarat lokal—mempercepat emisi turun namun gagal membangun kemandirian industri; sebaliknya penundaan total menghambat ketahanan energi bangsa.",
     "ref": "TWK HOTS — Nasionalisme & Kebijakan Publik"
   },
   {
     "id": "TWK-043",
     "category": "TWK",
     "topic": "Nasionalisme",
-    "difficulty": "menengah",
-    "question": "Kongres Pemuda II tanggal 27–28 Oktober 1928 diselenggarakan di tiga gedung berbeda di Batavia. Makna paling strategis dari pengikraran bahasa Indonesia sebagai bahasa persatuan (bukan bahasa daerah mayoritas) adalah...",
+    "difficulty": "hots",
+    "question": "Meskipun penutur bahasa Jawa pada tahun 1928 merupakan kelompok etnis mayoritas di Hindia Belanda, peserta Kongres Pemuda II justru menyepakati pengembangan bahasa Melayu menjadi bahasa Indonesia sebagai bahasa persatuan. Keputusan strategis tersebut mencerminkan prinsip nasionalisme inklusif karena...",
     "options": [
-      "Bahasa daerah mayoritas tidak memiliki tata bahasa baku untuk urusan pemerintahan",
-      "Menghindari dominasi satu suku tertentu sehingga tercipta kesetaraan dan perekat bangsa yang inklusif",
-      "Menyesuaikan diri dengan tuntutan pemerintah kolonial Belanda",
-      "Menghapus penggunaan seluruh bahasa daerah di wilayah nusantara",
-      "Mempermudah proses perdagangan dengan kerajaan-kerajaan di Eropa"
+      "Bahasa daerah mayoritas dinilai belum memiliki sistem tata bahasa baku maupun tradisi kesusastraan tertulis untuk urusan pemerintahan",
+      "Merespons tuntutan langsung pemerintah kolonial Belanda yang mendorong penyederhanaan komunikasi administratif antarkepulauan Nusantara",
+      "Bertujuan menghentikan pemakaian seluruh bahasa daerah dalam kehidupan sehari-hari supaya proses penyeragaman budaya segera terselesaikan",
+      "Menjamin bahasa Indonesia dapat langsung dipakai sebagai bahasa resmi diplomasi perdagangan dalam forum antarnegara kawasan Eropa saat itu",
+      "Menghindari dominasi satu suku tertentu sehingga terbangun kesetaraan dan identitas kebangsaan bersama yang mudah diterima lintas daerah"
     ],
-    "answer": 1,
-    "explanation": "Pemilihan bahasa Melayu yang berkembang menjadi bahasa Indonesia mencerminkan kedewasaan kebangsaan: menghindari hegemoni etnis tertentu dan menjamin kesetaraan seluruh suku dalam satu identitas nasional.",
+    "answer": 4,
+    "explanation": "Pemilihan bahasa Melayu (lingua franca Nusantara yang berkembang menjadi bahasa Indonesia) menunjukkan kedewasaan nasionalisme para pemuda: mencegah hegemoni mayoritas etnis dan memelihara kesetaraan seluruh suku. Distraktor terdekat—bahasa mayoritas belum memiliki tradisi tertulis—keliru secara historis karena bahasa Jawa justru memiliki aksara dan korpus sastra yang sangat kaya.",
     "ref": "Sejarah Nasional — Sumpah Pemuda 1928"
   },
   {
@@ -735,101 +735,101 @@
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "hots",
-    "question": "Perbedaan prinsipil antara patriotisme dan nasionalisme yang paling akurat dalam konteks pengabdian ASN adalah...",
+    "question": "Dua pegawai ASN sama-sama bangga terhadap produk dan prestasi bangsa Indonesia. Pegawai pertama menyusun kajian pemerataan akses layanan publik bagi wilayah 3T sebagai kesadaran kolektif satu bangsa, sedangkan pegawai kedua secara sukarela membatalkan cuti keluarga demi mengoordinasikan pemulihan layanan saat insiden nasional terjadi tanpa mengharapkan imbalan tambahan. Pembedaan paling akurat antara nilai yang menonjol pada keduanya adalah...",
     "options": [
-      "Patriotisme selalu mengharuskan pengabdian militer, sedangkan nasionalisme hanya di bidang budaya",
-      "Nasionalisme merupakan kesadaran/faham mencintai bangsa dan negara, sedangkan patriotisme menekankan sikap rela berkorban dan keberanian membela tanah air tanpa pamrih",
-      "Patriotisme berarti menganggap bangsa lain lebih rendah, sedangkan nasionalisme bersifat netral",
-      "Nasionalisme hanya berlaku saat masa penjajahan, sedangkan patriotisme saat masa kemerdekaan",
-      "Keduanya bertentangan karena patriotisme berorientasi pada kepentingan daerah asal"
+      "Pegawai pertama menonjolkan patriotisme (kesetiaan militer), pegawai kedua nasionalisme (solidaritas birokrasi)",
+      "Pegawai pertama menerapkan chauvinisme positif kebijakan, pegawai kedua integritas dalam manajemen waktu",
+      "Pegawai pertama menonjolkan nasionalisme (kesadaran kebangsaan), pegawai kedua patriotisme (kerelaan berkorban)",
+      "Pegawai pertama menerapkan profesionalisme teknis jabatan, pegawai kedua nasionalisme saat masa darurat",
+      "Keduanya menunjukkan primordialisme instansi karena berfokus penuh pada citra kementerian tempat bekerja"
     ],
-    "answer": 1,
-    "explanation": "Nasionalisme adalah kesadaran keanggotaan bersama dalam suatu bangsa untuk mencapai kemakmuran bersama. Patriotisme adalah tindakan/sikap kerelaan berkorban demi kejayaan dan keselamatan tanah air (termasuk bekerja jujur dan profesional).",
-    "ref": "Wawasan Kebangsaan — Nasionalisme & Patriotisme"
+    "answer": 2,
+    "explanation": "Nasionalisme adalah paham/kesadaran keanggotaan bersama dalam satu bangsa untuk mewujudkan kemajuan dan keadilan bersama. Patriotisme menekankan sikap nyata rela berkorban jiwa, waktu, atau kepentingan pribadi demi keselamatan bangsa tanpa pamrih. Distraktor terdekat—membalik label patriotisme dengan nasionalisme—kerap muncul sebagai pengecoh utama soal FR CPNS 2024.",
+    "ref": "Wawasan Kebangsaan — Nasionalisme vs Patriotisme"
   },
   {
     "id": "TWK-045",
     "category": "TWK",
     "topic": "Nasionalisme",
     "difficulty": "hots",
-    "question": "Dalam rapat lintas kementerian, muncul perdebatan antara menaikkan alokasi dana transfer untuk daerah dengan kontribusi PDB tinggi versus daerah tertinggal di Indonesia Timur dengan kapasitas fiskal rendah. Sikap kebijakan yang mencerminkan nasionalisme NKRI adalah...",
+    "question": "Dalam pembahasan formula dana transfer daerah, provinsi penyumbang PDB terbesar menuntut pembagian anggaran sesuai persentase kontribusi pajak mereka, sedangkan daerah tertinggal di kawasan timur mengusulkan pembagian sama rata nominal rupiah untuk semua provinsi tanpa memandang jumlah penduduk. Sikap kebijakan paling selaras dengan semangat nasionalisme NKRI dan UU HKPD adalah...",
     "options": [
-      "Menyalurkan 100% anggaran hanya ke provinsi penyumbang pajak terbesar agar pertumbuhan makin cepat",
-      "Membagi anggaran sama rata dalam nominal rupiah ke seluruh provinsi tanpa melihat luas wilayah maupun jumlah penduduk",
-      "Menerapkan formula perimbangan fiskal yang proporsional guna mengurangi ketimpangan antarwilayah dan menjaga keutuhan nasional",
-      "Menunda seluruh transfer daerah hingga daerah tertinggal mampu mandiri sepenuhnya",
-      "Mengalihkan seluruh kewenangan pungutan pajak pusat ke masing-masing pemerintah provinsi"
+      "Mengembalikan sebagian besar penerimaan pajak pusat secara langsung ke provinsi asal pemungutan supaya insentif pertumbuhan tetap maksimal",
+      "Membagi alokasi transfer daerah dengan nominal rupiah identik bagi setiap provinsi demi mewujudkan kesan kesetaraan administratif yang mutlak",
+      "Menahan seluruh dana transfer bagi daerah berkapasitas fiskal rendah sampai pemerintah setempat mampu membuktikan peningkatan pendapatan asli",
+      "Menerapkan formula perimbangan fiskal proporsional yang mempertimbangkan kebutuhan layanan, kapasitas fiskal, dan pemerataan antarwilayah",
+      "Mengalihkan kewenangan pemungutan seluruh jenis pajak penghasilan nasional ke pemerintah provinsi agar ketimpangan vertikal segera berakhir"
     ],
-    "answer": 2,
-    "explanation": "Keadilan distributif dalam bingkai NKRI diwujudkan melalui hubungan keuangan pusat–daerah yang berkeadilan (mengurangi kesenjangan fiskal vertikal dan horizontal) agar rasa persatuan kebangsaan terjaga.",
-    "ref": "UU No. 1/2022 HKPD & Nasionalisme NKRI"
+    "answer": 3,
+    "explanation": "Keadilan fiskal dalam bingkai NKRI (UU No. 1/2022 tentang HKPD) menyeimbangkan prinsip asal daerah dan pemerataan nasional melalui formula proporsional agar kesenjangan horizontal dan vertikal mengecil. Distraktor terdekat—membagi nominal rupiah identik atau mengembalikan penuh ke penyumbang terbesar—sama-sama menciptakan ketimpangan riil karena mengabaikan jumlah penduduk, luas geografis, dan kapasitas fiskal daerah.",
+    "ref": "UU No. 1 Tahun 2022 tentang HKPD & Nasionalisme NKRI"
   },
   {
     "id": "TWK-046",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "hots",
-    "question": "Seorang pegawai di unit pengolahan data menemukan bahwa sistem pelaporan internal menghasilkan angka kepatuhan yang terlihat 4% lebih tinggi akibat kesalahan rumus agregasi. Jika diperbaiki, capaian IKU unit kerja pada triwulan tersebut akan turun di bawah target. Sikap berintegritas yang paling tepat adalah...",
+    "question": "Menjelang pelaporan kinerja triwulanan, seorang pengolah data menemukan galat rumus agregasi yang membuat capaian kepatuhan unit tampak 4% lebih tinggi dari kondisi sebenarnya. Jika segera diperbaiki, target IKU unit tidak tercapai sehingga berpotensi memengaruhi evaluasi pimpinan. Sikap berintegritas yang paling tepat adalah...",
     "options": [
-      "Membiarkan rumus lama sampai akhir tahun anggaran agar tidak mengurangi tunjangan kinerja tim",
-      "Memperbaiki rumus secara diam-diam tanpa mencatat revisi agar tidak menimbulkan pertanyaan pimpinan",
-      "Segera melaporkan temuan kekeliruan secara tertulis kepada atasan, mengoreksi data secara transparan dengan jejak audit, dan merekomendasikan validasi otomatis",
-      "Meminta unit lain menyembunyikan selisih angka tersebut dalam laporan gabungan",
-      "Menyusun dua versi laporan: satu akurat untuk arsip pribadi dan satu versi lama untuk rapat pimpinan"
+      "Melaporkan temuan tertulis kepada atasan, mengoreksi data dengan jejak audit, dan mengusulkan validasi otomatis",
+      "Memperbaiki rumus diam-diam tanpa riwayat revisi supaya laporan bersih dan tak memicu pertanyaan evaluasi",
+      "Menunda koreksi rumus hingga tahun anggaran baru agar capaian kinerja dan tunjangan tim tetap terlindungi",
+      "Menyusun dua berkas berbeda: versi akurat untuk arsip pribadi dan versi lama untuk bahan paparan pimpinan",
+      "Meminta unit lain menyesuaikan angka pembanding agar selisih empat persen tidak tampak dalam laporan"
     ],
-    "answer": 2,
-    "explanation": "Integritas menuntut kejujuran intelektual dan akuntabilitas data di atas kepentingan target jangka pendek. Melaporkan secara terbuka, mendokumentasikan revisi, dan memperbaiki kontrol mencegah kebijakan diambil berdasarkan data keliru.",
+    "answer": 0,
+    "explanation": "Integritas menuntut kejujuran intelektual dan akuntabilitas data meskipun berdampak pada target kinerja jangka pendek. Distraktor terdekat—memperbaiki rumus secara diam-diam tanpa jejak audit—tetap keliru karena menyembunyikan kekeliruan yang memengaruhi keputusan pimpinan dan meniadakan transparansi kontrol internal.",
     "ref": "Nilai Integritas Kemenkeu — Kejujuran & Akuntabilitas"
   },
   {
     "id": "TWK-047",
     "category": "TWK",
     "topic": "Integritas",
-    "difficulty": "hots",
-    "question": "Menurut UU Tipikor (UU No. 31/1999 jo. UU No. 20/2001), seorang pejabat yang dengan sengaja memalsukan kuitansi perjalanan dinas atau menaikkan nilai harga barang pada proyek pengadaan TI termasuk ke dalam kelompok tindak pidana korupsi berupa...",
+    "difficulty": "menengah",
+    "question": "Dalam suatu pemeriksaan internal ditemukan seorang pejabat pembuat komitmen memalsukan kuitansi perjalanan dinas serta menaikkan nilai harga perangkat TI di luar harga wajar dalam dokumen pengadaan sehingga mengakibatkan kerugian keuangan negara. Klasifikasi tindak pidana korupsi paling tepat untuk perbuatan tersebut menurut UU Tipikor adalah...",
     "options": [
-      "Gratifikasi yang dianggap suap",
-      "Benturan kepentingan dalam pengadaan",
-      "Perbuatan curang dan/atau penggelapan dalam jabatan yang merugikan keuangan negara",
-      "Pemerasan terhadap rekanan proyek",
-      "Pelanggaran etika ringan non-pidana"
+      "Gratifikasi yang dianggap suap karena terdapat manfaat ekonomis tambahan terkait langsung dengan jabatan",
+      "Pemerasan dalam jabatan karena pejabat memanfaatkan posisi untuk memaksa rekanan menaikkan penawaran",
+      "Benturan kepentingan dalam pengadaan saja tanpa menimbulkan kerugian nyata terhadap kas keuangan negara",
+      "Perbuatan curang dan/atau penggelapan dalam jabatan yang secara melawan hukum merugikan keuangan negara",
+      "Pelanggaran administrasi pengadaan ringan yang cukup selesai melalui pengembalian uang tanpa pidana"
     ],
-    "answer": 2,
-    "explanation": "Mark-up/kuitansi fiktif termasuk perbuatan curang/penggelapan dalam jabatan (Pasal 8–9) serta dapat dijerat Pasal 2/3 tentang perbuatan melawan hukum/penyalahgunaan kewenangan yang merugikan keuangan negara.",
-    "ref": "UU No. 31/1999 jo. UU No. 20/2001"
+    "answer": 3,
+    "explanation": "Mark-up dan pemalsuan kuitansi perjalanan dinas termasuk perbuatan curang/penggelapan dalam jabatan (Pasal 8–9 UU Tipikor) serta penyalahgunaan kewenangan yang merugikan keuangan negara (Pasal 2/3). Distraktor terdekat—gratifikasi atau benturan kepentingan—tidak tepat sebagai kualifikasi utama karena unsur sentral kasus ini adalah rekayasa dokumen dan pembebanan fiktif atas kas negara.",
+    "ref": "UU No. 31/1999 jo. UU No. 20/2001 Pasal 2, 3, 8, dan 9"
   },
   {
     "id": "TWK-048",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "hots",
-    "question": "Sebuah komunitas vendor TI yang pernah menjadi mitra kementerian mengirimkan parsel lebaran bernilai Rp750.000 ke alamat rumah pribadi Anda saat Anda duduk sebagai tim penyusun spesifikasi teknis tender tahun berikutnya. Sikap yang paling sesuai dengan ketentuan pengendalian gratifikasi adalah...",
+    "question": "Sebuah komunitas penyedia perangkat TI yang tahun lalu menjadi mitra kementerian mengirimkan parsel hari raya senilai Rp750.000 ke rumah pribadi Anda tepat saat Anda ditunjuk menyusun spesifikasi teknis tender tahun berikutnya. Berdasarkan aturan pengendalian gratifikasi, sikap paling tepat adalah...",
     "options": [
-      "Menerimanya karena dikirim ke rumah pribadi dan nilainya masih di bawah Rp1.000.000",
-      "Menerimanya lalu membagikannya kepada tetangga sekitar agar tidak merasa bersalah",
-      "Menolak dengan sopan atau jika sudah terlanjur diterima segera melaporkannya kepada Unit Pengendali Gratifikasi (UPG) / KPK dalam jangka waktu ketentuan",
-      "Menyimpan parsel di kantor dan tidak memakainya selama masa tender berlangsung",
-      "Meminta vendor mengirimkan barang kebutuhan pokok saja agar tidak tampak mewah"
+      "Menerima parsel tersebut karena dikirim ke alamat rumah pribadi di luar jam kantor dan nilainya di bawah Rp1.000.000",
+      "Menolak sopan; jika telanjur diterima lewat kurir, segera melaporkannya kepada UPG atau KPK sesuai tenggat aturan",
+      "Menerima kiriman lalu segera membagikannya kepada tetangga sekitar agar tidak menikmati manfaat pribadinya sedikit pun",
+      "Menyimpan parsel di ruang kerja tanpa dibuka sampai seluruh rangkaian proses tender pengadaan selesai secara resmi",
+      "Meminta pengirim mengganti parsel dengan barang kebutuhan pokok biasa agar tidak tampak sebagai pemberian yang mewah"
     ],
-    "answer": 2,
-    "explanation": "Pemberian dari pihak yang memiliki potensi benturan kepentingan (rekanan/calon peserta tender) berhubungan dengan jabatan dan wajib ditolak. Bila tidak dapat ditolak (misal dikirim via kurir saat tak di rumah), wajib dilaporkan ke UPG Kemenkeu / KPK paling lambat 30 hari kerja.",
-    "ref": "Pengendalian Gratifikasi Kemenkeu & UU 20/2001"
+    "answer": 1,
+    "explanation": "Pemberian dari rekanan atau calon peserta tender mengandung potensi benturan kepentingan nyata sehingga wajib ditolak tanpa memandang nominal maupun lokasi pengiriman. Distraktor terdekat—menyimpannya tanpa dibuka atau membagikannya ke tetangga—tetap melanggar prosedur karena kepemilikan/pengalihan barang tanpa laporan ke UPG Kemenkeu atau KPK menghilangkan jejak akuntabilitas.",
+    "ref": "Pengendalian Gratifikasi Kemenkeu & UU No. 20 Tahun 2001"
   },
   {
     "id": "TWK-049",
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "menengah",
-    "question": "Manakah di antara situasi berikut yang termasuk gratifikasi yang WAJIB dilaporkan meskipun secara sosial kerap dianggap hal biasa?",
+    "question": "Dalam praktik birokrasi sehari-hari, batas antara kelaziman sosial dan gratifikasi yang wajib dilaporkan kerap menimbulkan keraguan. Di antara situasi berikut, peristiwa yang termasuk gratifikasi WAJIB dilaporkan kepada KPK atau UPG instansi adalah...",
     "options": [
-      "Hadiah ulang tahun dari orang tua kandung yang tidak berkaitan dengan jabatan",
-      "Tiket seminar umum berbayar murah yang dibeli sendiri dengan uang pribadi",
-      "Fasilitas akomodasi hotel bintang lima dari perusahaan konsultan yang sedang mengikuti evaluasi kebijakan pajak unit Anda",
-      "Souvenir berupa pin kegiatan resmi kedinasan yang dibagikan sama rata kepada seluruh peserta rapat",
-      "Makanan ringan sederhana yang disajikan panitia rapat dalam ruang rapat resmi instansi"
+      "Hadiah ulang tahun dari orang tua kandung yang sumber dananya tidak terkait sama sekali dengan kewenangan jabatan",
+      "Akses seminar profesional umum yang dibeli sendiri memakai dana pribadi meski relevan dengan bidang pekerjaan Anda",
+      "Cenderamata pin kegiatan kedinasan yang dibagikan sama rata kepada seluruh peserta rapat koordinasi lintas instansi",
+      "Jamuan makan ringan wajar yang disediakan panitia resmi di ruang rapat selama pelaksanaan pembahasan kebijakan berlangsung",
+      "Fasilitas penginapan hotel bintang lima dari konsultan yang sedang mengikuti evaluasi kebijakan pajak unit Anda"
     ],
-    "answer": 2,
-    "explanation": "Fasilitas akomodasi dari pihak yang terkait dengan tugas/kewenangan jabatan jelas mengandung konflik kepentingan dan dikategorikan gratifikasi wajib lapor (tidak termasuk pengecualian KPK seperti hubungan keluarga inti tanpa konflik kepentingan atau jamuan rapat resmi wajar).",
+    "answer": 4,
+    "explanation": "Menurut peraturan pelaporan gratifikasi KPK, fasilitas akomodasi mewah dari pihak yang berkepentingan dengan tugas/kewenangan jabatan jelas mengandung konflik kepentingan dan wajib dilaporkan. Distraktor terdekat—pin kegiatan resmi atau jamuan rapat wajar—merupakan pengecualian yang berlaku umum dalam penyelenggaraan kegiatan kedinasan.",
     "ref": "Peraturan KPK tentang Pelaporan Gratifikasi"
   },
   {
@@ -837,16 +837,16 @@
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "hots",
-    "question": "Dalam konteks 'Three Lines Model' pengawasan internal di Kementerian Keuangan, integritas paling kokoh terjaga apabila setiap pegawai di lini pertama (unit operasional)...",
+    "question": "Dalam penerapan kerangka \"Three Lines Model\" pengawasan internal di lingkungan Kementerian Keuangan, risiko kecurangan dan pelanggaran integritas paling efektif dicegah apabila setiap pegawai yang berada pada lini pertama (unit operasional) secara konsisten...",
     "options": [
-      "Menyerahkan seluruh tanggung jawab pencegahan kecurangan kepada Inspektorat Jenderal (Itjen)",
-      "Melaksanakan pengendalian internal sehari-hari, mematuhi SOP, memisahkan kewenangan (segregation of duties), dan segera melaporkan anomali",
-      "Menunggu audit tahunan BPK untuk mengetahui adanya kesalahan prosedur",
-      "Membuka akses penuh kepada seluruh anggota tim agar saling memeriksa bebas tanpa otorisasi",
-      "Menghindari dokumentasi tertulis supaya pekerjaan terasa lebih cepat"
+      "Menyerahkan sepenuhnya fungsi pemantauan risiko dan pencegahan kecurangan kepada Inspektorat Jenderal sebagai audit internal",
+      "Menunggu audit eksternal tahunan BPK guna menemukan ketidaksesuaian prosedur maupun kelemahan sistem kontrol unit kerja",
+      "Menjalankan pengendalian internal harian, mematuhi SOP, memisahkan kewenangan, dan segera melaporkan anomali transaksi",
+      "Membuka hak akses penuh aplikasi kepada seluruh anggota tim agar setiap transaksi dapat diperiksa tanpa batas otorisasi",
+      "Mengurangi kewajiban pencatatan tertulis supaya kecepatan layanan operasional selalu melampaui standar waktu yang berlaku"
     ],
-    "answer": 1,
-    "explanation": "Lini pertama (manajemen & pegawai operasional) adalah pemilik risiko yang wajib menjalankan pengendalian internal langsung (SOP, segregation of duties, jejak audit). Lini kedua adalah kepatuhan/manajemen risiko; lini ketiga adalah audit intern (Itjen).",
+    "answer": 2,
+    "explanation": "Pada Three Lines Model, lini pertama (manajemen dan pegawai operasional) adalah pemilik risiko yang wajib menjalankan kontrol harian langsung seperti kepatuhan SOP, segregation of duties, dan pelaporan anomali. Distraktor terdekat—membuka akses penuh agar saling memeriksa—justru melanggar prinsip pemisahan kewenangan dan least privilege sehingga memperbesar risiko fraud.",
     "ref": "Tata Kelola Kemenkeu — Three Lines Model"
   },
   {
@@ -854,50 +854,50 @@
     "category": "TWK",
     "topic": "Integritas",
     "difficulty": "menengah",
-    "question": "Dalam sejarah pemberantasan korupsi di Indonesia, pembentukan lembaga independen Komisi Pemberantasan Korupsi (KPK) dilandasi oleh kesadaran bahwa...",
+    "question": "Dalam perjalanan sejarah reformasi hukum di Indonesia, pembentukan lembaga independen Komisi Pemberantasan Korupsi (KPK) sering dipahami keliru sebagai pengganti total Kepolisian dan Kejaksaan. Alasan substantif paling tepat yang melandasi kehadiran KPK menurut UU No. 30/2002 jo. UU No. 19/2019 adalah...",
     "options": [
-      "Kepolisian dan Kejaksaan sama sekali tidak lagi memiliki wewenang menyidik perkara pidana",
-      "Korupsi merupakan kejahatan luar biasa (extraordinary crime) yang membutuhkan penanganan khusus, supervisi, dan pencegahan terkoordinasi",
-      "Korupsi hanya mungkin terjadi di kementerian pusat dan tidak terjadi di daerah",
-      "Penyelesaian tindak pidana korupsi cukup dilakukan melalui sanksi sosial",
-      "Pengadilan umum tidak boleh memeriksa perkara yang melibatkan pejabat negara"
+      "Kepolisian dan Kejaksaan telah dicabut seluruh wewenangnya dalam menyelidiki maupun menyidik tindak pidana korupsi",
+      "Korupsi hanya terjadi di lingkungan kementerian pusat sehingga tidak terjangkau aparat penegak hukum pemerintah daerah",
+      "Seluruh perkara penyalahgunaan anggaran pejabat publik dilarang diperiksa melalui mekanisme lembaga peradilan umum",
+      "Korupsi adalah kejahatan luar biasa yang memerlukan pencegahan, koordinasi, supervisi, dan penindakan khusus terpadu",
+      "Sanksi sosial di ruang publik dinilai lebih efektif menggantikan penuntutan pidana terhadap para pelaku korupsi"
     ],
-    "answer": 1,
-    "explanation": "Korupsi digolongkan sebagai extraordinary crime karena dampaknya merusak keuangan negara, pelayanan publik, dan legitimasi hukum, sehingga membutuhkan lembaga khusus dengan fungsi pencegahan, koordinasi, supervisi, dan penindakan.",
-    "ref": "UU No. 30/2002 jo. UU No. 19/2019"
+    "answer": 3,
+    "explanation": "Korupsi dikategorikan sebagai extraordinary crime karena merusak keuangan negara, mutu pelayanan publik, dan kepercayaan hukum, sehingga membutuhkan lembaga khusus yang melaksanakan fungsi pencegahan, koordinasi, supervisi, monitoring, dan penindakan secara terpadu tanpa mencabut wewenang Polri dan Kejaksaan. Distraktor terdekat—mencabut wewenang Polri/Kejaksaan—keliru karena keduanya tetap berwenang menangani tipikor.",
+    "ref": "UU No. 30/2002 jo. UU No. 19/2019 tentang KPK"
   },
   {
     "id": "TWK-052",
     "category": "TWK",
     "topic": "Bela Negara",
     "difficulty": "hots",
-    "question": "Sebuah kampanye siber terorganisasi menyebarkan narasi bahwa seluruh data kependudukan dan NPWP telah diperjualbelikan sehingga masyarakat diminta menghentikan pelaporan SPT dan menarik dana dari bank nasional. Ancaman tersebut diklasifikasikan sebagai...",
+    "question": "Sebuah operasi siber terkoordinasi meluncurkan akun-akun otomatis guna menyebarkan isu bahwa seluruh data kependudukan dan NPWP telah diperjualbelikan, disertai ajakan terstruktur untuk menghentikan pelaporan SPT serta menarik dana serentak dari bank nasional. Dalam doktrin pertahanan modern Indonesia, gangguan tersebut paling tepat diklasifikasikan sebagai...",
     "options": [
-      "Ancaman militer konvensional berbasis agresi teritorial",
-      "Ancaman non-militer / hibrida di bidang informasi dan ekonomi yang dapat mengganggu stabilitas fiskal dan kepercayaan publik",
-      "Bencana alam non-struktural akibat perubahan iklim",
-      "Persaingan usaha biasa antarlembaga perbankan swasta",
-      "Kritik konstruktif yang tidak berdampak pada ketahanan nasional"
+      "Ancaman militer konvensional berupa agresi terbuka yang secara langsung menggerakkan pasukan bersenjata melintasi batas teritorial kedaulatan",
+      "Ancaman non-militer atau hibrida pada sektor informasi dan ekonomi yang berpotensi mengguncang stabilitas fiskal serta kepercayaan publik",
+      "Kritik kebijakan publik yang konstruktif sehingga tidak menimbulkan konsekuensi langsung terhadap ketahanan ekonomi maupun keamanan nasional",
+      "Dinamika persaingan usaha biasa antarlembaga perbankan swasta yang cukup diselesaikan melalui mekanisme pengawasan rutin otoritas pasar",
+      "Bencana sosial non-struktural akibat perubahan iklim global yang penanganannya berada di luar cakupan kebijakan pengelolaan sumber daya pertahanan"
     ],
     "answer": 1,
-    "explanation": "Dalam konsep pertahanan modern (UU 23/2019 & Doktrin Pertahanan Negara), serangan disinformasi yang mengguncang sektor keuangan dan kepercayaan publik termasuk ancaman non-militer/hibrida yang harus dihadapi lewat ketahanan siber, komunikasi publik transparan, dan penegakan hukum.",
-    "ref": "UU No. 23 Tahun 2019 & Ketahanan Nasional"
+    "explanation": "Operasi informasi terkoordinasi yang mengincar kepanikan finansial dan boikot pajak merupakan contoh nyata ancaman non-militer/hibrida (memadukan dimensi siber, informasi, dan ekonomi) dalam UU No. 23/2019. Distraktor terdekat—kritik kebijakan konstruktif—berbeda secara esensial karena hoaks terorganisasi bertujuan merusak kepercayaan publik dan stabilitas fiskal.",
+    "ref": "UU No. 23 Tahun 2019 & Doktrin Pertahanan Negara"
   },
   {
     "id": "TWK-053",
     "category": "TWK",
     "topic": "Bela Negara",
     "difficulty": "menengah",
-    "question": "Menurut UU No. 23 Tahun 2019, salah satu unsur dari Komponen Cadangan (Komcad) dalam sistem pertahanan negara adalah...",
+    "question": "Dalam sosialisasi UU No. 23 Tahun 2019 kepada mahasiswa, sebagian peserta keliru menyamakan Komponen Cadangan (Komcad) dengan wajib militer permanen bagi seluruh penduduk. Penjelasan yang PALING akurat mengenai hakikat Komponen Cadangan dalam sistem pertahanan negara adalah...",
     "options": [
-      "Seluruh wajib pajak orang pribadi secara otomatis wajib memegang senjata",
-      "Sumber daya nasional (warga negara, SDA, SDB, sarana prasarana) yang telah disiapkan untuk dikerahkan melalui mobilisasi guna memperbesar dan memperkuat kekuatan utama",
-      "Pasukan penjaga perdamaian dari negara sahabat yang ditempatkan permanen di Indonesia",
-      "Organisasi kemasyarakatan yang dibentuk secara independen tanpa registrasi negara",
-      "Lembaga swasta penyedia jasa pengamanan gedung perkantoran"
+      "Program wajib militer otomatis bagi setiap warga negara dewasa dan wajib pajak aktif tanpa melalui tahapan seleksi resmi",
+      "Pasukan penjaga perdamaian dari negara sahabat yang ditempatkan menetap di wilayah Indonesia atas perjanjian bilateral",
+      "Sumber daya nasional yang sukarela dan disiapkan untuk dimobilisasi guna memperbesar serta memperkuat komponen utama",
+      "Organisasi masyarakat independen yang membentuk satuan pengamanan sendiri tanpa registrasi maupun pengawasan pemerintah",
+      "Penyedia jasa keamanan komersial swasta yang dikerahkan menggantikan fungsi pertahanan kedaulatan negara di perbatasan"
     ],
-    "answer": 1,
-    "explanation": "Komcad (bersifat sukarela untuk warga negara) disiapkan untuk dikerahkan melalui mobilisasi oleh Presiden dengan persetujuan DPR guna memperkuat Komponen Utama (TNI).",
+    "answer": 2,
+    "explanation": "Berdasarkan Pasal 28–29 UU No. 23/2019, Komcad terdiri atas warga negara (bersifat sukarela, bukan wajib militer), SDA, SDB, dan sarana prasarana yang disiapkan melalui seleksi dan pelatihan untuk dimobilisasi Presiden dengan persetujuan DPR guna memperkuat Komponen Utama (TNI). Distraktor terdekat—wajib militer bagi seluruh warga—keliru karena bertentangan dengan asas kesukarelaan dalam UU PSDN.",
     "ref": "UU No. 23 Tahun 2019 Pasal 28–29"
   },
   {
@@ -905,118 +905,118 @@
     "category": "TWK",
     "topic": "Bela Negara",
     "difficulty": "hots",
-    "question": "Sikap 'rela berkorban untuk bangsa dan negara' bagi seorang analis kebijakan berlatar belakang TI ketika terjadi insiden gangguan serius pada layanan pajak tepat satu hari menjelang batas akhir pelaporan SPT Tahunan adalah...",
+    "question": "Satu hari menjelang batas akhir pelaporan SPT Tahunan, sistem layanan pajak daring mengalami gangguan serius yang berdampak pada jutaan wajib pajak. Meski bukan kesalahan pribadi dan jam kerja formal telah berakhir, seorang analis kebijakan berlatar belakang TI memutuskan sikapnya. Tindakan paling mencerminkan nilai bela negara \"rela berkorban\" yang terukur dan profesional adalah...",
     "options": [
-      "Tetap pulang tepat waktu karena jam kerja formal telah berakhir dan itu bukan kesalahan pribadinya",
-      "Bersedia bekerja ekstra secara terkoordinasi bersama tim lintas unit untuk membantu analisis pemulihan layanan dan penyusunan rekomendasi mitigasi bagi pimpinan",
-      "Mematikan seluruh server tanpa izin agar keluhan masyarakat berhenti sementara",
-      "Menulis keluhan mengenai beban kerja kantor di forum publik agar mendapat simpati",
-      "Menyerahkan penanganan sepenuhnya kepada staf magang baru"
+      "Pulang tepat waktu karena jam dinas telah berakhir serta menganggap gangguan teknis merupakan tanggung jawab tunggal unit infrastruktur server",
+      "Mengambil keputusan sepihak mematikan seluruh server aplikasi tanpa menunggu izin komando agar arus keluhan masyarakat segera berhenti sementara",
+      "Menuliskan keluhan tentang beratnya beban kerja lembur di forum terbuka media sosial supaya memperoleh empati publik atas kondisi tim internal",
+      "Melimpahkan seluruh pemantauan insiden kritis beserta penyusunan laporan dampak kepada pegawai baru yang masih menjalani masa orientasi tugas",
+      "Bekerja ekstra secara terkoordinasi bersama tim lintas unit untuk membantu analisis pemulihan layanan dan mitigasi komunikasi bagi pimpinan"
     ],
-    "answer": 1,
-    "explanation": "Nilai rela berkorban dalam profesi ASN tampak dari kesiapan mengutamakan kepentingan pelayanan publik di momen kritis secara terukur, kolaboratif, dan tetap mengikuti rantai komando/SOP.",
-    "ref": "Nilai Dasar Bela Negara — Pengabdian Sesuai Profesi"
+    "answer": 4,
+    "explanation": "Nilai rela berkorban dalam bela negara ASN ditunjukkan lewat kesiapan mendahulukan kepentingan layanan publik pada saat krisis secara terkoordinasi dan patuh pada SOP/rantai komando. Distraktor terdekat—mematikan server sendiri tanpa izin—terkesan bertindak cepat, tetapi justru melampaui wewenang dan memperparah ketidakpastian layanan nasional.",
+    "ref": "Nilai Dasar Bela Negara — Rela Berkorban sesuai Profesi"
   },
   {
     "id": "TWK-055",
     "category": "TWK",
     "topic": "Bela Negara",
-    "difficulty": "menengah",
-    "question": "Wawasan Nusantara memandang wilayah Indonesia beserta seluruh potensi di dalamnya sebagai satu kesatuan utuh dalam aspek IPOLEKSOSBUDHANKAM. Implikasi langsung konsep ini terhadap kebijakan publik adalah...",
+    "difficulty": "hots",
+    "question": "Prinsip Wawasan Nusantara menempatkan Indonesia beserta seluruh perairannya sebagai satu kesatuan utuh dalam aspek IPOLEKSOSBUDHANKAM. Implikasi kebijakan publik yang PALING mencerminkan konsepsi tersebut bagi pemerataan pembangunan nasional adalah...",
     "options": [
-      "Setiap provinsi berhak membatalkan berlakunya undang-undang nasional di wilayahnya",
-      "Pembangunan infrastruktur dan layanan digital negara harus menjangkau pulau-pulau terluar guna mencegah ketimpangan serta menjaga kedaulatan",
-      "Wilayah perairan antar pulau dianggap sebagai perairan internasional bebas",
-      "Bahasa Indonesia cukup digunakan di Pulau Jawa dan ibu kota provinsi",
-      "Sumber daya alam di satu daerah hanya boleh dinikmati oleh penduduk asli daerah tersebut"
+      "Pembangunan infrastruktur konektivitas dan layanan digital harus menjangkau pulau-pulau terluar guna mencegah ketimpangan serta menjaga kedaulatan",
+      "Setiap pemerintah provinsi berwenang menunda atau membatalkan berlakunya undang-undang nasional apabila dinilai tidak sesuai aspirasi lokal",
+      "Wilayah perairan di antara pulau-pulau Indonesia diberlakukan sebagai laut internasional bebas yang berada di luar pengawasan kedaulatan negara",
+      "Pengelolaan seluruh sumber daya alam di suatu kepulauan hanya diperkenankan memberi manfaat finansial bagi penduduk asli provinsi penghasilnya",
+      "Penerapan layanan pajak dan administrasi publik berbasis digital cukup difokuskan pada wilayah dengan kepadatan penduduk tinggi di Pulau Jawa"
     ],
-    "answer": 1,
-    "explanation": "Wawasan Nusantara (Deklarasi Djuanda 1957 & UNCLOS 1982) menegaskan bahwa laut bukan pemisah melainkan penghubung pulau-pulau, sehingga pemerataan pembangunan hingga 3T menjadi kewajiban menjaga kesatuan bangsa.",
-    "ref": "Wawasan Nusantara & Ketahanan Nasional"
+    "answer": 0,
+    "explanation": "Berlandaskan Deklarasi Djuanda 1957 dan UNCLOS 1982, Wawasan Nusantara memandang laut bukan sebagai pemisah melainkan penghubung satu kesatuan wilayah. Oleh karena itu, konektivitas fisik dan digital hingga wilayah 3T wajib diperluas. Distraktor terdekat—fokus pada wilayah padat di Pulau Jawa—mempertajam ketimpangan wilayah dan melemahkan keutuhan nasional.",
+    "ref": "Wawasan Nusantara & Deklarasi Djuanda 1957"
   },
   {
     "id": "TWK-056",
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "hots",
-    "question": "Hubungan fungsional antara DPR dan Presiden dalam fungsi legislasi dan penganggaran (checks and balances) menurut UUD NRI 1945 hasil amandemen tampak jelas pada ketentuan berikut, KECUALI...",
+    "question": "Sistem presidensial Indonesia hasil amandemen UUD NRI 1945 memperkuat mekanisme checks and balances antara lembaga eksekutif dan legislatif. Di antara pernyataan berikut, ketentuan yang TIDAK sesuai dengan prinsip hubungan DPR dan Presiden dalam konstitusi adalah...",
     "options": [
-      "Setiap rancangan undang-undang dibahas oleh DPR dan Presiden untuk mendapat persetujuan bersama",
-      "RUU APBN diajukan oleh Presiden untuk dibahas bersama DPR dengan memperhatikan pertimbangan DPD",
-      "Apabila Presiden tidak mengesahkan RUU yang telah disetujui bersama dalam 30 hari, RUU tersebut sah menjadi UU dan wajib diundangkan",
-      "Presiden dapat membubarkan DPR kapan saja apabila tidak sepakat dengan pembahasan anggaran",
-      "DPR memiliki hak interpelasi, hak angket, dan hak menyatakan pendapat"
+      "Setiap rancangan UU dibahas bersama DPR dan Presiden guna memperoleh persetujuan bersama sebelum disahkan",
+      "Presiden memiliki hak membubarkan atau membekukan DPR bila terjadi kebuntuan dalam pembahasan rancangan APBN",
+      "RUU APBN diajukan oleh Presiden kepada DPR dengan memperhatikan pertimbangan Dewan Perwakilan Daerah",
+      "Bila tidak disahkan dalam 30 hari sejak disetujui bersama, RUU tersebut sah menjadi undang-undang",
+      "DPR memegang hak interpelasi, hak angket, dan hak menyatakan pendapat dalam mengawasi pihak eksekutif"
     ],
-    "answer": 3,
-    "explanation": "Pasal 7C UUD NRI 1945 secara tegas melarang Presiden membekukan dan/atau membubarkan DPR. Sistem presidensial hasil amandemen memperkuat checks and balances yang setara antara eksekutif dan legislatif.",
-    "ref": "UUD NRI 1945 Pasal 7C, 20, 20A, 23"
+    "answer": 1,
+    "explanation": "Pasal 7C UUD NRI 1945 secara tegas menyatakan bahwa Presiden tidak dapat membekukan dan/atau membubarkan Dewan Perwakilan Rakyat. Distraktor terdekat—ketentuan sah menjadi UU dalam 30 hari (Pasal 20 ayat (5))—sering disangka keliru oleh peserta, padahal aturan itu justru benar ada dalam konstitusi hasil amandemen.",
+    "ref": "UUD NRI 1945 Pasal 7C, 20, 20A, dan 23"
   },
   {
     "id": "TWK-057",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "hots",
-    "question": "Dalam keadaan kegentingan yang memaksa, Presiden berhak menetapkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu). Berdasarkan Pasal 22 ayat (2) dan (3) UUD NRI 1945, nasib Perppu tersebut pada masa persidangan DPR berikutnya adalah...",
+    "difficulty": "menengah",
+    "question": "Menghadapi guncangan krisis keuangan yang memenuhi unsur kegentingan memaksa, Presiden menetapkan Peraturan Pemerintah Pengganti Undang-Undang (Perppu) untuk menyelamatkan stabilitas sistem perbankan. Mengacu pada Pasal 22 ayat (2) dan (3) UUD NRI 1945, ketentuan hukum atas keberlakuan Perppu tersebut pada masa persidangan DPR berikutnya adalah...",
     "options": [
-      "Berlaku permanen seterusnya tanpa perlu persetujuan DPR",
-      "Harus mendapat persetujuan DPR; apabila tidak disetujui maka Perppu itu harus dicabut",
-      "Wajib diuji terlebih dahulu oleh Mahkamah Agung sebelum berlaku",
-      "Otomatis berubah menjadi Peraturan Presiden setelah 90 hari",
-      "Harus disetujui oleh seluruh gubernur di Indonesia"
+      "Berlaku permanen setara undang-undang selama alasan kegentingan memaksa masih tercantum dalam pertimbangan",
+      "Wajib dimintakan uji materiil kepada Mahkamah Agung terlebih dahulu sebelum resmi mengikat masyarakat umum",
+      "Otomatis berubah menjadi Peraturan Presiden apabila dalam sembilan puluh hari belum dibahas di paripurna",
+      "Wajib diajukan guna mendapat persetujuan DPR; apabila tidak disetujui maka Perppu tersebut harus dicabut",
+      "Memerlukan ratifikasi tertulis seluruh gubernur sebagai wujud pelaksanaan otonomi daerah di Indonesia"
     ],
-    "answer": 1,
-    "explanation": "Pasal 22 UUD NRI 1945 mengatur mekanisme darurat Perppu: wajib diajukan ke DPR pada persidangan berikutnya. Jika disetujui → jadi UU; jika ditolak → harus dicabut.",
-    "ref": "UUD NRI 1945 Pasal 22"
+    "answer": 3,
+    "explanation": "Pasal 22 UUD NRI 1945 memberi Presiden kewenangan darurat membentuk Perppu, namun mensyaratkan kontrol legislatif ketat: wajib diajukan ke DPR pada masa persidangan berikutnya; jika disetujui menjadi UU, dan jika ditolak harus dicabut. Distraktor terdekat—berlaku permanen selama alasan kegentingan tercantum—meniadakan prinsip kedaulatan rakyat dan checks and balances.",
+    "ref": "UUD NRI 1945 Pasal 22 ayat (2) dan (3)"
   },
   {
     "id": "TWK-058",
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "hots",
-    "question": "Seorang warga negara merasa hak konstitusionalnya dirugikan oleh suatu pasal dalam Undang-Undang Perpajakan. Upaya hukum konstitusional yang tepat adalah mengajukan...",
+    "question": "Seorang wajib pajak berpendapat bahwa suatu pasal di dalam Undang-Undang Perpajakan melanggar hak konstitusionalnya atas perlakuan hukum yang adil sebagaimana dijamin UUD NRI 1945. Jalur hukum konstitusional yang paling tepat untuk ditempuh warga negara tersebut adalah mengajukan...",
     "options": [
-      "Permohonan uji materiil (judicial review) ke Mahkamah Agung",
-      "Permohonan pengujian undang-undang terhadap UUD 1945 ke Mahkamah Konstitusi",
-      "Gugatan perdata langsung ke Komisi Yudisial",
-      "Laporan sanggahan ke Badan Pemeriksa Keuangan",
-      "Petisi pembatalan pasal ke Dewan Perwakilan Daerah"
+      "Permohonan pengujian undang-undang terhadap UUD NRI 1945 kepada Mahkamah Konstitusi (MK)",
+      "Permohonan uji materiil atas pasal undang-undang tersebut kepada Mahkamah Agung (MA)",
+      "Gugatan pembatalan norma undang-undang secara langsung kepada Komisi Yudisial (KY)",
+      "Pengajuan keberatan konstitusional kepada Badan Pemeriksa Keuangan (BPK) saat audit",
+      "Petisi pembatalan pasal undang-undang pajak kepada pimpinan Dewan Perwakilan Daerah"
     ],
-    "answer": 1,
-    "explanation": "Berdasarkan Pasal 24C ayat (1) UUD NRI 1945, pengujian Undang-Undang terhadap UUD 1945 adalah kewenangan Mahkamah Konstitusi (MK). Jika yang diuji adalah Peraturan Menteri/Perpres/PP terhadap UU, kewenangannya ada pada Mahkamah Agung (MA).",
+    "answer": 0,
+    "explanation": "Berdasarkan Pasal 24C ayat (1) UUD NRI 1945, kewenangan menguji Undang-Undang terhadap UUD NRI 1945 berada pada Mahkamah Konstitusi (MK). Distraktor terdekat—uji materiil ke Mahkamah Agung—adalah jebakan klasik karena MA (Pasal 24A ayat (1)) berwenang menguji peraturan perundang-undangan di bawah UU terhadap UU, bukan UU terhadap UUD.",
     "ref": "UUD NRI 1945 Pasal 24C ayat (1)"
   },
   {
     "id": "TWK-059",
     "category": "TWK",
     "topic": "Pilar Negara",
-    "difficulty": "menengah",
-    "question": "Dalam Pembukaan UUD NRI 1945, kedudukan Pancasila sebagai dasar negara (philosophische grondslag) memiliki makna yuridis bahwa...",
+    "difficulty": "hots",
+    "question": "Dalam proses harmonisasi rancangan undang-undang sektoral, sebuah pasal diusulkan mengesampingkan asas keadilan sosial demi menarik investasi cepat dengan alasan Pancasila cukup berfungsi sebagai pedoman moral. Jika ditinjau dari kedudukan Pancasila sebagai dasar negara (philosophische grondslag) menurut Pasal 2 UU No. 12 Tahun 2011, pandangan tersebut keliru karena...",
     "options": [
-      "Pancasila merupakan sumber dari segala sumber hukum negara sehingga seluruh regulasi tidak boleh bertentangan dengan nilai-nilai Pancasila",
-      "Pancasila dapat diubah melalui Peraturan Presiden dalam kondisi darurat ekonomi",
-      "Pancasila berkedudukan lebih rendah dibanding undang-undang sektoral terbaru",
-      "Pancasila hanya menjadi rujukan moral yang tidak memiliki konsekuensi terhadap pembentukan hukum",
-      "Setiap peraturan daerah bebas mengesampingkan Pancasila demi kearifan lokal"
+      "Pancasila menempati posisi di bawah undang-undang sektoral terbaru sesuai asas lex posterior derogat legi priori dalam hukum positif",
+      "Nilai Pancasila baru dapat diberlakukan mengikat dalam suatu aturan apabila sebelumnya disahkan ulang melalui Peraturan Presiden khusus",
+      "Pancasila hanya berperan sebagai rujukan etika kenegaraan yang tidak memiliki akibat hukum terhadap pembatalan materi sebuah undang-undang",
+      "Pemerintah daerah memperoleh keleluasaan menyusun peraturan yang menyimpang dari Pancasila sepanjang mendapat dukungan penuh tokoh lokal",
+      "Pancasila adalah sumber dari segala sumber hukum negara sehingga seluruh regulasi tidak boleh bertentangan dengan nilai-nilainya"
     ],
-    "answer": 0,
-    "explanation": "Pasal 2 UU No. 12/2011 menegaskan Pancasila merupakan sumber segala sumber hukum negara; segala aturan di bawahnya wajib selaras dengan nilai ketuhanan, kemanusiaan, persatuan, kerakyatan, dan keadilan sosial.",
-    "ref": "UU No. 12 Tahun 2011 Pasal 2"
+    "answer": 4,
+    "explanation": "Pasal 2 UU No. 12/2011 menegaskan Pancasila merupakan sumber segala sumber hukum negara, sehingga setiap peraturan perundang-undangan (nasional maupun daerah) wajib selaras dengan kelima silanya. Distraktor terdekat—lex posterior atau rujukan etika semata—keliru karena Pancasila berkedudukan sebagai kaidah fundamental yang menjiwai seluruh sistem hukum Indonesia.",
+    "ref": "UU No. 12 Tahun 2011 Pasal 2 — Philosophische Grondslag"
   },
   {
     "id": "TWK-060",
     "category": "TWK",
     "topic": "Pilar Negara",
     "difficulty": "hots",
-    "question": "Hasil pemeriksaan pengelolaan dan tanggung jawab keuangan negara oleh BPK sesuai Pasal 23E ayat (2) UUD NRI 1945 diserahkan kepada...",
+    "question": "Setelah menyelesaikan pemeriksaan tahunan atas laporan keuangan kementerian pusat serta pemerintah daerah di seluruh Indonesia, BPK wajib menyampaikan laporan hasil pemeriksaan tersebut sebagai wujud akuntabilitas publik dan kontrol kekuasaan. Berdasarkan Pasal 23E ayat (2) UUD NRI 1945, pihak yang berhak menerima penyerahan hasil pemeriksaan BPK adalah...",
     "options": [
-      "Presiden dan Menteri Keuangan saja",
-      "Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, dan Dewan Perwakilan Rakyat Daerah sesuai dengan kewenangannya",
-      "Mahkamah Konstitusi dan Komisi Pemberantasan Korupsi secara tertutup",
-      "Otoritas Jasa Keuangan dan Bank Indonesia",
-      "Inspektorat Jenderal masing-masing kementerian"
+      "Presiden, Wakil Presiden, dan Menteri Keuangan secara tertutup sebagai evaluasi manajemen internal kementerian",
+      "Mahkamah Konstitusi dan Komisi Pemberantasan Korupsi saja untuk segera ditindaklanjuti menjadi perkara pidana",
+      "Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, dan Dewan Perwakilan Rakyat Daerah sesuai kewenangannya",
+      "Otoritas Jasa Keuangan dan Bank Indonesia guna menjaga kestabilan moneter serta pengawasan sektor perbankan",
+      "Inspektorat Jenderal tiap kementerian agar setiap temuan dapat diperbaiki sebelum diumumkan kepada publik"
     ],
-    "answer": 1,
-    "explanation": "Pasal 23E ayat (2) UUD NRI 1945: 'Hasil pemeriksaan keuangan negara diserahkan kepada Dewan Perwakilan Rakyat, Dewan Perwakilan Daerah, dan Dewan Perwakilan Rakyat Daerah, sesuai dengan kewenangannya.'",
+    "answer": 2,
+    "explanation": "Pasal 23E ayat (2) UUD NRI 1945 secara tegas menetapkan bahwa hasil pemeriksaan keuangan negara oleh BPK diserahkan kepada DPR, DPD, dan DPRD sesuai kewenangannya (bukan semata kepada Presiden/Menkeu atau aparat penegak hukum), agar lembaga perwakilan dapat menjalankan fungsi pengawasan anggaran. Distraktor terdekat—Presiden dan Menteri Keuangan—justru pihak yang diperiksa pengelolaan keuangannya.",
     "ref": "UUD NRI 1945 Pasal 23E ayat (2)"
   },
   {
@@ -1024,33 +1024,33 @@
     "category": "TWK",
     "topic": "Bahasa Indonesia",
     "difficulty": "hots",
-    "question": "Bacalah penggalan paragraf berikut!\n\"(1) Pemerintah meluncurkan sistem administrasi pajak terpadu untuk menyederhanakan pelaporan. (2) Di sisi lain, literasi digital sebagian wajib pajak mikro masih belum merata. (3) Oleh karena itu, pendampingan langsung dan antarmuka yang intuitif tetap diperlukan selama masa transisi. (4) Jumlah pegawai di kantor pusat juga terus meningkat sejak dua dekade lalu. (5) Kombinasi edukasi dan kemudahan sistem diharapkan memperkecil biaya kepatuhan.\"\n\nKalimat yang TIDAK padu (sumbang) dalam paragraf tersebut adalah...",
+    "question": "Bacalah penggalan paragraf berikut dengan cermat!\n\"(1) Pemerintah meluncurkan sistem administrasi pajak terpadu untuk menyederhanakan proses pelaporan wajib pajak. (2) Di sisi lain, literasi digital sebagian wajib pajak mikro masih belum merata di berbagai wilayah. (3) Oleh karena itu, pendampingan langsung dan antarmuka yang intuitif tetap diperlukan selama masa transisi. (4) Sebelum sistem itu dirancang, pemerintah juga menetapkan penyesuaian tarif cukai hasil tembakau guna mengendalikan konsumsi. (5) Kombinasi edukasi dan kemudahan sistem diharapkan mampu memperkecil biaya kepatuhan masyarakat.\"\n\nKalimat yang TIDAK padu (sumbang) dalam paragraf tersebut adalah...",
     "options": [
       "Kalimat (1)",
       "Kalimat (2)",
       "Kalimat (3)",
-      "Kalimat (4)",
-      "Kalimat (5)"
+      "Kalimat (5)",
+      "Kalimat (4)"
     ],
-    "answer": 3,
-    "explanation": "Paragraf membahas transisi sistem administrasi pajak terpadu, literasi digital wajib pajak mikro, serta strategi pendampingan. Kalimat (4) membahas pertumbuhan jumlah pegawai kantor pusat sejak dua dekade lalu sehingga keluar dari kepaduan ide (koherensi).",
-    "ref": "Penalaran Wacana — Koherensi Paragraf"
+    "answer": 4,
+    "explanation": "Paragraf ini membahas transisi sistem administrasi pajak terpadu, tantangan literasi digital wajib pajak mikro, dan strategi pendampingan untuk menekan biaya kepatuhan. Kalimat (4) menyimpang ke kebijakan tarif cukai hasil tembakau meskipun masih bernuansa fiskal, sehingga merusak koherensi paragraf. Kalimat (3) tetap padu karena menjadi solusi langsung atas masalah literasi pada kalimat (2).",
+    "ref": "Penalaran Wacana — Koherensi & Kalimat Sumbang"
   },
   {
     "id": "TWK-062",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
     "difficulty": "hots",
-    "question": "Manakah kalimat naskah dinas berikut yang menerapkan prinsip kehematan dan kelogisan (kalimat efektif) secara PALING tepat?",
+    "question": "Dalam penulisan laporan evaluasi proyek TI pemerintahan, setiap kalimat harus memenuhi syarat kehematan, kelogisan, dan kejelasan struktur kalimat efektif. Manakah kalimat naskah dinas berikut yang PALING efektif sesuai EYD V?",
     "options": [
-      "Rapat evaluasi membahas mengenai tentang kendala integrasi data antar instansi.",
-      "Waktu dan tempat kami persilakan kepada Bapak Direktur untuk memberikan arahan.",
-      "Berdasarkan hasil pengujian, sistem memenuhi standar keamanan informasi yang berlaku.",
-      "Adalah merupakan suatu kewajiban bagi setiap pegawai untuk menjaga kerahasiaan data.",
-      "Untuk mempersingkat waktu, maka acara diskusi akan langsung kami mulai."
+      "Berdasarkan hasil pengujian akhir, aplikasi telah memenuhi seluruh standar keamanan informasi yang berlaku.",
+      "Rapat koordinasi tersebut membahas mengenai tentang kendala teknis integrasi data antarinstansi pemerintah.",
+      "Waktu dan tempat kami persilakan kepada Bapak Direktur untuk menyampaikan arahan penutupan kegiatan ini.",
+      "Adalah merupakan suatu kewajiban bagi setiap pegawai untuk menjaga kerahasiaan data wajib pajak negara.",
+      "Untuk mempersingkat waktu pelaksanaan rapat, maka acara diskusi panel akan segera langsung kami mulai."
     ],
-    "answer": 2,
-    "explanation": "Opsi C ringkas, jelas subjek-predikatnya, dan logis. Opsi A ganda preposisi ('mengenai tentang'); B tidak logis ('waktu dan tempat' tak bisa dipersilakan); D pleonasme ('Adalah merupakan'); E pemborosan ('Untuk mempersingkat waktu', 'maka').",
+    "answer": 0,
+    "explanation": "Kalimat \"Berdasarkan hasil pengujian akhir, aplikasi telah memenuhi...\" ringkas, bersubjek–predikat jelas, dan logis. Distraktor terdekat—\"membahas mengenai tentang\"—menggunakan preposisi ganda yang mubazir; \"Waktu dan tempat kami persilakan\" tidak logis (seharusnya \"Bapak Direktur kami persilakan\"); \"Adalah merupakan\" dan \"Untuk mempersingkat waktu, maka\" mengandung pleonasme.",
     "ref": "EYD V — Kalimat Efektif Naskah Dinas"
   },
   {
@@ -1058,50 +1058,50 @@
     "category": "TWK",
     "topic": "Bahasa Indonesia",
     "difficulty": "menengah",
-    "question": "Seluruh penulisan unsur serapan dan imbuhan yang BAKU sesuai EYD V dan KBBI terdapat pada deret...",
+    "question": "Manakah kalimat dalam pengumuman pelaksanaan asesmen kompetensi berikut yang SELURUH kata bakunya tepat menurut KBBI VI dan EYD V?",
     "options": [
-      "hierarki, jadwal, praktik, saksama, objektif",
-      "hirarki, jadual, praktek, seksama, obyektif",
-      "hierarki, jadual, praktik, seksama, objektif",
-      "hirarki, jadwal, praktek, saksama, objektif",
-      "hierarki, jadwal, praktik, saksama, obyektif"
+      "Peserta wajib mengikuti jadual asesmen sesuai hierarki prosedur, menerapkan praktik baik, serta bersikap objektif dan saksama.",
+      "Peserta wajib mengikuti jadwal asesmen sesuai hirarki prosedur, menerapkan praktik baik, serta bersikap objektif dan saksama.",
+      "Peserta wajib mengikuti jadwal asesmen sesuai hierarki prosedur, menerapkan praktik baik, serta bersikap objektif dan saksama.",
+      "Peserta wajib mengikuti jadwal asesmen sesuai hierarki prosedur, menerapkan praktek baik, serta bersikap obyektif dan saksama.",
+      "Peserta wajib mengikuti jadwal asesmen sesuai hierarki prosedur, menerapkan praktik baik, serta bersikap objektif dan seksama."
     ],
-    "answer": 0,
-    "explanation": "Bentuk baku KBBI: hierarki (bukan hirarki), jadwal (bukan jadual), praktik (bukan praktek), saksama (bukan seksama), dan objektif (bukan obyektif).",
-    "ref": "KBBI & EYD V — Kata Baku"
+    "answer": 2,
+    "explanation": "Bentuk baku dalam KBBI adalah \"jadwal\" (bukan jadual), \"hierarki\" (bukan hirarki), \"praktik\" (bukan praktek), \"objektif\" (bukan obyektif), dan \"saksama\" (bukan seksama). Setiap distraktor sengaja menyelipkan satu atau dua variasi tak baku yang masih kerap digunakan dalam naskah kerja sehari-hari.",
+    "ref": "KBBI VI & EYD V — Kata Baku dalam Naskah Dinas"
   },
   {
     "id": "TWK-064",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
     "difficulty": "hots",
-    "question": "Bacalah pernyataan berikut!\n\"Meskipun rasio pelaporan SPT elektronik telah melampaui 90%, ketepatan waktu dan kualitas data yang dilaporkan masih menghadapi tantangan akibat pemahaman wajib pajak baru terhadap klasifikasi penghasilan.\"\n\nSimpulan yang PALING sesuai dengan pernyataan tersebut adalah...",
+    "question": "Bacalah pernyataan berikut dengan saksama!\n\"Meskipun rasio pelaporan SPT melalui kanal elektronik telah melampaui 90%, ketepatan waktu serta kualitas pengisian data masih menghadapi kendala akibat keterbatasan pemahaman wajib pajak baru mengenai klasifikasi penghasilan.\"\n\nPernyataan atau simpulan yang PALING sesuai dengan isi wacana tersebut adalah...",
     "options": [
-      "Seluruh wajib pajak di Indonesia menolak menggunakan layanan pelaporan elektronik",
-      "Tingginya adopsi kanal digital belum otomatis menjamin kualitas dan ketepatan isi pelaporan pajak",
-      "Kualitas data pajak akan otomatis sempurna apabila rasio pelaporan digital mencapai 95%",
-      "Wajib pajak lama selalu lebih memahami teknologi informasi dibanding wajib pajak baru",
-      "Pelaporan manual lebih akurat dibandingkan pelaporan berbasis elektronik"
+      "Seluruh wajib pajak baru di Indonesia sebenarnya masih menolak pemanfaatan layanan pelaporan pajak elektronik",
+      "Kualitas data pajak nasional akan otomatis menjadi sempurna apabila adopsi elektronik telah melampaui 95%",
+      "Wajib pajak lama terbukti selalu lebih memahami teknologi digital dibanding seluruh kelompok wajib pajak baru",
+      "Tingginya adopsi kanal digital belum otomatis menjamin ketepatan waktu dan kualitas isi pelaporan pajak",
+      "Pelaporan manual pada dasarnya menghasilkan kualitas data yang jauh lebih akurat daripada kanal pelaporan daring"
     ],
-    "answer": 1,
-    "explanation": "Pernyataan mengontraskan tingginya adopsi pelaporan elektronik (>90%) dengan masih adanya kendala ketepatan waktu dan kualitas data. Simpulan yang tepat tidak melebih-lebihkan di luar teks.",
-    "ref": "Penalaran Wacana — Simpulan Logis"
+    "answer": 3,
+    "explanation": "Wacana mengontraskan tingginya adopsi elektronik (>90%) dengan kendala kualitas dan ketepatan waktu pengisian. Simpulan yang tepat tidak melampaui premis teks. Distraktor terdekat—kualitas sempurna pada angka 95%—keliru karena menambahkan ambang batas asumtif yang sama sekali tidak didukung informasi dalam bacaan.",
+    "ref": "Penalaran Wacana — Simpulan & Pernyataan Sesuai"
   },
   {
     "id": "TWK-065",
     "category": "TWK",
     "topic": "Bahasa Indonesia",
-    "difficulty": "menengah",
-    "question": "Penulisan tanda hubung (-) dan awalan yang BENAR menurut EYD V dalam kalimat berikut adalah...",
+    "difficulty": "hots",
+    "question": "Perhatikan kaidah penulisan tanda hubung (-) dan bentuk terikat pada kalimat surat resmi menurut EYD V! Manakah kalimat berikut yang penulisannya PALING benar?",
     "options": [
-      "Kebijakan itu berlaku seIndonesia mulai awal tahun 2027.",
-      "Surat keputusan tersebut ditandatangani oleh Kepala Biro Hukum se-Jawa Tengah.",
-      "Rapat koordinasi ke 3 akan dilaksanakan di Gedung Utama.",
-      "Perubahan regulasi di era pasca pandemi menuntut adaptasi cepat.",
-      "Tim teknis menindak-lanjuti laporan insiden siber secara terpadu."
+      "Forum koordinasi layanan perpajakan seJawa Tengah digelar guna memperkuat sinergi data antarinstansi daerah.",
+      "Forum koordinasi layanan perpajakan se-Jawa Tengah digelar guna memperkuat sinergi data antarinstansi daerah.",
+      "Pertemuan koordinasi ke 3 dilaksanakan secara daring untuk mempercepat adaptasi kebijakan di era pascapandemi.",
+      "Perubahan regulasi di era pasca pandemi menuntut setiap tim teknis segera menindaklanjuti laporan insiden.",
+      "Seluruh perwakilan kantor wilayah sepakat menindak-lanjuti temuan audit keamanan secara terpadu dan berkala."
     ],
     "answer": 1,
-    "explanation": "Awalan 'se-' diikuti huruf kapital memakai tanda hubung ('se-Jawa Tengah', 'se-Indonesia'). 'ke-3' memakai tanda hubung; 'pascapandemi' ditulis serangkai; 'menindaklanjuti' ditulis serangkai.",
-    "ref": "EYD V — Tanda Hubung & Bentuk Terikat"
+    "explanation": "Bentuk terikat \"se-\" diikuti huruf kapital wajib memakai tanda hubung (\"se-Jawa Tengah\"). Bentuk \"antarinstansi\", \"pascapandemi\", dan \"menindaklanjuti\" (berkonfiks me-...-i dari gabungan kata) ditulis serangkai, sedangkan angka tingkat ditulis memakai tanda hubung (\"ke-3\"). Distraktor terdekat hanya mengandung satu kesalahan ejaan (\"pasca pandemi\", \"ke 3\", atau \"menindak-lanjuti\").",
+    "ref": "EYD V — Tanda Hubung dan Bentuk Terikat"
   }
 ]

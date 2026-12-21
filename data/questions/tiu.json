@@ -3,18 +3,18 @@
     "id": "TIU-001",
     "category": "TIU",
     "topic": "Analogi Verbal",
-    "difficulty": "dasar",
-    "question": "PAJAK : APBN = ... : ...",
+    "difficulty": "hots",
+    "question": "Hubungan kalimat yang PALING setara dengan: \"Seorang pemeriksa pajak menerbitkan surat ketetapan hanya setelah bukti audit memastikan adanya selisih pembayaran.\" adalah...",
     "options": [
-      "Kredit : Tabungan",
-      "Premi : Dana Asuransi",
-      "Denda : Pengadilan",
-      "Gaji : Pekerjaan",
-      "Inflasi : Harga"
+      "Seorang dokter meresepkan antibiotik hanya setelah hasil uji laboratorium memastikan adanya infeksi bakteri.",
+      "Seorang arsitek memperbaiki struktur bangunan sebelum survei tanah menemukan potensi pergeseran fondasi.",
+      "Seorang jaksa mengajukan tuntutan pidana tanpa menunggu pemeriksaan saksi mengungkap kronologi peristiwa.",
+      "Seorang analis kredit menolak pengajuan pinjaman karena nasabah belum memiliki rekening tabungan prioritas.",
+      "Seorang teknisi jaringan memperbarui sistem keamanan meskipun laporan pemantauan tidak mencatat adanya ancaman."
     ],
-    "answer": 1,
-    "explanation": "Hubungan: Pajak merupakan sumber utama penghimpunan dana bagi APBN, sebagaimana premi merupakan sumber utama penghimpunan dana asuransi.",
-    "ref": "TIU Verbal — Analogi"
+    "answer": 0,
+    "explanation": "Pola logis kalimat soal: [Profesi] + [tindakan korektif/penetapan] + HANYA SETELAH + [verifikasi bukti objektif] + memastikan adanya + [temuan/kondisi spesifik]. Opsi A memiliki hubungan syarat perlu yang identik; opsi lain menggunakan pola \"sebelum\", \"tanpa menunggu\", syarat administratif, atau \"meskipun tidak ada\".",
+    "ref": "TIU Verbal — Analogi Kalimat HOTS"
   },
   {
     "id": "TIU-002",
@@ -24,12 +24,12 @@
     "question": "ARSITEK : BLUEPRINT = ... : ...",
     "options": [
       "Dokter : Pasien",
-      "Analis Kebijakan : Naskah Akademik",
+      "Petani : Panen",
       "Guru : Sekolah",
       "Sopir : Jalan Raya",
-      "Petani : Panen"
+      "Analis Kebijakan : Naskah Akademik"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Hubungan: Profesi dan dokumen rancangan teknis yang dihasilkannya. Arsitek merancang blueprint; analis kebijakan merancang naskah akademik.",
     "ref": "TIU Verbal — Analogi"
   },
@@ -41,12 +41,12 @@
     "question": "ENKRIPSI : DATA = ... : ...",
     "options": [
       "Tembok : Pintu",
-      "Gembok : Brankas",
+      "Cahaya : Gelap",
       "Hapus : Berkas",
       "Kertas : Tinta",
-      "Cahaya : Gelap"
+      "Gembok : Brankas"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Hubungan: Mekanisme pengamanan terhadap objek berharga. Enkripsi mengamankan data; gembok mengamankan brankas.",
     "ref": "TIU Verbal — Analogi"
   },
@@ -58,12 +58,12 @@
     "question": "KALIBRASI : AKURASI = ... : ...",
     "options": [
       "Evaluasi : Kinerja",
-      "Audit : Transparansi",
+      "Diskusi : Debat",
       "Korupsi : Anggaran",
       "Irigasi : Kekeringan",
-      "Diskusi : Debat"
+      "Audit : Transparansi"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Hubungan: Proses pengujian/penyelarasan yang dilakukan secara sistematis untuk memastikan atau meningkatkan standar tertentu. Kalibrasi menjaga akurasi; audit menjaga transparansi (dan akuntabilitas).",
     "ref": "TIU Verbal — Analogi"
   },
@@ -75,12 +75,12 @@
     "question": "Premis 1: Semua pegawai DJP wajib menjaga kerahasiaan data wajib pajak.\nPremis 2: Sebagian pegawai DJP adalah lulusan Teknik Informatika.\nKesimpulan yang PALING sah adalah...",
     "options": [
       "Semua lulusan Teknik Informatika adalah pegawai DJP",
-      "Sebagian lulusan Teknik Informatika wajib menjaga kerahasiaan data wajib pajak",
+      "Tidak ada lulusan Teknik Informatika yang bekerja di DJP",
       "Semua lulusan Teknik Informatika wajib menjaga kerahasiaan data wajib pajak",
       "Pegawai DJP yang bukan lulusan Teknik Informatika tidak wajib menjaga kerahasiaan data",
-      "Tidak ada lulusan Teknik Informatika yang bekerja di DJP"
+      "Sebagian lulusan Teknik Informatika wajib menjaga kerahasiaan data wajib pajak"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Karena sebagian pegawai DJP adalah lulusan Teknik Informatika dan seluruh pegawai DJP wajib menjaga kerahasiaan data wajib pajak, maka irisan keduanya (sebagian lulusan Teknik Informatika yang menjadi pegawai DJP) wajib menjaga kerahasiaan data tersebut.",
     "ref": "TIU Verbal — Silogisme Kategorik"
   },
@@ -92,12 +92,12 @@
     "question": "Premis 1: Jika server cadangan aktif, maka layanan e-Filing tidak mengalami gangguan.\nPremis 2: Hari ini layanan e-Filing mengalami gangguan.\nKesimpulan yang tepat adalah...",
     "options": [
       "Server cadangan aktif",
-      "Server cadangan tidak aktif",
+      "Tidak dapat ditarik kesimpulan",
       "Sebagian server cadangan sedang dalam perbaikan",
       "Jika layanan e-Filing normal, maka server cadangan pasti aktif",
-      "Tidak dapat ditarik kesimpulan"
+      "Server cadangan tidak aktif"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Modus Tollens: (p → q) dan ~q menghasilkan ~p. p = server cadangan aktif, q = layanan tidak gangguan. Karena layanan mengalami gangguan (~q), maka server cadangan tidak aktif (~p).",
     "ref": "TIU Verbal — Modus Tollens"
   },
@@ -108,13 +108,13 @@
     "difficulty": "hots",
     "question": "Negasi (ingkaran) dari pernyataan: \"Jika sistem lulus audit keamanan, maka semua data dapat dimigrasikan\" adalah...",
     "options": [
-      "Jika sistem tidak lulus audit keamanan, maka tidak semua data dapat dimigrasikan",
       "Sistem lulus audit keamanan dan tidak semua data dapat dimigrasikan",
+      "Jika sistem tidak lulus audit keamanan, maka tidak semua data dapat dimigrasikan",
       "Sistem tidak lulus audit keamanan atau semua data dapat dimigrasikan",
       "Jika semua data tidak dapat dimigrasikan, maka sistem tidak lulus audit keamanan",
       "Sistem lulus audit keamanan dan tidak ada data yang dapat dimigrasikan"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Ingkaran implikasi ~(p → q) setara dengan (p ∧ ~q). Ingkaran dari 'semua data dapat dimigrasikan' adalah 'tidak semua data dapat dimigrasikan' (ada data yang tidak dapat dimigrasikan).",
     "ref": "TIU Verbal — Logika Implikasi"
   },
@@ -125,13 +125,13 @@
     "difficulty": "menengah",
     "question": "Premis 1: Jika target penerimaan tercapai, tim memperoleh penghargaan.\nPremis 2: Jika tim memperoleh penghargaan, maka anggaran pelatihan tahun depan ditambah.\nKesimpulan yang sah adalah...",
     "options": [
-      "Jika anggaran pelatihan tidak ditambah, maka target penerimaan tidak tercapai",
+      "Anggaran pelatihan ditambah meskipun target tidak tercapai",
       "Jika anggaran pelatihan ditambah, maka target penerimaan pasti tercapai",
       "Target penerimaan tidak tercapai berarti tim tidak pernah dilatih",
       "Semua penghargaan pasti berasal dari target penerimaan",
-      "Anggaran pelatihan ditambah meskipun target tidak tercapai"
+      "Jika anggaran pelatihan tidak ditambah, maka target penerimaan tidak tercapai"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Silogisme hipotetis: p → q dan q → r menghasilkan p → r. Kontraposisi yang ekuivalen dengan (p → r) adalah (~r → ~p): 'Jika anggaran pelatihan tidak ditambah, maka target penerimaan tidak tercapai.'",
     "ref": "TIU Verbal — Silogisme & Kontraposisi"
   },
@@ -149,42 +149,42 @@
       "Eka"
     ],
     "answer": 2,
-    "explanation": "Eka = 2. Budi tidak boleh di sebelah Eka (kursi 1 atau 3). Andi harus di ujung (kursi 1 atau 5). Dina harus tepat di kiri Citra sehingga butuh 2 kursi bersebelahan. Jika Budi = 4, sisa kursi adalah 1, 3, 5 (tidak ada 2 kursi bersebelahan bagi Dina-Citra). Maka Budi = 5, Andi = 1 (tidak bersebelahan dengan Budi), Dina = 3, dan Citra = 4. Jadi kursi 4 ditempati oleh Citra.",
+    "explanation": "Eka = 2. Budi tidak boleh di sebelah Eka (kursi 1 atau 3). Andi harus di ujung (1 atau 5). Dina-Citra butuh 2 kursi bersebelahan. Jika Budi = 4, sisa 1, 3, 5 tidak menyisakan kursi bersebelahan bagi Dina-Citra. Maka Budi = 5, Andi = 1, Dina = 3, dan Citra = 4.",
     "ref": "TIU — Penalaran Analitis Posisi"
   },
   {
     "id": "TIU-010",
     "category": "TIU",
     "topic": "Penalaran Analitis",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Dalam rapat penyusunan kebijakan, jadwal presentasi lima topik (Anggaran, Coretax, SDM, Audit, Regulasi) mengikuti aturan:\n• Regulasi harus dipresentasikan sebelum Anggaran.\n• Coretax dipresentasikan tepat setelah Audit.\n• SDM dipresentasikan di urutan terakhir.\n• Anggaran berada di urutan ke-2.\nTopik manakah yang dipresentasikan pada urutan ke-3?",
     "options": [
-      "Anggaran",
+      "Audit",
       "Coretax",
       "SDM",
-      "Audit",
+      "Anggaran",
       "Regulasi"
     ],
-    "answer": 3,
-    "explanation": "Urutan ke-5 = SDM dan urutan ke-2 = Anggaran. Karena Regulasi harus sebelum Anggaran, maka urutan ke-1 = Regulasi. Tersisa posisi 3 dan 4 untuk pasangan berurutan (Audit, Coretax). Maka urutan lengkapnya: 1-Regulasi, 2-Anggaran, 3-Audit, 4-Coretax, 5-SDM. Urutan ke-3 adalah Audit.",
+    "answer": 0,
+    "explanation": "Urutan ke-5 = SDM dan ke-2 = Anggaran. Karena Regulasi sebelum Anggaran, urutan ke-1 = Regulasi. Tersisa posisi 3 dan 4 untuk pasangan (Audit, Coretax). Maka urutan lengkapnya: 1-Regulasi, 2-Anggaran, 3-Audit, 4-Coretax, 5-SDM. Urutan ke-3 adalah Audit.",
     "ref": "TIU — Penalaran Analitis Jadwal"
   },
   {
     "id": "TIU-011",
     "category": "TIU",
     "topic": "Penalaran Analitis",
-    "difficulty": "menengah",
-    "question": "Nilai ujian SKD lima peserta memenuhi ketentuan:\n• Skor Rani lebih tinggi dari Sinta, tetapi lebih rendah dari Tono.\n• Skor Umar lebih tinggi dari Tono.\n• Skor Vina lebih rendah dari Sinta.\nUrutan peserta dari skor TERTINGGI ke TERENDAH adalah...",
+    "difficulty": "hots",
+    "question": "Peringkat nilai SKD enam peserta (1 = tertinggi hingga 6 = terendah) memenuhi ketentuan:\n• Bela lebih tinggi dari Citra, Citra lebih tinggi dari Aris, dan Aris lebih tinggi dari Faris.\n• Dani tepat satu peringkat di atas Eka.\n• Selisih peringkat Bela dan Citra adalah tepat 3.\nUrutan peserta dari peringkat ke-1 hingga ke-6 adalah...",
     "options": [
-      "Umar, Tono, Rani, Sinta, Vina",
-      "Tono, Umar, Rani, Sinta, Vina",
-      "Umar, Rani, Tono, Sinta, Vina",
-      "Umar, Tono, Sinta, Rani, Vina",
-      "Tono, Rani, Umar, Sinta, Vina"
+      "Bela, Dani, Eka, Aris, Citra, Faris",
+      "Bela, Citra, Dani, Eka, Aris, Faris",
+      "Dani, Eka, Bela, Citra, Aris, Faris",
+      "Bela, Eka, Dani, Citra, Aris, Faris",
+      "Bela, Dani, Eka, Citra, Aris, Faris"
     ],
-    "answer": 0,
-    "explanation": "Dari ketentuan: Umar > Tono > Rani > Sinta > Vina. Maka urutan dari tertinggi ke terendah adalah Umar, Tono, Rani, Sinta, Vina.",
-    "ref": "TIU — Penalaran Analitis Urutan"
+    "answer": 4,
+    "explanation": "Karena Bela < Citra < Aris < Faris (makin kecil angka = makin tinggi peringkat) dan |Bela − Citra| = 3, kemungkinan (Bela, Citra) hanya (1,4) atau (2,5). Posisi (2,5) mustahil karena butuh 2 peringkat di bawah Citra untuk Aris dan Faris. Maka Bela = 1, Citra = 4, Aris = 5, Faris = 6. Sisa kursi berurutan 2 dan 3 diisi Dani = 2 dan Eka = 3. Urutan pasti: Bela, Dani, Eka, Citra, Aris, Faris.",
+    "ref": "TIU — Penalaran Analitis Peringkat Bersyarat"
   },
   {
     "id": "TIU-012",
@@ -224,24 +224,24 @@
     "id": "TIU-014",
     "category": "TIU",
     "topic": "Numerik — Soal Cerita",
-    "difficulty": "menengah",
-    "question": "Seorang pegawai berangkat dari rumah ke kantor menggunakan sepeda motor dengan kecepatan rata-rata 40 km/jam dan tiba dalam 45 menit. Jika suatu pagi lalu lintas lancar sehingga kecepatannya menjadi 60 km/jam, berapa menit waktu tempuhnya?",
+    "difficulty": "hots",
+    "question": "Jarak Kota A dan Kota B adalah 330 km. Budi berangkat dari Kota A menuju Kota B pukul 07.00 dengan kecepatan tetap 60 km/jam, namun pada pukul 08.00 ia beristirahat selama 30 menit lalu melanjutkan perjalanan dengan kecepatan semula. Andi berangkat dari Kota B menuju Kota A pukul 07.30 dengan kecepatan konstan 50 km/jam tanpa berhenti. Pada pukul berapa dan berapa km dari Kota A mereka berpapasan?",
     "options": [
-      "25 menit",
-      "28 menit",
-      "30 menit",
-      "32 menit",
-      "35 menit"
+      "Pukul 10.30 dan 180 km dari Kota A",
+      "Pukul 10.15 dan 175 km dari Kota A",
+      "Pukul 10.00 dan 160 km dari Kota A",
+      "Pukul 10.30 dan 150 km dari Kota A",
+      "Pukul 11.00 dan 210 km dari Kota A"
     ],
-    "answer": 2,
-    "explanation": "Jarak = 40 km/jam × (45/60) jam = 30 km. Waktu tempuh baru = 30 km / 60 km/jam = 0,5 jam = 30 menit.",
-    "ref": "TIU Numerik — Jarak, Kecepatan, Waktu"
+    "answer": 0,
+    "explanation": "Saat Budi mulai jalan kembali pukul 08.30: jarak tempuh Budi = 60 × 1 = 60 km (dari A). Andi sudah berjalan 1 jam (07.30–08.30) = 50 × 1 = 50 km (dari B). Sisa jarak keduanya = 330 − 60 − 50 = 220 km. Waktu bertemu sejak 08.30 = 220 / (60 + 50) = 2 jam → pukul 10.30. Posisi dari Kota A = 60 + (60 × 2) = 180 km. (Jebakan: 150 km adalah jarak dari Kota B!)",
+    "ref": "TIU Numerik — Berpapasan Berbeda Waktu & Istirahat"
   },
   {
     "id": "TIU-015",
     "category": "TIU",
     "topic": "Numerik — Soal Cerita",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Dalam sebuah kantong terdapat 4 bola biru, 3 bola hijau, dan 3 bola merah. Jika diambil 2 bola sekaligus secara acak, peluang terambil keduanya berwarna biru adalah...",
     "options": [
       "2/15",
@@ -258,24 +258,24 @@
     "id": "TIU-016",
     "category": "TIU",
     "topic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "menengah",
-    "question": "Diketahui x dan y adalah bilangan bulat positif dengan 3x + 2y = 24 dan y = 6.\nManakah hubungan yang benar antara kuantitas P dan Q?\n• P = x²\n• Q = 2y + 4",
+    "difficulty": "hots",
+    "question": "Diketahui x adalah bilangan real yang memenuhi persamaan nilai mutlak |2x − 5| = 7.\n• P = x² + 1\n• Q = 4x − 2\nManakah hubungan yang benar antara kuantitas P dan Q?",
     "options": [
       "P > Q",
       "Q > P",
       "P = Q",
-      "P = 2Q",
+      "P = Q + 10",
       "Hubungan antara P dan Q tidak dapat ditentukan"
     ],
-    "answer": 2,
-    "explanation": "Substitusi y = 6 ke 3x + 2y = 24 → 3x + 12 = 24 → 3x = 12 → x = 4. Maka P = x² = 16. Q = 2(6) + 4 = 16. Jadi P = Q.",
-    "ref": "TIU Numerik — Perbandingan P dan Q"
+    "answer": 0,
+    "explanation": "|2x − 5| = 7 menghasilkan dua nilai: 2x − 5 = 7 → x = 6, atau 2x − 5 = −7 → x = −1. Cek keduanya: untuk x = 6, P = 37 dan Q = 22 (P > Q). Untuk x = −1, P = 2 dan Q = −6 (P > Q). Secara umum, P − Q = x² − 4x + 3 = (x − 1)(x − 3), yang bernilai positif di x = 6 dan x = −1. Jadi P > Q pasti berlaku untuk kedua akar.",
+    "ref": "TIU Numerik — Perbandingan P dan Q (Nilai Mutlak)"
   },
   {
     "id": "TIU-017",
     "category": "TIU",
     "topic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Harga suatu lisensi perangkat lunak naik sebesar 20% pada tahun pertama, lalu turun sebesar 20% pada tahun kedua.\n• P = Harga akhir pada tahun kedua\n• Q = Harga awal sebelum perubahan\nHubungan yang benar antara P dan Q adalah...",
     "options": [
       "P > Q",
@@ -292,77 +292,78 @@
     "id": "TIU-018",
     "category": "TIU",
     "topic": "Figural — Analogi & Pola",
-    "difficulty": "menengah",
-    "question": "Perhatikan pola rotasi dan jumlah sisi pada rangkaian gambar SVG berikut. Bangun ke-4 yang tepat untuk melanjutkan seri adalah...",
-    "svg": "<svg viewBox='0 0 420 110' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='49,26 73,74 25,74' fill='#1b4d7e' opacity='0.88'/><text x='49' y='105' text-anchor='middle' font-size='10' fill='#64748b'>1 (3 sisi)</text><rect x='110' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='133' y='31' width='44' height='44' fill='#c9972c' opacity='0.9'/><text x='155' y='105' text-anchor='middle' font-size='10' fill='#64748b'>2 (4 sisi)</text><rect x='216' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='261,27 285,44 276,72 246,72 237,44' fill='#1b4d7e' opacity='0.88'/><text x='261' y='105' text-anchor='middle' font-size='10' fill='#64748b'>3 (5 sisi)</text><rect x='322' y='8' width='90' height='90' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2' stroke-dasharray='5 4'/><text x='367' y='62' text-anchor='middle' font-size='28' font-weight='700' fill='#b45309'>?</text><text x='367' y='105' text-anchor='middle' font-size='10' fill='#b45309'>4 (?)</text></svg>",
+    "difficulty": "hots",
+    "question": "Perhatikan rangkaian tiga gambar pertama berikut. Dengan pola yang konsisten pada seluruh atributnya, deskripsi Gambar 4 yang paling tepat adalah...",
+    "svg": "<svg viewBox='0 0 420 116' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='49.0,34.0 69.8,70.0 28.2,70.0' fill='#1b4d7e' opacity='0.9'/><circle cx='27.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='38.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='49.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='60.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='71.0' cy='21' r='3.2' fill='#dc2626'/><text x='49' y='111' text-anchor='middle' font-size='10' fill='#64748b'>Gambar 1</text><rect x='110' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='172.0,41.0 172.0,75.0 138.0,75.0 138.0,41.0' fill='#c9972c' opacity='0.9'/><circle cx='138.5' cy='21' r='3.2' fill='#dc2626'/><circle cx='149.5' cy='21' r='3.2' fill='#dc2626'/><circle cx='160.5' cy='21' r='3.2' fill='#dc2626'/><circle cx='171.5' cy='21' r='3.2' fill='#dc2626'/><text x='155' y='111' text-anchor='middle' font-size='10' fill='#64748b'>Gambar 2</text><rect x='216' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='261.0,34.0 283.8,50.6 275.1,77.4 246.9,77.4 238.2,50.6' fill='#1b4d7e' opacity='0.9'/><circle cx='250.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='261.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='272.0' cy='21' r='3.2' fill='#dc2626'/><text x='261' y='111' text-anchor='middle' font-size='10' fill='#64748b'>Gambar 3</text><rect x='322' y='8' width='90' height='90' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2' stroke-dasharray='5 4'/><text x='367' y='63' text-anchor='middle' font-size='28' font-weight='700' fill='#b45309'>?</text><text x='367' y='111' text-anchor='middle' font-size='10' fill='#b45309'>Gambar 4</text></svg>",
     "options": [
-      "Heksagon (6 sisi) berwarna emas",
-      "Segitiga (3 sisi) berwarna biru",
-      "Heptagon (7 sisi) berwarna biru",
-      "Lingkaran berwarna emas",
-      "Heksagon (6 sisi) berwarna biru"
+      "Pentagon berwarna emas dengan 2 titik merah",
+      "Heksagon berwarna biru dengan 2 titik merah",
+      "Heptagon berwarna emas dengan 2 titik merah",
+      "Heksagon berwarna emas dengan 1 titik merah",
+      "Heksagon berwarna emas dengan 2 titik merah"
     ],
-    "answer": 0,
-    "explanation": "Ada dua pola serentak: (1) Jumlah sisi bertambah +1 tiap langkah: 3 → 4 → 5 → 6 (heksagon). (2) Warna bergantian: biru → emas → biru → emas. Maka bangun ke-4 adalah heksagon (6 sisi) berwarna emas.",
-    "ref": "TIU Figural — Serial Multi-Atribut"
+    "answer": 4,
+    "explanation": "Tiga pola bekerja bersamaan: (1) Jumlah sisi bangun naik +1 tiap langkah: segitiga (3) → persegi (4) → pentagon (5) → heksagon (6). (2) Warna bergantian: biru → emas → biru → emas. (3) Jumlah titik merah di atas turun −1: 5 → 4 → 3 → 2. Jadi Gambar 4 adalah heksagon emas dengan 2 titik merah.",
+    "ref": "TIU Figural — Serial 3 Atribut"
   },
   {
     "id": "TIU-019",
     "category": "TIU",
     "topic": "Figural — Analogi & Pola",
-    "difficulty": "hots",
-    "question": "Amati arah panah (rotasi searah jarum jam) dan jumlah titik di dalam bingkai. Pola untuk kotak ke-4 yang benar adalah...",
+    "difficulty": "menengah",
+    "question": "Amati perubahan orientasi panah dan jumlah titik merah pada tiga kotak pertama berikut. Konfigurasi kotak ke-4 yang benar adalah...",
     "svg": "<svg viewBox='0 0 420 110' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><g transform='translate(49,53)'><line x1='0' y1='18' x2='0' y2='-18' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><polygon points='0,-26 -8,-14 8,-14' fill='#0f2942'/></g><circle cx='20' cy='24' r='4' fill='#dc2626'/><rect x='110' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><g transform='translate(155,53) rotate(90)'><line x1='0' y1='18' x2='0' y2='-18' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><polygon points='0,-26 -8,-14 8,-14' fill='#0f2942'/></g><circle cx='126' cy='24' r='4' fill='#dc2626'/><circle cx='138' cy='24' r='4' fill='#dc2626'/><rect x='216' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><g transform='translate(261,53) rotate(180)'><line x1='0' y1='18' x2='0' y2='-18' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><polygon points='0,-26 -8,-14 8,-14' fill='#0f2942'/></g><circle cx='232' cy='24' r='4' fill='#dc2626'/><circle cx='244' cy='24' r='4' fill='#dc2626'/><circle cx='256' cy='24' r='4' fill='#dc2626'/><rect x='322' y='8' width='90' height='90' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2' stroke-dasharray='5 4'/><text x='367' y='62' text-anchor='middle' font-size='28' font-weight='700' fill='#b45309'>?</text></svg>",
     "options": [
-      "Panah menghadap ke atas dengan 4 titik merah",
       "Panah menghadap ke kiri dengan 4 titik merah",
+      "Panah menghadap ke atas dengan 4 titik merah",
       "Panah menghadap ke kanan dengan 4 titik merah",
       "Panah menghadap ke kiri dengan 5 titik merah",
       "Panah menghadap ke bawah dengan 4 titik merah"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Panah berputar 90° searah jarum jam tiap langkah: Atas (0°) → Kanan (90°) → Bawah (180°) → Kiri (270°). Jumlah titik merah bertambah +1: 1 → 2 → 3 → 4.",
     "ref": "TIU Figural — Rotasi & Kuantitas"
   },
   {
     "id": "TIU-020",
     "category": "TIU",
-    "topic": "Figural — Analogi & Pola",
-    "difficulty": "dasar",
-    "question": "Dari kelima deskripsi jaring-jaring / konfigurasi dadu standar (jumlah dua sisi berhadapan selalu 7), manakah pasangan sisi yang PASTI saling berhadapan?",
+    "topic": "Figural — Penalaran Ruang",
+    "difficulty": "hots",
+    "question": "Perhatikan jaring-jaring kubus berbentuk tangga berikut (huruf tercetak pada sisi luar kubus). Jika jaring-jaring ini dilipat membentuk kubus tertutup sedemikian rupa sehingga sisi C menjadi alas (bawah) dan sisi A menghadap tepat ke depan (pengamat), sisi manakah yang berada di sebelah kanan?",
+    "svg": "<svg viewBox='0 0 400 246' xmlns='http://www.w3.org/2000/svg'><rect x='118' y='14' width='54' height='54' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2.5'/><text x='145' y='49' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>A</text><rect x='118' y='68' width='54' height='54' fill='#fef3c7' stroke='#b45309' stroke-width='2.5'/><text x='145' y='103' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>B</text><rect x='172' y='68' width='54' height='54' fill='#e0f2fe' stroke='#0369a1' stroke-width='2.5'/><text x='199' y='103' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>C</text><rect x='172' y='122' width='54' height='54' fill='#fef3c7' stroke='#b45309' stroke-width='2.5'/><text x='199' y='157' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>D</text><rect x='226' y='122' width='54' height='54' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2.5'/><text x='253' y='157' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>E</text><rect x='226' y='176' width='54' height='54' fill='#f1f5f9' stroke='#475569' stroke-width='2.5'/><text x='253' y='211' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>F</text><text x='200' y='241' text-anchor='middle' font-size='10.5' fill='#64748b' font-family='sans-serif'>Huruf tercetak pada sisi LUAR kubus (dilipat ke belakang)</text></svg>",
     "options": [
-      "1 dan 5",
-      "2 dan 4",
-      "3 dan 4",
-      "2 dan 6",
-      "1 dan 4"
+      "Sisi A",
+      "Sisi B",
+      "Sisi D",
+      "Sisi E",
+      "Sisi F"
     ],
-    "answer": 2,
-    "explanation": "Pada dadu standar, pasangan sisi berhadapan selalu berjumlah 7: (1, 6), (2, 5), dan (3, 4).",
-    "ref": "TIU Figural — Penalaran Ruang"
+    "answer": 3,
+    "explanation": "Lipat dengan C sebagai acuan (menghadap depan): B berada di kiri, D di bawah, E di kanan (terhubung ke D), A di atas (terhubung ke B), dan F di belakang (terhubung ke E). Pasangan sisi berhadapan: (A, D), (B, E), dan (C, F). Kemudian putar kubus 90° agar C pindah ke alas (bawah) dan A menghadap ke depan: orientasi kiri-kanan tidak berubah sehingga sisi B tetap di kiri dan sisi E berada di sebelah kanan.",
+    "ref": "TIU Figural — Jaring-Jaring Kubus 2-2-2"
   },
   {
     "id": "TIU-021",
     "category": "TIU",
     "topic": "Numerik — Deret",
-    "difficulty": "menengah",
-    "question": "Tentukan angka berikutnya dari deret:\n4, 7, 13, 22, 34, 49, ...",
+    "difficulty": "hots",
+    "question": "Tentukan angka berikutnya dari deret berikut:\n3, 7, 13, 27, 53, 107, ...",
     "options": [
-      "64",
-      "66",
-      "67",
-      "68",
-      "70"
+      "211",
+      "213",
+      "214",
+      "215",
+      "217"
     ],
-    "answer": 2,
-    "explanation": "Selisih antar suku: +3, +6, +9, +12, +15 (kelipatan 3). Selisih berikutnya adalah +18. Jadi 49 + 18 = 67.",
-    "ref": "TIU Numerik — Deret Bertingkat"
+    "answer": 1,
+    "explanation": "Pola perkalian-penjumlahan bergantian: ×2 + 1, lalu ×2 − 1, terus berulang. Cek: 3×2+1 = 7; 7×2−1 = 13; 13×2+1 = 27; 27×2−1 = 53; 53×2+1 = 107. Langkah berikutnya adalah ×2 − 1 → 107×2 − 1 = 213.",
+    "ref": "TIU Numerik — Deret ×a ± b Bergantian"
   },
   {
     "id": "TIU-022",
     "category": "TIU",
     "topic": "Numerik — Deret",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Lengkapi deret berikut:\n2, 3, 5, 9, 17, 33, ...",
     "options": [
       "49",
@@ -379,18 +380,18 @@
     "id": "TIU-023",
     "category": "TIU",
     "topic": "Numerik — Hitung Cepat",
-    "difficulty": "menengah",
-    "question": "Hasil dari 37,5% × 480 + 1/4 × 240 adalah...",
+    "difficulty": "hots",
+    "question": "Nilai dari deret pecahan akar berpola teleskopik berikut adalah...\n1/(√4 + √6) + 1/(√6 + √8) + 1/(√8 + √10) + ... + 1/(√62 + √64)",
     "options": [
-      "210",
-      "225",
-      "240",
-      "255",
-      "260"
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
     ],
-    "answer": 2,
-    "explanation": "37,5% = 3/8. Maka (3/8) × 480 = 3 × 60 = 180. Lalu (1/4) × 240 = 60. Jumlah = 180 + 60 = 240.",
-    "ref": "TIU Numerik — Pecahan Istimewa"
+    "answer": 1,
+    "explanation": "Rasionalkan setiap suku: 1/(√k + √(k+2)) = (√(k+2) − √k) / ((k+2) − k) = (√(k+2) − √k) / 2. Saat dijumlahkan dari k = 4 hingga k = 62, seluruh suku tengah saling menghilangkan (teleskopik), menyisakan (√64 − √4) / 2 = (8 − 2) / 2 = 3.",
+    "ref": "TIU Numerik — Rasionalisasi Akar Teleskopik"
   },
   {
     "id": "TIU-024",
@@ -414,33 +415,33 @@
     "category": "TIU",
     "topic": "Numerik — Hitung Cepat",
     "difficulty": "hots",
-    "question": "Jika a = 248 dan b = 152, maka nilai dari (a² − b²) / (a − b) adalah...",
+    "question": "Tanpa mengalikan secara manual, nilai dari √(2024 × 2028 + 4) + (2027² − 2025²) / 4 adalah...",
     "options": [
-      "96",
-      "300",
-      "380",
-      "400",
-      "420"
+      "2.026",
+      "4.048",
+      "4.050",
+      "4.052",
+      "4.056"
     ],
     "answer": 3,
-    "explanation": "Gunakan identitas aljabar (a² − b²) = (a − b)(a + b). Maka (a² − b²)/(a − b) = a + b = 248 + 152 = 400.",
-    "ref": "TIU Numerik — Identitas Aljabar"
+    "explanation": "Misalkan m = 2026. Suku pertama: √((m − 2)(m + 2) + 4) = √(m² − 4 + 4) = √m² = m = 2.026. Suku kedua: ((2027 − 2025)(2027 + 2025)) / 4 = (2 × 4.052) / 4 = 2.026. Total = 2.026 + 2.026 = 4.052.",
+    "ref": "TIU Numerik — Identitas Aljabar HOTS"
   },
   {
     "id": "TIU-026",
     "category": "TIU",
     "topic": "Analogi Verbal",
     "difficulty": "hots",
-    "question": "Hubungan kalimat setara dengan: \"Seorang auditor memeriksa bukti transaksi untuk memastikan kewajaran laporan keuangan\" adalah...",
+    "question": "Hubungan kalimat yang PALING setara dengan: \"Seorang auditor memeriksa bukti transaksi untuk memastikan kewajaran laporan keuangan.\" adalah...",
     "options": [
-      "Seorang kurir mengirim paket untuk meningkatkan biaya transportasi",
-      "Seorang penguji keamanan memindai kerentanan aplikasi untuk memastikan keandalan sistem",
-      "Seorang penonton membeli tiket untuk membatalkan jadwal pertunjukan",
-      "Seorang pelukis membeli kanvas untuk menghilangkan warna lukisan",
-      "Seorang pelanggan membayar pajak untuk menutup seluruh usaha mikro"
+      "Seorang penyiar membaca teks berita untuk memengaruhi opini publik tentang kebijakan daerah.",
+      "Seorang petugas loket mencetak nomor antrean untuk membatasi jumlah pengunjung harian.",
+      "Seorang editor mengoreksi ejaan naskah untuk mengganti alur cerita yang ditulis pengarang.",
+      "Seorang kurir memindai kode resi untuk menyimpan catatan riwayat alamat pengirim paket.",
+      "Seorang penguji keamanan memindai kerentanan aplikasi untuk memastikan keandalan sistem."
     ],
-    "answer": 1,
-    "explanation": "Pola kalimat: [Profesi penguji] + [aktivitas verifikasi] + [objek] + untuk memastikan + [standar mutu]. Penguji keamanan memindai kerentanan untuk memastikan keandalan sistem memiliki pola sebab-tujuan identik.",
+    "answer": 4,
+    "explanation": "Pola kalimat: [Profesi verifikator] + [aktivitas pengujian/inspeksi] + [objek/indikator] + untuk memastikan + [standar mutu objek]. Penguji keamanan memindai kerentanan aplikasi untuk memastikan keandalan sistem memiliki relasi verifikasi-tujuan yang identik. Opsi lain bertujuan membatasi, mengubah substansi, mengarsipkan, atau memengaruhi opini.",
     "ref": "TIU Verbal — Analogi Kalimat"
   },
   {
@@ -485,12 +486,12 @@
     "question": "MITIGASI : RISIKO = ... : ...",
     "options": [
       "Amplifikasi : Masalah",
-      "Reduksi : Emisi",
-      "Ekspansi : Batas",
       "Prokrastinasi : Tenggat",
+      "Ekspansi : Batas",
+      "Reduksi : Emisi",
       "Komplikasi : Solusi"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Hubungan: Upaya terencana untuk memperkecil dampak atau besaran sesuatu. Mitigasi memperkecil risiko; reduksi memperkecil emisi.",
     "ref": "TIU Verbal — Analogi"
   },
@@ -502,12 +503,12 @@
     "question": "Premis 1: Semua kebijakan fiskal strategis harus melalui kajian dampak regulasi.\nPremis 2: Sebagian rancangan peraturan tahun ini adalah kebijakan fiskal strategis.\nPremis 3: Tidak ada dokumen tanpa kajian dampak regulasi yang disetujui komite.\nKesimpulan yang PASTI benar adalah...",
     "options": [
       "Semua rancangan peraturan tahun ini disetujui komite",
-      "Sebagian rancangan peraturan tahun ini harus melalui kajian dampak regulasi",
+      "Rancangan peraturan yang bukan fiskal tidak mungkin disetujui komite",
       "Tidak ada kebijakan fiskal strategis yang disetujui komite",
       "Semua dokumen yang melalui kajian dampak regulasi pasti kebijakan fiskal",
-      "Rancangan peraturan yang bukan fiskal tidak mungkin disetujui komite"
+      "Sebagian rancangan peraturan tahun ini harus melalui kajian dampak regulasi"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Dari Premis 1 (S → K) dan Premis 2 (sebagian R adalah S), pasti dapat disimpulkan bahwa sebagian R (rancangan peraturan tahun ini) adalah K (harus melalui kajian dampak regulasi). Premis 3 tidak menjamin semua yang punya kajian pasti disetujui (hanya perlu syarat).",
     "ref": "TIU Verbal — Silogisme 3 Premis"
   },
@@ -518,13 +519,13 @@
     "difficulty": "hots",
     "question": "Pernyataan yang EKUIVALEN dengan: \"Tidak benar bahwa jika data terenkripsi maka kebocoran tidak menimbulkan kerugian\" adalah...",
     "options": [
-      "Jika data tidak terenkripsi, maka kebocoran menimbulkan kerugian",
       "Data terenkripsi dan kebocoran menimbulkan kerugian",
+      "Jika data tidak terenkripsi, maka kebocoran menimbulkan kerugian",
       "Data tidak terenkripsi atau kebocoran tidak menimbulkan kerugian",
       "Data terenkripsi dan kebocoran tidak menimbulkan kerugian",
       "Jika kebocoran menimbulkan kerugian, maka data tidak terenkripsi"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Misal p = 'data terenkripsi', q = 'kebocoran tidak menimbulkan kerugian'. Negasi implikasi ~(p → q) ≡ (p ∧ ~q). Ingkaran dari q adalah 'kebocoran menimbulkan kerugian'. Jadi: 'Data terenkripsi dan kebocoran menimbulkan kerugian.'",
     "ref": "TIU Verbal — Ekuivalensi Logika"
   },
@@ -536,12 +537,12 @@
     "question": "Premis 1: Jika rapat dipimpin Direktur atau Wakil Direktur, maka keputusan anggaran dapat disahkan.\nPremis 2: Hari ini keputusan anggaran tidak dapat disahkan.\nKesimpulan yang paling sah adalah...",
     "options": [
       "Rapat dipimpin Wakil Direktur saja",
-      "Rapat dipimpin Direktur saja",
       "Rapat tidak dipimpin Direktur dan tidak dipimpin Wakil Direktur",
+      "Rapat dipimpin Direktur saja",
       "Rapat ditunda hingga bulan depan",
       "Wakil Direktur sedang bertugas di luar kota"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Modus Tollens + Hukum De Morgan: ((p ∨ q) → r) dan ~r menghasilkan ~(p ∨ q) ≡ (~p ∧ ~q). Jadi rapat tidak dipimpin Direktur DAN tidak dipimpin Wakil Direktur.",
     "ref": "TIU Verbal — De Morgan & Modus Tollens"
   },
@@ -553,12 +554,12 @@
     "question": "Premis 1: Hanya peserta yang lulus ambang batas SKD yang dapat mengikuti SKB.\nPremis 2: Raka mengikuti SKB Kemenkeu tahun ini.\nKesimpulan yang sah adalah...",
     "options": [
       "Raka pasti lulus seleksi akhir CPNS",
-      "Raka lulus ambang batas SKD",
-      "Sebagian peserta yang lulus SKD tidak pernah mengikuti ujian",
       "Raka adalah peraih nilai SKD tertinggi secara nasional",
+      "Sebagian peserta yang lulus SKD tidak pernah mengikuti ujian",
+      "Raka lulus ambang batas SKD",
       "Tidak dapat ditarik kesimpulan"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Pernyataan 'Hanya A yang B' setara logika dengan 'Jika B maka A' (mengikuti SKB → lulus ambang batas SKD). Karena Raka mengikuti SKB (Modus Ponens), maka Raka pasti lulus ambang batas SKD.",
     "ref": "TIU Verbal — Kuantor 'Hanya'"
   },
@@ -566,8 +567,8 @@
     "id": "TIU-034",
     "category": "TIU",
     "topic": "Penalaran Analitis",
-    "difficulty": "hots",
-    "question": "Enam pejabat (A, B, C, D, E, F) duduk melingkar menghadap ke tengah meja bundar dengan posisi berurutan searah jarum jam 1 sampai 6:\n• A duduk di kursi 1 dan berhadapan dengan D (kursi 4).\n• B duduk di kursi 2.\n• F duduk tepat di sebelah kiri B (di kursi 3).\n• E tidak duduk bersebelahan dengan A.\nSiapakah yang duduk di kursi nomor 5?",
+    "difficulty": "menengah",
+    "question": "Enam pejabat (A, B, C, D, E, F) duduk melingkar menghadap ke tengah meja bundar dengan posisi berurutan searah jarum jam 1 sampai 6:\n• A duduk di kursi 1 dan berhadapan dengan D.\n• B duduk di kursi 2.\n• F duduk tepat di sebelah kiri B.\n• E tidak duduk bersebelahan dengan A.\nSiapakah yang duduk di kursi nomor 5?",
     "options": [
       "A",
       "B",
@@ -576,7 +577,7 @@
       "F"
     ],
     "answer": 3,
-    "explanation": "Kursi 1=A, 2=B, 3=F, 4=D. Tersisa kursi 5 dan 6 untuk C dan E. Karena kursi 6 bersebelahan dengan kursi 1 (A) dan E tidak boleh bersebelahan dengan A, maka E harus di kursi 5 dan C di kursi 6.",
+    "explanation": "Kursi 1 = A, maka berhadapan dengannya adalah D di kursi 4. Kursi 2 = B, sehingga tepat di sebelah kiri B (searah jarum jam menghadap pusat) adalah kursi 3 = F. Sisa kursi 5 dan 6 untuk C dan E. Karena kursi 6 bersebelahan dengan A (kursi 1), maka E harus di kursi 5 dan C di kursi 6.",
     "ref": "TIU — Penalaran Analitis Meja Bundar"
   },
   {
@@ -634,17 +635,17 @@
     "id": "TIU-038",
     "category": "TIU",
     "topic": "Numerik — Deret",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Tentukan dua angka berikutnya pada deret:\n3, 5, 6, 10, 12, 20, 24, ..., ...",
     "options": [
       "36, 48",
-      "40, 48",
+      "42, 48",
       "40, 44",
       "38, 48",
-      "42, 48"
+      "40, 48"
     ],
-    "answer": 1,
-    "explanation": "Deret selang-seling geometri (×2): posisi ganjil = 3, 6, 12, 24, 48 (dikali 2). Posisi genap = 5, 10, 20, 40 (dikali 2). Jadi dua suku berikutnya adalah 40 dan 48.",
+    "answer": 4,
+    "explanation": "Deret selang-seling geometri (×2): posisi ganjil = 3, 6, 12, 24, 48. Posisi genap = 5, 10, 20, 40. Jadi dua suku berikutnya adalah 40 dan 48.",
     "ref": "TIU Numerik — Deret Loncat Ganda"
   },
   {
@@ -652,34 +653,34 @@
     "category": "TIU",
     "topic": "Numerik — Deret",
     "difficulty": "hots",
-    "question": "Lengkapi deret berikut:\n1, 4, 9, 16, 25, 36, 49, ...",
+    "question": "Tentukan dua angka berikutnya dari deret berikut:\n2, 10, 100, 5, 8, 90, 11, 6, 80, 20, 4, ..., ...",
     "options": [
-      "56",
-      "60",
-      "62",
-      "64",
-      "72"
+      "70, 29",
+      "70, 32",
+      "68, 32",
+      "72, 32",
+      "70, 35"
     ],
-    "answer": 3,
-    "explanation": "Deret bilangan kuadrat sempurna: 1², 2², 3², 4², 5², 6², 7² → 8² = 64.",
-    "ref": "TIU Numerik — Deret Kuadrat"
+    "answer": 1,
+    "explanation": "Terdapat 3 larik deret berselang-seling: (1) Posisi 1, 4, 7, 10, 13: 2, 5, 11, 20, ... dengan selisih +3, +6, +9, +12 → 20 + 12 = 32. (2) Posisi 2, 5, 8, 11: 10, 8, 6, 4 (−2). (3) Posisi 3, 6, 9, 12: 100, 90, 80, ... (−10) → 70. Jadi dua suku berikutnya adalah 70 dan 32.",
+    "ref": "TIU Numerik — Deret 3 Larik (Interleaved)"
   },
   {
     "id": "TIU-040",
     "category": "TIU",
     "topic": "Numerik — Deret",
     "difficulty": "hots",
-    "question": "Tentukan angka berikutnya dari deret:\n5, 6, 11, 17, 28, 45, ...",
+    "question": "Tentukan suku berikutnya dari deret rasio bertanda berikut:\n256, −192, 144, −108, 81, ...",
     "options": [
-      "63",
-      "70",
-      "72",
-      "73",
-      "76"
+      "−54,25",
+      "−60,75",
+      "60,75",
+      "−64,50",
+      "−61,25"
     ],
-    "answer": 3,
-    "explanation": "Pola Fibonacci: setiap suku merupakan jumlah dua suku sebelumnya. 5+6=11, 6+11=17, 11+17=28, 17+28=45, sehingga berikutnya 28 + 45 = 73.",
-    "ref": "TIU Numerik — Deret Fibonacci"
+    "answer": 1,
+    "explanation": "Deret geometri dengan rasio negatif r = −192/256 = −3/4 (tanda bergantian positif–negatif). Cek: 256×(−3/4)=−192; −192×(−3/4)=144; 144×(−3/4)=−108; −108×(−3/4)=81. Maka suku ke-6 = 81 × (−3/4) = −243/4 = −60,75.",
+    "ref": "TIU Numerik — Deret Rasio Negatif Pecahan"
   },
   {
     "id": "TIU-041",
@@ -690,11 +691,11 @@
     "options": [
       "Pukul 10.00",
       "Pukul 10.30",
-      "Pukul 11.00",
       "Pukul 11.30",
+      "Pukul 11.00",
       "Pukul 12.00"
     ],
-    "answer": 2,
+    "answer": 3,
     "explanation": "Selisih jarak saat Bima berangkat (pukul 08.00) = 60 km/jam × 1 jam = 60 km. Waktu menyusul = selisih jarak / selisih kecepatan = 60 / (80 − 60) = 3 jam setelah pukul 08.00 → pukul 11.00.",
     "ref": "TIU Numerik — Waktu Menyusul"
   },
@@ -702,7 +703,7 @@
     "id": "TIU-042",
     "category": "TIU",
     "topic": "Numerik — Soal Cerita",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Sebuah server A dapat memproses seluruh batch rekonsiliasi data dalam 6 jam, sedangkan server B dalam 12 jam. Jika keduanya dijalankan bersamaan, berapa jam waktu yang dibutuhkan untuk menyelesaikan seluruh batch tersebut?",
     "options": [
       "3 jam",
@@ -712,14 +713,14 @@
       "9 jam"
     ],
     "answer": 1,
-    "explanation": "Gabungan laju kerja = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4 pekerjaan per jam. Maka waktu selesai bersama = 4 jam.",
+    "explanation": "Gabungan laju kerja = 1/6 + 1/12 = 3/12 = 1/4 pekerjaan per jam. Maka waktu selesai bersama = 4 jam.",
     "ref": "TIU Numerik — Kerja Bersama"
   },
   {
     "id": "TIU-043",
     "category": "TIU",
     "topic": "Numerik — Soal Cerita",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Rata-rata nilai SKB dari 12 peserta wanita adalah 80, sedangkan rata-rata nilai 8 peserta pria adalah 75. Berapakah rata-rata gabungan seluruh peserta tersebut?",
     "options": [
       "77,5",
@@ -736,7 +737,7 @@
     "id": "TIU-044",
     "category": "TIU",
     "topic": "Numerik — Soal Cerita",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Seorang pedagang menjual laptop seharga Rp10.800.000 dan memperoleh keuntungan sebesar 20% dari harga beli. Berapakah harga beli laptop tersebut?",
     "options": [
       "Rp8.640.000",
@@ -753,7 +754,7 @@
     "id": "TIU-045",
     "category": "TIU",
     "topic": "Numerik — Soal Cerita",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Perbandingan anggaran pelatihan, infrastruktur TI, dan riset adalah 2 : 5 : 3. Jika selisih anggaran infrastruktur TI dan pelatihan adalah Rp180 juta, berapakah total seluruh anggaran tersebut?",
     "options": [
       "Rp480 juta",
@@ -763,14 +764,14 @@
       "Rp720 juta"
     ],
     "answer": 2,
-    "explanation": "Selisih rasio TI − pelatihan = 5 − 2 = 3 bagian = Rp180 juta → 1 bagian = Rp60 juta. Total rasio = 2 + 5 + 3 = 10 bagian → 10 × Rp60 juta = Rp600 juta.",
+    "explanation": "Selisih rasio TI − pelatihan = 5 − 2 = 3 bagian = Rp180 juta → 1 bagian = Rp60 juta. Total rasio = 2 + 5 + 3 = 10 bagian → Rp600 juta.",
     "ref": "TIU Numerik — Perbandingan Rasio"
   },
   {
     "id": "TIU-046",
     "category": "TIU",
     "topic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Diketahui 0 < x < 1.\n• P = x²\n• Q = x³\nHubungan yang benar antara P dan Q adalah...",
     "options": [
       "P > Q",
@@ -780,14 +781,14 @@
       "Hubungan tidak dapat ditentukan"
     ],
     "answer": 0,
-    "explanation": "Untuk bilangan pecahan antara 0 dan 1 (misal x = 1/2), semakin tinggi pangkat maka nilainya semakin kecil: x² = 1/4 > x³ = 1/8. Jadi P > Q.",
+    "explanation": "Untuk pecahan di antara 0 dan 1 (misal x = 1/2), pangkat lebih besar menghasilkan nilai lebih kecil: x² = 1/4 > x³ = 1/8. Jadi P > Q.",
     "ref": "TIU Numerik — Sifat Bilangan Pecahan"
   },
   {
     "id": "TIU-047",
     "category": "TIU",
     "topic": "Numerik — Perbandingan Kuantitatif",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Manakah hubungan yang benar antara P dan Q?\n• P = √(0,0064) + 0,22\n• Q = 3/10",
     "options": [
       "P > Q",
@@ -805,41 +806,41 @@
     "category": "TIU",
     "topic": "Numerik — Hitung Cepat",
     "difficulty": "hots",
-    "question": "Jika 2^(x+1) = 32 dan 3^y = 27, maka nilai dari x² + y² adalah...",
+    "question": "Diketahui 4^(x−1) × 8^(x+1) = 16^(2x−2) dan 9^(x−1) = 3^(y+2). Nilai dari x³ + y³ adalah...",
     "options": [
-      "16",
-      "20",
-      "25",
-      "29",
-      "34"
+      "27",
+      "31",
+      "35",
+      "43",
+      "51"
     ],
     "answer": 2,
-    "explanation": "2^(x+1) = 2^5 → x + 1 = 5 → x = 4. 3^y = 3^3 → y = 3. Maka x² + y² = 16 + 9 = 25.",
-    "ref": "TIU Numerik — Eksponen Dasar"
+    "explanation": "Ubah ke basis 2: 2^(2x−2) × 2^(3x+3) = 2^(8x−8) → 5x + 1 = 8x − 8 → 3x = 9 → x = 3. Substitusi ke persamaan kedua dalam basis 3: 3^(2(3)−2) = 3^(y+2) → 4 = y + 2 → y = 2. Maka x³ + y³ = 27 + 8 = 35.",
+    "ref": "TIU Numerik — Persamaan Eksponen Lanjutan"
   },
   {
     "id": "TIU-049",
     "category": "TIU",
     "topic": "Figural — Analogi & Pola",
     "difficulty": "hots",
-    "question": "Perhatikan perbandingan pasangan pertama: A → B. Dengan aturan transformasi yang SAMA (rotasi 90° searah jarum jam dan pembalikan warna isi/tepi), gambar D yang tepat untuk pasangan C → D adalah...",
+    "question": "Perhatikan hubungan transformasi pada pasangan pertama (A → B). Jika aturan transformasi yang SAMA persis diterapkan pada gambar C, maka gambar D yang tepat adalah...",
     "svg": "<svg viewBox='0 0 430 116' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='8' width='86' height='86' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='25' y='37' width='44' height='26' fill='#0f2942'/><text x='47' y='110' text-anchor='middle' font-size='10' fill='#64748b'>A</text><text x='101' y='57' text-anchor='middle' font-size='18' font-weight='800' fill='#c9972c'>→</text><rect x='112' y='8' width='86' height='86' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='142' y='29' width='26' height='44' fill='none' stroke='#0f2942' stroke-width='3'/><text x='155' y='110' text-anchor='middle' font-size='10' fill='#64748b'>B</text><text x='214' y='57' text-anchor='middle' font-size='20' font-weight='800' fill='#64748b'>::</text><rect x='230' y='8' width='86' height='86' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='251,70 295,70 251,32' fill='#b45309'/><text x='273' y='110' text-anchor='middle' font-size='10' fill='#64748b'>C</text><text x='327' y='57' text-anchor='middle' font-size='18' font-weight='800' fill='#c9972c'>→</text><rect x='338' y='8' width='86' height='86' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2' stroke-dasharray='5 4'/><text x='381' y='60' text-anchor='middle' font-size='26' font-weight='800' fill='#b45309'>?</text><text x='381' y='110' text-anchor='middle' font-size='10' fill='#b45309'>D</text></svg>",
     "options": [
-      "Segitiga siku-siku dengan sudut siku di kiri-atas, hanya garis tepi (kosong/putih di dalam)",
-      "Segitiga siku-siku sama persis dengan C, terisi penuh warna emas",
-      "Lingkaran berlubang tanpa warna",
-      "Segitiga siku-siku dengan sudut siku di kanan-bawah, terisi penuh warna emas",
-      "Persegi panjang vertikal terisi penuh warna biru"
+      "Segitiga siku-siku dengan sudut siku di kiri-atas, terisi penuh warna emas",
+      "Segitiga siku-siku dengan sudut siku di kiri-bawah, hanya berupa garis tepi",
+      "Segitiga siku-siku dengan sudut siku di kanan-atas, terisi penuh warna emas",
+      "Segitiga siku-siku dengan sudut siku di kanan-bawah, hanya berupa garis tepi",
+      "Segitiga siku-siku dengan sudut siku di kiri-atas, hanya berupa garis tepi"
     ],
-    "answer": 0,
-    "explanation": "Dari A ke B: (1) bangun diputar 90° searah jarum jam, (2) isi solid berubah menjadi outline (garis tepi saja). Pada C, sudut siku-siku di kiri-bawah; bila diputar 90° searah jarum jam berpindah ke kiri-atas, dan isinya berubah menjadi outline saja.",
+    "answer": 4,
+    "explanation": "Analisis A → B: persegi panjang mendatar (solid biru) berubah menjadi persegi panjang tegak (hanya garis tepi/outline), yaitu rotasi 90° searah jarum jam disertai perubahan isi solid → outline. Pada C, sudut siku-siku di kiri-bawah (solid emas). Rotasi 90° searah jarum jam memindahkan sudut siku ke kiri-atas, dan isinya berubah menjadi garis tepi saja (outline).",
     "ref": "TIU Figural — Analogi Transformasi"
   },
   {
     "id": "TIU-050",
     "category": "TIU",
     "topic": "Figural — Analogi & Pola",
-    "difficulty": "hots",
+    "difficulty": "menengah",
     "question": "Perhatikan keempat gambar berikut. Manakah SATU kotak yang TIDAK mengikuti pola yang sama (ketidaksamaan) dibandingkan tiga kotak lainnya?",
     "svg": "<svg viewBox='0 0 420 116' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='24' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='35' cy='37' r='4' fill='#19446e'/><circle cx='67' cy='69' r='4' fill='#19446e'/><text x='51' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 1</text><rect x='112' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='130' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='173' cy='37' r='4' fill='#19446e'/><circle cx='141' cy='69' r='4' fill='#19446e'/><text x='157' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 2</text><rect x='218' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='236' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='247' cy='37' r='4' fill='#19446e'/><circle cx='279' cy='37' r='4' fill='#19446e'/><text x='263' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 3</text><rect x='324' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='342' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='353' cy='69' r='4' fill='#19446e'/><circle cx='385' cy='37' r='4' fill='#19446e'/><text x='369' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 4</text></svg>",
     "options": [
@@ -852,5 +853,348 @@
     "answer": 2,
     "explanation": "Pada Kotak 1, 2, dan 4, dua titik biru selalu berada pada sudut yang saling BERSEBERANGAN secara diagonal. Hanya pada Kotak 3 kedua titik terletak berdampingan pada sisi atas (sejajar horizontal).",
     "ref": "TIU Figural — Ketidaksamaan"
+  },
+  {
+    "id": "TIU-051",
+    "category": "TIU",
+    "topic": "Numerik — Hitung Cepat",
+    "difficulty": "hots",
+    "question": "Nilai eksak dari bentuk akar berikut adalah...\n(3 − √5) / (3 + √5) + (3 + √5) / (3 − √5) + 6 / (√7 − 2) − 6 / (√7 + 2)",
+    "options": [
+      "11",
+      "13",
+      "15",
+      "17",
+      "19"
+    ],
+    "answer": 2,
+    "explanation": "Kelompok pertama: samakan penyebut (3+√5)(3−√5) = 9 − 5 = 4. Pembilang = (3−√5)² + (3+√5)² = (14−6√5) + (14+6√5) = 28 → 28/4 = 7. Kelompok kedua: 6/(√7−2) = 6(√7+2)/(7−4) = 2√7+4, dan 6/(√7+2) = 2√7−4. Selisihnya = (2√7+4) − (2√7−4) = 8. Total akhir = 7 + 8 = 15.",
+    "ref": "TIU Numerik — Rasionalisasi Penyebut Akar"
+  },
+  {
+    "id": "TIU-052",
+    "category": "TIU",
+    "topic": "Numerik — Hitung Cepat",
+    "difficulty": "hots",
+    "question": "Sederhanakan pecahan bersusun berikut ke bentuk paling sederhana:\n2 − 1 / [1 + 2 / (3 − 1 / (2 − 1/2))]",
+    "options": [
+      "17/13",
+      "19/13",
+      "21/13",
+      "16/11",
+      "20/11"
+    ],
+    "answer": 1,
+    "explanation": "Hitung dari paling dalam: (1) 2 − 1/2 = 3/2. (2) 1 / (3/2) = 2/3. (3) 3 − 2/3 = 7/3. (4) 2 / (7/3) = 6/7. (5) 1 + 6/7 = 13/7. (6) 1 / (13/7) = 7/13. (7) 2 − 7/13 = 26/13 − 7/13 = 19/13.",
+    "ref": "TIU Numerik — Pecahan Bersusun (Nested Fraction)"
+  },
+  {
+    "id": "TIU-053",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Diketahui tiga bilangan berpangkat besar: A = 2^60, B = 3^40, dan C = 5^24. Urutan ketiga bilangan tersebut dari yang TERKECIL hingga TERBESAR adalah...",
+    "options": [
+      "C < A < B",
+      "B < A < C",
+      "A < B < C",
+      "C < B < A",
+      "A < C < B"
+    ],
+    "answer": 0,
+    "explanation": "Cari FPB pangkat (60, 40, 24) = 4. Tulis ulang dengan eksponen luar 4: A = (2^15)^4 = 32.768^4; B = (3^10)^4 = 59.049^4; C = (5^6)^4 = 15.625^4. (Cara cepat A vs B: 2^60 = 8^20 < 9^20 = 3^40.) Karena 15.625 < 32.768 < 59.049, urutan terkecil ke terbesar adalah C < A < B.",
+    "ref": "TIU Numerik — Perbandingan Eksponen Besar"
+  },
+  {
+    "id": "TIU-054",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Diketahui x adalah bilangan real yang memenuhi (2x − 3)² = 49.\n• P = x² + 2x\n• Q = 15\nHubungan yang benar antara kuantitas P dan Q adalah...",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 4,
+    "explanation": "Jebakan akar ganda! (2x − 3)² = 49 → 2x − 3 = +7 atau 2x − 3 = −7, sehingga x = 5 atau x = −2. Jika x = 5, maka P = 25 + 10 = 35 > Q (15). Namun jika x = −2, maka P = 4 + (−4) = 0 < Q (15). Karena kesimpulan berubah tergantung akar yang dipilih, hubungan P dan Q tidak dapat ditentukan.",
+    "ref": "TIU Numerik — Jebakan P vs Q Persamaan Kuadrat"
+  },
+  {
+    "id": "TIU-055",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Diketahui −1 < x < 0.\n• P = (x⁴ − 1) / (x² − 1)\n• Q = (x³ − 1) / (x − 1)\nManakah hubungan yang benar antara kuantitas P dan Q?",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = −Q",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 0,
+    "explanation": "Karena −1 < x < 0, penyebut tidak nol sehingga boleh disederhanakan: P = ((x²−1)(x²+1))/(x²−1) = x² + 1. Q = ((x−1)(x²+x+1))/(x−1) = x² + x + 1. Hitung selisihnya: P − Q = (x² + 1) − (x² + x + 1) = −x. Karena x < 0, maka −x > 0 untuk seluruh x di (−1, 0). Jadi P > Q pasti benar.",
+    "ref": "TIU Numerik — P vs Q Interval Negatif (−1 < x < 0)"
+  },
+  {
+    "id": "TIU-056",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Sebuah toko menjual dua unit printer masing-masing seharga Rp1.500.000. Dari printer pertama toko memperoleh laba 25%, sedangkan dari printer kedua toko menderita rugi 25%.\n• P = Total harga beli kedua unit printer\n• Q = Total harga jual kedua unit printer\nHubungan yang benar antara P dan Q adalah...",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = Q − Rp200.000",
+      "Informasi tidak cukup"
+    ],
+    "answer": 0,
+    "explanation": "Jebakan klasik: +25% dan −25% tidak saling meniadakan karena basis harga belinya berbeda! Harga beli 1 = Rp1.500.000 / 1,25 = Rp1.200.000. Harga beli 2 = Rp1.500.000 / 0,75 = Rp2.000.000. Maka P = Rp3.200.000, sedangkan Q = 2 × Rp1.500.000 = Rp3.000.000. Toko justru rugi Rp200.000 sehingga P > Q.",
+    "ref": "TIU Numerik — Soal Cerita P vs Q (Laba-Rugi)"
+  },
+  {
+    "id": "TIU-057",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Pembangunan sistem pusat data ditargetkan selesai dalam 36 hari oleh 20 teknisi. Setelah bekerja 9 hari, pekerjaan terhenti 3 hari karena kendala pasokan perangkat. Saat pekerjaan dilanjutkan, 5 teknisi mengundurkan diri dan selama 6 hari berikutnya hanya 15 teknisi yang bekerja. Jika manajemen menuntut proyek selesai 3 hari LEBIH CEPAT dari target awal, berapa TAMBAHAN teknisi yang harus direkrut (di luar 15 teknisi tersisa)?",
+    "options": [
+      "10 orang",
+      "12 orang",
+      "15 orang",
+      "18 orang",
+      "30 orang"
+    ],
+    "answer": 2,
+    "explanation": "Total beban kerja = 20 × 36 = 720 orang-hari. Tahap 1 = 20 × 9 = 180 orang-hari. Tahap 2 = 15 × 6 = 90 orang-hari. Sisa beban = 720 − 180 − 90 = 450 orang-hari. Target baru = 36 − 3 = hari ke-33. Waktu telah terpakai = 9 + 3 + 6 = 18 hari → sisa waktu = 33 − 18 = 15 hari. Teknisi dibutuhkan = 450 / 15 = 30 orang. Tambahan dari 15 teknisi tersisa = 30 − 15 = 15 orang. (Jebakan: 30 − 20 = 10 orang!)",
+    "ref": "TIU Numerik — Beban Kerja Multi-Tahap"
+  },
+  {
+    "id": "TIU-058",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Sebuah perahu patroli menempuh rute pulang-pergi di sungai antara Dermaga P dan Dermaga Q yang berjarak 72 km dengan total waktu tempuh bersih 10 jam (tanpa waktu singgah). Jika kecepatan arus sungai adalah 3 km/jam, berapa jam waktu yang dibutuhkan perahu tersebut untuk menempuh jarak 90 km MELAWAN arus sungai?",
+    "options": [
+      "6,0 jam",
+      "6,5 jam",
+      "7,0 jam",
+      "7,5 jam",
+      "8,0 jam"
+    ],
+    "answer": 3,
+    "explanation": "Misalkan kecepatan perahu di air tenang = v km/jam. Persamaan waktu: 72/(v+3) + 72/(v−3) = 10 → 144v / (v²−9) = 10 → 10v² − 144v − 90 = 0 → 5v² − 72v − 45 = 0 → (5v+3)(v−15) = 0 → v = 15 km/jam. Cek: 72/18 + 72/12 = 4 + 6 = 10 jam. Melawan arus = 15 − 3 = 12 km/jam. Waktu untuk 90 km = 90 / 12 = 7,5 jam.",
+    "ref": "TIU Numerik — Perahu & Arus Sungai"
+  },
+  {
+    "id": "TIU-059",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Seorang kurir menempuh rute berurutan: Kota A ke Kota B berjarak d km dengan kecepatan 45 km/jam, lalu Kota B ke Kota C berjarak 2d km dengan kecepatan 60 km/jam, dan kembali langsung dari Kota C ke Kota A berjarak 3d km dengan kecepatan 90 km/jam. Berapakah kecepatan rata-rata keseluruhan perjalanan kurir tersebut?",
+    "options": [
+      "62,5 km/jam",
+      "65,0 km/jam",
+      "67,5 km/jam",
+      "70,0 km/jam",
+      "72,0 km/jam"
+    ],
+    "answer": 2,
+    "explanation": "Gunakan rata-rata harmonik berbobot (Total Jarak / Total Waktu), bukan rata-rata biasa! Total jarak = d + 2d + 3d = 6d. Total waktu = d/45 + 2d/60 + 3d/90 = d(4 + 6 + 6)/180 = 16d/180 = 4d/45. Kecepatan rata-rata = 6d / (4d/45) = 270 / 4 = 67,5 km/jam. (Jebakan: (45+60+90)/3 = 65,0 km/jam!)",
+    "ref": "TIU Numerik — Kecepatan Rata-Rata Harmonik"
+  },
+  {
+    "id": "TIU-060",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Harga pokok sebuah perangkat jaringan adalah Rp600.000. Vendor ingin tetap memperoleh laba bersih tepat 26% dari harga pokok setelah memberikan diskon beruntun sebesar 20% + 10% pada masa promo. Berapakah harga label (banderol awal) yang harus dipasang vendor?",
+    "options": [
+      "Rp960.000",
+      "Rp1.000.000",
+      "Rp1.020.000",
+      "Rp1.050.000",
+      "Rp1.080.000"
+    ],
+    "answer": 3,
+    "explanation": "Harga jual bersih yang ditargetkan = 126% × Rp600.000 = Rp756.000. Diskon beruntun 20% + 10% berarti pembeli membayar (1 − 0,20)(1 − 0,10) = 0,80 × 0,90 = 0,72 (72%, BUKAN 70%!) dari harga label. Maka Harga label = Rp756.000 / 0,72 = Rp1.050.000. (Jebakan: membagi 0,70 menghasilkan Rp1.080.000!)",
+    "ref": "TIU Numerik — Diskon Beruntun & Harga Label"
+  },
+  {
+    "id": "TIU-061",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Seorang distributor membeli 5 karung komoditas dengan bruto masing-masing 50 kg dan tara 4% seharga total Rp2.700.000. Saat pengecekan mutu, ternyata 15 kg di antaranya rusak dan tidak layak jual. Agar tetap memperoleh keuntungan tepat 25% dari total modal pembelian, berapakah harga jual minimal per kg barang yang layak jual?",
+    "options": [
+      "Rp14.000/kg",
+      "Rp14.500/kg",
+      "Rp15.000/kg",
+      "Rp15.500/kg",
+      "Rp16.000/kg"
+    ],
+    "answer": 2,
+    "explanation": "Total bruto = 5 × 50 = 250 kg. Total tara = 4% × 250 = 10 kg → neto = 240 kg. Karena 15 kg rusak, barang layak jual = 240 − 15 = 225 kg. Target pendapatan = 125% × Rp2.700.000 = Rp3.375.000. Harga jual per kg = Rp3.375.000 / 225 = Rp15.000/kg.",
+    "ref": "TIU Numerik — Bruto, Neto, Tara & Susut"
+  },
+  {
+    "id": "TIU-062",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Modal sebesar Rp20.000.000 dibagi ke dua instrumen deposito berbunga tunggal: sebagian ditempatkan di Bank A dengan bunga 6%/tahun, dan sisanya di Bank B dengan bunga 9%/tahun. Setelah tepat 16 bulan, total bunga gabungan dari kedua bank adalah Rp2.080.000. Berapakah dana yang ditempatkan di Bank B?",
+    "options": [
+      "Rp8.000.000",
+      "Rp10.000.000",
+      "Rp11.000.000",
+      "Rp12.000.000",
+      "Rp14.000.000"
+    ],
+    "answer": 3,
+    "explanation": "Waktu t = 16/12 = 4/3 tahun. Misalkan dana di Bank B = x, maka di Bank A = (20 − x) juta. Persamaan bunga: [(20−x)×0,06 + x×0,09] × (4/3) = 2,08 → 1,2 + 0,03x = 2,08 × (3/4) = 1,56 → 0,03x = 0,36 → x = 12 juta (Rp12.000.000). Cek: Bank A = 8jt×6%×4/3 = Rp640rb; Bank B = 12jt×9%×4/3 = Rp1.440rb; total = Rp2.080rb.",
+    "ref": "TIU Numerik — Bunga Tunggal Dua Rekening"
+  },
+  {
+    "id": "TIU-063",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Dari 4 kandidat pria (salah satunya Raka) dan 4 kandidat wanita (salah satunya Sinta), akan dibentuk panitia beranggotakan 4 orang dengan syarat: (1) minimal terdapat 2 wanita, dan (2) Raka serta Sinta tidak boleh duduk bersama dalam satu panitia. Berapa banyak formasi panitia berbeda yang dapat dibentuk?",
+    "options": [
+      "36 formasi",
+      "39 formasi",
+      "41 formasi",
+      "44 formasi",
+      "53 formasi"
+    ],
+    "answer": 2,
+    "explanation": "Total formasi minimal 2 wanita tanpa larangan: (2W+2P) = C(4,2)×C(4,2) = 36; (3W+1P) = C(4,3)×C(4,1) = 16; (4W+0P) = C(4,4) = 1. Total = 53. Kurangi kasus terlarang (Raka & Sinta sama-sama masuk + minimal 1 wanita lagi dari sisa 3W dan 3P untuk 2 kursi): (1W+1P) = 3×3 = 9; (2W+0P) = C(3,2) = 3 → 12 formasi terlarang. Formasi valid = 53 − 12 = 41 formasi.",
+    "ref": "TIU Numerik — Kombinatorika Bersyarat"
+  },
+  {
+    "id": "TIU-064",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Kotak A berisi 5 bola merah dan 3 bola biru, sedangkan Kotak B berisi 4 bola merah dan 6 bola biru. Satu bola diambil secara acak dari Kotak A lalu dipindahkan ke Kotak B tanpa dilihat warnanya. Setelah itu, 1 bola diambil secara acak dari Kotak B. Berapakah peluang bola yang terambil dari Kotak B berwarna biru?",
+    "options": [
+      "3/5",
+      "6/11",
+      "21/44",
+      "51/88",
+      "47/88"
+    ],
+    "answer": 3,
+    "explanation": "Gunakan Hukum Peluang Total (2 kemungkinan warna bola yang dipindahkan dari A ke B, total bola di B menjadi 11): (1) Terambil merah dari A lalu biru dari B = (5/8) × (6/11) = 30/88. (2) Terambil biru dari A lalu biru dari B = (3/8) × (7/11) = 21/88. Peluang gabungan = 30/88 + 21/88 = 51/88 (tidak dapat disederhanakan lagi).",
+    "ref": "TIU Numerik — Peluang Total (Transfer Bola)"
+  },
+  {
+    "id": "TIU-065",
+    "category": "TIU",
+    "topic": "Numerik — Interpretasi Tabel",
+    "difficulty": "hots",
+    "question": "Cermati tabel realisasi penerimaan pajak dan target 2024 berikut. Manakah pernyataan analisis yang PALING TEPAT berdasarkan data tabel?",
+    "svg": "<svg viewBox='0 0 560 206' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='0' y='0' width='560' height='206' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='0' y='0' width='560' height='36' rx='10' fill='#0f2942'/><rect x='0' y='20' width='560' height='16' fill='#0f2942'/><text x='280' y='23' text-anchor='middle' font-size='13' font-weight='700' fill='#f8fafc'>Realisasi Penerimaan Pajak 2022–2024 &amp; Target 2024 (Rp Triliun)</text><rect x='0' y='36' width='560' height='30' fill='#e2e8f0'/><text x='14' y='56' text-anchor='start' font-size='11.5' font-weight='700' fill='#1e293b'>Unit Kerja (KPP)</text><text x='236' y='56' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>2022</text><text x='324' y='56' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>2023</text><text x='412' y='56' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>2024</text><text x='508' y='56' text-anchor='middle' font-size='11.5' font-weight='700' fill='#1e293b'>Target 2024</text><rect x='0' y='66' width='560' height='30' fill='#ffffff'/><line x1='0' y1='66' x2='560' y2='66' stroke='#cbd5e1' stroke-width='1'/><text x='14' y='85' text-anchor='start' font-size='11.5' font-weight='600' fill='#0f2942'>KPP Pratama Alpha</text><text x='236' y='85' text-anchor='middle' font-size='11.5' fill='#334155'>400</text><text x='324' y='85' text-anchor='middle' font-size='11.5' fill='#334155'>460</text><text x='412' y='85' text-anchor='middle' font-size='11.5' font-weight='700' fill='#0f2942'>540</text><text x='508' y='85' text-anchor='middle' font-size='11.5' fill='#b45309'>500</text><rect x='0' y='96' width='560' height='30' fill='#f8fafc'/><line x1='0' y1='96' x2='560' y2='96' stroke='#cbd5e1' stroke-width='1'/><text x='14' y='115' text-anchor='start' font-size='11.5' font-weight='600' fill='#0f2942'>KPP Pratama Beta</text><text x='236' y='115' text-anchor='middle' font-size='11.5' fill='#334155'>250</text><text x='324' y='115' text-anchor='middle' font-size='11.5' fill='#334155'>290</text><text x='412' y='115' text-anchor='middle' font-size='11.5' font-weight='700' fill='#0f2942'>340</text><text x='508' y='115' text-anchor='middle' font-size='11.5' fill='#b45309'>350</text><rect x='0' y='126' width='560' height='30' fill='#ffffff'/><line x1='0' y1='126' x2='560' y2='126' stroke='#cbd5e1' stroke-width='1'/><text x='14' y='145' text-anchor='start' font-size='11.5' font-weight='600' fill='#0f2942'>KPP Pratama Gamma</text><text x='236' y='145' text-anchor='middle' font-size='11.5' fill='#334155'>320</text><text x='324' y='145' text-anchor='middle' font-size='11.5' fill='#334155'>380</text><text x='412' y='145' text-anchor='middle' font-size='11.5' font-weight='700' fill='#0f2942'>440</text><text x='508' y='145' text-anchor='middle' font-size='11.5' fill='#b45309'>400</text><rect x='0' y='156' width='560' height='30' fill='#f8fafc'/><line x1='0' y1='156' x2='560' y2='156' stroke='#cbd5e1' stroke-width='1'/><text x='14' y='175' text-anchor='start' font-size='11.5' font-weight='600' fill='#0f2942'>KPP Pratama Delta</text><text x='236' y='175' text-anchor='middle' font-size='11.5' fill='#334155'>200</text><text x='324' y='175' text-anchor='middle' font-size='11.5' fill='#334155'>235</text><text x='412' y='175' text-anchor='middle' font-size='11.5' font-weight='700' fill='#0f2942'>280</text><text x='508' y='175' text-anchor='middle' font-size='11.5' fill='#b45309'>300</text><line x1='192' y1='36' x2='192' y2='186' stroke='#cbd5e1' stroke-width='1'/><line x1='280' y1='36' x2='280' y2='186' stroke='#cbd5e1' stroke-width='1'/><line x1='368' y1='36' x2='368' y2='186' stroke='#cbd5e1' stroke-width='1'/><line x1='456' y1='36' x2='456' y2='186' stroke='#cbd5e1' stroke-width='1'/><line x1='0' y1='186' x2='560' y2='186' stroke='#cbd5e1' stroke-width='1'/><text x='14' y='199' font-size='9.5' fill='#64748b'>Sumber: Data simulasi analitik penerimaan KPP (angka fiktif untuk latihan CAT CPNS).</text></svg>",
+    "options": [
+      "KPP Pratama Alpha mencatat persentase pertumbuhan 2022–2024 tertinggi karena kenaikan nominalnya paling besar.",
+      "KPP Pratama Delta mencatat persentase pertumbuhan 2022–2024 tertinggi (40%), meski realisasi 2024 belum mencapai target.",
+      "Seluruh KPP berhasil melampaui target penerimaan tahun 2024 dengan KPP Pratama Gamma pada persentase tertinggi.",
+      "KPP Pratama Beta memiliki laju pertumbuhan 2022–2024 lebih tinggi daripada KPP Pratama Gamma dan mencapai 99% target.",
+      "Selisih kenaikan nominal KPP Pratama Gamma lebih kecil dibandingkan KPP Pratama Beta selama periode 2022–2024."
+    ],
+    "answer": 1,
+    "explanation": "Hitung pertumbuhan 2022→2024 tiap KPP: Alpha = +140/400 = 35,0% (nominal terbesar, tapi BUKAN % terbesar!), capaian 540/500 = 108%. Beta = +90/250 = 36,0%, capaian 340/350 = 97,1% (belum capai target). Gamma = +120/320 = 37,5%, capaian 440/400 = 110%. Delta = +80/200 = 40,0% (TERTINGGI!), capaian 280/300 = 93,3% (belum capai target). Hanya opsi B yang akurat seluruhnya.",
+    "ref": "TIU Numerik — Interpretasi Tabel Multi-Tahun"
+  },
+  {
+    "id": "TIU-066",
+    "category": "TIU",
+    "topic": "Figural — Matriks 3×3",
+    "difficulty": "hots",
+    "question": "Perhatikan matriks figural 3×3 berikut. Gambar yang paling tepat untuk mengisi kotak bertanda tanya (?) di kanan bawah adalah...",
+    "svg": "<svg viewBox='0 0 294 294' xmlns='http://www.w3.org/2000/svg' width='320' height='320'><defs><pattern id='hatchG' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='6' height='6' fill='#fef3c7'/><line x1='0' y1='0' x2='0' y2='6' stroke='#b45309' stroke-width='2.2'/></pattern></defs><rect x='2' y='2' width='290' height='290' rx='12' fill='#e2e8f0' stroke='#94a3b8' stroke-width='1.5'/><rect x='10' y='10' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(53,44) rotate(0)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='#0f2942' stroke='#0f2942' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='18' y1='72' x2='88' y2='72' stroke='#e2e8f0' stroke-width='1'/><circle cx='53.0' cy='84' r='3.6' fill='#dc2626'/><rect x='104' y='10' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(147,44) rotate(45)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='#ffffff' stroke='#0f2942' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='112' y1='72' x2='182' y2='72' stroke='#e2e8f0' stroke-width='1'/><circle cx='140.0' cy='84' r='3.6' fill='#dc2626'/><circle cx='154.0' cy='84' r='3.6' fill='#dc2626'/><rect x='198' y='10' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(241,44) rotate(90)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='url(#hatchG)' stroke='#b45309' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='206' y1='72' x2='276' y2='72' stroke='#e2e8f0' stroke-width='1'/><circle cx='227.0' cy='84' r='3.6' fill='#dc2626'/><circle cx='241.0' cy='84' r='3.6' fill='#dc2626'/><circle cx='255.0' cy='84' r='3.6' fill='#dc2626'/><rect x='10' y='104' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(53,138) rotate(90)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='#ffffff' stroke='#0f2942' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='18' y1='166' x2='88' y2='166' stroke='#e2e8f0' stroke-width='1'/><circle cx='46.0' cy='178' r='3.6' fill='#dc2626'/><circle cx='60.0' cy='178' r='3.6' fill='#dc2626'/><rect x='104' y='104' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(147,138) rotate(135)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='url(#hatchG)' stroke='#b45309' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='112' y1='166' x2='182' y2='166' stroke='#e2e8f0' stroke-width='1'/><circle cx='140.0' cy='178' r='3.6' fill='#dc2626'/><circle cx='154.0' cy='178' r='3.6' fill='#dc2626'/><rect x='198' y='104' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(241,138) rotate(180)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='#0f2942' stroke='#0f2942' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='206' y1='166' x2='276' y2='166' stroke='#e2e8f0' stroke-width='1'/><circle cx='220.0' cy='178' r='3.6' fill='#dc2626'/><circle cx='234.0' cy='178' r='3.6' fill='#dc2626'/><circle cx='248.0' cy='178' r='3.6' fill='#dc2626'/><circle cx='262.0' cy='178' r='3.6' fill='#dc2626'/><rect x='10' y='198' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(53,232) rotate(180)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='url(#hatchG)' stroke='#b45309' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='18' y1='260' x2='88' y2='260' stroke='#e2e8f0' stroke-width='1'/><circle cx='39.0' cy='272' r='3.6' fill='#dc2626'/><circle cx='53.0' cy='272' r='3.6' fill='#dc2626'/><circle cx='67.0' cy='272' r='3.6' fill='#dc2626'/><rect x='104' y='198' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><g transform='translate(147,232) rotate(225)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='0,-21 -11,-2 11,-2' fill='#0f2942' stroke='#0f2942' stroke-width='2.2' stroke-linejoin='round'/></g><line x1='112' y1='260' x2='182' y2='260' stroke='#e2e8f0' stroke-width='1'/><circle cx='126.0' cy='272' r='3.6' fill='#dc2626'/><circle cx='140.0' cy='272' r='3.6' fill='#dc2626'/><circle cx='154.0' cy='272' r='3.6' fill='#dc2626'/><circle cx='168.0' cy='272' r='3.6' fill='#dc2626'/><rect x='198' y='198' width='86' height='86' rx='8' fill='#fffbeb' stroke='#d97706' stroke-width='2.5' stroke-dasharray='5 4'/><text x='241' y='253' text-anchor='middle' font-size='34' font-weight='800' fill='#b45309' font-family='sans-serif'>?</text></svg>",
+    "options": [
+      "Panah menghadap atas (0°), kepala putih bertepi, dengan 7 titik merah",
+      "Panah menghadap kiri (270°), kepala hitam pekat, dengan 7 titik merah",
+      "Panah menghadap kiri (270°), kepala putih bertepi, dengan 7 titik merah",
+      "Panah menghadap kiri (270°), kepala putih bertepi, dengan 6 titik merah",
+      "Panah menghadap bawah-kiri (225°), kepala arsir emas, dengan 8 titik merah"
+    ],
+    "answer": 2,
+    "explanation": "Matriks mengikuti 3 aturan serentak: (1) Rotasi panah: tiap ke kanan bertambah +45° searah jarum jam, tiap ke bawah bertambah +90°. Baris 3: 180° → 225° → 270° (menghadap kiri). (2) Corak kepala panah (Latin Square — muncul tepat sekali tiap baris & kolom): Baris 3 berisi arsir emas, hitam pekat → sisanya putih bertepi (outline). (3) Jumlah titik merah (penjumlahan baris & kolom): Baris 3 = 3 + 4 = 7 titik (sama dengan Kolom 3 = 3 + 4 = 7 titik).",
+    "ref": "TIU Figural — Matriks 3×3 Multi-Aturan"
+  },
+  {
+    "id": "TIU-067",
+    "category": "TIU",
+    "topic": "Figural — Matriks 3×3",
+    "difficulty": "hots",
+    "question": "Amati matriks pola garis 3×3 berikut (bingkai abu-abu putus-putus hanya penanda posisi slot). Elemen garis mana saja yang seharusnya tampil pada kotak kanan bawah (?)",
+    "svg": "<svg viewBox='0 0 294 294' xmlns='http://www.w3.org/2000/svg' width='320' height='320'><rect x='2' y='2' width='290' height='290' rx='12' fill='#e2e8f0' stroke='#94a3b8' stroke-width='1.5'/><rect x='10' y='10' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='27' y='27' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='27' y1='27' x2='79' y2='27' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='27' y1='27' x2='27' y2='79' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='27' y1='27' x2='79' y2='79' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><circle cx='27' cy='27' r='2.6' fill='#475569'/><circle cx='79' cy='27' r='2.6' fill='#475569'/><circle cx='27' cy='79' r='2.6' fill='#475569'/><circle cx='79' cy='79' r='2.6' fill='#475569'/><rect x='104' y='10' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='121' y='27' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='121' y1='27' x2='173' y2='27' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='121' y1='79' x2='173' y2='27' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><circle cx='121' cy='27' r='2.6' fill='#475569'/><circle cx='173' cy='27' r='2.6' fill='#475569'/><circle cx='121' cy='79' r='2.6' fill='#475569'/><circle cx='173' cy='79' r='2.6' fill='#475569'/><rect x='198' y='10' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='215' y='27' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='215' y1='27' x2='215' y2='79' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='215' y1='27' x2='267' y2='79' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><line x1='215' y1='79' x2='267' y2='27' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><circle cx='215' cy='27' r='2.6' fill='#475569'/><circle cx='267' cy='27' r='2.6' fill='#475569'/><circle cx='215' cy='79' r='2.6' fill='#475569'/><circle cx='267' cy='79' r='2.6' fill='#475569'/><rect x='10' y='104' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='27' y='121' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='79' y1='121' x2='79' y2='173' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='27' y1='121' x2='27' y2='173' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='27' y1='173' x2='79' y2='121' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><circle cx='27' cy='121' r='2.6' fill='#475569'/><circle cx='79' cy='121' r='2.6' fill='#475569'/><circle cx='27' cy='173' r='2.6' fill='#475569'/><circle cx='79' cy='173' r='2.6' fill='#475569'/><rect x='104' y='104' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='121' y='121' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='173' y1='121' x2='173' y2='173' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='121' y1='173' x2='173' y2='173' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='121' y1='173' x2='173' y2='121' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><circle cx='121' cy='121' r='2.6' fill='#475569'/><circle cx='173' cy='121' r='2.6' fill='#475569'/><circle cx='121' cy='173' r='2.6' fill='#475569'/><circle cx='173' cy='173' r='2.6' fill='#475569'/><rect x='198' y='104' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='215' y='121' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='215' y1='173' x2='267' y2='173' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='215' y1='121' x2='215' y2='173' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><circle cx='215' cy='121' r='2.6' fill='#475569'/><circle cx='267' cy='121' r='2.6' fill='#475569'/><circle cx='215' cy='173' r='2.6' fill='#475569'/><circle cx='267' cy='173' r='2.6' fill='#475569'/><rect x='10' y='198' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='27' y='215' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='27' y1='215' x2='79' y2='215' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='79' y1='215' x2='79' y2='267' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='27' y1='215' x2='79' y2='267' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><line x1='27' y1='267' x2='79' y2='215' stroke='#b45309' stroke-width='4' stroke-linecap='round'/><circle cx='27' cy='215' r='2.6' fill='#475569'/><circle cx='79' cy='215' r='2.6' fill='#475569'/><circle cx='27' cy='267' r='2.6' fill='#475569'/><circle cx='79' cy='267' r='2.6' fill='#475569'/><rect x='104' y='198' width='86' height='86' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='121' y='215' width='52' height='52' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><line x1='121' y1='215' x2='173' y2='215' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='173' y1='215' x2='173' y2='267' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><line x1='121' y1='267' x2='173' y2='267' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><circle cx='121' cy='215' r='2.6' fill='#475569'/><circle cx='173' cy='215' r='2.6' fill='#475569'/><circle cx='121' cy='267' r='2.6' fill='#475569'/><circle cx='173' cy='267' r='2.6' fill='#475569'/><rect x='198' y='198' width='86' height='86' rx='8' fill='#fffbeb' stroke='#d97706' stroke-width='2.5' stroke-dasharray='5 4'/><text x='241' y='253' text-anchor='middle' font-size='34' font-weight='800' fill='#b45309' font-family='sans-serif'>?</text></svg>",
+    "options": [
+      "Sisi bawah dan sisi atas saja (tanpa diagonal)",
+      "Sisi atas, sisi bawah, serta satu diagonal (\\)",
+      "Sisi kanan, sisi kiri, serta kedua diagonal (X)",
+      "Sisi bawah serta kedua garis diagonal (X)",
+      "Sisi bawah, sisi kiri, dan diagonal (/)"
+    ],
+    "answer": 3,
+    "explanation": "Matriks memakai aturan superposisi XOR (tumpang tindih saling menghapus) baik ke kanan (Kol 1 ⊕ Kol 2 = Kol 3) maupun ke bawah (Baris 1 ⊕ Baris 2 = Baris 3). Cek Baris 3: kotak (3,1) memiliki {Atas, Kanan, D1, D2} dan kotak (3,2) memiliki {Atas, Kanan, Bawah}. Elemen yang sama (Atas, Kanan) saling menghapus; sisanya adalah {Bawah, D1, D2} — yaitu sisi bawah serta kedua diagonal (X). Cocok juga dengan Kolom 3: {Kiri, D1, D2} ⊕ {Kiri, Bawah} = {Bawah, D1, D2}.",
+    "ref": "TIU Figural — Matriks 3×3 Superposisi XOR"
+  },
+  {
+    "id": "TIU-068",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "difficulty": "hots",
+    "question": "Premis 1: Semua pegawai yang lulus pelatihan forensik digital tidak pernah melewatkan audit log berkala.\nPremis 2: Tidak ada pegawai di Subdirektorat Keamanan yang tidak pernah mengikuti simulasi insiden.\nPremis 3: Sebagian pegawai di Subdirektorat Keamanan pernah melewatkan audit log berkala.\nKesimpulan yang PASTI benar secara logis adalah...",
+    "options": [
+      "Semua pegawai yang pernah mengikuti simulasi insiden tidak lulus pelatihan forensik digital.",
+      "Sebagian pegawai yang lulus pelatihan forensik digital tidak pernah mengikuti simulasi insiden.",
+      "Tidak ada pegawai di Subdirektorat Keamanan yang pernah melewatkan audit log berkala.",
+      "Semua pegawai di Subdirektorat Keamanan pasti tidak lulus pelatihan forensik digital.",
+      "Sebagian pegawai yang pernah mengikuti simulasi insiden tidak lulus pelatihan forensik digital."
+    ],
+    "answer": 4,
+    "explanation": "Notasikan: F = lulus forensik, M = pernah lewatkan audit log, K = Subdit Keamanan, S = ikut simulasi insiden. Premis 1: F → ¬M (kontraposisi: M → ¬F). Premis 2 (negasi ganda): K → S. Premis 3: ∃x (K ∧ M). Gabungkan saksi x tersebut: karena K maka S (dari P2), dan karena M maka ¬F (dari P1). Jadi pasti ada sebagian pegawai yang pernah ikut simulasi insiden sekaligus tidak lulus forensik digital.",
+    "ref": "TIU Verbal — Silogisme 3 Premis & Negasi Ganda"
+  },
+  {
+    "id": "TIU-069",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "difficulty": "hots",
+    "question": "Enam pejabat duduk melingkar menghadap ke tengah meja (kursi 1–6 searah jarum jam; sebelah kiri berarti +1 searah jarum jam). Tiga berasal dari pria (Ardi, Bimo, Cakra) dan tiga wanita (Dewi, Eka, Fira); sementara tiga dari unit IT (Ardi, Bimo, Dewi) dan tiga dari unit Audit (Cakra, Eka, Fira):\n• Ardi duduk di kursi 1; pria dan wanita duduk berselang-seling.\n• Setiap pasangan yang duduk berhadapan harus terdiri atas satu pegawai IT dan satu pegawai Audit.\n• Bimo duduk tepat di sebelah kiri Dewi.\n• Eka tidak duduk bersebelahan dengan Ardi.\nSiapakah yang duduk tepat di kursi nomor 4 (berhadapan dengan Ardi)?",
+    "options": [
+      "Bimo",
+      "Cakra",
+      "Dewi",
+      "Eka",
+      "Fira"
+    ],
+    "answer": 3,
+    "explanation": "Ardi (kursi 1, Pria, IT) memaksa kursi 3 dan 5 diisi pria {Bimo, Cakra}, serta kursi 2, 4, 6 diisi wanita {Dewi, Eka, Fira}. Karena pasangan berhadapan wajib 1 IT & 1 Audit: (a) Ardi(1, IT) harus berhadapan dengan Audit wanita {Eka, Fira}, sehingga Dewi(IT) hanya boleh di 2 atau 6. (b) Jika Dewi = 2, maka \"Bimo tepat di kiri Dewi\" memaksa Bimo = 3 (sisa Cakra = 5; cocok karena Dewi(2, IT)–Cakra(5, Audit) dan Bimo(3, IT)–kursi 6 Audit). Jika Dewi = 6, maka kiri Dewi = 1 (sudah Ardi, mustahil!). Jadi Dewi = 2, Bimo = 3, dan Cakra = 5. (c) Sisa kursi 4 dan 6 diisi {Eka, Fira}. Karena Eka tidak boleh bersebelahan dengan Ardi (kursi 1), Eka tidak bisa di kursi 6, sehingga Eka = kursi 4 dan Fira = kursi 6. Urutan unik: 1-Ardi, 2-Dewi, 3-Bimo, 4-Eka, 5-Cakra, 6-Fira.",
+    "ref": "TIU — Penalaran Analitis Meja Bundar Multi-Atribut"
+  },
+  {
+    "id": "TIU-070",
+    "category": "TIU",
+    "topic": "Numerik — Deret",
+    "difficulty": "hots",
+    "question": "Tentukan suku berikutnya dari deret bertingkat perkalian berikut:\n2, 3, 7, 22, 89, 446, ...",
+    "options": [
+      "2.231",
+      "2.675",
+      "2.676",
+      "2.677",
+      "2.681"
+    ],
+    "answer": 3,
+    "explanation": "Pola rekurensi indeks: a(n) = a(n−1) × n + 1. Cek: 2×1 + 1 = 3; 3×2 + 1 = 7; 7×3 + 1 = 22; 22×4 + 1 = 89; 89×5 + 1 = 446. Suku berikutnya: 446×6 + 1 = 2.676 + 1 = 2.677.",
+    "ref": "TIU Numerik — Deret Rekurensi Indeks HOTS"
   }
 ]

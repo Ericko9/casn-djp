@@ -6,13 +6,13 @@
     "difficulty": "menengah",
     "question": "Urutan siklus kebijakan publik (policy cycle) yang paling tepat menurut pendekatan klasik (William Dunn / Anderson) adalah...",
     "options": [
+      "Penyusunan Agenda → Formulasi → Adopsi/Legitimasi → Implementasi → Evaluasi",
+      "Formulasi → Evaluasi → Implementasi → Adopsi → Penyusunan Agenda",
       "Evaluasi → Implementasi → Formulasi → Penyusunan Agenda → Adopsi",
-      "Penyusunan Agenda → Formulasi Kebijakan → Adopsi/Legitimasi Kebijakan → Implementasi Kebijakan → Evaluasi Kebijakan",
       "Implementasi → Evaluasi → Adopsi → Penyusunan Agenda → Formulasi",
-      "Adopsi → Evaluasi → Formulasi → Implementasi → Penyusunan Agenda",
-      "Formulasi → Evaluasi → Implementasi → Adopsi → Penyusunan Agenda"
+      "Adopsi → Evaluasi → Formulasi → Implementasi → Penyusunan Agenda"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Siklus kebijakan publik: (1) Agenda Setting (identifikasi masalah publik), (2) Policy Formulation (opsi solusi), (3) Policy Adoption/Legitimation (penetapan), (4) Implementation (pelaksanaan), (5) Evaluation (penilaian dampak & umpan balik).",
     "ref": "Ilmu Kebijakan Publik — William Dunn"
   },
@@ -23,13 +23,13 @@
     "difficulty": "hots",
     "question": "Metode **Regulatory Impact Assessment (RIA)** digunakan dalam perumusan kebijakan terutama untuk...",
     "options": [
-      "Memperbanyak jumlah peraturan menteri agar seluruh aktivitas masyarakat diatur ketat",
-      "Menganalisis secara sistematis biaya, manfaat, risiko, serta alternatif regulasi (termasuk opsi non-regulasi) sebelum suatu kebijakan ditetapkan",
-      "Menilai kepribadian pejabat yang menandatangani surat keputusan",
-      "Menggantikan seluruh fungsi pembahasan undang-undang di DPR",
-      "Menghitung gaji pokok pegawai baru berdasarkan masa kerja"
+      "Merumuskan redaksi pasal hukum secara normatif semata tanpa menguji perbandingan beban kepatuhan bagi kelompok sasaran kebijakan",
+      "Mengevaluasi perilaku kerja serta capaian sasaran kinerja individu aparatur sipil negara sesuai pedoman PermenPANRB Nomor 6 Tahun 2022",
+      "Melakukan audit kepatuhan serapan anggaran secara ex-post terhadap pelaksanaan program kementerian yang telah selesai berjalan pada tahun lalu",
+      "Menyusun proyeksi makroekonomi tahunan terkait tingkat inflasi, nilai tukar, dan suku bunga acuan sebagai lampiran Nota Keuangan tahunan",
+      "Menganalisis secara sistematis biaya, manfaat, risiko, serta alternatif regulasi (termasuk opsi non-regulasi) sebelum kebijakan ditetapkan"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "RIA membantu pembuat kebijakan menghasilkan regulasi berbasis bukti (evidence-based) yang proporsional, efektif, efisien, dan tidak membebani masyarakat/dunia usaha secara berlebihan.",
     "ref": "Analisis Kebijakan — Regulatory Impact Assessment"
   },
@@ -40,13 +40,13 @@
     "difficulty": "menengah",
     "question": "Dalam tata naskah dinas pemerintahan, struktur standar **Telaahan Staf** yang lengkap dan sistematis umumnya memuat urutan bagian...",
     "options": [
-      "Lampiran → Salam Penutup → Judul → Daftar Pustaka",
-      "Persoalan → Praanggapan → Fakta yang Memengaruhi → Analisis → Simpulan → Saran/Rekomendasi",
-      "Kesimpulan → Opini Pribadi → Saran → Rumusan Masalah",
-      "Latar Belakang → Anggaran → Pengumuman → Penutupan",
-      "Fakta → Kritik → Tuntutan → Sanksi"
+      "Kriteria Audit → Kondisi → Sebab → Akibat Finansial → Rekomendasi Korektif",
+      "Judul Rapat → Peserta → Agenda → Catatan Diskusi → Tindak Lanjut dan Penutup",
+      "Ringkasan Eksekutif → Permasalahan → Bukti Empiris → Opsi → Rekomendasi Utama",
+      "Persoalan → Praanggapan → Fakta yang Memengaruhi → Analisis → Simpulan → Saran",
+      "Latar Belakang → Landasan Filosofis → Sosiologis → Yuridis → Jangkauan Pengaturan"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Telaahan staf merupakan instrumen utama Penelaah Teknis Kebijakan: menyajikan Persoalan, Praanggapan (asumsi), Fakta yang memengaruhi, Analisis objektif berbagai alternatif, Simpulan, dan Saran/Rekomendasi tindak lanjut pimpinan.",
     "ref": "Pedoman Tata Naskah Dinas — Telaahan Staf"
   },
@@ -57,13 +57,13 @@
     "difficulty": "menengah",
     "question": "Pendekatan **Evidence-Based Policy** (kebijakan berbasis bukti) menuntut bahwa rekomendasi kebijakan publik disusun berdasarkan...",
     "options": [
-      "Intuisi pribadi pejabat senior dan kebiasaan masa lalu semata",
+      "Preferensi normatif pejabat pembuat keputusan berdasarkan pengalaman masa lalu tanpa pengujian alternatif terukur",
+      "Pendekatan inkremental yang sekadar menyesuaikan aturan tahun lalu tanpa menguji efektivitas akar masalah",
+      "Aspirasi kelompok paling vokal di ruang publik tanpa verifikasi metodologis yang memadai",
       "Data empiris tervalidasi, hasil riset/evaluasi objektif, serta analisis dampak yang dapat dipertanggungjawabkan",
-      "Opini populer yang paling viral di media sosial tanpa verifikasi",
-      "Tekanan kelompok kepentingan yang memiliki sumber daya terbesar",
-      "Keputusan acak agar terasa netral"
+      "Kesesuaian redaksi legal-formal semata meski tanpa dukungan indikator dampak lapangan"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Evidence-Based Policy mengintegrasikan bukti empiris, data analitik, dan evaluasi kebijakan untuk meminimalkan bias serta meningkatkan ketepatan sasaran intervensi pemerintah.",
     "ref": "Metodologi Analisis Kebijakan Publik"
   },
@@ -74,13 +74,13 @@
     "difficulty": "hots",
     "question": "Dalam evaluasi kebijakan publik, perbedaan antara **Output** dan **Outcome** suatu program digitalisasi layanan pajak adalah...",
     "options": [
-      "Output adalah anggaran yang tersedia; Outcome adalah jumlah pegawai",
-      "Output adalah keluaran langsung kegiatan (misal: aplikasi Coretax terpasang & 50 sesi sosialisasi terlaksana); Outcome adalah hasil/dampak perubahan nyata (misal: peningkatan tingkat kepatuhan pelaporan & penurunan biaya kepatuhan wajib pajak)",
-      "Outcome selalu diukur sebelum program dimulai",
-      "Output hanya berlaku untuk kementerian sosial",
-      "Tidak ada perbedaan antara output dan outcome"
+      "Output adalah keluaran langsung kegiatan; Outcome adalah dampak perubahan nyata (misal kepatuhan meningkat)",
+      "Outcome setara Impact jangka panjang lintas generasi, sedangkan Output adalah perjanjian kinerja",
+      "Output adalah perubahan perilaku jangka menengah wajib pajak; Outcome adalah jumlah sesi sosialisasi dan aplikasi yang rilis",
+      "Output adalah alokasi anggaran serta jumlah SDM proyek; Outcome adalah daftar aktivitas harian yang berlangsung di lapangan",
+      "Output diukur sebelum anggaran dieksekusi, sedangkan Outcome dihitung dari rasio serapan kas"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Dalam kerangka kinerja (Input → Process → Output → Outcome → Impact), Output adalah produk langsung aktivitas; Outcome adalah manfaat/perubahan perilaku/kondisi nyata yang dicapai bagi penerima layanan.",
     "ref": "SAKIP & Evaluasi Kebijakan Publik"
   },
@@ -91,13 +91,13 @@
     "difficulty": "menengah",
     "question": "Dokumen ringkas (umumnya 2–4 halaman) yang ditujukan kepada pengambil keputusan tingkat tinggi berisi ringkasan masalah kebijakan, bukti kunci, alternatif solusi, dan rekomendasi spesifik disebut...",
     "options": [
+      "Telaahan Staf Internal",
       "Policy Brief",
-      "Buku Pedoman Teknis 500 halaman",
-      "Surat Edaran Libur",
-      "Berita Acara Pemeriksaan Fisik",
-      "Daftar Hadir Rapat"
+      "Laporan Kinerja (LKjIP)",
+      "Nota Dinas Teknis",
+      "Naskah Akademik RUU"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Policy Brief dirancang ringkas, visual, tajam, dan berorientasi tindakan agar pimpinan/pembuat kebijakan dapat memahami isu kompleks dan mengambil keputusan dengan cepat.",
     "ref": "Komunikasi Kebijakan — Policy Brief"
   },
@@ -108,11 +108,11 @@
     "difficulty": "menengah",
     "question": "Dalam analisis pemangku kepentingan (*stakeholder analysis*) matriks Power-Interest, kelompok yang memiliki **kekuasaan tinggi (high power)** dan **kepentingan tinggi (high interest)** terhadap kebijakan baru harus diperlakukan dengan strategi...",
     "options": [
-      "Diabaikan seluruhnya (ignore)",
-      "Dipantau secukupnya saja (monitor)",
+      "Dijaga kepuasannya melalui komunikasi strategis (keep satisfied)",
+      "Dikeluarkan dari seluruh tahapan konsultasi publik (exclude)",
       "Dikelola secara intensif dan dilibatkan aktif (manage closely)",
-      "Cukup diberi informasi satu arah setahun sekali (keep informed)",
-      "Dihapus dari daftar penerima kebijakan"
+      "Dipantau secukupnya tanpa intervensi intensif (monitor)",
+      "Diberi pembaruan informasi secara berkala satu arah (keep informed)"
     ],
     "answer": 2,
     "explanation": "Matriks Mendelow (Power-Interest Grid): High Power + High Interest = Manage Closely; High Power + Low Interest = Keep Satisfied; Low Power + High Interest = Keep Informed; Low Power + Low Interest = Monitor.",
@@ -125,13 +125,13 @@
     "difficulty": "dasar",
     "question": "Metode analisis strategis yang memetakan faktor internal (Kekuatan & Kelemahan) dan faktor eksternal (Peluang & Ancaman) dalam merumuskan opsi kebijakan disebut...",
     "options": [
+      "Cost-Benefit Analysis",
       "SWOT Analysis",
-      "SQL Join",
-      "RAID 5",
-      "FIFO Inventory",
-      "Regression Tree"
+      "Delphi Technique",
+      "PESTEL Analysis",
+      "Pareto Analysis"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "SWOT: Strengths & Weaknesses (internal organisasi), Opportunities & Threats (eksternal lingkungan strategis).",
     "ref": "Perencanaan Strategis Kebijakan"
   },
@@ -142,13 +142,13 @@
     "difficulty": "menengah",
     "question": "Undang-Undang terbaru yang mengatur tentang Aparatur Sipil Negara (menggantikan UU No. 5 Tahun 2014) adalah...",
     "options": [
-      "UU No. 20 Tahun 2023",
       "UU No. 17 Tahun 2003",
+      "UU No. 20 Tahun 2023",
+      "UU No. 27 Tahun 2022",
       "UU No. 25 Tahun 2009",
-      "UU No. 30 Tahun 2014",
-      "UU No. 27 Tahun 2022"
+      "UU No. 30 Tahun 2014"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "UU No. 20 Tahun 2023 tentang Aparatur Sipil Negara menggantikan UU No. 5 Tahun 2014, memuat pembaruan transformasi manajemen ASN, penguatan Core Values BerAKHLAK, digitalisasi manajemen ASN, dan penghargaan/pengakuan.",
     "ref": "UU No. 20 Tahun 2023 tentang ASN"
   },
@@ -160,10 +160,10 @@
     "question": "Core Values ASN **BerAKHLAK** terdiri dari tujuh nilai dasar, yaitu...",
     "options": [
       "Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif",
-      "Berani, Aktif, Kreatif, Hebat, Lugas, Amanah, Konsisten",
-      "Bersih, Adil, Jujur, Peduli, Mandiri, Disiplin, Sederhana",
-      "Integritas, Profesionalisme, Sinergi, Pelayanan, Kesempurnaan",
-      "Cepat, Tepat, Hemat, Akurat, Ramah, Aman, Terbuka"
+      "Bersih, Adil, Jujur, Peduli, Mandiri, Disiplin, Sederhana dalam Tata Kelola Publik",
+      "Berani, Aktif, Kreatif, Hebat, Lugas, Amanah, Konsisten dalam Pengabdian Birokrasi",
+      "Berintegritas, Profesional, Sinergis, Melayani, Sempurna, Transparan, Berkeadilan",
+      "Cepat, Tepat, Hemat, Akurat, Ramah, Aman, Terbuka pada Seluruh Layanan Instansi"
     ],
     "answer": 0,
     "explanation": "BerAKHLAK (SE MenPANRB 20/2021 & UU 20/2023): Berorientasi Pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif. Catatan: 5 Nilai Kementerian Keuangan sendiri adalah Integritas, Profesionalisme, Sinergi, Pelayanan, dan Kesempurnaan!",
@@ -177,10 +177,10 @@
     "question": "Lima **Nilai-Nilai Kementerian Keuangan** yang menjadi pedoman budaya kerja pegawai Kemenkeu/DJP adalah...",
     "options": [
       "Integritas, Profesionalisme, Sinergi, Pelayanan, Kesempurnaan",
-      "Akuntabel, Kompeten, Disiplin, Inovatif, Transparan",
-      "Cepat, Murah, Mudah, Aman, Ramah",
-      "Loyalitas, Senioritas, Formalitas, Efisiensi, Stabilitas",
-      "Kejujuran, Keadilan, Keamanan, Ketegasan, Kesederhanaan"
+      "Cepat, Murah, Mudah, Aman, Ramah dalam Pelayanan Publik",
+      "Akuntabel, Kompeten, Disiplin, Inovatif, Transparan di Kerja",
+      "Kejujuran, Keadilan, Keamanan, Ketegasan, Kesederhanaan Hidup",
+      "Loyalitas, Senioritas, Formalitas, Efisiensi, Stabilitas Fiskal"
     ],
     "answer": 0,
     "explanation": "Lima Nilai Kemenkeu (KMK 312/KMK.01/2011): (1) Integritas, (2) Profesionalisme, (3) Sinergi, (4) Pelayanan, dan (5) Kesempurnaan.",
@@ -193,13 +193,13 @@
     "difficulty": "menengah",
     "question": "Berdasarkan UU No. 30 Tahun 2014 tentang Administrasi Pemerintahan, keputusan/tindakan yang ditetapkan oleh pejabat pemerintahan untuk mengatasi persoalan konkret yang belum/tidak diatur, tidak lengkap, atau stagnasi pemerintahan disebut...",
     "options": [
-      "Grasi",
-      "Diskresi",
-      "Abolisi",
-      "Judicial Review",
-      "Amnesti"
+      "Beleidsregel",
+      "KTUN Final",
+      "Fiktif Positif",
+      "Dekonsentrasi",
+      "Diskresi"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Diskresi (Pasal 1 angka 9 UU 30/2014) wajib memenuhi syarat: sesuai tujuan diskresi, tidak bertentangan dengan PUU, sesuai AUPB, berdasarkan alasan objektif, tidak menimbulkan konflik kepentingan, dan dilakukan dengan iktikad baik.",
     "ref": "UU No. 30 Tahun 2014 Pasal 22-24"
   },
@@ -210,13 +210,13 @@
     "difficulty": "menengah",
     "question": "Manakah di bawah ini yang termasuk **Asas-Asas Umum Pemerintahan yang Baik (AUPB)** menurut Pasal 10 ayat (1) UU No. 30 Tahun 2014?",
     "options": [
-      "Kepastian hukum, kemanfaatan, ketidakberpihakan, kecermatan, tidak menyalahgunakan kewenangan, keterbukaan, kepentingan umum, dan pelayanan yang baik",
-      "Sentralisasi mutlak, kerahasiaan penuh, senioritas, dan birokrasi berjenjang",
-      "Efisiensi biaya semata tanpa menghiraukan hak masyarakat",
-      "Kepatuhan pada kelompok mayoritas dan pengutamaan golongan",
-      "Kebebasan bertindak tanpa batas waktu dan tanpa pertanggungjawaban"
+      "Sentralisasi kewenangan, kerahasiaan informasi mutlak, asas praduga bersalah, diskresi tanpa batas, serta pengutamaan efisiensi anggaran semata",
+      "Efisiensi belanja jangka pendek, keseimbangan primer fiskal, desentralisasi pendapatan daerah, fleksibilitas defisit, serta kemandirian moneter",
+      "Kepastian hukum, kemanfaatan, ketidakberpihakan, kecermatan, keterbukaan, kepentingan umum, pelayanan baik, dan larangan penyalahgunaan wewenang",
+      "Otonomi teknis mutlak, kesetaraan tarif pajak nasional, asas timbal balik internasional, transparansi kas negara, serta stabilitas makroekonomi",
+      "Kepatuhan hierarkis tanpa koreksi, keterlibatan politik praktis, senioritas kepangkatan, ketertutupan evaluasi, serta pemusatan keputusan puncak"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Pasal 10 ayat (1) UU No. 30/2014 mencantumkan 8 AUPB utama tersebut sebagai pedoman legalitas dan akuntabilitas tindakan pejabat pemerintahan.",
     "ref": "UU No. 30 Tahun 2014 Pasal 10"
   },
@@ -227,11 +227,11 @@
     "difficulty": "hots",
     "question": "Sesuai ketentuan **UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022**, salah satu perubahan penting dalam proses pembentukan peraturan perundang-undangan adalah penguatan partisipasi masyarakat yang bermakna (*meaningful participation*) yang mencakup tiga hak, yaitu...",
     "options": [
-      "Hak untuk memveto, hak untuk mencabut, dan hak untuk mengadili",
-      "Hak untuk didengarkan pendapatnya, hak untuk dipertimbangkan pendapatnya, dan hak untuk mendapatkan penjelasan/jawaban atas pendapat yang diberikan",
-      "Hak untuk membayar pajak, hak untuk memilih, dan hak untuk dipilih",
-      "Hak akses basis data, hak edit kode sumber, dan hak publikasi",
-      "Hak untuk menunda undang-undang tanpa batas waktu"
+      "Hak memperoleh draf notulensi rapat internal sesudah undang-undang disahkan serta kompensasi biaya",
+      "Hak didengarkan pendapatnya, hak dipertimbangkan pendapatnya, dan hak mendapatkan penjelasan/jawaban atas pendapat yang diberikan",
+      "Hak mengajukan uji materi langsung ke Mahkamah Agung serta hak menetapkan sendiri tarif pungutan pajak dan belanja kementerian negara",
+      "Hak ikut pemungutan suara paripurna DPR, mengganti judul pasal, serta menunda pemberlakuan UU",
+      "Hak memveto rancangan undang-undang, mencabut aturan pelaksana, dan mengadili sengketa norma melalui forum musyawarah publik terbuka"
     ],
     "answer": 1,
     "explanation": "Pasal 96 UU No. 13 Tahun 2022 mengadopsi putusan MK tentang meaningful participation: (1) right to be heard, (2) right to be considered, dan (3) right to be explained.",
@@ -244,14 +244,14 @@
     "difficulty": "menengah",
     "question": "Menurut UU No. 25 Tahun 2009 tentang Pelayanan Publik, setiap penyelenggara pelayanan publik wajib menyusun dan mempublikasikan **Standar Pelayanan**. Komponen yang berkaitan dengan penyampaian layanan (*service delivery*) mencakup hal berikut, KECUALI...",
     "options": [
-      "Persyaratan",
       "Sistem, mekanisme, dan prosedur",
-      "Jangka waktu pelayanan serta biaya/tarif",
       "Penanganan pengaduan, saran, dan masukan",
-      "Pengawasan internal rahasia tanpa keterlibatan publik"
+      "Jangka waktu penyelesaian pelayanan",
+      "Pengawasan internal instansi penyelenggara",
+      "Persyaratan pelayanan"
     ],
-    "answer": 4,
-    "explanation": "Komponen Service Delivery (6 item): persyaratan, sistem/mekanisme/prosedur, jangka waktu, biaya/tarif, produk pelayanan, dan penanganan pengaduan/saran/masukan. Pengawasan internal termasuk komponen Manufacturing (internal organisasi).",
+    "answer": 3,
+    "explanation": "Pasal 21 UU No. 25 Tahun 2009 membagi komponen Standar Pelayanan menjadi Service Delivery (persyaratan; sistem, mekanisme, dan prosedur; jangka waktu; biaya/tarif; produk pelayanan; penanganan pengaduan, saran, dan masukan) dan Manufacturing (internal organisasi, termasuk pengawasan internal).",
     "ref": "UU No. 25 Tahun 2009 Pasal 21"
   },
   {
@@ -262,9 +262,9 @@
     "question": "Berdasarkan PP No. 94 Tahun 2021 tentang Disiplin PNS, tingkatan hukuman disiplin PNS dibagi menjadi tiga kategori, yaitu...",
     "options": [
       "Ringan, Sedang, dan Berat",
-      "Teguran, Mutasi, dan Pensiun",
-      "Lisan, Tertulis, dan Pidana",
       "Pertama, Kedua, dan Ketiga",
+      "Lisan, Tertulis, dan Pidana",
+      "Teguran, Mutasi, dan Pensiun",
       "Administratif, Perdata, dan Konstitusional"
     ],
     "answer": 0,
@@ -278,13 +278,13 @@
     "difficulty": "menengah",
     "question": "Tiga paket Undang-Undang bidang Keuangan Negara di Indonesia yang menjadi fondasi pengelolaan fiskal modern adalah...",
     "options": [
-      "UU 17/2003 (Keuangan Negara), UU 1/2004 (Perbendaharaan Negara), dan UU 15/2004 (Pemeriksaan Pengelolaan dan Tanggung Jawab Keuangan Negara)",
-      "UU 12/2011, UU 13/2022, dan UU 20/2023",
-      "UU 27/2022, UU ITE, dan UU Pers",
-      "UU 25/2009, UU 14/2008, dan UU 30/2014",
-      "UU 7/2021, UU 23/2019, dan UU 39/1999"
+      "UU 17/2003, UU 33/2004, dan UU 1/2022",
+      "UU 1/2004, UU 15/2004, dan UU 25/2004",
+      "UU 17/2003, UU 15/2006, dan UU 28/2007",
+      "UU 15/2004, UU 14/2008, dan UU 30/2014",
+      "UU 17/2003, UU 1/2004, dan UU 15/2004"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Paket UU Keuangan Negara terdiri dari: UU 17/2003 (pengelolaan fiskal & APBN), UU 1/2004 (pelaksanaan kas/perbendaharaan), dan UU 15/2004 (pemeriksaan/audit BPK).",
     "ref": "Paket UU Keuangan Negara"
   },
@@ -295,11 +295,11 @@
     "difficulty": "menengah",
     "question": "Sesuai UU No. 17 Tahun 2003 tentang Keuangan Negara, dalam pelaksanaan APBN terdapat batas maksimal defisit anggaran dan batas maksimal rasio kumulatif pinjaman (utang) pemerintah terhadap PDB, yaitu...",
     "options": [
-      "Defisit maks 5% PDB dan utang maks 100% PDB",
+      "Defisit maks 2% PDB dan kumulatif pinjaman maks 50% PDB",
       "Defisit maks 3% PDB dan kumulatif pinjaman maks 60% PDB",
-      "Defisit maks 1% PDB dan utang maks 25% PDB",
-      "Defisit maks 10% PDB dan utang maks 40% PDB",
-      "Tidak ada batasan hukum defisit maupun utang"
+      "Defisit maks 1% PDB dan kumulatif pinjaman maks 25% PDB",
+      "Defisit maks 4% PDB dan kumulatif pinjaman maks 40% PDB",
+      "Defisit maks 5% PDB dan kumulatif pinjaman maks 100% PDB"
     ],
     "answer": 1,
     "explanation": "Penjelasan Pasal 12 ayat (3) UU No. 17 Tahun 2003 menetapkan aturan disiplin fiskal: defisit APBN maksimal 3% dari PDB dan jumlah pinjaman maksimal 60% dari PDB.",
@@ -312,13 +312,13 @@
     "difficulty": "menengah",
     "question": "Dalam UU No. 17 Tahun 2003, Presiden selaku Kepala Pemerintahan memegang kekuasaan pengelolaan keuangan negara dan menguasakan sebagian kewenangan tersebut kepada Menteri Keuangan selaku...",
     "options": [
-      "Chief Operating Officer (COO) / Pengguna Anggaran Kementerian Teknis",
-      "Chief Financial Officer (CFO) / Pengelola Fiskal dan Wakil Pemerintah dalam kepemilikan kekayaan negara yang dipisahkan",
-      "Auditor Eksternal Independen",
-      "Otoritas Moneter Tunggal",
-      "Pimpinan Badan Legislasi DPR"
+      "Auditor eksternal independen yang menerbitkan opini wajar atas Laporan Keuangan Pemerintah Pusat",
+      "Chief Operating Officer (COO) selaku Pengguna Anggaran pada seluruh kementerian teknis",
+      "Pimpinan badan legislasi parlemen yang mengesahkan rancangan undang-undang APBN tiap tahun",
+      "Otoritas moneter tunggal yang menetapkan suku bunga acuan serta menjaga stabilitas nilai tukar",
+      "Chief Financial Officer (CFO) / Pengelola Fiskal dan wakil pemerintah atas kekayaan negara dipisahkan"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Menteri Keuangan berperan sebagai Chief Financial Officer (CFO) Pemerintah (pengelola fiskal), sedangkan Menteri/Pimpinan Lembaga lain berperan sebagai Chief Operational Officer (COO) / Pengguna Anggaran.",
     "ref": "UU No. 17 Tahun 2003 Pasal 6"
   },
@@ -330,12 +330,12 @@
     "question": "Tahun anggaran negara Indonesia menurut UU No. 17 Tahun 2003 meliputi masa satu tahun, dimulai dari...",
     "options": [
       "1 April sampai dengan 31 Maret",
-      "1 Juli sampai dengan 30 Juni",
       "1 Januari sampai dengan 31 Desember",
+      "1 Juli sampai dengan 30 Juni",
       "1 Oktober sampai dengan 30 September",
       "1 Maret sampai dengan 28 Februari"
     ],
-    "answer": 2,
+    "answer": 1,
     "explanation": "Pasal 4 UU No. 17/2003 menetapkan tahun anggaran meliputi masa 1 tahun mulai dari tanggal 1 Januari sampai dengan tanggal 31 Desember.",
     "ref": "UU No. 17 Tahun 2003 Pasal 4"
   },
@@ -346,13 +346,13 @@
     "difficulty": "menengah",
     "question": "Struktur postur utama APBN terdiri dari tiga komponen besar, yaitu...",
     "options": [
+      "Belanja Pemerintah Pusat, Transfer ke Daerah, dan Dana Desa",
+      "Kebijakan Fiskal, Kebijakan Moneter, dan Neraca Pembayaran",
       "Pendapatan Negara, Belanja Negara, dan Pembiayaan Anggaran",
-      "Pajak, Inflasi, dan Nilai Tukar",
-      "Laba Bersih, Dividen, dan Harga Saham",
-      "Impor, Ekspor, dan Cadangan Emas",
-      "Gaji, Pensiun, dan Subsidi BBM saja"
+      "Pendapatan Asli Daerah, Dana Alokasi Umum, dan Hibah Luar Negeri",
+      "Penerimaan Pajak, Belanja Rutin, dan Cadangan Devisa Negara"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Postur APBN: (1) Pendapatan Negara (Perpajakan, PNBP, Hibah), (2) Belanja Negara (Belanja Pemerintah Pusat & Transfer ke Daerah), dan (3) Pembiayaan Anggaran (untuk menutup defisit atau mengelola surplus).",
     "ref": "Struktur APBN — Kemenkeu"
   },
@@ -361,16 +361,16 @@
     "category": "SKB_KEBIJAKAN",
     "topic": "Keuangan Negara & Fiskal",
     "difficulty": "menengah",
-    "question": "Dalam UU No. 1 Tahun 2004 tentang Perbendaharaan Negara, pejabat yang berwenang melakukan tindakan yang mengakibatkan pengeluaran anggaran belanja negara setelah melakukan pengujian kebenaran tagihan disebut...",
+    "question": "Dalam siklus pelaksanaan belanja negara sesuai UU No. 1 Tahun 2004 tentang Perbendaharaan Negara dan aturan pelaksanaannya, pejabat perbendaharaan pada satuan kerja yang berwenang menguji kebenaran formal atas tagihan/SPP serta menerbitkan dan menandatangani Surat Perintah Membayar (SPM) disebut...",
     "options": [
-      "Bendahara Pengeluaran",
+      "Kuasa Pengguna Anggaran (KPA) Satuan Kerja",
+      "Pejabat Pembuat Komitmen (PPK)",
       "Pejabat Penanda Tangan Surat Perintah Membayar (PPSPM)",
-      "Direktur Jenderal Pajak",
-      "Auditor BPK",
-      "Pejabat Lelang"
+      "Pejabat Pengadaan Barang dan Jasa Pemerintah",
+      "Bendahara Pengeluaran Satuan Kerja"
     ],
-    "answer": 1,
-    "explanation": "Alur belanja negara: PPK (Pejabat Pembuat Komitmen) membuat perikatan & menguji tagihan → PPSPM menerbitkan SPM (Surat Perintah Membayar) → KPPN menerbitkan SP2D (Surat Perintah Pencairan Dana).",
+    "answer": 2,
+    "explanation": "Pemisahan peran perbendaharaan satker: PPK melakukan tindakan yang mengakibatkan pengeluaran belanja (ikatan/kontrak) dan menguji kebenaran materiil tagihan → PPSPM menguji kelengkapan/kebenaran formal SPP serta menerbitkan SPM → KPPN menerbitkan SP2D (Surat Perintah Pencairan Dana).",
     "ref": "UU No. 1 Tahun 2004 tentang Perbendaharaan Negara"
   },
   {
@@ -380,13 +380,13 @@
     "difficulty": "menengah",
     "question": "Dalam UU No. 15 Tahun 2004, tiga jenis pemeriksaan keuangan negara yang dilaksanakan oleh BPK adalah...",
     "options": [
+      "Pemeriksaan Pendahuluan, Pemeriksaan Lapangan Terinci, dan Pemantauan Tindak Lanjut",
+      "Pemeriksaan Kepatuhan, Audit Forensik Khusus, dan Reviu Sistem Pengendalian Internal",
+      "Pemeriksaan Operasional, Audit Teknologi Informasi, dan Evaluasi Kinerja Instansi (SAKIP)",
       "Pemeriksaan Keuangan, Pemeriksaan Kinerja, dan Pemeriksaan Dengan Tujuan Tertentu (PDTT)",
-      "Pemeriksaan Harian, Mingguan, dan Tahunan",
-      "Pemeriksaan Internal, Swasta, dan Internasional",
-      "Pemeriksaan Teknis, Fisik, dan Psikologis",
-      "Pemeriksaan Pajak, Bea, dan Cukai"
+      "Pemeriksaan Anggaran Tahunan, Pemeriksaan Aset Fisik, dan Audit Penerimaan Perpajakan"
     ],
-    "answer": 0,
+    "answer": 3,
     "explanation": "Pasal 4 UU No. 15/2004 membagi pemeriksaan BPK menjadi: (1) Pemeriksaan Keuangan (opini atas LKPP), (2) Pemeriksaan Kinerja (ekonomis, efisiensi, efektivitas), dan (3) PDTT (kepatuhan/investigatif).",
     "ref": "UU No. 15 Tahun 2004 Pasal 4"
   },
@@ -395,16 +395,16 @@
     "category": "SKB_KEBIJAKAN",
     "topic": "Keuangan Negara & Fiskal",
     "difficulty": "hots",
-    "question": "Peran **Sistem Informasi Keuangan Daerah / Aplikasi SAKTI** di Kementerian Keuangan dalam siklus APBN adalah...",
+    "question": "Peran **Aplikasi SAKTI (Sistem Aplikasi Keuangan Tingkat Instansi)** di Kementerian Keuangan dalam siklus APBN adalah...",
     "options": [
-      "Menggantikan kewenangan DPR dalam menyetujui UU APBN",
-      "Mengintegrasikan perencanaan, penganggaran, pelaksanaan, penatausahaan, hingga pelaporan keuangan satuan kerja kementerian/lembaga dalam satu basis data terpadu",
-      "Menyimpan dokumen arsip pribadi pegawai negeri",
-      "Menghitung tarif cukai rokok secara manual",
-      "Memproses transaksi valuta asing antarbank sentral"
+      "Mengintegrasikan perencanaan, penganggaran, pelaksanaan, penatausahaan, hingga pelaporan keuangan satker K/L dalam satu basis data",
+      "Menjalankan fungsi perbendaharaan kas negara tingkat pusat pada KPPN untuk menerbitkan SP2D dan mencatat penerimaan negara secara terpadu",
+      "Menghimpun informasi pembangunan daerah serta penatausahaan keuangan pemerintah daerah di bawah koordinasi Kementerian Dalam Negeri",
+      "Menyediakan katalog elektronik nasional bagi satker untuk e-purchasing barang dan jasa standar vendor",
+      "Mengintegrasikan pendaftaran wajib pajak, pelaporan SPT, faktur pajak, dan buku besar perpajakan nasional"
     ],
-    "answer": 1,
-    "explanation": "SAKTI (Sistem Aplikasi Keuangan Tingkat Instansi) merupakan bagian dari SPAN-SAKTI yang menerapkan single database terintegrasi pada seluruh tahapan pengelolaan anggaran satker K/L.",
+    "answer": 0,
+    "explanation": "SAKTI (Sistem Aplikasi Keuangan Tingkat Instansi) merupakan bagian dari SPAN-SAKTI yang menerapkan single database terintegrasi bagi satuan kerja K/L. Sementara penerbitan SP2D di KPPN dijalankan oleh SPAN; keuangan daerah oleh SIPD (Kemendagri); pengadaan oleh e-Katalog LKPP; dan administrasi pajak oleh Coretax DJP.",
     "ref": "Transformasi Digital Keuangan Negara — Kemenkeu"
   },
   {
@@ -414,13 +414,13 @@
     "difficulty": "menengah",
     "question": "Fungsi **APBN** yang bertujuan membiayai penyediaan barang publik seperti infrastruktur, pertahanan, dan layanan kesehatan bagi seluruh warga negara disebut fungsi...",
     "options": [
-      "Alokasi",
-      "Distribusi",
-      "Stabilisasi",
       "Otorisasi",
-      "Pengawasan"
+      "Pengawasan",
+      "Stabilisasi",
+      "Distribusi",
+      "Alokasi"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Fungsi ekonomi utama APBN: Alokasi (penyediaan barang/jasa publik), Distribusi (pemerataan kesejahteraan/keadilan melalui pajak & subsidi/bansos), dan Stabilisasi (menjaga keseimbangan makroekonomi).",
     "ref": "Teori & Fungsi APBN — UU 17/2003"
   },
@@ -431,13 +431,13 @@
     "difficulty": "dasar",
     "question": "Opini tertinggi yang diberikan oleh BPK atas kewajaran penyajian Laporan Keuangan Pemerintah Pusat (LKPP) adalah...",
     "options": [
-      "Wajar Tanpa Pengecualian (WTP)",
-      "Wajar Dengan Pengecualian (WDP)",
-      "Tidak Wajar (TW)",
       "Tidak Memberikan Pendapat (TMP)",
-      "Memuaskan Dengan Catatan (MDC)"
+      "Wajar Dengan Catatan Teknis (WDCT)",
+      "Wajar Tanpa Pengecualian (WTP)",
+      "Tidak Wajar (Adverse Opinion)",
+      "Wajar Dengan Pengecualian (WDP)"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Empat opini audit BPK: WTP (Unqualified), WDP (Qualified), Tidak Wajar (Adverse), dan TMP/Disclaimer.",
     "ref": "UU No. 15 Tahun 2004 Pasal 16"
   },
@@ -465,13 +465,13 @@
     "difficulty": "dasar",
     "question": "Dua fungsi utama pajak bagi negara adalah fungsi *budgetair* dan fungsi *regulerend*. Yang dimaksud dengan fungsi **regulerend** adalah...",
     "options": [
-      "Pajak sebagai sumber utama pengisi kas negara untuk membiayai pengeluaran APBN",
-      "Pajak sebagai alat kebijakan untuk mengatur/mengarahkan perilaku ekonomi dan sosial (contoh: insentif pajak energi hijau atau tarif pajak tinggi barang mewah)",
-      "Pajak digunakan untuk mengganti gaji pejabat swasta",
-      "Pajak dibagikan langsung secara tunai kepada seluruh pembayar pajak",
-      "Pajak hanya dipungut dari warga negara asing"
+      "Pajak sebagai pungutan jasa langsung (cost recovery) yang besarnya berbanding lurus dengan manfaat layanan khusus yang diterima pembayar",
+      "Pajak sebagai sumber utama pengisi kas negara guna membiayai seluruh belanja pembangunan serta layanan publik pada APBN",
+      "Pajak sebagai dana perimbangan khusus yang dikumpulkan semata-mata untuk dialihkan kembali kepada pemerintah daerah penghasil komoditas",
+      "Pajak sebagai instrumen kebijakan moneter untuk mengendalikan suku bunga acuan perbankan serta jumlah uang beredar di perekonomian",
+      "Pajak sebagai instrumen kebijakan untuk mengatur atau mengarahkan perilaku ekonomi dan sosial (misal insentif hijau atau tarif PPnBM)"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Fungsi budgetair = sumber penerimaan kas negara. Fungsi regulerend (mengatur) = instrumen kebijakan untuk mendorong/mengendalikan aktivitas ekonomi atau sosial tertentu.",
     "ref": "Ilmu Perpajakan Dasar"
   },
@@ -482,11 +482,11 @@
     "difficulty": "menengah",
     "question": "Berdasarkan UU Harmonisasi Peraturan Perpajakan (UU HPP No. 7 Tahun 2021), integrasi **NIK menjadi NPWP** bagi Wajib Pajak orang pribadi penduduk Indonesia bertujuan utama untuk...",
     "options": [
-      "Menggandakan tarif pajak seluruh warga negara",
-      "Mewujudkan administrasi perpajakan yang efektif, efisien, satu identitas tunggal (Single Identity Number), dan mendukung interoperabilitas Satu Data Indonesia",
-      "Menghapus kewajiban pelaporan SPT bagi seluruh pengusaha",
-      "Membuka data kesehatan penduduk kepada publik",
-      "Mewajibkan seluruh anak di bawah umur membayar PPh"
+      "Mengalihkan kewenangan penetapan dan pengawasan kepatuhan perpajakan orang pribadi dari DJP kepada Direktorat Jenderal Dukcapil",
+      "Mewujudkan administrasi pajak efektif dengan satu identitas tunggal (Single Identity Number) dan interoperabilitas Satu Data Indonesia",
+      "Menghapus kewajiban penyampaian SPT Tahunan serta proses pemeriksaan bagi wajib pajak orang pribadi maupun badan usaha beromzet besar",
+      "Menetapkan kewajiban bayar PPh otomatis bagi seluruh penduduk pemegang KTP elektronik meskipun penghasilan tahunannya berada di bawah PTKP",
+      "Menggabungkan seluruh nomor NPWP cabang perusahaan berbadan hukum menjadi satu NIK milik direktur utama masing-masing entitas bisnis"
     ],
     "answer": 1,
     "explanation": "Integrasi NIK-NPWP mempermudah wajib pajak (tidak perlu menghafal dua nomor) sekaligus memperkuat integrasi data lintas instansi (Dukcapil–DJP). Catatan: memiliki NIK aktif bukan berarti otomatis wajib bayar pajak jika penghasilan di bawah PTKP.",
@@ -499,11 +499,11 @@
     "difficulty": "hots",
     "question": "Salah satu terobosan utama implementasi **Coretax Administration System** (PSIAP) di Direktorat Jenderal Pajak adalah...",
     "options": [
-      "Mengembalikan seluruh pelaporan pajak ke formulir kertas manual di kantor pos",
-      "Mengintegrasikan seluruh proses bisnis inti perpajakan (registrasi, pelaporan SPT, pembayaran, faktur pajak, pemeriksaan, hingga penagihan & layanan) dalam satu platform digital modern berbasis risiko dan taxpayer account management",
-      "Memisahkan setiap jenis pajak ke 50 aplikasi desktop lokal yang tidak saling terhubung",
-      "Menghapus sistem tanda tangan elektronik dan e-billing",
-      "Menyerahkan penetapan tarif pajak sepenuhnya kepada vendor teknologi"
+      "Mempertahankan seluruh aplikasi terpisah lama (e-Faktur, e-Filing, e-Billing) dengan sekadar memperbarui tampilan antarmuka tanpa integrasi data",
+      "Mengintegrasikan seluruh proses bisnis inti perpajakan dalam satu platform digital modern berbasis risiko dan Taxpayer Account Management",
+      "Memusatkan integrasi semata-mata pada gerbang pembayaran bank persepsi eksternal tanpa membangun buku besar tunggal bagi akun masing-masing wajib pajak",
+      "Mengganti sistem self-assessment menjadi official assessment penuh di mana seluruh penghitungan pajak terutang ditetapkan oleh fiskus tanpa pelaporan WP",
+      "Menyerahkan pengelolaan sengketa keberatan serta penetapan perubahan tarif pajak tahunan ke mekanisme arbitrase otomatis vendor teknologi"
     ],
     "answer": 1,
     "explanation": "Coretax (PSIAP) memodernisasi sistem lama menjadi platform terintegrasi menyeluruh, menghadirkan Taxpayer Account Management (TAM), otomatisasi proses bisnis, pre-populated SPT, dan Compliance Risk Management (CRM) berbasis analitik data.",
@@ -516,13 +516,13 @@
     "difficulty": "menengah",
     "question": "Pendekatan **Compliance Risk Management (CRM)** yang dimanfaatkan DJP dengan dukungan Big Data & Machine Learning bertujuan untuk...",
     "options": [
-      "Memeriksa seluruh wajib pajak tanpa terkecuali dengan perlakuan identik",
-      "Memetakan tingkat risiko ketidakpatuhan wajib pajak secara objektif sehingga pengawasan, edukasi, dan pemeriksaan dapat tepat sasaran dan proporsional",
-      "Menutup akses layanan digital bagi wajib pajak baru",
-      "Menggantikan undang-undang perpajakan dengan algoritma acak",
-      "Menghapus kewajiban pembukuan perusahaan besar"
+      "Memilih objek pemeriksaan murni lewat pengundian acak tahunan agar tidak muncul persepsi bias antar wilayah kantor pelayanan pajak daerah",
+      "Memprioritaskan sumber daya pemeriksaan semata berdasarkan aset terbesar tanpa indikator historis kepatuhan",
+      "Menggantikan peran Account Representative dan verifikasi hukum penuh dengan penetapan otomatis oleh algoritma",
+      "Memetakan risiko ketidakpatuhan secara objektif agar pengawasan, edukasi, dan pemeriksaan dapat berjalan tepat sasaran dan proporsional",
+      "Menetapkan pemeriksaan lapangan menyeluruh secara seragam kepada seluruh wajib pajak terdaftar tanpa membedakan profil risiko maupun skala usaha"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "CRM menggunakan analisis data risiko untuk mengelompokkan profil kepatuhan sehingga wajib pajak patuh mendapat kemudahan layanan, sementara sumber daya pengawasan difokuskan pada risiko ketidakpatuhan tinggi.",
     "ref": "Transformasi Pengawasan DJP — CRM"
   },
@@ -533,13 +533,13 @@
     "difficulty": "menengah",
     "question": "Dalam UU PPh sebagaimana diubah terakhir oleh UU HPP No. 7 Tahun 2021, batas lapisan terendah Penghasilan Kena Pajak (PKP) Orang Pribadi yang dikenai tarif progresif **5%** adalah...",
     "options": [
-      "Rp0 sampai dengan Rp50 juta",
-      "Rp0 sampai dengan Rp60 juta",
       "Rp0 sampai dengan Rp100 juta",
+      "Rp0 sampai dengan Rp500 juta",
+      "Rp0 sampai dengan Rp50 juta",
       "Rp0 sampai dengan Rp250 juta",
-      "Rp0 sampai dengan Rp500 juta"
+      "Rp0 sampai dengan Rp60 juta"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "UU HPP memperluas bracket tarif PPh OP 5% dari semula Rp50 juta menjadi sampai dengan Rp60 juta. Lapisan berikutnya: >Rp60jt–250jt (15%), >Rp250jt–500jt (25%), >Rp500jt–5M (30%), >Rp5M (35%).",
     "ref": "UU No. 7 Tahun 2021 (UU HPP) Pasal 17"
   },
@@ -550,13 +550,13 @@
     "difficulty": "dasar",
     "question": "Batas akhir penyampaian **SPT Tahunan PPh** bagi Wajib Pajak Orang Pribadi dan Wajib Pajak Badan masing-masing adalah...",
     "options": [
+      "31 Maret (OP) dan 30 April (Badan)",
       "31 Januari (OP) dan 28 Februari (Badan)",
-      "31 Maret (OP) dan 30 April (Badan) setelah akhir tahun pajak",
+      "28 Februari (OP) dan 31 Maret (Badan)",
       "30 April (OP) dan 31 Maret (Badan)",
-      "31 Desember untuk keduanya",
-      "15 Mei untuk keduanya"
+      "31 Mei (OP) dan 30 Juni (Badan) tahun depan"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Sesuai Pasal 3 ayat (3) UU KUP: SPT Tahunan OP paling lama 3 bulan setelah akhir Tahun Pajak (31 Maret untuk tahun buku Jan-Des); SPT Tahunan Badan paling lama 4 bulan setelah akhir Tahun Pajak (30 April).",
     "ref": "UU KUP Pasal 3 ayat (3)"
   },
@@ -567,13 +567,13 @@
     "difficulty": "menengah",
     "question": "Berikut ini yang merupakan pajak yang pengelolaannya berada di bawah **Direktorat Jenderal Pajak (Pajak Pusat)** adalah...",
     "options": [
-      "Pajak Kendaraan Bermotor (PKB) dan Bea Balik Nama Kendaraan Bermotor",
-      "Pajak Penghasilan (PPh), Pajak Pertambahan Nilai (PPN), PPnBM, dan Bea Meterai",
-      "Pajak Hotel dan Pajak Restoran",
-      "Pajak Reklame dan Pajak Hiburan",
-      "Pajak Air Tanah"
+      "PKB, BBNKB, dan Pajak Alat Berat",
+      "Pajak Hotel, Restoran, Hiburan, dan Reklame Daerah",
+      "Bea Masuk, Bea Keluar, dan Cukai Hasil Tembakau",
+      "Pajak Air Tanah, Parkir, dan Sarang Burung Walet",
+      "Pajak Penghasilan (PPh), PPN, PPnBM, dan Bea Meterai"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Pajak Pusat (DJP): PPh, PPN, PPnBM, Bea Meterai, dan PBB sektor P3L (Perkebunan, Perhutanan, Pertambangan, Lainnya). PKB, restoran, reklame, air tanah merupakan Pajak Daerah.",
     "ref": "Sistem Perpajakan Indonesia"
   },
@@ -584,11 +584,11 @@
     "difficulty": "hots",
     "question": "Berdasarkan Pasal 34 UU KUP, setiap pejabat atau tenaga ahli yang bertugas di bidang perpajakan dilarang memberitahukan kepada pihak lain segala sesuatu yang diketahui tentang data wajib pajak. Prinsip ini dikenal sebagai...",
     "options": [
-      "Asas Kebebasan Informasi Tanpa Batas",
+      "Asas Diskresi Administrasi Pejabat Perpajakan",
       "Rahasia Jabatan Perpajakan (Taxpayer Confidentiality)",
-      "Open Data Wajib Pajak",
-      "Transparansi Rekening Publik",
-      "Kebijakan Diskresi Pajak"
+      "Asas Keterbukaan Informasi Tanpa Pengecualian",
+      "Kebijakan Open Data Wajib Pajak Terintegrasi",
+      "Prinsip Transparansi Rekening Fiskal Publik"
     ],
     "answer": 1,
     "explanation": "Pasal 34 UU KUP melindungi kerahasiaan data wajib pajak secara ketat. Pengecualian hanya diberikan untuk kepentingan tertentu yang diatur UU (misal saksi di pengadilan atau izin tertulis Menteri Keuangan untuk kepentingan negara).",
@@ -601,13 +601,13 @@
     "difficulty": "menengah",
     "question": "Kerja sama pertukaran informasi keuangan secara otomatis antarnegara (AEoI — *Automatic Exchange of Information*) bagi Indonesia bermanfaat utama untuk...",
     "options": [
-      "Membatasi warga negara Indonesia bepergian ke luar negeri",
-      "Mencegah praktik penghindaran dan pengelakan pajak lintas yurisdiksi (tax evasion/avoidance) serta memperluas basis data perpajakan",
-      "Menyatukan mata uang seluruh negara menjadi satu",
-      "Mengurangi tarif PPN domestik menjadi nol persen",
-      "Menghapus peran perbankan nasional"
+      "Mengintegrasikan basis data pajak daerah seperti hotel dan reklame untuk pengawasan fiskal lintas negara",
+      "Memberikan wewenang pendebetan rekening otomatis lintas negara kepada otoritas pajak asing tanpa prosedur hukum domestik",
+      "Menggantikan seluruh Perjanjian Penghindaran Pajak Berganda (P3B) bilateral melalui satu sistem pemungutan pajak global terpusat",
+      "Mencegah praktik penghindaran dan pengelakan pajak lintas yurisdiksi serta memperluas basis data perpajakan Indonesia",
+      "Menyeragamkan tarif PPh badan dan PPN domestik di seluruh negara anggota OECD dan G20 secara otomatis tanpa ratifikasi"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "AEoI (UU 9/2017) memungkinkan DJP menerima akses data rekening keuangan domestik maupun dari yurisdiksi mitra guna meningkatkan kepatuhan pajak global.",
     "ref": "UU No. 9 Tahun 2017 tentang Akses Informasi Keuangan (AEoI)"
   },
@@ -618,13 +618,13 @@
     "difficulty": "hots",
     "question": "Sebuah platform e-commerce asing menjual jasa digital kepada konsumen di Indonesia. Kebijakan pemungutan **PPN PMSE** (Perdagangan Melalui Sistem Elektronik) mencerminkan asas pemungutan pajak...",
     "options": [
-      "Asas Tempat Asal (Origin Principle) saja",
-      "Asas Tujuan / Konsumsi (Destination Principle), yaitu pajak dipungut di yurisdiksi tempat barang/jasa dikonsumsi untuk menciptakan perlakuan setara (level playing field)",
-      "Asas Imunitas Digital",
-      "Asas Pengecualian Ekonomi Digital",
-      "Asas Subsidi Impor"
+      "Asas Kewarganegaraan (Nationality Principle) berdasarkan status kewarganegaraan pemegang saham pengendali",
+      "Asas Sumber Penghasilan Pasif (Source Principle) khusus bagi pembayaran royalti dan dividen luar negeri",
+      "Asas Domisili Badan Usaha (Residence Principle) sesuai negara tempat pendirian perusahaan platform",
+      "Asas Tujuan/Konsumsi (Destination Principle) di yurisdiksi tempat barang atau jasa dikonsumsi",
+      "Asas Tempat Asal (Origin Principle) — pajak dipungut di negara tempat penjual digital berdomisili"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "PPN PMSE menerapkan destination principle agar pelaku usaha digital luar negeri maupun dalam negeri memperoleh perlakuan pajak yang setara (level playing field) atas konsumsi di wilayah Indonesia.",
     "ref": "UU HPP & Kebijakan PPN PMSE"
   },
@@ -635,13 +635,13 @@
     "difficulty": "menengah",
     "question": "Dalam UU No. 7 Tahun 2021 (UU HPP), tujuan utama penyesuaian kebijakan perpajakan adalah meningkatkan rasio pajak (*tax ratio*) secara adil. Pengertian sederhana **Tax Ratio** adalah...",
     "options": [
-      "Jumlah petugas pajak dibandingkan jumlah gedung kantor",
-      "Perbandingan antara total penerimaan perpajakan dengan Produk Domestik Bruto (PDB) suatu negara dalam periode tertentu",
-      "Perbandingan tarif PPh dengan suku bunga acuan Bank Indonesia",
-      "Selisih antara jumlah NPWP baru dan jumlah penduduk lahir",
-      "Rasio utang perusahaan terhadap modal sendiri"
+      "Persentase pertumbuhan penerimaan perpajakan dibagi laju pertumbuhan ekonomi riil pada tahun anggaran yang sama",
+      "Perbandingan penerimaan pajak pusat terhadap akumulasi rasio utang dan belanja modal",
+      "Perbandingan total penerimaan perpajakan terhadap Produk Domestik Bruto (PDB) dalam periode tertentu",
+      "Perbandingan realisasi penerimaan perpajakan tahun berjalan terhadap target penerimaan yang ditetapkan dalam UU APBN",
+      "Selisih antara pendapatan negara bukan pajak (PNBP) dan belanja subsidi energi tahunan"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Tax Ratio = (Total Penerimaan Perpajakan / PDB) × 100%, mengukur kemampuan negara menghimpun penerimaan pajak relatif terhadap ukuran perekonomian.",
     "ref": "Indikator Fiskal & Tax Ratio"
   },
@@ -652,13 +652,13 @@
     "difficulty": "hots",
     "question": "Ketika menelaah kelayakan dua opsi sistem analitik pajak (opsi A: bangun sendiri/in-house, opsi B: kolaborasi hybrid), indikator finansial yang menghitung selisih nilai kini dari seluruh manfaat dibandingkan nilai kini seluruh biaya disebut...",
     "options": [
+      "Payback Period (PP) berdasarkan arus kas non-diskonto",
+      "Cost-Effectiveness Ratio (CER) tanpa monetisasi manfaat",
       "Net Present Value (NPV) dalam Cost-Benefit Analysis",
-      "Latency Ping Test",
-      "Mean Time Between Failures (MTBF)",
-      "Cyclomatic Complexity",
-      "Data Cardinality"
+      "Debt-to-GDP Ratio dalam proyeksi kesinambungan fiskal",
+      "Internal Rate of Return (IRR) dalam analisis arus kas"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "NPV > 0 menunjukkan manfaat bersih (nilai kini) proyek melebihi biayanya. Analisis ini umum digunakan pada telaahan kelayakan kebijakan/investasi TI pemerintah (Cost-Benefit Analysis).",
     "ref": "Analisis Kebijakan & Cost-Benefit Analysis"
   },
@@ -669,13 +669,13 @@
     "difficulty": "menengah",
     "question": "Berdasarkan UU No. 14 Tahun 2008 tentang Keterbukaan Informasi Publik (KIP), informasi perpajakan individu wajib pajak dan rahasia keamanan siber sistem negara termasuk kategori...",
     "options": [
-      "Informasi yang wajib diumumkan secara serta-merta",
       "Informasi yang wajib disediakan dan diumumkan secara berkala",
-      "Informasi yang dikecualikan (tidak dapat dibuka ke publik secara bebas sesuai UU)",
-      "Informasi promosi layanan",
-      "Informasi terbuka bebas salin untuk pihak ketiga"
+      "Informasi yang wajib diumumkan secara serta-merta",
+      "Informasi yang wajib tersedia setiap saat bagi pemohon",
+      "Informasi publik terbuka bebas salin untuk seluruh pihak",
+      "Informasi yang dikecualikan sesuai undang-undang"
     ],
-    "answer": 2,
+    "answer": 4,
     "explanation": "Pasal 17 UU KIP mengatur pengecualian informasi publik, termasuk rahasia pribadi/keuangan yang dilindungi UU (seperti Pasal 34 UU KUP) dan informasi yang dapat membahayakan ketahanan/keamanan negara.",
     "ref": "UU No. 14 Tahun 2008 Pasal 17"
   },
@@ -686,13 +686,13 @@
     "difficulty": "hots",
     "question": "Dalam penerapan **Regulatory Impact Assessment (RIA)** atas usulan kewajiban baru pelaporan transaksi harian bagi seluruh pelaku usaha mikro, alternatif paling awal yang WAJIB diuji analis kebijakan sebelum memilih regulasi wajib adalah...",
     "options": [
-      "Langsung menerbitkan sanksi pidana maksimum bagi yang terlambat satu hari",
-      "Opsi *do nothing* (mempertahankan kondisi saat ini) serta alternatif non-regulasi seperti edukasi, insentif sukarela, atau otomasi integrasi data",
-      "Mencetak buku pedoman setebal 500 halaman untuk seluruh desa",
-      "Meminta vendor swasta menetapkan tarif denda administratif sendiri",
-      "Mengabaikan perhitungan biaya kepatuhan (compliance cost) bagi usaha mikro"
+      "Harmonisasi pasal lintas kementerian secara normatif tanpa membandingkan skenario tanpa regulasi",
+      "Mengadopsi penuh regulasi negara maju dengan tarif denda serupa tanpa menguji compliance cost bagi pelaku usaha mikro lokal",
+      "Menunda seluruh analisis dampak dan mengandalkan uji materi pengadilan sebagai evaluasi kebijakan",
+      "Opsi do nothing (baseline) serta alternatif non-regulasi seperti edukasi, insentif sukarela, atau otomasi integrasi data",
+      "Langsung menyusun draf pasal sanksi administratif tertinggi terlebih dahulu guna mendorong kepatuhan sebelum mengkaji dampak regulasi"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Praktik terbaik RIA (OECD & Bappenas) selalu membandingkan baseline (*do nothing*), opsi non-regulasi/soft regulation, dan opsi regulasi penuh untuk memastikan intervensi negara paling proporsional dan rendah beban kepatuhan.",
     "ref": "OECD / Bappenas — RIA Framework"
   },
@@ -703,13 +703,13 @@
     "difficulty": "hots",
     "question": "Pemerintah mempertimbangkan uji coba terbatas skema faktur digital otomatis berbasis AI untuk startup fintech tertentu selama 12 bulan di bawah pengawasan ketat sebelum diberlakukan nasional. Pendekatan kebijakan adaptif ini dikenal sebagai...",
     "options": [
+      "Omnibus Law",
       "Regulatory Sandbox",
-      "Judicial Review",
-      "Fiscal Cliff",
-      "Tax Amnesty",
-      "Hard Cutover"
+      "Hard Cutover",
+      "Sunset Clause",
+      "Judicial Review"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Regulatory Sandbox memungkinkan inovasi diuji dalam ruang terbatas dengan pengawasan regulator, meminimalkan unintended consequences sebelum regulasi permanen diterbitkan.",
     "ref": "Inovasi Kebijakan Digital — Regulatory Sandbox"
   },
@@ -720,14 +720,14 @@
     "difficulty": "hots",
     "question": "Seorang Penelaah Teknis Kebijakan merumuskan Indikator Kinerja Utama (IKU) untuk proyek perbaikan sistem layanan daring. Manakah rumusan indikator berikut yang PALING memenuhi kriteria **SMART**?",
     "options": [
-      "Meningkatkan kepuasan wajib pajak menjadi sangat baik di masa depan",
-      "Menurunkan rata-rata waktu tunggu verifikasi dokumen dari 5 hari kerja menjadi maksimal 2 hari kerja pada 90% pengajuan paling lambat Q4 2027",
-      "Membuat layanan pajak paling canggih se-Asia Tenggara",
-      "Melakukan digitalisasi sebanyak mungkin agar semua senang",
-      "Menghilangkan seluruh keluhan masyarakat selamanya tanpa batas waktu"
+      "Menghapuskan seluruh keluhan gangguan teknis layanan daring secara permanen tanpa tenggat evaluasi",
+      "Menjadikan platform digital perpajakan sebagai layanan tercepat se-Asia Tenggara tanpa batas target",
+      "Meningkatkan kepuasan wajib pajak atas seluruh layanan elektronik menjadi sangat baik serta melampaui standar regional di masa mendatang",
+      "Menurunkan rata-rata waktu verifikasi dari 5 hari menjadi maksimal 2 hari pada 90% pengajuan paling lambat Q4 2027",
+      "Menyelenggarakan 40 sesi sosialisasi fitur portal pajak daring dan membagikan buku panduan teknis lengkap ke seluruh kantor pelayanan daerah"
     ],
-    "answer": 1,
-    "explanation": "SMART = Specific, Measurable, Achievable, Relevant, Time-bound. Opsi B menyebutkan metrik baseline (5 hari), target jelas (≤2 hari, 90% pengajuan), dan batas waktu tegas (Q4 2027).",
+    "answer": 3,
+    "explanation": "SMART = Specific, Measurable, Achievable, Relevant, Time-bound. Jawaban yang tepat menyebutkan metrik baseline (5 hari kerja), target jelas (≤2 hari pada 90% pengajuan), dan batas waktu tegas (Q4 2027). Sementara indikator lain gagal karena tidak terukur, hanya mencatat aktivitas (output sosialisasi), tidak realistis, atau tanpa batas waktu.",
     "ref": "Manajemen Kinerja & SAKIP — SMART KPI"
   },
   {
@@ -737,11 +737,11 @@
     "difficulty": "hots",
     "question": "Sebuah kebijakan menaikkan tarif denda keterlambatan secara sangat tinggi justru memicu banyak usaha informal memilih sepenuhnya beroperasi di luar sistem (tidak mendaftar NPWP). Dalam analisis kebijakan publik, fenomena efek samping tak diharapkan seperti ini disebut...",
     "options": [
-      "Unintended Consequences (Konsekuensi yang Tidak Diinginkan)",
-      "Economies of Scale",
-      "Network Externality Positif",
-      "Zero-Defect Compliance",
-      "Optimal Taxation Equilibrium"
+      "Unintended Consequences (Konsekuensi Tak Diinginkan)",
+      "Economies of Scale dalam Administrasi Publik",
+      "Crowding-Out Effect terhadap Investasi Swasta",
+      "Regulatory Capture oleh Kelompok Kepentingan",
+      "Fiscal Illusion pada Pengelolaan Belanja Negara"
     ],
     "answer": 0,
     "explanation": "Analis kebijakan wajib menguji insentif perilaku pelaku (behavioral response) guna memitigasi unintended consequences seperti penghindaran registrasi atau pergeseran ke ekonomi bayangan (shadow economy).",
@@ -754,13 +754,13 @@
     "difficulty": "hots",
     "question": "Dalam mengevaluasi dua program edukasi pajak dengan anggaran identik Rp2 miliar tetapi dampak diukur dalam satuan non-moneter (misal 'jumlah wajib pajak baru yang aktif melapor'), metode evaluasi ekonomi yang paling tepat adalah...",
     "options": [
-      "Cost-Effectiveness Analysis (CEA)",
-      "Penghitungan Saldo Kas Harian",
-      "Analisis Kinerja CPU Server",
-      "Sensus Penduduk Nasional",
-      "Uji Regresi Linear Tunggal tanpa kontrol biaya"
+      "Regulatory Impact Assessment (RIA)",
+      "Cost-Utility Analysis (CUA)",
+      "Cost-Benefit Analysis (CBA)",
+      "Multi-Criteria Decision Analysis",
+      "Cost-Effectiveness Analysis (CEA)"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Cost-Benefit Analysis (CBA) membandingkan biaya dan manfaat yang sama-sama dikonversi ke nilai rupiah (NPV/BCR). Cost-Effectiveness Analysis (CEA) dipakai ketika manfaatnya sulit/tidak dimonetisasi langsung (misal biaya per WP baru yang aktif).",
     "ref": "Evaluasi Kebijakan — CBA vs CEA"
   },
@@ -771,13 +771,13 @@
     "difficulty": "hots",
     "question": "Dalam menyusun **Telaahan Staf** mengenai masalah gangguan antrean layanan online, bagian yang membedakan secara tegas antara kondisi objektif terverifikasi (misal data log downtime 18% di jam puncak) dengan asumsi kondisi yang akan terjadi (misal lonjakan trafik 3× menjelang 31 Maret) adalah...",
     "options": [
-      "Fakta yang Memengaruhi vs Praanggapan (Asumsi)",
-      "Judul vs Lampiran",
-      "Kop Surat vs Tanda Tangan",
-      "Distribusi Surat vs Arsip",
-      "Simpulan vs Alamat Pengirim"
+      "Persoalan vs Simpulan dan Rekomendasi",
+      "Analisis Alternatif vs Saran Tindak Lanjut",
+      "Fakta yang Memengaruhi vs Praanggapan",
+      "Simpulan Objektif vs Landasan Yuridis",
+      "Praanggapan Strategis vs Ruang Lingkup"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Telaahan staf memisahkan 'Praanggapan' (asumsi logis tentang keadaan mendatang/variabel tak pasti) dari 'Fakta yang Memengaruhi' (data empiris/regulasi terverifikasi) agar analisis transparan dan dapat diuji pimpinan.",
     "ref": "Tata Naskah Dinas — Telaahan Staf"
   },
@@ -789,10 +789,10 @@
     "question": "Untuk menganalisis akar penyebab berulangnya kesalahan input data pada proses bisnis layanan pajak sebelum merancang perbaikan kebijakan, alat pemetaan masalah klasik yang mengelompokkan sebab ke kategori *People, Process, Technology, Policy, Environment* adalah...",
     "options": [
       "Diagram Fishbone (Ishikawa / Cause-and-Effect)",
-      "Entity Relationship Diagram",
-      "Gantt Chart Keuangan",
-      "Pie Chart Tunggal",
-      "Sitemap HTML"
+      "Value Chain Analysis (Rantai Nilai Organisasi)",
+      "Stakeholder Power-Interest Grid (Matriks Mendelow)",
+      "Flowchart Proses Bisnis Standar (BPMN 2.0)",
+      "Balanced Scorecard (Perspektif Kinerja Strategis)"
     ],
     "answer": 0,
     "explanation": "Fishbone/Ishikawa (sering dikombinasikan dengan teknik 5 Whys) sangat efektif pada Root Cause Analysis untuk membedakan gejala masalah dari penyebab struktural.",
@@ -805,13 +805,13 @@
     "difficulty": "hots",
     "question": "Pada evaluasi kebijakan publik, konsep **Theory of Change** (atau *Logic Model*) menghubungkan secara logis lima rantai elemen dari hulu ke hilir, yaitu...",
     "options": [
-      "Impact → Input → Output → Activity → Outcome",
+      "Activity/Process → Input → Outcome → Output → Impact",
+      "Outcome → Input → Activity/Process → Output → Impact",
+      "Input → Output → Activity/Process → Outcome → Impact",
       "Input → Activity/Process → Output → Outcome → Impact",
-      "Output → Input → Budget → Audit → Salary",
-      "Policy → Viral → Media → Opinion → Law",
-      "Problem → Panic → Fine → Repeal → Archive"
+      "Impact → Outcome → Output → Activity/Process → Input"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Input (sumber daya/anggaran/SDM) → Activity (kegiatan) → Output (keluaran langsung) → Outcome (perubahan jangka menengah/perilaku) → Impact (dampak jangka panjang nasional).",
     "ref": "Monitoring & Evaluation — Logic Model"
   },
@@ -822,13 +822,13 @@
     "difficulty": "hots",
     "question": "Dalam **Perpres No. 16 Tahun 2018 jo. Perpres No. 12 Tahun 2021** tentang Pengadaan Barang/Jasa Pemerintah, apabila instansi ingin membeli lisensi perangkat lunak standar yang telah tercantum resmi dengan harga transparan pada sistem nasional, metode pemilihan paling efisien adalah...",
     "options": [
-      "Penunjukan langsung tertutup tanpa dokumen",
-      "E-Purchasing melalui Katalog Elektronik (e-Katalog)",
-      "Pembelian tunai pribadi memakai uang staf",
-      "Tender internasional wajib 12 bulan untuk barang standar kecil",
-      "Barter aset kantor dengan vendor"
+      "Tender Internasional dengan prakualifikasi panitia",
+      "Penunjukan Langsung barang elektronik umum",
+      "Pengadaan Langsung konstruksi berisiko tinggi",
+      "Seleksi Umum jasa konsultansi evaluasi kualitas",
+      "E-Purchasing melalui Katalog Elektronik (e-Katalog)"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "E-Purchasing melalui e-Katalog mempercepat pengadaan barang/jasa standar, meningkatkan transparansi harga, dan mengurangi risiko penyimpangan proses tender manual.",
     "ref": "Perpres No. 16/2018 jo. Perpres No. 12/2021"
   },
@@ -839,13 +839,13 @@
     "difficulty": "hots",
     "question": "Saat menyusun spesifikasi teknis (KAK/TOR) pengadaan sistem informasi pemerintah, prinsip persaingan sehat dan pencegahan **vendor lock-in** menuntut analis untuk...",
     "options": [
-      "Menyebutkan satu merek dagang proprietary tertentu secara eksklusif tanpa alternatif",
-      "Menyusun spesifikasi berbasis kinerja/fungsional, standar terbuka (open standards/API), dan klausul alih pengetahuan/kepemilikan data negara",
-      "Menyerahkan hak penuh atas data wajib pajak kepada vendor luar negeri",
-      "Melarang penggunaan dokumentasi teknis agar vendor tetap dibutuhkan selamanya",
-      "Memilih penawaran dengan harga tertinggi tanpa evaluasi teknis"
+      "Membatasi dokumentasi arsitektur agar pemeliharaan jangka panjang bergantung pada penyedia awal",
+      "Memilih penawaran harga terendah tanpa syarat interoperabilitas maupun portabilitas data",
+      "Menyusun spesifikasi berbasis kinerja, standar terbuka (open API), serta klausul alih pengetahuan dan kepemilikan data negara",
+      "Mencantumkan satu merek dagang proprietary tertentu secara eksklusif di dalam dokumen KAK agar proses integrasi berjalan tanpa evaluasi alternatif",
+      "Menyerahkan hak kekayaan intelektual serta penguasaan eksklusif repositori data wajib pajak kepada penyedia jasa teknologi selama masa kontrak"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Spesifikasi non-merek, standar terbuka, portabilitas data, dan transfer knowledge menjamin kemandirian digital negara serta kepatuhan etika pengadaan.",
     "ref": "Tata Kelola Pengadaan TI Pemerintah"
   },
@@ -856,13 +856,13 @@
     "difficulty": "hots",
     "question": "Dalam pengelolaan kinerja ASN terbaru berdasarkan **PermenPANRB No. 6 Tahun 2022**, penilaian kinerja pegawai melalui SKP (Sasaran Kinerja Pegawai) tidak hanya menilai *hasil kerja*, tetapi juga menilai komponen...",
     "options": [
-      "Popularitas pegawai di media sosial",
-      "Perilaku kerja berbasis Core Values ASN BerAKHLAK serta umpan balik berkelanjutan (*ongoing feedback*)",
-      "Jumlah lembur fisik tanpa indikator output",
-      "Kedekatan pribadi dengan pejabat pembina kepegawaian",
-      "Lamanya masa kerja semata"
+      "Capaian angka kredit kumulatif semata tanpa penyelarasan ekspektasi pimpinan maupun dialog umpan balik",
+      "Daftar hadir fisik dan jam lembur tanpa keterkaitan indikator keluaran",
+      "Perilaku kerja berbasis Core Values ASN BerAKHLAK serta umpan balik berkelanjutan",
+      "Lama masa kerja golongan serta penilaian informal pejabat pembina",
+      "Rekapitulasi nilai Daftar Penilaian Pelaksanaan Pekerjaan (DP3) tahunan menurut aturan lama PP 10/1979"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "PermenPANRB 6/2022 menyelaraskan hasil kerja (cascading dari IKU organisasi) dengan perilaku kerja BerAKHLAK melalui dialog kinerja berkelanjutan (ekspektasi pimpinan, coaching/feedback, evaluasi).",
     "ref": "PermenPANRB No. 6 Tahun 2022"
   },
@@ -873,13 +873,13 @@
     "difficulty": "hots",
     "question": "Berdasarkan **UU No. 30 Tahun 2014 tentang Administrasi Pemerintahan**, apabila seorang pejabat menggunakan kewenangannya untuk tujuan lain di luar maksud diberikannya kewenangan tersebut (misal mempercepat izin pihak tertentu karena imbalan), tindakan tersebut dikategorikan sebagai...",
     "options": [
-      "Diskresi yang sah",
-      "Penyalahgunaan wewenang (mencampuradukkan wewenang / bertindak sewenang-wenang)",
-      "Inovasi pelayanan publik",
-      "Koordinasi lintas instansi",
-      "Otonomi teknis"
+      "Pendelegasian kewenangan atributif yang diberikan langsung oleh undang-undang",
+      "Koordinasi lintas sektor melalui nota kesepahaman",
+      "Pelimpahan mandat sementara pada kondisi darurat",
+      "Diskresi pejabat pemerintahan yang sah sesuai ketentuan Pasal 22 UU No. 30 Tahun 2014",
+      "Penyalahgunaan wewenang (mencampuradukkan wewenang / sewenang-wenang)"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Pasal 17–18 UU 30/2014 melarang penyalahgunaan wewenang: melampaui wewenang, mencampuradukkan wewenang, dan/atau bertindak sewenang-wenang.",
     "ref": "UU No. 30 Tahun 2014 Pasal 17–18"
   },
@@ -890,13 +890,13 @@
     "difficulty": "hots",
     "question": "Dalam **UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022**, dokumen ilmiah yang memuat kajian latar belakang, sasaran, landasan filosofis, sosiologis, yuridis, serta arah pengaturan sebelum RUU disusun disebut...",
     "options": [
+      "Laporan Kinerja",
+      "Berita Negara RI",
       "Naskah Akademik",
-      "Berita Acara Serah Terima",
-      "Siaran Pers Kementerian",
-      "Nota Pembelaan",
-      "Laporan Audit Operasional"
+      "Policy Brief",
+      "Rancangan Perpres"
     ],
-    "answer": 0,
+    "answer": 2,
     "explanation": "Naskah Akademik menjadi landasan rasional dan empiris (evidence-based) pembentukan Undang-Undang maupun Peraturan Daerah.",
     "ref": "UU No. 12/2011 jo. UU No. 13/2022"
   },
@@ -907,13 +907,13 @@
     "difficulty": "hots",
     "question": "Konsep **Reformasi Birokrasi Tematik** dan penerapan **SPBE** di Kementerian Keuangan diarahkan terutama untuk mendorong...",
     "options": [
-      "Penambahan lapisan meja tanda tangan manual agar terlihat hati-hati",
-      "Birokrasi yang lincah, berdampak langsung pada masyarakat, berbasis data terintegrasi, akuntabel, dan bebas korupsi",
-      "Pengurangan transparansi anggaran publik",
-      "Pemisahan basis data tiap kantor pelayanan tanpa komunikasi",
-      "Peningkatan jumlah kertas arsip setiap tahun"
+      "Memperbanyak aplikasi layanan terpisah tiap direktorat tanpa mewajibkan integrasi arsitektur data maupun interoperabilitas API",
+      "Menambah lapisan persetujuan manual berjenjang di setiap unit kerja guna memastikan kehati-hatian prosedural atas dokumen fisik",
+      "Mengutamakan volume dokumen administrasi internal dibanding manfaat bagi masyarakat",
+      "Birokrasi yang lincah, berdampak langsung, berbasis data terintegrasi, akuntabel, dan bebas korupsi",
+      "Memusatkan keputusan di pusat tanpa indikator dampak maupun transparansi publik"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Reformasi birokrasi berdampak menekankan outcome nyata (kemudahan layanan, pencegahan kebocoran, penguatan akuntabilitas fiskal) dengan dukungan digitalisasi SPBE.",
     "ref": "Grand Design Reformasi Birokrasi & Kemenkeu"
   },
@@ -922,15 +922,15 @@
     "category": "SKB_KEBIJAKAN",
     "topic": "Regulasi Administrasi & ASN",
     "difficulty": "hots",
-    "question": "Menurut **PP No. 94 Tahun 2021** tentang Disiplin PNS, seorang PNS yang tidak masuk kerja tanpa alasan sah secara kumulatif selama 10 hari kerja berturut-turut dapat dijatuhi hukuman disiplin tingkat berat berupa...",
+    "question": "Menurut **PP No. 94 Tahun 2021** tentang Disiplin PNS, seorang PNS yang tidak masuk kerja tanpa alasan yang sah secara terus-menerus selama 10 hari kerja dijatuhi hukuman disiplin tingkat berat berupa...",
     "options": [
-      "Teguran lisan saja",
+      "Pernyataan tidak puas secara tertulis (tingkat ringan)",
+      "Penurunan jabatan setingkat lebih rendah selama 12 bulan (tingkat berat)",
       "Pemberhentian dengan hormat tidak atas permintaan sendiri sebagai PNS",
-      "Pemotongan cuti satu hari",
-      "Penundaan jadwal pelatihan daring",
-      "Peringatan informal dari rekan kerja"
+      "Pembebasan dari jabatan menjadi jabatan pelaksana selama 12 bulan",
+      "Pemotongan tunjangan kinerja sebesar 25% selama 12 bulan (tingkat sedang)"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Pasal 11 ayat (2) huruf d angka 4 PP 94/2021: tidak masuk kerja tanpa alasan sah secara terus-menerus selama 10 hari kerja berujung pada pemberhentian dengan hormat tidak atas permintaan sendiri (juga kumulatif 28 hari kerja dalam 1 tahun).",
     "ref": "PP No. 94 Tahun 2021 Pasal 11"
   },
@@ -941,11 +941,11 @@
     "difficulty": "hots",
     "question": "Dalam siklus perencanaan dan penganggaran nasional (UU 25/2004 & UU 17/2003), urutan dokumen perencanaan tahunan hingga dokumen pelaksanaan anggaran satuan kerja adalah...",
     "options": [
-      "DIPA → RKA-K/L → RKP → Renja K/L",
+      "LKPP → RKA-K/L → RPJPN → Renja K/L → DIPA",
       "RKP → Renja K/L → RKA-K/L → UU APBN & DIPA",
-      "UU APBN → RKP → LKPP → DIPA",
-      "LKPP → RKA-K/L → RPJPN → Renja K/L",
-      "Renja K/L → DIPA → RKP → LAKIP"
+      "DIPA → RKA-K/L → RKP → Renja K/L → UU APBN",
+      "Renja K/L → DIPA → RKP → RKA-K/L → LAKIP",
+      "UU APBN → RKP → LKPP → Renja K/L → DIPA"
     ],
     "answer": 1,
     "explanation": "Alur tahunan: RKP (Rencana Kerja Pemerintah) → Renja K/L → RKA-K/L → pembahasan & penetapan UU APBN bersama DPR → penerbitan DIPA sebagai dasar pencairan anggaran satker.",
@@ -958,11 +958,11 @@
     "difficulty": "hots",
     "question": "Dalam analisis fiskal makro, istilah **Primary Balance (Keseimbangan Primer)** APBN dihitung dari...",
     "options": [
-      "Total penerimaan pajak dikurangi seluruh subsidi energi",
+      "Total penerimaan pajak dikurangi seluruh subsidi energi dan transfer daerah",
       "Total pendapatan negara dikurangi belanja negara di luar pembayaran bunga utang",
-      "Total pembiayaan utang dikurangi jumlah dividen BUMN",
-      "Cadangan devisa dikurangi inflasi tahunan",
-      "Belanja pegawai ditambah belanja modal"
+      "Total pembiayaan utang bersih dikurangi dividen BUMN dan hibah luar negeri",
+      "Total pendapatan negara dikurangi belanja negara termasuk bunga utang pokok",
+      "Total PNBP ditambah belanja modal dikurangi alokasi belanja pegawai"
     ],
     "answer": 1,
     "explanation": "Keseimbangan Primer = Pendapatan Negara − (Belanja Negara − Pembayaran Bunga Utang). Bila positif, artinya penerimaan cukup membiayai belanja operasional/pembangunan tanpa harus berutang lagi untuk menutup bunga utang.",
@@ -975,13 +975,13 @@
     "difficulty": "hots",
     "question": "Ketika pemerintah menggunakan kebijakan fiskal ekspansif (menaikkan belanja stimulus atau memberi insentif pajak sementara) saat terjadi perlambatan ekonomi, peran APBN tersebut terutama menjalankan fungsi...",
     "options": [
-      "Otorisasi administratif saja",
-      "Stabilisasi (*counter-cyclical fiscal policy*) untuk meredam kontraksi ekonomi dan menjaga daya beli",
-      "Peniadaan kewajiban perpajakan permanen",
-      "Pengetatan moneter oleh Bank Indonesia",
-      "Penghapusan pengawasan BPK"
+      "Alokasi penyediaan barang publik seperti jalan nasional dan pertahanan negara",
+      "Distribusi pendapatan melalui pajak progresif serta subsidi struktural permanen",
+      "Kebijakan moneter kontraktif untuk menekan inflasi dan menguatkan kurs",
+      "Stabilisasi (counter-cyclical) untuk meredam kontraksi ekonomi dan menjaga daya beli",
+      "Otorisasi pelaksanaan belanja negara oleh legislatif dalam satu tahun anggaran"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "Kebijakan counter-cyclical (fungsi stabilisasi): ekspansif saat resesi/perlambatan, serta konsolidasi/hati-hati saat ekonomi tumbuh kuat guna menjaga ruang fiskal.",
     "ref": "Kebijakan Fiskal Makro — Kemenkeu"
   },
@@ -992,13 +992,13 @@
     "difficulty": "hots",
     "question": "Dalam UU No. 17 Tahun 2003, prinsip penganggaran modern yang memfokuskan alokasi dana pada **keluaran (output) dan hasil (outcome)** terukur dibandingkan sekadar daftar input belanja disebut...",
     "options": [
-      "Line-Item Budgeting tradisional",
-      "Performance-Based Budgeting (Penganggaran Berbasis Kinerja)",
-      "Cash-Only Unplanned Spending",
-      "Incremental Arbitrary Budgeting",
-      "Off-Budget Financing"
+      "Performance-Based Budgeting (berbasis kinerja)",
+      "Zero-Sum Cash Budgeting (pemotongan merata)",
+      "Line-Item Budgeting (rincian objek input)",
+      "Incremental Budgeting (pagu tahun lalu)",
+      "Off-Budget Financing (di luar APBN)"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Tiga pilar reformasi penganggaran UU 17/2003: (1) Unified Budget (anggaran terpadu), (2) Performance-Based Budgeting (berbasis kinerja), dan (3) MTEF (Kerangka Pengeluaran Jangka Menengah).",
     "ref": "UU No. 17 Tahun 2003 — Pilar Reformasi Anggaran"
   },
@@ -1010,10 +1010,10 @@
     "question": "Dalam sistem pelaporan akuntabilitas instansi pemerintah (**SAKIP / Perpres 29/2014**), dokumen tahunan yang menyajikan pertanggungjawaban pencapaian target kinerja dibandingkan rencana serta analisis keberhasilan/kegagalan dan tindak lanjut disebut...",
     "options": [
       "Laporan Kinerja (LAKIP / LKj)",
-      "Surat Perjalanan Dinas",
-      "Daftar Hadir Bulanan",
-      "Kartu Inventaris Ruangan",
-      "Dokumen Tender Awal"
+      "Perjanjian Kinerja (PK)",
+      "Laporan Keuangan (LKPP)",
+      "Rencana Strategis (Renstra)",
+      "Daftar Isian Pelaksanaan (DIPA)"
     ],
     "answer": 0,
     "explanation": "Komponen SAKIP: Renstra → Perjanjian Kinerja → Pengukuran Kinerja → Pelaporan Kinerja (LKj/LAKIP) → Evaluasi Akuntabilitas Kinerja Internal/Eksternal.",
@@ -1026,13 +1026,13 @@
     "difficulty": "menengah",
     "question": "Dalam siklus pelaksanaan belanja negara (UU 1/2004), **Treasury Single Account (TSA)** / Rekening Kas Umum Negara dikelola oleh Menteri Keuangan selaku Bendahara Umum Negara (BUN) terutama untuk...",
     "options": [
-      "Menyimpan dana pribadi pejabat eselon I",
+      "Memisahkan seluruh saldo rekening belanja masing-masing satuan kerja ke bank komersial terpisah tanpa kewajiban rekonsiliasi harian BUN",
+      "Mengalihkan fungsi pengujian kebenaran tagihan dan penerbitan SPM dari pejabat satker secara langsung ke Bank Indonesia selaku kasir",
       "Mengonsolidasikan saldo kas negara agar pengelolaan likuiditas efisien, transparan, dan meminimalkan idle cash serta biaya pembiayaan",
-      "Memisahkan rekening belanja tiap pegawai di ratusan bank berbeda tanpa pelaporan",
-      "Menggantikan sistem akuntansi akrual pemerintah",
-      "Menghapus mekanisme pengajuan SPM"
+      "Menggantikan sistem akuntansi pemerintah berbasis akrual menjadi pelaporan berbasis kas murni pada seluruh kementerian teknis",
+      "Menghapus mekanisme persetujuan DPR terhadap perubahan postur pembiayaan anggaran apabila terjadi kekurangan likuiditas kas jangka pendek"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "TSA mengintegrasikan saldo kas pemerintah dalam satu rekening induk BUN di Bank Indonesia untuk optimalisasi manajemen kas harian dan pencegahan dana menganggur.",
     "ref": "UU No. 1 Tahun 2004 — Manajemen Kas Negara"
   },
@@ -1043,13 +1043,13 @@
     "difficulty": "hots",
     "question": "Dalam **Coretax Administration System**, fitur **Taxpayer Account Management (TAM)** menghadirkan transformasi penting bagi wajib pajak maupun DJP berupa...",
     "options": [
-      "Memisahkan catatan piutang, kredit pajak, pembayaran, dan pengembalian ke buku manual berbeda per kantor",
-      "Buku besar tunggal (*single ledger*) terintegrasi secara *real-time* yang menampilkan seluruh posisi hak dan kewajiban pajak seorang wajib pajak dalam satu layar terpadu",
-      "Menghapus seluruh hak pengajuan restitusi pajak",
-      "Mewajibkan wajib pajak menyerahkan disket fisik setiap bulan",
-      "Mengubah tarif PPh secara acak setiap transaksi"
+      "Mengalihkan pembayaran dari bank persepsi elektronik ke satu loket kas terpusat di kantor pusat",
+      "Menyimpan salinan statis tanda terima PDF tanpa rekonsiliasi saldo utang atau kredit pajak otomatis",
+      "Menggantikan pelaporan self-assessment dengan perhitungan manual oleh petugas loket berdasarkan berkas cetak yang diserahkan wajib pajak",
+      "Buku besar tunggal (single ledger) real-time yang menampilkan seluruh posisi hak dan kewajiban pajak wajib pajak secara terpadu",
+      "Memisahkan catatan piutang, kredit pajak, angsuran, dan pembayaran ke dalam basis data silo terpisah di setiap kantor pelayanan pajak"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "TAM layaknya rekening koran perbankan terpadu untuk setiap wajib pajak: seluruh saldo kredit pajak, utang pajak, angsuran, sanksi, dan bukti bayar tersinkronisasi real-time.",
     "ref": "Coretax Administration System — DJP"
   },
@@ -1060,13 +1060,13 @@
     "difficulty": "hots",
     "question": "Fitur **Pre-populated SPT** pada sistem perpajakan modern seperti Coretax berarti...",
     "options": [
-      "SPT otomatis disetujui tanpa perlu diperiksa wajib pajak sama sekali",
-      "Data bukti potong pajak pihak ketiga (misal PPh 21 dari pemberi kerja atau faktur PPN) telah terisi otomatis ke draf SPT sehingga wajib pajak cukup memverifikasi, melengkapi bila ada, dan mengirimkannya",
-      "Wajib pajak dilarang mengoreksi angka penghasilan yang salah potong",
-      "Seluruh wajib pajak dibebaskan dari kewajiban memiliki NIK/NPWP",
-      "Data rekening pribadi wajib pajak dipublikasikan di laman utama DJP"
+      "Seluruh penghitungan PPh orang pribadi dialihkan ke rezim official assessment yang menghilangkan tanggung jawab pelaporan wajib pajak",
+      "Draf SPT otomatis disetujui dan berstatus final secara hukum tanpa memerlukan verifikasi maupun persetujuan elektronik wajib pajak",
+      "Data bukti potong pihak ketiga terisi otomatis ke draf SPT sehingga wajib pajak cukup memverifikasi, melengkapi, dan mengirimkannya",
+      "Fasilitas pengisian otomatis hanya berlaku bagi wajib pajak badan multinasional dan mengecualikan seluruh wajib pajak orang pribadi karyawan",
+      "Wajib pajak tidak diperkenankan lagi mengoreksi angka penghasilan maupun bukti potong yang terlanjur dikirimkan oleh pihak ketiga"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "Pre-populated data menurunkan beban kepatuhan (compliance cost) dan mengurangi kesalahan hitung manual, namun tetap selaras dengan asas self-assessment (WP memverifikasi & bertanggung jawab atas kebenaran laporan).",
     "ref": "Coretax DJP — Pre-populated Returns"
   },
@@ -1077,13 +1077,13 @@
     "difficulty": "hots",
     "question": "Salah satu risiko paling krusial saat transisi (*cutover*) dari sistem administrasi pajak lama (*legacy*) ke platform terpadu baru seperti Coretax yang harus ditelaah analis kebijakan dan TI adalah...",
     "options": [
-      "Warna logo gedung kantor pusat menjadi kurang kontras",
-      "Integritas migrasi data historis, kesiapan infrastruktur puncak, resistensi/kurva belajar pengguna (change management), serta ketersediaan rencana kontinjensi layanan",
-      "Peningkatan jumlah kertas brosur di ruang arsip",
-      "Penurunan jumlah pengguna ponsel pintar di Indonesia",
-      "Kelebihan jumlah server tanpa pemakaian"
+      "Integritas migrasi data historis, kesiapan infrastruktur puncak, kurva belajar pengguna, serta rencana kontinjensi layanan",
+      "Pengalihan kewenangan pemeriksaan sengketa banding pajak dari Pengadilan Pajak kepada penyedia layanan komputasi awan",
+      "Penetapan ulang nilai PTKP serta lapisan tarif progresif PPh orang pribadi secara sepihak oleh vendor pengembang sistem inti",
+      "Penggantian sistem akuntansi pemerintah pusat berbasis akrual kembali menjadi berbasis kas murni selama masa transisi sistem",
+      "Kewajiban seluruh wajib pajak orang pribadi untuk melakukan registrasi ulang fisik dari awal di kantor pelayanan pajak terdaftar"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Transformasi core system berskala nasional menuntut mitigasi di sisi data migration/rekonsiliasi, load testing puncak, paralel/fallback plan, dan manajemen perubahan bagi pegawai maupun wajib pajak.",
     "ref": "Manajemen Perubahan & Risiko Implementasi Coretax"
   },
@@ -1094,13 +1094,13 @@
     "difficulty": "hots",
     "question": "Dalam kebijakan fiskal perpajakan, selisih antara **potensi penerimaan pajak teoritis** (jika seluruh wajib pajak patuh sempurna sesuai regulasi) dengan **realisasi penerimaan pajak aktual** disebut...",
     "options": [
-      "Tax Gap",
+      "Fiscal Decentralization",
       "Tax Holiday",
-      "Tax Haven",
       "Primary Surplus",
-      "Fiscal Decentralization"
+      "Tax Haven",
+      "Tax Gap"
     ],
-    "answer": 0,
+    "answer": 4,
     "explanation": "Tax Gap terdiri dari compliance gap (ketidakpatuhan: tidak daftar, tidak lapor, tidak bayar penuh) dan policy gap (pengecualian/insentif regulasi). Analitik data DJP berperan besar memperkecil compliance gap.",
     "ref": "Analisis Kebijakan Perpajakan — Tax Gap"
   },
@@ -1111,13 +1111,13 @@
     "difficulty": "hots",
     "question": "Pemberian insentif seperti pembebasan pajak sementara (*tax holiday*), pengurangan tarif, atau fasilitas PPN dibebaskan yang mengurangi penerimaan negara potensial demi mendorong investasi/sektor prioritas disebut...",
     "options": [
-      "Belanja Perpajakan (*Tax Expenditure*)",
-      "Penghindaran Pajak Ilegal (*Tax Evasion*)",
-      "Denda Administrasi",
-      "Pemotongan PPh Final",
-      "Laba Ditahan Negara"
+      "Surplus Keseimbangan Primer Negara",
+      "Belanja Perpajakan (Tax Expenditure)",
+      "Sanksi Denda Administrasi Perpajakan",
+      "Penghindaran Pajak Ilegal (Tax Evasion)",
+      "Pemotongan Pajak Penghasilan Bersifat Final"
     ],
-    "answer": 0,
+    "answer": 1,
     "explanation": "Tax Expenditure adalah penerimaan pajak yang tidak dipungut akibat ketentuan khusus/insentif kebijakan. Kemenkeu wajib mempublikasikan Laporan Belanja Perpajakan setiap tahun untuk transparansi dan evaluasi efektivitas.",
     "ref": "Laporan Belanja Perpajakan — Kemenkeu"
   },
@@ -1128,13 +1128,13 @@
     "difficulty": "hots",
     "question": "Dalam skema sengketa perpajakan di Indonesia (UU KUP & UU Pengadilan Pajak), apabila wajib pajak tidak puas atas hasil Surat Ketetapan Pajak (SKP), urutan upaya hukum administratif dan peradilan yang benar adalah...",
     "options": [
-      "Langsung ke Mahkamah Konstitusi → BPK",
-      "Keberatan (ke DJP) → Banding (ke Pengadilan Pajak) → Peninjauan Kembali (ke Mahkamah Agung)",
-      "Banding → Keberatan → Pengaduan Kepolisian",
-      "Negosiasi lisan dengan petugas loket → Pengadilan Negeri",
-      "Arbitrase internasional otomatis tanpa proses domestik"
+      "Keberatan (DJP) → Banding (Pengadilan Pajak) → Peninjauan Kembali (MA)",
+      "Banding (Pengadilan Pajak) → Keberatan (DJP) → Kasasi (Mahkamah Agung)",
+      "Keberatan (DJP) → Gugatan (Pengadilan Negeri) → Banding (Pengadilan Tinggi)",
+      "Gugatan (PTUN) → Keberatan (DJP) → Peninjauan Kembali (Mahkamah Konstitusi)",
+      "Pengurangan Sanksi (KPP) → Arbitrase (BANI) → Kasasi (Mahkamah Agung)"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Alur sengketa ketetapan pajak: Keberatan (diajukan ke DJP paling lama 3 bulan sejak SKP) → Banding (ke Pengadilan Pajak paling lama 3 bulan sejak SK Keberatan) → upaya luar biasa Peninjauan Kembali (PK) ke Mahkamah Agung.",
     "ref": "UU KUP Pasal 25–27 & UU Pengadilan Pajak"
   },
@@ -1145,13 +1145,13 @@
     "difficulty": "hots",
     "question": "Dalam konteks perpajakan internasional modern (konsensus OECD/G20), tujuan utama **BEPS Pillar Two (Global Minimum Tax 15%)** bagi grup perusahaan multinasional besar adalah...",
     "options": [
-      "Membebaskan seluruh perusahaan digital raksasa dari kewajiban pajak di semua negara",
-      "Mencegah praktik pengalihan laba ke yurisdiksi bertarif pajak sangat rendah (*tax haven*) dengan menetapkan tarif pajak efektif minimum global sebesar 15%",
-      "Menurunkan tarif PPN Indonesia menjadi 5%",
-      "Menghapus perjanjian penghindaran pajak berganda (P3B)",
-      "Mewajibkan UMKM lokal membayar pajak di negara asing"
+      "Menggantikan seluruh jaringan perjanjian P3B bilateral dengan satu pengadilan pajak internasional yang berpusat di lembaga global",
+      "Membebaskan perusahaan multinasional besar dari PPh badan di seluruh yurisdiksi pasar tujuan",
+      "Menyeragamkan tarif Pajak Pertambahan Nilai (PPN) domestik pada seluruh negara peserta menjadi sebesar 15% untuk transaksi barang digital",
+      "Menerapkan bea masuk impor 15% atas perdagangan barang fisik lintas negara anggota G20",
+      "Mencegah pengalihan laba ke yurisdiksi bertarif rendah (tax haven) melalui tarif pajak efektif minimum global sebesar 15%"
     ],
-    "answer": 1,
+    "answer": 4,
     "explanation": "Global Minimum Tax (Pillar Two) menghentikan 'race to the bottom' tarif pajak korporasi global bagi grup MNE beromzet konsolidasi ≥ €750 juta agar kompetisi perpajakan internasional lebih adil.",
     "ref": "Perpajakan Internasional — OECD/G20 BEPS Pillar Two"
   },
@@ -1162,13 +1162,13 @@
     "difficulty": "hots",
     "question": "Prinsip **Arm's Length Principle** (Prinsip Kewajaran dan Kelaziman Usaha) dalam pengawasan transaksi *transfer pricing* antarperusahaan berelasi (afiliasi) mewajibkan bahwa...",
     "options": [
-      "Harga transaksi antar perusahaan satu grup bebas ditetapkan Rp0 demi efisiensi grup",
-      "Harga dan kondisi transaksi antara pihak yang memiliki hubungan istimewa harus sebanding dengan harga/kondisi transaksi independen yang wajar di pasar bebas",
-      "Perusahaan asing dilarang bertransaksi dengan anak perusahaan di Indonesia",
-      "Semua laba grup wajib disetorkan ke kantor pusat di luar negeri",
-      "Seluruh transaksi afiliasi dibebaskan dari kewajiban dokumentasi pajak"
+      "Harga dan kondisi transaksi pihak berelasi harus sebanding dengan transaksi independen yang wajar di pasar bebas",
+      "Mengonsolidasikan laba afiliasi luar negeri ke PPh orang pribadi pemegang saham mayoritas",
+      "Melarang anak perusahaan multinasional di dalam negeri bertransaksi penjualan barang maupun jasa dengan entitas induknya di luar negeri",
+      "Menetapkan satu persentase margin laba baku yang seragam secara nasional bagi seluruh transaksi afiliasi tanpa memandang karakteristik industri",
+      "Membebaskan transaksi afiliasi dari kewajiban dokumentasi bila kepemilikan saham di bawah 100%"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Arm's Length Principle (Pasal 18 ayat (3) UU PPh) mencegah erosi basis pajak Indonesia akibat manipulasi harga transfer tidak wajar antar perusahaan afiliasi.",
     "ref": "UU PPh Pasal 18 ayat (3) — Transfer Pricing"
   },
@@ -1179,13 +1179,13 @@
     "difficulty": "hots",
     "question": "Kebijakan skema pemotongan PPh Pasal 21 menggunakan **Tarif Efektif Rata-rata (TER)** yang mulai berlaku berdasarkan PP No. 58 Tahun 2023 bertujuan utama untuk...",
     "options": [
-      "Menaikkan total beban pajak tahunan seluruh karyawan swasta secara drastis",
-      "Menyederhanakan perhitungan pemotongan PPh 21 bulanan (Jan–Nov) agar mudah diotomasi sistem penggajian, tanpa mengubah total beban pajak setahun (tetap dihitung ulang dengan tarif Pasal 17 pada masa pajak terakhir/Desember)",
-      "Menghapus PTKP (Penghasilan Tidak Kena Pajak) bagi semua pekerja",
-      "Mewajibkan seluruh karyawan menghitung PPh 21 perusahaan sendiri",
-      "Membebaskan seluruh bonus direksi dari pajak penghasilan"
+      "Menaikkan total beban pajak penghasilan tahunan karyawan swasta dengan mengganti lapisan tarif progresif Pasal 17 secara permanen di semua masa",
+      "Menghapus komponen Penghasilan Tidak Kena Pajak (PTKP) dari seluruh skema kategori A, B, dan C demi menyederhanakan formulir bukti potong",
+      "Mengalihkan kewajiban pemotongan dan penyetoran PPh Pasal 21 dari perusahaan pemberi kerja langsung kepada masing-masing karyawan penerima gaji",
+      "Menyederhanakan hitung potong PPh 21 bulanan (Jan–Nov) agar ramah otomasi, tanpa mengubah total beban pajak setahun (dihitung ulang Desember)",
+      "Menerapkan tarif efektif rata-rata pada masa pajak Desember juga sehingga pemberi kerja tidak perlu lagi melakukan penghitungan ulang tahunan"
     ],
-    "answer": 1,
+    "answer": 3,
     "explanation": "TER menyederhanakan administrasi pemotongan bulanan dan sangat ramah otomasi sistem HR/Coretax; pada masa Desember (atau masa berhenti kerja) tetap dilakukan penghitungan ulang tahunan dengan tarif progresif Pasal 17 UU HPP.",
     "ref": "PP No. 58 Tahun 2023 — PPh 21 TER"
   }
