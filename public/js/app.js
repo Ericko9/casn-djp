@@ -857,7 +857,6 @@ function launchExam({ type, title, questions, durationSec, instant = false, stri
 function selectAnswer(optIdx) {
   const ex = state.exam;
   if (!ex) return;
-  if (ex.instant && ex.answers[ex.idx] !== null) return; // lock after reveal in instant mode
   ex.answers[ex.idx] = optIdx;
   renderExam();
 }
