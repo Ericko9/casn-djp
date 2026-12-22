@@ -1196,5 +1196,604 @@
     "answer": 3,
     "explanation": "Pola rekurensi indeks: a(n) = a(n−1) × n + 1. Cek: 2×1 + 1 = 3; 3×2 + 1 = 7; 7×3 + 1 = 22; 22×4 + 1 = 89; 89×5 + 1 = 446. Suku berikutnya: 446×6 + 1 = 2.676 + 1 = 2.677.",
     "ref": "TIU Numerik — Deret Rekurensi Indeks HOTS"
+  },
+  {
+    "id": "TIU-071",
+    "category": "TIU",
+    "topic": "Numerik — Hitung Cepat",
+    "difficulty": "hots",
+    "question": "Diketahui:\n• A = √(42 + √(42 + √(42 + ...)))\n• B = √(42 − √(42 − √(42 − ...)))\n• C = √(19 + 8√3) + √(19 − 8√3)\n• D = 2 − 1 / [2 − 1 / (3 − 1/2)]\nBerapakah nilai eksak dari (A + B) + C × D?",
+    "options": [
+      "12",
+      "18",
+      "24",
+      "21",
+      "26"
+    ],
+    "answer": 2,
+    "explanation": "Selesaikan tiap komponen: (1) A² = 42 + A ⇒ A² − A − 42 = 0 ⇒ (A − 7)(A + 6) = 0, karena A > 0 maka A = 7. (2) B² = 42 − B ⇒ B² + B − 42 = 0 ⇒ B = 6 (B > 0). (3) Perhatikan (4 ± √3)² = 16 + 3 ± 8√3 = 19 ± 8√3; karena 4 > √3, maka C = (4 + √3) + (4 − √3) = 8. (4) Hitung dari bawah: 3 − 1/2 = 5/2; 2 − 2/5 = 8/5; D = 2 − 5/8 = 11/8. Jadi (A + B) + C × D = (7 + 6) + 8 × (11/8) = 13 + 11 = 24.",
+    "ref": "TIU Numerik — Akar Bersarang & Pecahan Berlanjut HOTS"
+  },
+  {
+    "id": "TIU-072",
+    "category": "TIU",
+    "topic": "Numerik — Hitung Cepat",
+    "difficulty": "hots",
+    "question": "Jika bilangan real x memenuhi x + 1/x = 3, maka nilai eksak dari:\n(x⁵ + 1/x⁵) − (x³ + 1/x³) + (2026³ − 2023³ − 9 × 2026 × 2023)\nadalah...",
+    "options": [
+      "105",
+      "108",
+      "123",
+      "141",
+      "132"
+    ],
+    "answer": 4,
+    "explanation": "Gunakan identitas simetris dan kubik: (1) x² + 1/x² = (x + 1/x)² − 2 = 9 − 2 = 7. (2) x³ + 1/x³ = (x + 1/x)³ − 3(x + 1/x) = 27 − 9 = 18. (3) x⁵ + 1/x⁵ = (x² + 1/x²)(x³ + 1/x³) − (x + 1/x) = 7 × 18 − 3 = 123. (4) Kenali pola a³ − b³ − 3ab(a − b) = (a − b)³ dengan a = 2026, b = 2023, sehingga 3(a − b) = 9. Hasilnya (2026 − 2023)³ = 3³ = 27. Total = 123 − 18 + 27 = 132.",
+    "ref": "TIU Numerik — Identitas Aljabar Kubik & Resiprokal"
+  },
+  {
+    "id": "TIU-073",
+    "category": "TIU",
+    "topic": "Numerik — Hitung Cepat",
+    "difficulty": "hots",
+    "question": "Berapakah digit satuan (angka paling kanan) dari bilangan bulat positif berikut?\nN = 7^2027 + 3^2029 × 8^2025 − 2^2024",
+    "options": [
+      "1",
+      "3",
+      "5",
+      "7",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "Semua digit satuan perpangkatan 2, 3, 7, 8 berulang tiap periode 4 (mod 4): (1) 2027 mod 4 = 3 ⇒ 7^2027 ≡ 7³ = 343 ≡ 3 (mod 10). (2) 2029 mod 4 = 1 ⇒ 3^2029 ≡ 3¹ = 3 (mod 10). (3) 2025 mod 4 = 1 ⇒ 8^2025 ≡ 8¹ = 8 (mod 10), sehingga 3 × 8 = 24 ≡ 4 (mod 10). (4) 2024 habis dibagi 4 ⇒ 2^2024 ≡ 2⁴ = 16 ≡ 6 (mod 10). Gabungkan: N ≡ 3 + 4 − 6 = 1 (mod 10). Karena 3^2029 × 8^2025 jauh lebih besar dari 2^2024, maka N positif dengan digit satuan 1.",
+    "ref": "TIU Numerik — Aritmatika Modular & Siklus Digit Satuan"
+  },
+  {
+    "id": "TIU-074",
+    "category": "TIU",
+    "topic": "Numerik — Hitung Cepat",
+    "difficulty": "hots",
+    "question": "Tiga bilangan real positif p, q, dan r memenuhi sistem persamaan:\n• pq / (p + q) = 15/4\n• qr / (q + r) = 6\n• pr / (p + r) = 30/7\nBerapakah nilai dari p + q + r?",
+    "options": [
+      "26",
+      "28",
+      "30",
+      "31",
+      "34"
+    ],
+    "answer": 3,
+    "explanation": "Balik kedua ruas tiap persamaan (substitusi resiprokal): (1) 1/p + 1/q = 4/15 = 8/30; (2) 1/q + 1/r = 1/6 = 5/30; (3) 1/p + 1/r = 7/30. Jumlahkan ketiganya: 2(1/p + 1/q + 1/r) = 20/30 = 2/3, sehingga 1/p + 1/q + 1/r = 1/3 = 10/30. Kurangkan tiap persamaan: 1/r = 10/30 − 8/30 = 2/30 ⇒ r = 15; 1/p = 10/30 − 5/30 = 5/30 ⇒ p = 6; 1/q = 10/30 − 7/30 = 3/30 ⇒ q = 10. Jadi p + q + r = 6 + 10 + 15 = 31.",
+    "ref": "TIU Numerik — Sistem Persamaan Tiga Variabel Resiprokal"
+  },
+  {
+    "id": "TIU-075",
+    "category": "TIU",
+    "topic": "Numerik — Hitung Cepat",
+    "difficulty": "hots",
+    "question": "Diketahui:\n• S = 1/(2×5) + 1/(5×8) + 1/(8×11) + ... + 1/(29×32)\n• P = (1 − 1/4)(1 − 1/9)(1 − 1/16) × ... × (1 − 1/256)\nNilai pecahan paling sederhana dari S + P adalah...",
+    "options": [
+      "9/16",
+      "11/16",
+      "13/16",
+      "21/32",
+      "23/32"
+    ],
+    "answer": 1,
+    "explanation": "Gunakan sifat teleskopik pada keduanya: (1) Untuk S, identitas 1/(k(k+3)) = (1/3)[1/k − 1/(k+3)], sehingga seluruh suku tengah saling meniadakan: S = (1/3)(1/2 − 1/32) = (1/3)(15/32) = 5/32. (2) Untuk P, faktorkan 1 − 1/k² = [(k − 1)(k + 1)] / k² dari k = 2 hingga k = 16: (1/2 × 3/2)(2/3 × 4/3)...(15/16 × 17/16) = (1/2)(17/16) = 17/32. Jumlah: S + P = 5/32 + 17/32 = 22/32 = 11/16.",
+    "ref": "TIU Numerik — Deret Pecahan Teleskopik (Jumlah & Perkalian)"
+  },
+  {
+    "id": "TIU-076",
+    "category": "TIU",
+    "topic": "Numerik — Deret",
+    "difficulty": "hots",
+    "question": "Tentukan dua suku berikutnya dari deret operasi bergantian berikut:\n6, 9, 15, 27, 33, 63, 69, ..., ...",
+    "options": [
+      "129, 135",
+      "132, 138",
+      "135, 147",
+      "135, 141",
+      "138, 144"
+    ],
+    "answer": 3,
+    "explanation": "Deret menerapkan dua operasi bergantian secara konsisten: (×2 − 3), lalu (+6). Cek: 6×2−3 = 9; 9+6 = 15; 15×2−3 = 27; 27+6 = 33; 33×2−3 = 63; 63+6 = 69. Dua suku berikutnya: 69×2−3 = 135, lalu 135+6 = 141. Verifikasi silang lewat sub-deret: suku ganjil (6, 15, 33, 69) memiliki selisih +9, +18, +36 (+72 ⇒ 141); suku genap (9, 27, 63) memiliki selisih +18, +36 (+72 ⇒ 135).",
+    "ref": "TIU Numerik — Deret Operasi Bergantian Ganda"
+  },
+  {
+    "id": "TIU-077",
+    "category": "TIU",
+    "topic": "Numerik — Deret",
+    "difficulty": "hots",
+    "question": "Tentukan tiga suku berikutnya dari deret tiga larik berikut:\n3, 50, 81, 7, 47, −54, 15, 42, 36, 31, 35, −24, ..., ..., ...",
+    "options": [
+      "63, 26, 16",
+      "62, 26, 16",
+      "63, 28, 16",
+      "63, 26, −16",
+      "61, 26, 18"
+    ],
+    "answer": 0,
+    "explanation": "Pisahkan menjadi 3 sub-deret (posisi ke-1, ke-2, ke-3 berulang): (1) Larik pertama: 3, 7, 15, 31 mengikuti pola ×2 + 1 ⇒ 31×2 + 1 = 63. (2) Larik kedua: 50, 47, 42, 35 berkurang berturut-turut −3, −5, −7 ⇒ berikutnya −9, yaitu 35 − 9 = 26. (3) Larik ketiga: 81, −54, 36, −24 mengikuti rasio ×(−2/3) ⇒ (−24) × (−2/3) = +16. Jadi tiga suku berikutnya adalah 63, 26, 16.",
+    "ref": "TIU Numerik — Deret Tiga Larik Campuran"
+  },
+  {
+    "id": "TIU-078",
+    "category": "TIU",
+    "topic": "Numerik — Deret",
+    "difficulty": "hots",
+    "question": "Tentukan pecahan paling sederhana berikutnya dari deret berikut:\n2/3, 5/7, 3/5, 14/31, 20/63, ...",
+    "options": [
+      "26/125",
+      "27/125",
+      "27/126",
+      "28/127",
+      "27/127"
+    ],
+    "answer": 4,
+    "explanation": "Waspadai pecahan yang disederhanakan! Ubah 3/5 menjadi bentuk senilai 9/15 sehingga deret menjadi: 2/3, 5/7, 9/15, 14/31, 20/63. Sekarang pola pembilang dan penyebut terpisah dengan rapi: (1) Pembilang: 2, 5, 9, 14, 20 bertambah +3, +4, +5, +6 ⇒ berikutnya +7, yaitu 27. (2) Penyebut: 3, 7, 15, 31, 63 mengikuti pola 2^(n+1) − 1 (selisih +4, +8, +16, +32) ⇒ berikutnya 63 + 64 = 127. FPB(27, 127) = 1, maka jawabannya 27/127.",
+    "ref": "TIU Numerik — Deret Pecahan dengan Jebakan Penyederhanaan"
+  },
+  {
+    "id": "TIU-079",
+    "category": "TIU",
+    "topic": "Numerik — Deret",
+    "difficulty": "hots",
+    "question": "Tentukan suku berikutnya dari deret selisih tingkat dua geometrik berikut:\n4, 7, 12, 23, 52, 135, ...",
+    "options": [
+      "297",
+      "334",
+      "380",
+      "396",
+      "405"
+    ],
+    "answer": 2,
+    "explanation": "Hitung selisih tingkat pertama: 7−4 = 3, 12−7 = 5, 23−12 = 11, 52−23 = 29, 135−52 = 83. Lalu hitung selisih tingkat kedua: 5−3 = 2, 11−5 = 6, 29−11 = 18, 83−29 = 54. Terlihat pola geometrik rasio ×3! Selisih tingkat kedua berikutnya = 54 × 3 = 162. Selisih tingkat pertama berikutnya = 83 + 162 = 245. Suku berikutnya = 135 + 245 = 380.",
+    "ref": "TIU Numerik — Deret Selisih Tingkat Dua Geometrik"
+  },
+  {
+    "id": "TIU-080",
+    "category": "TIU",
+    "topic": "Numerik — Deret",
+    "difficulty": "hots",
+    "question": "Terdapat SATU angka yang SALAH sehingga merusak pola konsisten pada deret berikut:\n4, 6, 12, 30, 96, 315, 1.260, 5.670\nAngka manakah yang harus diperbaiki?",
+    "options": [
+      "12",
+      "96",
+      "30",
+      "315",
+      "1.260"
+    ],
+    "answer": 1,
+    "explanation": "Uji rasio antarsuku berurutan: 6/4 = 1,5; 12/6 = 2; 30/12 = 2,5; maka pengali berikutnya wajib ×3, ×3,5, ×4, ×4,5. Cek dari kanan: 1.260 × 4,5 = 5.670 (cocok) dan 315 × 4 = 1.260 (cocok). Seharusnya suku setelah 30 adalah 30 × 3 = 90, lalu 90 × 3,5 = 315 (cocok!). Angka 96 merusak dua transisi sekaligus (30→96 dan 96→315), sehingga 96 adalah satu-satunya angka yang salah.",
+    "ref": "TIU Numerik — Deteksi Suku Pengganggu Pola (Wrong Number)"
+  },
+  {
+    "id": "TIU-081",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Diketahui bilangan real x memenuhi pertidaksamaan nilai mutlak:\n|x − 2| + |x + 4| ≤ 10\n• P = x²\n• Q = 16\nManakah hubungan yang benar antara kuantitas P dan Q?",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 4,
+    "explanation": "Bagi menjadi 3 interval kritis (x = −4 dan x = 2): (1) Untuk x ≤ −4: (2 − x) + (−x − 4) ≤ 10 ⇒ −2x − 2 ≤ 10 ⇒ x ≥ −6, diperoleh −6 ≤ x ≤ −4. (2) Untuk −4 < x < 2: (2 − x) + (x + 4) = 6 ≤ 10 (selalu benar). (3) Untuk x ≥ 2: (x − 2) + (x + 4) ≤ 10 ⇒ 2x + 2 ≤ 10 ⇒ x ≤ 4, diperoleh 2 ≤ x ≤ 4. Gabungan himpunan penyelesaian: −6 ≤ x ≤ 4, sehingga 0 ≤ x² ≤ 36. Jika x = 0 maka P = 0 < Q; jika x = 4 maka P = 16 = Q; jika x = −6 maka P = 36 > Q. Jadi hubungan tidak dapat ditentukan.",
+    "ref": "TIU Numerik — Pertidaksamaan Nilai Mutlak HOTS"
+  },
+  {
+    "id": "TIU-082",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Diketahui bilangan real tak nol a dan b memenuhi ab > 0, a + b = −8, dan a < b.\n• P = (a + 1) / a\n• Q = (b + 1) / b\nHubungan yang benar antara kuantitas P dan Q adalah...",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = −Q",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 0,
+    "explanation": "Sederhanakan kedua kuantitas: P = 1 + 1/a dan Q = 1 + 1/b. Hitung selisihnya: P − Q = 1/a − 1/b = (b − a) / (ab). Karena a < b, maka pembilang (b − a) selalu positif. Karena ab > 0, maka penyebut ab juga selalu positif (walaupun a dan b keduanya negatif akibat a + b = −8). Jadi P − Q > 0, sehingga P > Q selalu berlaku. Uji contoh: a = −6, b = −2 ⇒ P = 5/6 ≈ 0,83 dan Q = 1/2 = 0,50 (P > Q).",
+    "ref": "TIU Numerik — Jebakan Tanda Bilangan Negatif (ab > 0)"
+  },
+  {
+    "id": "TIU-083",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Seorang pedagang membeli barang X seharga Rp400.000 dan barang Y seharga Rp500.000.\n• Pada barang X, harga dinaikkan 20% lalu diberi potongan nominal Rp60.000.\n• Pada barang Y, harga dinaikkan Rp100.000 lalu diberi diskon 10% dari harga label.\nJika P = persentase laba bersih barang X terhadap harga belinya dan Q = persentase laba bersih barang Y terhadap harga belinya, manakah hubungan yang benar?",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = Q + 3%",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 1,
+    "explanation": "Hitung masing-masing secara berurutan (perhatikan perbedaan basis persentase vs nominal): Barang X: harga label = 400.000 × 1,20 = Rp480.000; harga jual = 480.000 − 60.000 = Rp420.000; laba = Rp20.000 ⇒ P = 20.000 / 400.000 = 5%. Barang Y: harga label = 500.000 + 100.000 = Rp600.000; diskon 10% = Rp60.000 (nominal potongan sama persis dengan X!); harga jual = Rp540.000; laba = Rp40.000 ⇒ Q = 40.000 / 500.000 = 8%. Jadi Q > P.",
+    "ref": "TIU Numerik — Jebakan Persentase vs Perubahan Nominal"
+  },
+  {
+    "id": "TIU-084",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Dua lingkaran sepusat (konsentris) memiliki jari-jari R cm dan r cm dengan R > r > 0 serta selisih R − r = 2 cm (nilai R dan r sendiri tidak diketahui).\n• P = nilai numerik luas daerah cincin di antara kedua lingkaran (dalam cm²)\n• Q = nilai numerik jumlah keliling kedua lingkaran tersebut (dalam cm)\nHubungan yang benar antara P dan Q adalah...",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = 2Q",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 2,
+    "explanation": "Jangan langsung menganggap informasi kurang! Faktorkan rumus luas cincin: P = πR² − πr² = π(R² − r²) = π(R − r)(R + r). Substitusi R − r = 2 menghasilkan P = 2π(R + r). Sementara itu, jumlah keliling kedua lingkaran adalah Q = 2πR + 2πr = 2π(R + r). Untuk semua nilai R > r > 0 yang memenuhi R − r = 2, nilai numerik P dan Q selalu identik: P = Q.",
+    "ref": "TIU Numerik — Geometri Aljabar (Luas Cincin vs Keliling)"
+  },
+  {
+    "id": "TIU-085",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Diketahui x dan y adalah dua bilangan real positif berbeda (x ≠ y). Didefinisikan:\n• A = (x + y) / 2 (rata-rata aritmatika)\n• G = √(xy) (rata-rata geometrik)\n• H = 2xy / (x + y) (rata-rata harmonik)\nJika P = (A + H) / 2 dan Q = G, hubungan yang benar antara P dan Q adalah...",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = G²",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 0,
+    "explanation": "Perhatikan identitas penting: A × H = [(x + y)/2] × [2xy/(x + y)] = xy = G², sehingga H = G² / A. Substitusi ke P − Q: (A + H)/2 − G = (A + G²/A − 2G)/2 = (A − G)² / (2A). Karena x, y > 0 dan x ≠ y, ketaksamaan AM–GM menjamin A > G secara ketat dan A > 0. Akibatnya (A − G)² / (2A) > 0, sehingga P > Q selalu berlaku (G bukan titik tengah aritmatika antara A dan H, melainkan rata-rata geometriknya!).",
+    "ref": "TIU Numerik — Ketaksamaan Rata-Rata AM, GM, dan HM"
+  },
+  {
+    "id": "TIU-086",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "difficulty": "hots",
+    "question": "Dua pekerja, A dan B, menyelesaikan sebuah proyek bersama-sama tepat dalam 12 hari. Informasi tambahan:\n(1) Jika salah satu dari mereka bekerja 6 hari sendirian lalu sisanya dilanjutkan rekannya sampai tuntas, total waktu proyek adalah 27 hari.\n(2) Kecepatan kerja A lebih tinggi daripada kecepatan kerja B.\n• P = waktu (hari) yang dibutuhkan A untuk menyelesaikan proyek sendirian\n• Q = 25 hari\nHubungan yang benar antara P dan Q adalah...",
+    "options": [
+      "P > Q",
+      "Q > P",
+      "P = Q",
+      "P = Q − 10",
+      "Hubungan antara P dan Q tidak dapat ditentukan"
+    ],
+    "answer": 1,
+    "explanation": "Misalkan waktu sendiri adalah a dan b hari, sehingga 1/a + 1/b = 1/12. Dari informasi (1), salah satu bekerja 6 hari dan rekannya 21 hari (27 − 6): misalkan x bekerja 6 hari dan y bekerja 21 hari, maka 6/x + 21/y = 1. Kurangi dengan 6(1/x + 1/y) = 1/2 ⇒ 15/y = 1/2 ⇒ y = 30 dan x = 20. Tanpa informasi (2), a bisa 20 (< Q) atau 30 (> Q). Namun informasi (2) memastikan A lebih cepat dari B, sehingga a = 20 dan b = 30. Jadi P = 20 < 25 = Q, artinya Q > P.",
+    "ref": "TIU Numerik — Kecukupan Data Soal Cerita P vs Q"
+  },
+  {
+    "id": "TIU-087",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Sebuah tandon dapat diisi penuh oleh Pipa A dalam 8 jam dan Pipa B dalam 10 jam, sedangkan Pipa pembuangan C dapat mengosongkan tandon penuh dalam 20 jam. Pukul 07.00, tandon kosong; Pipa A dan B dibuka bergantian tiap 1 jam (A di jam ke-1, B di jam ke-2, A di jam ke-3, dst.). Tepat pukul 11.00 (setelah 4 jam), Pipa C ikut terbuka dan terus mengalir tanpa henti sementara A dan B tetap bergantian tiap jam (A jam ganjil, B jam genap). Pada pukul berapakah tandon tepat penuh?",
+    "options": [
+      "18.40",
+      "19.20",
+      "19.30",
+      "19.40",
+      "20.00"
+    ],
+    "answer": 3,
+    "explanation": "Gunakan KPK(8, 10, 20) = 40 satuan kapasitas. Laju: A = +5/jam, B = +4/jam, C = −2/jam. Jam 1–4 (07.00–11.00): A(+5) + B(+4) + A(+5) + B(+4) = 18 satuan; sisa 22 satuan. Mulai pukul 11.00 (C terbuka): jam ganjil (A+C) = +3/jam, jam genap (B+C) = +2/jam, sehingga 1 siklus 2 jam mengisi +5 satuan. Setelah 4 siklus (8 jam, hingga pukul 19.00): terisi 4 × 5 = 20 satuan (total 38/40); sisa 2 satuan. Pukul 19.00 masuk jam ganjil (A+C = +3/jam), sehingga perlu 2/3 jam = 40 menit. Tandon penuh tepat pukul 19.40.",
+    "ref": "TIU Numerik — Tiga Pipa Bergantian & Kebocoran Tengah Jalan"
+  },
+  {
+    "id": "TIU-088",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Tiga teknisi (P, Q, dan R) memiliki perbandingan efisiensi: P bekerja 2 kali lebih cepat daripada Q, sedangkan efisiensi R sebesar 75% dari efisiensi Q. Jika ketiganya bekerja bersama, proyek migrasi arsip selesai tepat dalam 12 hari. Pada pelaksanaannya, ketiganya bekerja bersama selama 4 hari, lalu P dipindahtugaskan sehingga sisa pekerjaan dikerjakan Q dan R selama 6 hari. Setelah hari ke-10, teknisi baru S yang efisiensinya 1,5 kali efisiensi Q bergabung bersama Q dan R. Berapa hari tambahan (setelah hari ke-10) yang dibutuhkan hingga proyek tuntas?",
+    "options": [
+      "4 hari",
+      "5 hari",
+      "6 hari",
+      "7 hari",
+      "8 hari"
+    ],
+    "answer": 2,
+    "explanation": "Tetapkan efisiensi Q = 1 satuan/hari, sehingga P = 2, R = 0,75, dan S = 1,5. Laju bertiga (P+Q+R) = 3,75 satuan/hari; total beban kerja = 12 × 3,75 = 45 satuan. Selama 4 hari pertama: 4 × 3,75 = 15 satuan selesai (sisa 30). Selama hari ke-5 s.d. ke-10 (6 hari), Q+R = 1,75/hari menyelesaikan 6 × 1,75 = 10,5 satuan (sisa 19,5). Mulai hari ke-11, laju Q+R+S = 1 + 0,75 + 1,5 = 3,25/hari. Waktu tambahan = 19,5 / 3,25 = 6 hari.",
+    "ref": "TIU Numerik — Rasio Efisiensi & Pergantian Pekerja Bertahap"
+  },
+  {
+    "id": "TIU-089",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Sebuah kereta barang melaju konstan: ia memerlukan 12 detik untuk melintasi tiang sinyal dan 36 detik untuk melintasi seluruh jembatan sepanjang 480 meter. Dari arah berlawanan pada rel sejajar, kereta ekspres sepanjang 210 meter melaju dengan kecepatan 90 km/jam. Berapa detik waktu yang dibutuhkan sejak ujung depan kedua kereta bertemu hingga ekor keduanya tepat saling lepas?",
+    "options": [
+      "8 detik",
+      "9 detik",
+      "11 detik",
+      "12 detik",
+      "10 detik"
+    ],
+    "answer": 4,
+    "explanation": "Cari kecepatan (v) dan panjang (L) kereta barang: melewati tiang berarti menempuh L dalam 12 detik; melewati jembatan berarti menempuh L + 480 dalam 36 detik. Selisihnya: 480 m ditempuh dalam 36 − 12 = 24 detik ⇒ v_barang = 480 / 24 = 20 m/s, dan L_barang = 20 × 12 = 240 m. Konversi kecepatan kereta ekspres: 90 km/jam = 90 × (1000/3600) = 25 m/s. Karena berlawanan arah, kecepatan relatif = 20 + 25 = 45 m/s, dan total jarak berpapasan = 240 + 210 = 450 m. Waktu = 450 / 45 = 10 detik.",
+    "ref": "TIU Numerik — Kereta Api, Jembatan & Gerak Relatif"
+  },
+  {
+    "id": "TIU-090",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Seorang vendor membeli satu unit server seharga Rp8.000.000 dan mengeluarkan biaya perakitan sebesar 10% dari harga beli. Vendor ingin memperoleh laba bersih tepat 20% dari total modal (harga beli + biaya perakitan) yang dihitung dari pendapatan sebelum PPN. Saat promo, vendor memberi diskon bertingkat 20% lalu tambahan diskon 12% dari harga label; selain itu pembeli membayar PPN 11% yang seluruhnya disetor ke negara. Berapakah harga label awal server tersebut?",
+    "options": [
+      "Rp15.000.000",
+      "Rp13.500.000",
+      "Rp14.400.000",
+      "Rp15.529.412",
+      "Rp16.650.000"
+    ],
+    "answer": 0,
+    "explanation": "Total modal = 8.000.000 + 10% × 8.000.000 = Rp8.800.000. Target penerimaan bersih vendor (sebelum PPN) = 8.800.000 × 1,20 = Rp10.560.000. Jangan terpengaruh PPN 11% karena pajak keluaran ditanggung pembeli dan disetor ke negara (tidak memotong maupun menambah laba vendor). Faktor harga setelah diskon bertingkat 20% + 12% adalah 0,80 × 0,88 = 0,704 (bukan 1 − 0,32 = 0,68!). Maka harga label awal = 10.560.000 / 0,704 = Rp15.000.000.",
+    "ref": "TIU Numerik — Diskon Bertingkat, Target Margin & PPN"
+  },
+  {
+    "id": "TIU-091",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Sebuah bejana berisi 60 liter larutan alkohol berkadar 40%. Sebanyak 15 liter larutan dikeluarkan lalu digantikan dengan 15 liter air murni (kadar 0%). Selanjutnya, ditambahkan x liter larutan alkohol berkadar 80% sehingga kadar larutan akhir menjadi tepat 50%. Berapakah nilai x?",
+    "options": [
+      "20 liter",
+      "30 liter",
+      "36 liter",
+      "40 liter",
+      "45 liter"
+    ],
+    "answer": 3,
+    "explanation": "Lacak volume alkohol murni di tiap tahap: (1) Awal: 40% × 60 = 24 L alkohol. (2) Dikeluarkan 15 L (1/4 bagian larutan): alkohol berkurang 1/4 × 24 = 6 L, sehingga tersisa 18 L alkohol dalam 45 L larutan. (3) Ditambah 15 L air murni: volume kembali 60 L, tetapi alkohol tetap 18 L (kadar turun menjadi 30%). (4) Ditambah x L larutan 80%: (18 + 0,8x) / (60 + x) = 0,50 ⇒ 18 + 0,8x = 30 + 0,5x ⇒ 0,3x = 12 ⇒ x = 40 liter.",
+    "ref": "TIU Numerik — Konsentrasi Campuran & Pengenceran Multi-Tahap"
+  },
+  {
+    "id": "TIU-092",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Lima tahun yang lalu, usia Ayah adalah 5 kali usia Bima. Empat tahun yang akan datang, jumlah usia Ayah dan Bima adalah 72 tahun. Sementara itu, usia Caca saat ini memenuhi ketentuan: kelak ketika Bima tepat berusia sama dengan usia Caca saat ini, usia Ayah akan tepat 3 kali usia Caca saat ini. Berapakah usia Caca pada 7 tahun yang akan datang?",
+    "options": [
+      "18 tahun",
+      "25 tahun",
+      "21 tahun",
+      "24 tahun",
+      "28 tahun"
+    ],
+    "answer": 1,
+    "explanation": "Susun persamaan dari tiga titik waktu (misal usia sekarang A, B, C): (1) A − 5 = 5(B − 5) ⇒ A = 5B − 20. (2) (A + 4) + (B + 4) = 72 ⇒ A + B = 64. Substitusi: 6B − 20 = 64 ⇒ 6B = 84 ⇒ B = 14 tahun dan A = 50 tahun (selisih tetap A − B = 36 tahun). (3) Ketika Bima mencapai usia C saat ini, usia Ayah adalah C + 36. Dari syarat C + 36 = 3C ⇒ 2C = 36 ⇒ C = 18 tahun. Jadi usia Caca 7 tahun lagi = 18 + 7 = 25 tahun.",
+    "ref": "TIU Numerik — Soal Usia Tiga Titik Waktu"
+  },
+  {
+    "id": "TIU-093",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Jika tanggal 17 Agustus 1898 jatuh pada hari Rabu, maka pada hari apakah tanggal 5 November 1903 jatuh? (Terapkan aturan tahun kabisat kalender Masehi/Gregorian secara tepat.)",
+    "options": [
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Jumat",
+      "Kamis"
+    ],
+    "answer": 4,
+    "explanation": "Hati-hati jebakan abad! Tahun 1900 habis dibagi 100 tetapi TIDAK habis dibagi 400, sehingga 1900 BUKAN tahun kabisat. Jadi di antara 17 Agustus 1898 hingga 17 Agustus 1903 (tepat 5 tahun), tidak ada satu pun tahun kabisat (tambahan hari = 5 × 365 = 1.825 hari; 1.825 mod 7 = 5 hari). Lalu dari 17 Agustus ke 5 November: sisa Agustus (31 − 17 = 14) + September (30) + Oktober (31) + November (5) = 80 hari; 80 mod 7 = 3 hari. Total pergeseran = (5 + 3) mod 7 = 1 hari. Rabu + 1 hari = Kamis.",
+    "ref": "TIU Numerik — Aritmatika Kalender (mod 7) & Aturan Kabisat Abad"
+  },
+  {
+    "id": "TIU-094",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Di sebuah kantor pelayanan pajak, 20% SPT yang masuk tergolong beranomali tinggi dan 80% sisanya normal. Sistem analitik memunculkan peringatan (red flag) dengan tingkat ketepatan:\n• Peluang red flag muncul pada SPT beranomali tinggi adalah 85%.\n• Peluang red flag keliru muncul pada SPT normal (false positive) adalah 15%.\nJika satu SPT dipilih acak dan sistem memunculkan red flag, berapakah peluang bahwa SPT tersebut BENAR-BENAR beranomali tinggi?",
+    "options": [
+      "12/29",
+      "17/20",
+      "17/29",
+      "17/35",
+      "17/100"
+    ],
+    "answer": 2,
+    "explanation": "Terapkan Teorema Bayes (jangan terkecoh base-rate fallacy 85%!). Hitung dua jalur munculnya red flag: (1) Benar positif: P(A ∧ F) = 0,20 × 0,85 = 0,17. (2) Salah positif: P(N ∧ F) = 0,80 × 0,15 = 0,12. Total peluang red flag = P(F) = 0,17 + 0,12 = 0,29. Peluang bersyarat SPT benar-benar beranomali tinggi diketahui muncul red flag adalah P(A | F) = 0,17 / 0,29 = 17/29 (sekitar 58,6%).",
+    "ref": "TIU Numerik — Peluang Bersyarat & Teorema Bayes"
+  },
+  {
+    "id": "TIU-095",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Tujuh pejabat (1 Kepala Kantor, 1 Sekretaris, dan 5 Kepala Seksi termasuk Seksi A dan Seksi B) duduk mengelilingi meja bundar. Jika Kepala Kantor dan Sekretaris WAJIB duduk berdampingan, sedangkan Kepala Seksi A dan Kepala Seksi B TIDAK BOLEH duduk berdampingan, berapa banyak susunan duduk melingkar yang berbeda?",
+    "options": [
+      "144",
+      "96",
+      "120",
+      "192",
+      "240"
+    ],
+    "answer": 0,
+    "explanation": "Gunakan permutasi siklik dan prinsip komplemen: (1) Anggap {Kepala, Sekretaris} sebagai 1 blok sehingga tersisa 6 unsur melingkar: (6 − 1)! × 2! (tukar posisi internal blok) = 120 × 2 = 240 susunan. (2) Hitung pelanggaran saat {Kepala, Sekretaris} berdampingan DAN {A, B} juga berdampingan: tersisa 5 unsur melingkar ⇒ (5 − 1)! × 2! × 2! = 24 × 4 = 96 susunan. (3) Kurangkan: 240 − 96 = 144 susunan valid.",
+    "ref": "TIU Numerik — Permutasi Siklik Bersyarat Ganda"
+  },
+  {
+    "id": "TIU-096",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Seorang staf harus memasukkan 5 surat pemberitahuan berbeda ke dalam 5 amplop berbeda yang masing-masing telah bertuliskan nama wajib pajak yang berbeda secara acak (satu surat per amplop). Berapa banyak kemungkinan susunan sehingga SETIDAKNYA SATU surat masuk ke amplop yang tepat sesuai namanya?",
+    "options": [
+      "44",
+      "75",
+      "96",
+      "76",
+      "119"
+    ],
+    "answer": 3,
+    "explanation": "Gunakan metode komplemen: total semua susunan = 5! = 120. Komplemen dari \"setidaknya satu tepat\" adalah \"seluruh 5 surat salah alamat\" (derangement D₅). Rumus derangement: D₅ = 5!(1/2! − 1/3! + 1/4! − 1/5!) = 60 − 20 + 5 − 1 = 44 (atau melalui rekurensi Dₙ = (n−1)(Dₙ₋₁ + Dₙ₋₂) dengan D₁=0, D₂=1, D₃=2, D₄=9, D₅ = 4×(9+2) = 44). Maka banyak susunan dengan minimal satu surat tepat = 120 − 44 = 76.",
+    "ref": "TIU Numerik — Derangement & Inklusi-Eksklusi"
+  },
+  {
+    "id": "TIU-097",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "difficulty": "hots",
+    "question": "Nilai ujian 8 peserta (terurut dari terkecil ke terbesar) adalah bilangan bulat: 60, 65, 70, x, 76, 80, 85, 95 dengan rata-rata 75,5. Kemudian nilai terendah (60) dan nilai tertinggi (95) dikeluarkan, lalu satu peserta susulan bernilai y bergabung sehingga rata-rata 7 peserta terbaru menjadi tepat 76. Manakah pernyataan yang BENAR mengenai perubahan ukuran statistik data terbaru dibanding data awal?",
+    "options": [
+      "Rata-rata naik 0,5; median naik 1,0; jangkauan turun 15",
+      "Rata-rata naik 0,5; median naik 1,5; jangkauan turun 15",
+      "Rata-rata naik 0,5; median naik 1,5; jangkauan turun 10",
+      "Rata-rata naik 0,5; median turun 0,5; jangkauan turun 15",
+      "Rata-rata naik 0,5; median naik 2,0; jangkauan turun 20"
+    ],
+    "answer": 1,
+    "explanation": "Hitung x: total awal = 8 × 75,5 = 604; jumlah 7 nilai lain = 60 + 65 + 70 + 76 + 80 + 85 + 95 = 531 ⇒ x = 73. Statistik awal ([60, 65, 70, 73, 76, 80, 85, 95]): rata-rata = 75,5; median = (73 + 76)/2 = 74,5; jangkauan = 95 − 60 = 35. Setelah mengeluarkan 60 dan 95, jumlah tersisa = 604 − 155 = 449. Target total 7 peserta = 7 × 76 = 532 ⇒ y = 532 − 449 = 83. Data baru terurut: [65, 70, 73, 76, 80, 83, 85] ⇒ rata-rata = 76 (+0,5); median (suku ke-4) = 76 (+1,5); jangkauan = 85 − 65 = 20 (−15).",
+    "ref": "TIU Numerik — Statistika (Perubahan Rata-Rata, Median & Jangkauan)"
+  },
+  {
+    "id": "TIU-098",
+    "category": "TIU",
+    "topic": "Numerik — Interpretasi Tabel",
+    "difficulty": "hots",
+    "svg": "<svg viewBox='0 0 580 296' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='0' y='0' width='580' height='296' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='0' y='0' width='580' height='36' rx='10' fill='#0f2942'/><rect x='0' y='20' width='580' height='16' fill='#0f2942'/><text x='18' y='23' font-size='12.5' font-weight='700' fill='#ffffff'>Realisasi Penerimaan PPh Non-Migas, PPN &amp; Total (Rp Triliun), 2020–2024</text><line x1='56' y1='250' x2='556' y2='250' stroke='#64748b' stroke-width='1.5'/><text x='48' y='253.5' text-anchor='end' font-size='10' fill='#475569'>0</text><line x1='56' y1='217.7' x2='556' y2='217.7' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='221.2' text-anchor='end' font-size='10' fill='#475569'>300</text><line x1='56' y1='185.3' x2='556' y2='185.3' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='188.8' text-anchor='end' font-size='10' fill='#475569'>600</text><line x1='56' y1='153' x2='556' y2='153' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='156.5' text-anchor='end' font-size='10' fill='#475569'>900</text><line x1='56' y1='120.7' x2='556' y2='120.7' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='124.2' text-anchor='end' font-size='10' fill='#475569'>1200</text><line x1='56' y1='88.3' x2='556' y2='88.3' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='91.8' text-anchor='end' font-size='10' fill='#475569'>1500</text><line x1='56' y1='56' x2='556' y2='56' stroke='#e2e8f0' stroke-width='1'/><text x='48' y='59.5' text-anchor='end' font-size='10' fill='#475569'>1800</text><rect x='80' y='196.1' width='24' height='53.9' rx='2' fill='#1d4ed8'/><text x='92.0' y='192.1' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1e3a8a'>500</text><rect x='108' y='206.9' width='24' height='43.1' rx='2' fill='#0d9488'/><text x='120.0' y='202.9' text-anchor='middle' font-size='9.5' font-weight='700' fill='#115e59'>400</text><text x='106.0' y='266.0' text-anchor='middle' font-size='11' font-weight='700' fill='#0f2942'>2020</text><rect x='180' y='185.3' width='24' height='64.7' rx='2' fill='#1d4ed8'/><text x='192.0' y='181.3' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1e3a8a'>600</text><rect x='208' y='198.3' width='24' height='51.7' rx='2' fill='#0d9488'/><text x='220.0' y='194.3' text-anchor='middle' font-size='9.5' font-weight='700' fill='#115e59'>480</text><text x='206.0' y='266.0' text-anchor='middle' font-size='11' font-weight='700' fill='#0f2942'>2021</text><rect x='280' y='174.6' width='24' height='75.4' rx='2' fill='#1d4ed8'/><text x='292.0' y='170.6' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1e3a8a'>700</text><rect x='308' y='187.5' width='24' height='62.5' rx='2' fill='#0d9488'/><text x='320.0' y='183.5' text-anchor='middle' font-size='9.5' font-weight='700' fill='#115e59'>580</text><text x='306.0' y='266.0' text-anchor='middle' font-size='11' font-weight='700' fill='#0f2942'>2022</text><rect x='380' y='162.7' width='24' height='87.3' rx='2' fill='#1d4ed8'/><text x='392.0' y='158.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1e3a8a'>810</text><rect x='408' y='176.7' width='24' height='73.3' rx='2' fill='#0d9488'/><text x='420.0' y='172.7' text-anchor='middle' font-size='9.5' font-weight='700' fill='#115e59'>680</text><text x='406.0' y='266.0' text-anchor='middle' font-size='11' font-weight='700' fill='#0f2942'>2023</text><rect x='480' y='149.8' width='24' height='100.2' rx='2' fill='#1d4ed8'/><text x='492.0' y='145.8' text-anchor='middle' font-size='9.5' font-weight='700' fill='#1e3a8a'>930</text><rect x='508' y='167' width='24' height='83.0' rx='2' fill='#0d9488'/><text x='520.0' y='163.0' text-anchor='middle' font-size='9.5' font-weight='700' fill='#115e59'>770</text><text x='506.0' y='266.0' text-anchor='middle' font-size='11' font-weight='700' fill='#0f2942'>2024</text><polyline points='106.0,153.0 206.0,133.6 306.0,112.0 406.0,89.4 506.0,66.8' fill='none' stroke='#d97706' stroke-width='2.5' stroke-linejoin='round'/><circle cx='106.0' cy='153.0' r='4.2' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/><text x='106.0' y='145.0' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>900</text><circle cx='206.0' cy='133.6' r='4.2' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/><text x='206.0' y='125.6' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>1080</text><circle cx='306.0' cy='112.0' r='4.2' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/><text x='306.0' y='104.0' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>1280</text><circle cx='406.0' cy='89.4' r='4.2' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/><text x='406.0' y='81.4' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>1490</text><circle cx='506.0' cy='66.8' r='4.2' fill='#d97706' stroke='#ffffff' stroke-width='1.5'/><text x='506.0' y='58.8' text-anchor='middle' font-size='10' font-weight='800' fill='#b45309'>1700</text><rect x='110' y='273' width='12' height='10' rx='2' fill='#1d4ed8'/><text x='126' y='282' font-size='10.5' fill='#334155'>PPh Non-Migas</text><rect x='232' y='273' width='12' height='10' rx='2' fill='#0d9488'/><text x='248' y='282' font-size='10.5' fill='#334155'>PPN &amp; PPnBM</text><line x1='346' y1='278' x2='364' y2='278' stroke='#d97706' stroke-width='2.5'/><circle cx='355' cy='278' r='3.5' fill='#d97706'/><text x='370' y='282' font-size='10.5' fill='#334155'>Total (PPh + PPN)</text><text x='18' y='49' font-size='9.5' font-weight='600' fill='#64748b'>Rp T</text></svg>",
+    "question": "Cermati grafik batang dan garis realisasi penerimaan pajak (PPh Non-Migas, PPN & PPnBM, serta Total) tahun 2020–2024 berikut. Manakah pernyataan analisis yang PALING TEPAT berdasarkan data grafik?",
+    "options": [
+      "Laju pertumbuhan kumulatif 2020–2024 PPh (86,0%) melampaui PPN (92,5%), dan lompatan nominal total terbesar terjadi di 2020–2021",
+      "Lompatan persen tahunan total tertinggi terjadi pada 2022–2023 karena kenaikan nominalnya mencapai titik puncak sebesar Rp210 triliun",
+      "Rata-rata pertumbuhan tahunan PPh Non-Migas selalu meningkat secara persentase dari tahun 2020–2021 hingga periode 2023–2024",
+      "Proporsi kontribusi PPN & PPnBM terhadap total penerimaan mengalami penurunan bertahap sejak tahun 2020 sampai tahun 2024",
+      "Laju pertumbuhan kumulatif 2020–2024 PPN (92,5%) melampaui PPh (86,0%), dan lompatan persen total tertinggi terjadi di 2020–2021"
+    ],
+    "answer": 4,
+    "explanation": "Uji tiap metrik secara cermat: (1) Pertumbuhan kumulatif 2020→2024: PPh = +430/500 = +86,0%; PPN = +370/400 = +92,5% (PPN lebih tinggi secara persentase walau kenaikan nominalnya lebih kecil!). (2) Pertumbuhan tahunan (YoY) Total: 2020→2021 = +180/900 = +20,0%; 2021→2022 = +200/1.080 = +18,5%; 2022→2023 = +210/1.280 = +16,4%; 2023→2024 = +210/1.490 = +14,1%. Jadi kenaikan nominal terbesar terjadi di 2022–2023 & 2023–2024 (+Rp210 T), tetapi persentase terbesar terjadi di 2020–2021 (+20,0%). (3) Persentase YoY PPh justru melandai: 20,0% → 16,7% → 15,7% → 14,8%. (4) Proporsi PPN naik dari 400/900 (44,4%) di 2020 menjadi 770/1.700 (45,3%) di 2024.",
+    "ref": "TIU Numerik — Interpretasi Grafik Multi-Seri (Nominal vs Persentase YoY)"
+  },
+  {
+    "id": "TIU-099",
+    "category": "TIU",
+    "topic": "Numerik — Interpretasi Tabel",
+    "difficulty": "hots",
+    "svg": "<svg viewBox='0 0 560 204' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='0' y='0' width='560' height='204' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='0' y='0' width='560' height='36' rx='10' fill='#0f2942'/><rect x='0' y='20' width='560' height='16' fill='#0f2942'/><text x='18' y='23' font-size='12.5' font-weight='700' fill='#ffffff'>Kinerja Penerimaan Pajak &amp; Wajib Pajak Lapor KPP Mandiri (2021–2024)</text><rect x='16' y='46' width='528' height='30' rx='4' fill='#e0f2fe' stroke='#bae6fd' stroke-width='1'/><text x='64' y='65' text-anchor='middle' font-size='11' font-weight='700' fill='#0c4a6e'>Tahun</text><text x='185' y='65' text-anchor='middle' font-size='11' font-weight='700' fill='#0c4a6e'>Target (Rp Miliar)</text><text x='334' y='65' text-anchor='middle' font-size='11' font-weight='700' fill='#0c4a6e'>Realisasi (Rp Miliar)</text><text x='477' y='65' text-anchor='middle' font-size='11' font-weight='700' fill='#0c4a6e'>WP Lapor (Ribu WP)</text><rect x='16' y='78' width='528' height='26' fill='#f8fafc' stroke='#e2e8f0' stroke-width='0.8'/><text x='64' y='95' text-anchor='middle' font-size='11.5' font-weight='700' fill='#334155'>2021</text><text x='185' y='95' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>125</text><text x='334' y='95' text-anchor='middle' font-size='11.5' font-weight='600' fill='#0f2942'>120</text><text x='477' y='95' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>10</text><rect x='16' y='104' width='528' height='26' fill='#ffffff' stroke='#e2e8f0' stroke-width='0.8'/><text x='64' y='121' text-anchor='middle' font-size='11.5' font-weight='700' fill='#334155'>2022</text><text x='185' y='121' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>190</text><text x='334' y='121' text-anchor='middle' font-size='11.5' font-weight='600' fill='#0f2942'>200</text><text x='477' y='121' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>20</text><rect x='16' y='130' width='528' height='26' fill='#f8fafc' stroke='#e2e8f0' stroke-width='0.8'/><text x='64' y='147' text-anchor='middle' font-size='11.5' font-weight='700' fill='#334155'>2023</text><text x='185' y='147' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>350</text><text x='334' y='147' text-anchor='middle' font-size='11.5' font-weight='600' fill='#0f2942'>360</text><text x='477' y='147' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>30</text><rect x='16' y='156' width='528' height='26' fill='#ffffff' stroke='#e2e8f0' stroke-width='0.8'/><text x='64' y='173' text-anchor='middle' font-size='11.5' font-weight='700' fill='#334155'>2024</text><text x='185' y='173' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>650</text><text x='334' y='173' text-anchor='middle' font-size='11.5' font-weight='600' fill='#0f2942'>640</text><text x='477' y='173' text-anchor='middle' font-size='11.5' font-weight='600' fill='#334155'>40</text><line x1='112' y1='46' x2='112' y2='182' stroke='#cbd5e1' stroke-width='0.8'/><line x1='258' y1='46' x2='258' y2='182' stroke='#cbd5e1' stroke-width='0.8'/><line x1='410' y1='46' x2='410' y2='182' stroke='#cbd5e1' stroke-width='0.8'/><text x='18' y='196' font-size='9.8' fill='#64748b'>Catatan: Rp1 Miliar ÷ 1.000 WP = Rp1 Juta/WP. Tahun 2024 merupakan data final audited.</text></svg>",
+    "question": "Berdasarkan tabel kinerja penerimaan pajak dan jumlah Wajib Pajak (WP) lapor KPP Mandiri tahun 2021–2024 berikut, manakah kesimpulan analisis yang BENAR?",
+    "options": [
+      "Rata-rata tertimbang penerimaan per WP periode 2021–2024 adalah Rp12,5 juta, sama dengan rata-rata hitung sederhana keempat tahun",
+      "Lonjakan persentase realisasi tertinggi terjadi pada periode 2023–2024 karena kenaikan nominalnya paling besar, yaitu Rp280 miliar",
+      "Rata-rata tertimbang penerimaan per WP periode 2021–2024 adalah Rp13,2 juta, dan lonjakan persen YoY tertinggi terjadi di 2022–2023",
+      "Realisasi penerimaan pajak hanya mampu melampaui target pada tahun 2022 dan tahun 2024, sedangkan tahun 2021 dan 2023 meleset",
+      "Penerimaan rata-rata per WP selalu meningkat secara konsisten tiap tahun berturut-turut mulai tahun 2021 hingga tahun 2024"
+    ],
+    "answer": 2,
+    "explanation": "Verifikasi seluruh angka tabel: (1) Rasio penerimaan per WP tiap tahun: 2021 = 120/10 = Rp12 jt; 2022 = 200/20 = Rp10 jt (turun!); 2023 = 360/30 = Rp12 jt; 2024 = 640/40 = Rp16 jt. Rata-rata sederhana = (12+10+12+16)/4 = Rp12,5 juta, tetapi rata-rata tertimbang yang benar = total realisasi / total WP = (120+200+360+640) / (10+20+30+40) = 1.320 / 100 = Rp13,2 juta! (2) Pertumbuhan YoY realisasi: 2021→2022 = +80/120 = +66,7%; 2022→2023 = +160/200 = +80,0% (tertinggi!); 2023→2024 = +280/360 = +77,8% (nominal terbesar tetapi % lebih rendah!). (3) Tahun yang melampaui target adalah 2022 (200/190) dan 2023 (360/350), bukan 2024 (640/650).",
+    "ref": "TIU Numerik — Interpretasi Tabel (Rata-Rata Tertimbang & Jebakan YoY)"
+  },
+  {
+    "id": "TIU-100",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "difficulty": "hots",
+    "question": "Cermati keempat premis berikut:\nPremis 1: Semua analis di Tim Khusus adalah pegawai yang bersertifikasi forensik.\nPremis 2: Semua pegawai bersertifikasi forensik wajib menjalani rotasi tahunan, kecuali mereka yang sedang memegang mandat audit rahasia.\nPremis 3: Tidak ada pegawai yang wajib menjalani rotasi tahunan yang merupakan analis di Tim Khusus.\nPremis 4: Sebagian pegawai di kantor pusat adalah analis di Tim Khusus.\nKesimpulan yang PASTI benar secara logis adalah...",
+    "options": [
+      "Semua pegawai yang sedang memegang mandat audit rahasia adalah analis di Tim Khusus",
+      "Sebagian analis di Tim Khusus sedang memegang mandat audit rahasia",
+      "Tidak ada pegawai bersertifikasi forensik yang wajib menjalani rotasi tahunan",
+      "Semua pegawai bersertifikasi forensik sedang memegang mandat audit rahasia",
+      "Tidak ada pegawai di kantor pusat yang wajib menjalani rotasi tahunan"
+    ],
+    "answer": 1,
+    "explanation": "Notasikan: A = analis Tim Khusus, B = bersertifikasi forensik, C = memegang mandat audit rahasia, D = wajib rotasi tahunan. Terjemahan formal: (P1) A → B; (P2) (B ∧ ¬C) → D; (P3) D → ¬A; (P4) ∃x A(x). Rantai deduksi: ambil pegawai x yang ada dari P4 sehingga A(x) benar. Dari P1 diperoleh B(x). Dari kontraposisi P3 (A → ¬D) diperoleh ¬D(x). Karena B(x) dan ¬D(x) benar, kontraposisi P2 memaksa C(x) benar. Jadi ∃x (A(x) ∧ C(x)): sebagian analis di Tim Khusus sedang memegang mandat audit rahasia. Seluruh opsi pengecoh memiliki model penyangkal (counterexample) yang tetap memenuhi P1–P4.",
+    "ref": "TIU Verbal — Silogisme 4 Premis (Verifikasi Model Hingga)"
+  },
+  {
+    "id": "TIU-101",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "difficulty": "hots",
+    "question": "Cermati keempat premis berikut:\nPremis 1: Semua laporan yang akurat lolos verifikasi otomatis, kecuali laporan yang telah disetujui supervisor.\nPremis 2: Sebuah laporan lolos verifikasi otomatis hanya jika kode referensinya valid.\nPremis 3: Sebuah laporan disetujui supervisor hanya jika kode referensinya valid.\nPremis 4: Tidak semua laporan memiliki kode referensi yang valid.\nKesimpulan yang PASTI benar secara logis adalah...",
+    "options": [
+      "Tidak ada laporan yang lolos verifikasi otomatis",
+      "Sebagian laporan yang akurat tidak memiliki kode referensi valid",
+      "Semua laporan yang kode referensinya valid pasti bersifat akurat",
+      "Sebagian laporan bersifat tidak akurat",
+      "Tidak ada laporan yang disetujui supervisor sekaligus lolos otomatis"
+    ],
+    "answer": 3,
+    "explanation": "Notasikan: p = akurat, q = lolos verifikasi otomatis, r = disetujui supervisor, s = kode referensi valid. Terjemahan: (P1) p → (q ∨ r); (P2) q → s; (P3) r → s; (P4) ∃x ¬s(x). Dari P4 terdapat laporan x dengan ¬s(x). Berdasarkan Modus Tollens pada P2 dan P3, diperoleh ¬q(x) dan ¬r(x), sehingga ¬(q(x) ∨ r(x)). Berdasarkan Modus Tollens pada P1, wajib berlaku ¬p(x). Dengan demikian ∃x ¬p(x), artinya sebagian laporan bersifat tidak akurat (ekuivalen dengan tidak semua laporan akurat). Keempat opsi lain dapat dibantah dengan model yang konsisten terhadap P1–P4.",
+    "ref": "TIU Verbal — Silogisme 4 Premis, \"Kecuali\" & \"Hanya Jika\""
+  },
+  {
+    "id": "TIU-102",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "difficulty": "hots",
+    "question": "Tujuh pegawai menempati lantai berbeda (lantai 1 terendah s.d. lantai 7 tertinggi) pada satu gedung kantor. Mereka berasal dari tiga divisi: TI (A, B, C), Audit (D, E), dan Hukum (F, G). Ketentuan penempatan:\n• F menempati tepat 2 lantai di atas D.\n• A berada di lantai yang lebih tinggi dari B, dan B lebih tinggi dari C.\n• Kedua pegawai divisi Audit (D dan E) menempati lantai bernomor genap.\n• G tidak menempati lantai yang bersebelahan dengan lantai pegawai Audit mana pun (D maupun E).\nSiapakah yang menempati lantai 3 dan lantai 6 secara berturut-turut?",
+    "options": [
+      "A dan F",
+      "B dan E",
+      "B dan F",
+      "C dan G",
+      "E dan F"
+    ],
+    "answer": 2,
+    "explanation": "Uji lantai genap untuk (D, E) ∈ {2, 4, 6} dengan syarat F = D + 2 ≤ 7 sehingga D ∈ {2, 4}: (1) Jika D = 2, maka F = 4 dan E ∈ {4, 6} ⇒ E = 6. Tetangga dari Audit {2, 6} adalah {1, 3, 5, 7}, sehingga tidak ada satu pun lantai yang tersisa untuk G (mustahil!). (2) Jadi D wajib di lantai 4, sehingga F = 6 dan E = 2. (3) Tetangga dari Audit {2, 4} adalah {1, 3, 5}, menyisakan hanya lantai 7 bagi G! (4) Tiga lantai tersisa {1, 3, 5} wajib diisi pegawai TI dengan urutan A > B > C ⇒ C = 1, B = 3, A = 5. Urutan unik (1→7): C, E, B, D, A, F, G. Jadi lantai 3 = B dan lantai 6 = F.",
+    "ref": "TIU — Penalaran Analitis 7 Orang Multi-Atribut (Solusi Unik)"
+  },
+  {
+    "id": "TIU-103",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "difficulty": "hots",
+    "question": "Tujuh analis — 3 Senior (H, I, J) dan 4 Junior (K, L, M, N) — dijadwalkan piket masing-masing tepat satu hari dari Senin (hari 1) hingga Minggu (hari 7) dengan aturan:\n• Tidak ada dua analis Senior yang bertugas pada hari berurutan.\n• Terdapat tepat 2 analis yang bertugas di antara H dan I, dengan H lebih awal daripada I.\n• K bertugas tepat 1 hari sebelum L.\n• N bertugas pada akhir pekan (Sabtu atau Minggu).\n• M bertugas di antara J dan H (yakni J < M < H atau H < M < J), serta M bertugas lebih awal daripada K.\nSiapakah yang bertugas pada hari Rabu dan hari Jumat secara berturut-turut?",
+    "options": [
+      "H dan L",
+      "H dan K",
+      "I dan L",
+      "K dan I",
+      "M dan L"
+    ],
+    "answer": 0,
+    "explanation": "Susun kendala secara sistematis: dari syarat tidak ada Senior berurutan dan posisi I = H + 3, kemungkinan pasangan (H, I) adalah (1,4), (2,5), (3,6), (4,7). Pasangan (H, I) = (2,5) gagal karena menyisakan Senior J hanya bisa di 7, sehingga {K,L} berurutan di (3,4) atau (6,7?) — cek N ∈ {6,7}: jika N=6 maka J=7, tersisa 1,3,4 untuk K,L,M ⇒ K=3,L=4,M=1 tetapi M tidak berada di antara H(2) dan J(7)! Evaluasi (4,7): J hanya bisa di 1 atau 2; {K,L} di (2,3) atau (5,6); N di 6 maka (5,6) tertutup ⇒ K=2,L=3,J=1,M=5 gagal karena M tidak di antara J(1) dan H(4). Evaluasi (1,4): J di 6 atau 7; N di 7 atau 6; blok (K,L) wajib di (2,3) dan M di 5, namun M(5) tidak lebih awal dari K(2)! Tersisa satu-satunya kasus valid: H = 3 (Rabu), I = 6 (Sabtu) ⇒ N = 7 (Minggu), J = 1 (Senin), M = 2 (Selasa, tepat di antara J dan H serta sebelum K!), K = 4 (Kamis), L = 5 (Jumat). Jadwal unik (Sen–Min): J, M, H, K, L, I, N. Rabu = H dan Jumat = L.",
+    "ref": "TIU — Penalaran Analitis Jadwal 7 Hari Multi-Atribut (Solusi Unik)"
+  },
+  {
+    "id": "TIU-104",
+    "category": "TIU",
+    "topic": "Figural — Matriks 3×3",
+    "difficulty": "hots",
+    "svg": "<svg viewBox='0 0 306 306' xmlns='http://www.w3.org/2000/svg' width='320' height='320' font-family='sans-serif'><rect x='2' y='2' width='302' height='302' rx='12' fill='#e2e8f0' stroke='#94a3b8' stroke-width='1.5'/><rect x='12' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='56' cy='56' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 60.3 25.3 A 31 31 0 0 1 86.7 51.7' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 86.7 60.3 A 31 31 0 0 1 60.3 86.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 51.7 86.7 A 31 31 0 0 1 25.3 60.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 25.3 51.7 A 31 31 0 0 1 51.7 25.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><rect x='43' y='43' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='58' y='43' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='58' y='58' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='43' y='58' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='108' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='152' cy='56' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 156.3 25.3 A 31 31 0 0 1 182.7 51.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 182.7 60.3 A 31 31 0 0 1 156.3 86.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 147.7 86.7 A 31 31 0 0 1 121.3 60.3' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 121.3 51.7 A 31 31 0 0 1 147.7 25.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><rect x='139' y='43' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='154' y='43' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='154' y='58' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='139' y='58' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='204' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='248' cy='56' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 252.3 25.3 A 31 31 0 0 1 278.7 51.7' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 278.7 60.3 A 31 31 0 0 1 252.3 86.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 243.7 86.7 A 31 31 0 0 1 217.3 60.3' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 217.3 51.7 A 31 31 0 0 1 243.7 25.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><rect x='235' y='43' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='250' y='43' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='250' y='58' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='235' y='58' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='12' y='108' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='56' cy='152' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 60.3 121.3 A 31 31 0 0 1 86.7 147.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 86.7 156.3 A 31 31 0 0 1 60.3 182.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 51.7 182.7 A 31 31 0 0 1 25.3 156.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 25.3 147.7 A 31 31 0 0 1 51.7 121.3' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><rect x='43' y='139' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='58' y='139' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='58' y='154' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='43' y='154' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='108' y='108' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='152' cy='152' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 156.3 121.3 A 31 31 0 0 1 182.7 147.7' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 182.7 156.3 A 31 31 0 0 1 156.3 182.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 147.7 182.7 A 31 31 0 0 1 121.3 156.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 121.3 147.7 A 31 31 0 0 1 147.7 121.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><rect x='139' y='139' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='154' y='139' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='154' y='154' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='139' y='154' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='204' y='108' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='248' cy='152' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 252.3 121.3 A 31 31 0 0 1 278.7 147.7' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 278.7 156.3 A 31 31 0 0 1 252.3 182.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 243.7 182.7 A 31 31 0 0 1 217.3 156.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 217.3 147.7 A 31 31 0 0 1 243.7 121.3' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><rect x='235' y='139' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='250' y='139' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='250' y='154' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='235' y='154' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='12' y='204' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='56' cy='248' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 60.3 217.3 A 31 31 0 0 1 86.7 243.7' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 86.7 252.3 A 31 31 0 0 1 60.3 278.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 51.7 278.7 A 31 31 0 0 1 25.3 252.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 25.3 243.7 A 31 31 0 0 1 51.7 217.3' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><rect x='43' y='235' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='58' y='235' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='58' y='250' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='43' y='250' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='108' y='204' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='152' cy='248' r='31' fill='none' stroke='#f1f5f9' stroke-width='5'/><path d='M 156.3 217.3 A 31 31 0 0 1 182.7 243.7' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 182.7 252.3 A 31 31 0 0 1 156.3 278.7' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><path d='M 147.7 278.7 A 31 31 0 0 1 121.3 252.3' fill='none' stroke='#0f2942' stroke-width='5.5' stroke-linecap='round'/><path d='M 121.3 243.7 A 31 31 0 0 1 147.7 217.3' fill='none' stroke='#e2e8f0' stroke-width='1.6' stroke-linecap='round'/><rect x='139' y='235' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='154' y='235' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='154' y='250' width='11' height='11' rx='2' fill='#dc2626' stroke='#991b1b' stroke-width='1.1'/><rect x='139' y='250' width='11' height='11' rx='2' fill='#f8fafc' stroke='#cbd5e1' stroke-width='0.9'/><rect x='204' y='204' width='88' height='88' rx='8' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2' stroke-dasharray='5 4'/><text x='248' y='262' text-anchor='middle' font-size='40' font-weight='800' fill='#1d4ed8'>?</text></svg>",
+    "question": "Perhatikan matriks figural 3×3 berikut. Setiap kotak memiliki dua lapisan independen: empat busur luar (kanan-atas, kanan-bawah, kiri-bawah, kiri-atas) dan empat kotak kecil merah di dalam (2×2). Manakah konfigurasi yang TEPAT untuk menggantikan tanda tanya (?) di kanan bawah?",
+    "options": [
+      "Dua busur luar (kiri-atas dan kiri-bawah) dan 1 kotak merah kanan-atas",
+      "Tiga busur luar (kiri-atas, kanan-atas, kiri-bawah; tanpa kanan-bawah) dan 4 kotak merah penuh",
+      "Satu busur luar (kanan-atas) dan 1 kotak merah kanan-atas",
+      "Tiga busur luar (kiri-atas, kanan-atas, kiri-bawah; tanpa kanan-bawah) dan 3 kotak merah (tanpa kiri-atas)",
+      "Tiga busur luar (kiri-atas, kanan-atas, kiri-bawah; tanpa kanan-bawah) dan 1 kotak merah kanan-atas"
+    ],
+    "answer": 4,
+    "explanation": "Matriks memakai dua operasi himpunan Boolean berbeda yang berlaku konsisten baik per baris (Kol 1 op Kol 2 = Kol 3) maupun per kolom (Baris 1 op Baris 2 = Baris 3): (1) Busur luar mengikuti GABUNGAN (∪ / OR) — setiap busur yang muncul di salah satu sel muncul di sel hasil. Baris 3: {kanan-atas, kiri-atas, kiri-bawah} ∪ {kanan-atas, kiri-bawah} = {kiri-atas, kanan-atas, kiri-bawah} (3 busur, tanpa kanan-bawah). (2) Kotak kecil merah mengikuti IRISAN (∩ / AND) — hanya kotak yang sama-sama merah di kedua sel yang bertahan. Baris 3: {kiri-atas, kanan-atas, kiri-bawah} ∩ {kanan-atas, kanan-bawah} = {kanan-atas saja}. Cek silang Kolom 3 menghasilkan jawaban identik (gabungan busur: 3 busur tanpa kanan-bawah; irisan merah: hanya kanan-atas).",
+    "ref": "TIU Figural — Matriks 3×3 Boolean Ganda (Union & Intersection)"
+  },
+  {
+    "id": "TIU-105",
+    "category": "TIU",
+    "topic": "Figural — Penalaran Ruang",
+    "difficulty": "hots",
+    "svg": "<svg viewBox='0 0 580 304' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='0' y='0' width='580' height='304' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='0' y='0' width='580' height='34' rx='10' fill='#0f2942'/><rect x='0' y='18' width='580' height='16' fill='#0f2942'/><text x='18' y='22' font-size='12' font-weight='700' fill='#ffffff'>Jaring-Jaring Kubus (Sisi Luar) &amp; 5 Proyeksi Kubus Isometrik (1)–(5)</text><rect x='12' y='44' width='214' height='196' rx='8' fill='#f8fafc' stroke='#e2e8f0' stroke-width='1'/><text x='119' y='62' text-anchor='middle' font-size='10.5' font-weight='700' fill='#334155'>Jaring-Jaring (dilipat ke belakang)</text><rect x='73' y='74' width='46' height='46' fill='#eff6ff' stroke='#475569' stroke-width='1.6'/><polygon points='96.0,81.4 107.0,96.1 100.1,96.1 100.1,111.7 91.9,111.7 91.9,96.1 85.0,96.1' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.8'/><rect x='27' y='120' width='46' height='46' fill='#ecfdf5' stroke='#475569' stroke-width='1.6'/><circle cx='50.0' cy='143.0' r='11.5' fill='none' stroke='#059669' stroke-width='3'/><circle cx='50.0' cy='143.0' r='4.1' fill='#059669'/><rect x='73' y='120' width='46' height='46' fill='#fef2f2' stroke='#475569' stroke-width='1.6'/><line x1='83.1' y1='155.9' x2='108.9' y2='130.1' stroke='#dc2626' stroke-width='3.4' stroke-linecap='round'/><circle cx='87.3' cy='134.3' r='4.6' fill='#dc2626'/><rect x='119' y='120' width='46' height='46' fill='#fffbeb' stroke='#475569' stroke-width='1.6'/><polygon points='128.2,130.1 155.8,130.1 155.8,137.5 145.7,137.5 145.7,156.8 138.3,156.8 138.3,137.5 128.2,137.5' fill='#d97706' stroke='#92400e' stroke-width='0.8'/><rect x='119' y='166' width='46' height='46' fill='#f5f3ff' stroke='#475569' stroke-width='1.6'/><polygon points='138.3,175.2 145.7,175.2 145.7,185.3 155.8,185.3 155.8,192.7 145.7,192.7 145.7,202.8 138.3,202.8 138.3,192.7 128.2,192.7 128.2,185.3 138.3,185.3' fill='#7c3aed' stroke='#4c1d95' stroke-width='0.8'/><rect x='165' y='166' width='46' height='46' fill='#f1f5f9' stroke='#475569' stroke-width='1.6'/><polygon points='174.2,184.4 174.7,188.0 176.0,191.3 178.2,194.2 181.1,196.4 184.4,197.7 188.0,198.2 191.6,197.7 194.9,196.4 197.8,194.2 200.0,191.3 201.3,188.0 201.8,184.4' fill='#0f2942' stroke='#0f2942' stroke-width='0.8'/><line x1='174.2' y1='184.4' x2='201.8' y2='184.4' stroke='#0f2942' stroke-width='2' stroke-linecap='round'/><circle cx='188.0' cy='177.5' r='3.4' fill='#0f2942'/><rect x='238.0' y='48.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='290.0,62.0 324.6,82.0 290.0,102.0 255.4,82.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='301.8,88.8 282.4,87.2 287.6,84.2 275.8,77.4 282.0,73.8 293.8,80.6 299.0,77.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='255.4,82.0 290.0,102.0 290.0,142.0 255.4,122.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='262.3,94.8 283.1,106.8 283.1,113.2 275.5,108.8 275.5,125.6 269.9,122.4 269.9,105.6 262.3,101.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='290.0,102.0 324.6,82.0 324.6,122.0 290.0,142.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='304.5,101.6 310.1,98.4 310.1,107.2 317.7,102.8 317.7,109.2 310.1,113.6 310.1,122.4 304.5,125.6 304.5,116.8 296.9,121.2 296.9,114.8 304.5,110.4' fill='#7c3aed' stroke='#4c1d95' stroke-width='0.7' stroke-linejoin='round'/><text x='290' y='154.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(1)</text><rect x='352.0' y='48.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='404.0,62.0 438.6,82.0 404.0,102.0 369.4,82.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='392.2,75.2 411.6,76.8 406.4,79.8 418.2,86.6 412.0,90.2 400.2,83.4 395.0,86.4' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='369.4,82.0 404.0,102.0 404.0,142.0 369.4,122.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='376.3,94.8 397.1,106.8 397.1,113.2 389.5,108.8 389.5,125.6 383.9,122.4 383.9,105.6 376.3,101.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='404.0,102.0 438.6,82.0 438.6,122.0 404.0,142.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='417.9,126.0 420.5,124.0 423.1,121.4 425.2,118.2 426.9,114.8 427.9,111.3 428.2,108.0 427.9,105.1 426.9,102.8 425.2,101.3 423.1,100.6 420.5,100.9 417.9,102.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='417.9' y1='126.0' x2='417.9' y2='102.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='412.7,114.0 411.7,114.8 410.8,115.9 410.3,117.2 410.1,118.5 410.3,119.5 410.8,120.2 411.7,120.3 412.7,120.0 413.7,119.2 414.5,118.1 415.1,116.8 415.3,115.5 415.1,114.5 414.5,113.8 413.7,113.7' fill='#0f2942' stroke='none'/><text x='404' y='154.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(2)</text><rect x='466.0' y='48.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='518.0,62.0 552.6,82.0 518.0,102.0 483.4,82.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='529.8,88.8 510.4,87.2 515.6,84.2 503.8,77.4 510.0,73.8 521.8,80.6 527.0,77.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='483.4,82.0 518.0,102.0 518.0,142.0 483.4,122.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='510.4,105.6 510.4,129.6 504.8,126.4 504.8,117.6 490.3,109.2 490.3,102.8 504.8,111.2 504.8,102.4' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='518.0,102.0 552.6,82.0 552.6,122.0 518.0,142.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='531.9,126.0 534.5,124.0 537.1,121.4 539.2,118.2 540.9,114.8 541.9,111.3 542.2,108.0 541.9,105.1 540.9,102.8 539.2,101.3 537.1,100.6 534.5,100.9 531.9,102.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='531.9' y1='126.0' x2='531.9' y2='102.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='526.7,114.0 525.7,114.8 524.8,115.9 524.3,117.2 524.1,118.5 524.3,119.5 524.8,120.2 525.7,120.3 526.7,120.0 527.7,119.2 528.5,118.1 529.1,116.8 529.3,115.5 529.1,114.5 528.5,113.8 527.7,113.7' fill='#0f2942' stroke='none'/><text x='518' y='154.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(3)</text><rect x='295.0' y='174.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='347.0,188.0 381.6,208.0 347.0,228.0 312.4,208.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='358.8,214.8 339.4,213.2 344.6,210.2 332.8,203.4 339.0,199.8 350.8,206.6 356.0,203.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='312.4,208.0 347.0,228.0 347.0,268.0 312.4,248.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='319.3,220.8 340.1,232.8 340.1,239.2 332.5,234.8 332.5,251.6 326.9,248.4 326.9,231.6 319.3,227.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='347.0,228.0 381.6,208.0 381.6,248.0 347.0,268.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='360.9,252.0 363.5,250.0 366.1,247.4 368.2,244.2 369.9,240.8 370.9,237.3 371.2,234.0 370.9,231.1 369.9,228.8 368.2,227.3 366.1,226.6 363.5,226.9 360.9,228.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='360.9' y1='252.0' x2='360.9' y2='228.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='355.7,240.0 354.7,240.8 353.8,241.9 353.3,243.2 353.1,244.5 353.3,245.5 353.8,246.2 354.7,246.3 355.7,246.0 356.7,245.2 357.5,244.1 358.1,242.8 358.3,241.5 358.1,240.5 357.5,239.8 356.7,239.7' fill='#0f2942' stroke='none'/><text x='347' y='280.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(4)</text><rect x='409.0' y='174.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='461.0,188.0 495.6,208.0 461.0,228.0 426.4,208.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='472.8,214.8 453.4,213.2 458.6,210.2 446.8,203.4 453.0,199.8 464.8,206.6 470.0,203.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='426.4,208.0 461.0,228.0 461.0,268.0 426.4,248.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='433.3,228.0 433.6,231.3 434.7,234.8 436.3,238.2 438.5,241.4 441.0,244.0 443.7,246.0 446.4,247.1 448.9,247.4 451.0,246.7 452.7,245.2 453.7,242.9 454.1,240.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='433.3' y1='228.0' x2='454.1' y2='240.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='446.3,229.5 446.1,228.2 445.5,226.9 444.7,225.8 443.7,225.0 442.7,224.7 441.8,224.8 441.3,225.5 441.1,226.5 441.3,227.8 441.8,229.1 442.7,230.2 443.7,231.0 444.7,231.3 445.5,231.2 446.1,230.5' fill='#0f2942' stroke='none'/><polygon points='461.0,228.0 495.6,208.0 495.6,248.0 461.0,268.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='467.9,232.8 488.7,220.8 488.7,227.2 481.1,231.6 481.1,248.4 475.5,251.6 475.5,234.8 467.9,239.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><text x='461' y='280.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(5)</text><text x='119' y='262' text-anchor='middle' font-size='9.8' fill='#475569'>Pilih SATU kubus isometrik (1)–(5)</text><text x='119' y='276' text-anchor='middle' font-size='9.8' fill='#475569'>yang benar-benar dapat dibentuk</text><text x='119' y='290' text-anchor='middle' font-size='9.8' fill='#475569'>dengan posisi &amp; arah simbol tepat.</text></svg>",
+    "question": "Perhatikan jaring-jaring kubus dengan simbol pada sisi LUAR di sebelah kiri (dilipat ke arah belakang membentuk kubus tertutup). Manakah SATU kubus isometrik bernomor (1)–(5) yang BENAR-BENAR dapat dibentuk dengan posisi sisi serta arah orientasi simbol yang tepat?",
+    "options": [
+      "Kubus (1)",
+      "Kubus (2)",
+      "Kubus (3)",
+      "Kubus (4)",
+      "Kubus (5)"
+    ],
+    "answer": 3,
+    "explanation": "Lipat jaring-jaring dengan sisi diagonal+titik (merah) sebagai pusat depan: sisi panah (biru) menjadi atas; sisi T (oranye) menjadi kanan; sisi plus (ungu) menjadi bawah; sisi setengah lingkaran (hitam) menjadi belakang (berhadapan dengan diagonal+titik); dan sisi cincin (hijau) menjadi kiri. Sisi panah biru dan plus ungu adalah sisi yang BERHADAPAN. Putar kubus agar panah biru menghadap ke atas, sisi T oranye di depan-kiri, dan sisi setengah lingkaran hitam di depan-kanan: (1) mustahil karena panah biru dan plus ungu berhadapan (tidak pernah bertetangga); (2) salah karena panah biru mengarah terbalik (berputar 180° dari posisi asli terhadap sisi T dan setengah lingkaran); (3) salah karena batang huruf T oranye berputar 90°; (5) salah karena pencerminan (urutan siklik T oranye dan setengah lingkaran hitam tertukar terhadap panah biru); (4) tepat sesuai proyeksi rotasi 3D sejati.",
+    "ref": "TIU Figural — Lipatan Jaring-Jaring Kubus & Orientasi Simbol 3D"
   }
 ]

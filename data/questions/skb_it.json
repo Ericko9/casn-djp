@@ -1188,5 +1188,515 @@
     "answer": 1,
     "explanation": "SIEM menggabungkan log dari firewall, server, IAM, dan aplikasi guna menghasilkan korelasi alert real-time serta jejak audit bagi CSIRT/SOC.",
     "ref": "Security Operations — SIEM & CSIRT"
+  },
+  {
+    "id": "SIT-071",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Hasil evaluasi mandiri Indeks SPBE (PermenPANRB No. 59 Tahun 2020) sebuah instansi menunjukkan tingkat kematangan tinggi pada Kebijakan Internal, Tata Kelola, dan Manajemen SPBE, namun capaian Domain Layanan SPBE masih rendah. Sebagai penelaah kebijakan, mengapa prioritas perbaikan pada Domain Layanan SPBE memberikan daya ungkit terbesar terhadap kenaikan Indeks SPBE?",
+    "options": [
+      "Karena Domain Layanan SPBE memegang bobot terbesar sebesar 45,50% dari total indeks sehingga peningkatan layanan langsung mendongkrak skor agregat",
+      "Karena Domain Layanan SPBE mencakup sepuluh indikator kebijakan internal yang otomatis menggandakan skor tata kelola dan manajemen",
+      "Karena evaluasi PermenPANRB mewajibkan nilai Domain Layanan mencapai level lima penuh sebelum nilai tiga domain lainnya boleh dihitung pada indeks akhir",
+      "Karena seluruh indikator layanan hanya dinilai dari dokumen SK tim koordinasi tanpa mensyaratkan bukti operasional sistem nyata",
+      "Karena bobot Domain Layanan SPBE sebesar 65,00% ditetapkan secara dinamis oleh instansi penilai mengikuti jumlah aplikasi layanan publik yang aktif dipakai"
+    ],
+    "answer": 0,
+    "explanation": "Pada PermenPANRB No. 59 Tahun 2020, bobot 4 domain SPBE adalah Kebijakan Internal (13,00%), Tata Kelola (25,00%), Manajemen (16,50%), dan Layanan SPBE (45,50%). Karena mencakup hampir separuh nilai indeks, peningkatan kematangan layanan administrasi dan publik berdampak paling signifikan.",
+    "ref": "PermenPANRB No. 59 Tahun 2020 — Evaluasi SPBE"
+  },
+  {
+    "id": "SIT-072",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Pimpinan menetapkan arahan strategis untuk memperkuat kepatuhan regulasi dan keberlanjutan layanan perpajakan digital di tengah peningkatan risiko siber. Dalam kerangka kerja COBIT 2019, mekanisme yang tepat untuk menerjemahkan kebutuhan pemangku kepentingan tersebut menjadi prioritas proses operasional TI adalah...",
+    "options": [
+      "Menerapkan langsung seluruh 40 tujuan tata kelola dan manajemen pada level tertinggi tanpa mempertimbangkan keterbatasan sumber daya",
+      "Goals Cascade: menerjemahkan kebutuhan pemangku kepentingan ke 13 Enterprise Goals, 13 Alignment Goals, lalu 40 tujuan TI",
+      "Melompati pemetaan tujuan bisnis dan langsung memilih indikator kinerja teknis infrastruktur dari domain DSS lalu melaporkannya kembali sebagai sasaran strategis instansi",
+      "Menurunkan 13 Alignment Goals terbalik menjadi kebutuhan pemangku kepentingan tanpa pemetaan Balanced Scorecard pada Enterprise Goals",
+      "Mengganti seluruh domain manajemen APO, BAI, DSS, dan MEA dengan lima tujuan EDM agar pelaporan kepatuhan jauh lebih ringkas"
+    ],
+    "answer": 1,
+    "explanation": "Goals Cascade COBIT 2019 mengalir terstruktur: Stakeholder Drivers & Needs → 13 Enterprise Goals → 13 Alignment Goals → 40 Governance and Management Objectives (5 EDM + 14 APO + 11 BAI + 6 DSS + 4 MEA). Pendekatan ini menjaga keselarasan investasi TI dengan prioritas organisasi.",
+    "ref": "COBIT 2019 — Goals Cascade"
+  },
+  {
+    "id": "SIT-073",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Setiap tanggal batas pelaporan bulanan, layanan validasi NPWP mengalami gangguan timeout yang sama selama tiga bulan berturut-turut; tim meja layanan selalu menanganinya dengan me-restart layanan sehingga pengguna cepat pulih, tetapi gangguan terus berulang. Alur ITIL v4 manakah yang paling tepat untuk memutus siklus gangguan tersebut?",
+    "options": [
+      "Menutup seluruh tiket gangguan secara permanen pada praktik Incident Management selama waktu pemulihan rata-rata masih berada di bawah batas toleransi kontrak vendor layanan",
+      "Menghentikan pencatatan solusi sementara (workaround) di tim operasional agar setiap tiket berulang otomatis ditingkatkan menjadi perubahan darurat tanpa analisis dampak layanan",
+      "Menghubungkan Service Value Stream dari Incident ke Problem Management untuk mencatat akar masalah dan workaround di Known Error Database (KEDB), lalu perbaikan permanen via Change Enablement",
+      "Mengalihkan seluruh permintaan validasi NPWP ke meja layanan tingkat satu secara manual sepanjang tahun tanpa perlu memetakan arus nilai lintas praktik manajemen layanan TI",
+      "Menghapus praktik Change Enablement dari alur penanganan insiden berulang agar tim pengembang dapat langsung menimpa konfigurasi server produksi setiap kali timeout muncul lagi"
+    ],
+    "answer": 2,
+    "explanation": "Incident Management memulihkan layanan cepat, sedangkan Problem Management menganalisis akar masalah berulang, mendokumentasikan workaround serta status masalah dikenal di KEDB, dan memicu Request for Change melalui Change Enablement agar perbaikan permanen terkelola.",
+    "ref": "ITIL v4 — Service Value Stream & Problem Management (KEDB)"
+  },
+  {
+    "id": "SIT-074",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Saat audit sertifikasi ISO/IEC 27001:2022 atas sistem informasi yang berjalan sepenuhnya pada infrastruktur cloud publik terkelola, auditor menanyakan mengapa sejumlah kontrol keamanan fisik gedung server lokal tidak diimplementasikan langsung oleh instansi. Dokumen wajib dan prinsip pembenaran yang paling tepat menurut standar tersebut adalah...",
+    "options": [
+      "Kebijakan Manajemen Aset internal yang menghapus seluruh kontrol Annex A tema Fisik tanpa menautkannya ke hasil penilaian risiko maupun tanggung jawab penyedia cloud",
+      "Laporan Penetration Testing tahunan yang otomatis menggantikan kewajiban pemilihan kontrol dari 4 tema Annex A maupun pendokumentasian pengecualian selama tidak ada temuan kritis",
+      "Service Level Agreement dengan vendor cloud yang membolehkan instansi meniadakan seluruh 93 kontrol Annex A karena pengelolaan keamanan beralih sepenuhnya kepada pihak penyedia",
+      "Statement of Applicability (SoA) sesuai Klausul 6.1.3 huruf d yang memetakan 93 kontrol Annex A dalam 4 tema beserta status penerapan dan justifikasi inklusi atau eksklusi",
+      "Matriks Risiko Bisnis tahunan tanpa referensi terhadap Annex A karena ISO/IEC 27001:2022 hanya mewajibkan organisasi menyertakan kontrol yang benar-benar sudah aktif diterapkan"
+    ],
+    "answer": 3,
+    "explanation": "ISO/IEC 27001:2022 mengelompokkan 93 kontrol Annex A ke 4 tema (Organizational, People, Physical, Technological). Kontrol tidak wajib diterapkan membabi buta; SoA pada Klausul 6.1.3(d) wajib mencantumkan kontrol yang dipilih, status implementasinya, serta justifikasi inklusi maupun eksklusi.",
+    "ref": "ISO/IEC 27001:2022 — Klausul 6.1.3(d) & Annex A"
+  },
+  {
+    "id": "SIT-075",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Dalam proyek modernisasi sistem inti perpajakan menggunakan TOGAF ADM, tim telah selesai merumuskan Baseline dan Target Architecture pada empat domain (Bisnis, Data, Aplikasi, Teknologi). Langkah strategis berikutnya untuk menjembatani kesenjangan menjadi jadwal transisi proyek yang realistis dan dapat didanai adalah...",
+    "options": [
+      "Langsung memulai pengodean seluruh modul aplikasi target sekaligus tanpa menyusun analisis kesenjangan agar seluruh sistem warisan dapat diputus pada tanggal peluncuran tunggal",
+      "Kembali ke fase Preliminary guna mengganti seluruh prinsip arsitektur setiap ditemukan modul lama yang belum kompatibel",
+      "Menghentikan ADM seusai Architecture Vision disetujui karena jadwal proyek migrasi berada di luar cakupan metodologi",
+      "Menyusun kontrak pengadaan perangkat keras lebih dulu sebelum memetakan komponen yang dipertahankan, diubah, atau dipensiunkan",
+      "Menjalankan Gap Analysis Fase B–D guna merumuskan Transition Architectures dan Implementation & Migration Plan pada Fase E serta Fase F"
+    ],
+    "answer": 4,
+    "explanation": "Dalam TOGAF ADM, hasil Gap Analysis lintas domain (Fase B–D) dikonsolidasikan pada Fase E (Opportunities and Solutions) untuk menetapkan paket kerja dan Transition Architectures, lalu diprioritaskan berdasarkan nilai bisnis, biaya, dan risiko pada Fase F (Migration Planning).",
+    "ref": "TOGAF Standard — Gap Analysis & Migration Planning"
+  },
+  {
+    "id": "SIT-076",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Migrasi lift-and-shift aplikasi pelaporan ke cloud publik dengan instans on-demand 24/7 justru menaikkan biaya operasional tahunan sebesar 40% dibanding pusat data lama, padahal lonjakan trafik ekstrem hanya terjadi pada bulan Maret. Pendekatan tata kelola FinOps yang paling tepat untuk mengoptimalkan TCO adalah...",
+    "options": [
+      "Menerapkan right-sizing, autoscaling elastis untuk puncak musiman, Reserved/Savings commitment bagi beban stabil (atau hibrida on-prem), serta tagging alokasi biaya per unit layanan",
+      "Membeli kapasitas instans on-demand sebesar beban puncak bulan Maret sepanjang dua belas bulan agar tim operasional tidak perlu mengonfigurasi kebijakan autoscaling maupun pemantauan biaya",
+      "Menghapus seluruh label (tagging) sumber daya per unit kerja dan menggabungkannya dalam satu tagihan agregat agar pencatatan anggaran belanja TI kementerian lebih sederhana",
+      "Memindahkan seluruh basis data transaksional inti berbeban stabil tinggi ke serverless jangka pendek sambil membiarkan server pengembangan berjalan tanpa jadwal penghentian otomatis",
+      "Membekukan seluruh metrik pemanfaatan CPU dan memori agar tim rekayasa hanya mengevaluasi biaya tahunan setelah kontrak komitmen kapasitas cloud tiga tahun berakhir"
+    ],
+    "answer": 0,
+    "explanation": "FinOps menekankan visibilitas dan akuntabilitas biaya (tagging/showback), right-sizing kapasitas sesuai utilisasi aktual, serta mencocokkan model pembelian dengan pola beban: komitmen jangka panjang/on-prem untuk baseline stabil dan autoscaling elastis untuk lonjakan musiman.",
+    "ref": "FinOps Framework & Cloud TCO Governance"
+  },
+  {
+    "id": "SIT-077",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Dalam pemrosesan restitusi pajak konkuren, Transaksi T1 membaca daftar permohonan bernilai di atas batas tertentu sebanyak dua kali dalam satu transaksi; di antara kedua pembacaan tersebut, Transaksi T2 berhasil menyisipkan permohonan baru yang lolos kriteria sama dan melakukan commit sehingga hasil baca kedua T1 bertambah baris baru. Menurut standar ANSI SQL-92, anomali apa yang terjadi dan tingkat isolasi minimum mana yang mencegahnya?",
+    "options": [
+      "Dirty Read yang dapat dicegah penuh sejak tingkat isolasi Read Uncommitted melalui pembukaan kunci baca bersama pada setiap baris yang belum di-commit transaksi lain",
+      "Phantom Read yang menurut standar ANSI SQL-92 baru sepenuhnya dicegah pada tingkat isolasi Serializable (lebih ketat dari Read Committed maupun Repeatable Read)",
+      "Lost Update yang secara otomatis hanya dapat dicegah oleh tingkat isolasi Read Committed dengan cara menonaktifkan indeks unik pada kolom kunci primer tabel permohonan",
+      "Non-Repeatable Read akibat penghapusan baris sementara yang menurut standar ANSI SQL-92 tetap diizinkan terjadi walaupun sistem telah berjalan pada tingkat Serializable",
+      "Write Skew struktural yang menurut standar ANSI SQL-92 selalu dicegah secara mutlak pada tingkat Read Committed tanpa memerlukan kunci baris maupun validasi ulang"
+    ],
+    "answer": 1,
+    "explanation": "Phantom Read terjadi saat kueri rentang yang sama dalam satu transaksi melihat baris baru/terhapus akibat transaksi lain yang sudah commit. Sesuai matriks ANSI SQL-92, Read Committed mencegah Dirty Read, Repeatable Read menambah pencegahan Non-Repeatable Read, dan Serializable mencegah Phantom Read (walau implementasi MVCC seperti PostgreSQL bisa lebih ketat).",
+    "ref": "ANSI SQL-92 — Transaction Isolation Levels"
+  },
+  {
+    "id": "SIT-078",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Tabel `pelaporan_spt` berisi 150 juta baris dengan satu indeks B-Tree komposit `(kanwil_id, tahun_pajak, tanggal_lapor)`. Berdasarkan aturan leftmost-prefix, kueri manakah yang PALING TIDAK dapat memanfaatkan pencarian rentang terurut yang efisien dari indeks tersebut?",
+    "options": [
+      "SELECT COUNT(*) FROM pelaporan_spt WHERE kanwil_id = 12 AND tahun_pajak = 2025 AND tanggal_lapor >= '2025-03-01' AND tanggal_lapor < '2025-04-01';",
+      "SELECT id_spt, tanggal_lapor FROM pelaporan_spt WHERE kanwil_id = 12 AND tahun_pajak = 2025 ORDER BY tanggal_lapor DESC LIMIT 50;",
+      "SELECT id_spt, kanwil_id FROM pelaporan_spt WHERE tahun_pajak = 2025 AND tanggal_lapor BETWEEN '2025-03-01' AND '2025-03-31';",
+      "SELECT kanwil_id, tahun_pajak, COUNT(*) AS total FROM pelaporan_spt WHERE kanwil_id = 12 GROUP BY kanwil_id, tahun_pajak;",
+      "SELECT id_spt, tanggal_lapor FROM pelaporan_spt WHERE kanwil_id IN (10, 12) AND tahun_pajak = 2025 ORDER BY tanggal_lapor;"
+    ],
+    "answer": 2,
+    "explanation": "Indeks B-Tree komposit mengurutkan data mulai dari kolom paling kiri (`kanwil_id`). Jika predikat `WHERE` tidak menyertakan `kanwil_id`, traversal terurut dari root B-Tree tidak efektif sehingga optimizer biasanya jatuh ke full scan atau skip scan khusus yang jauh lebih mahal.",
+    "ref": "Database Indexing — Composite B-Tree Leftmost Prefix"
+  },
+  {
+    "id": "SIT-079",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Tabel `faktur_pajak` telah mencapai 18 TB pada satu server RDBMS dengan kebutuhan utama mempercepat kueri filter per `masa_pajak` serta mempermudah pengarsipan data lama, namun jumlah transaksi tulis lintas tahun masih mampu ditampung satu node. Mengapa **table partitioning** lebih disarankan lebih awal dibandingkan **sharding** multi-node?",
+    "options": [
+      "Karena sharding melarang pembagian tabel menurut rentang waktu sehingga tak cocok bagi data transaksi keuangan historis",
+      "Karena table partitioning secara otomatis mereplikasi data ke banyak server geografis terpisah sekaligus menghilangkan seluruh risiko bottleneck CPU pada node tunggal",
+      "Karena sharding selalu menyederhanakan JOIN lintas entitas dan menjaga ACID global tanpa latensi jaringan tambahan",
+      "Partisi tetap di satu instance sehingga mendukung partition pruning dan pengarsipan cepat tanpa kompleksitas lintas-shard maupun rebalancing",
+      "Karena table partitioning menghapus kebutuhan indeks B-Tree di seluruh tabel sehingga setiap pencarian berdasarkan nomor seri faktur tetap berjalan dalam waktu konstan"
+    ],
+    "answer": 3,
+    "explanation": "Partitioning memecah tabel besar di dalam satu instance DB (optimal untuk pruning, pemeliharaan, dan retensi data). Sharding menyebar data ke banyak server independen untuk menembus batas tulis/memori satu node, namun membawa biaya operasional tinggi seperti cross-shard join, transaksi terdistribusi, dan rebalancing.",
+    "ref": "Database Scalability — Partitioning vs Sharding"
+  },
+  {
+    "id": "SIT-080",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Sistem pencatatan setoran pajak direplikasi ke dua pusat data lintas pulau. Pada kondisi jaringan normal (tidak putus), pimpinan harus memilih apakah setiap transaksi tulis menunggu konfirmasi sinkron lintas pulau demi konsistensi kuat atau cukup commit lokal demi respons cepat. Teorema manakah yang memodelkan trade-off kondisi normal tersebut secara tepat?",
+    "options": [
+      "Teorema CAP murni, karena CAP menyatakan bahwa dalam kondisi jaringan normal tanpa partisi pun sistem wajib mengorbankan Consistency agar Availability tetap tercapai",
+      "Properti Atomicity pada ACID, karena penentuan latensi replikasi sinkron antar wilayah geografis sepenuhnya ditentukan oleh manajemen buffer lokal satu server",
+      "Aturan 3-2-1 backup, karena trade-off antara kecepatan commit lokal dan konsistensi lintas pulau diatur lewat rasio jumlah salinan pita magnetik off-site",
+      "Model normalisasi 3NF, karena penghapusan ketergantungan transitif di skema relasional otomatis menghilangkan kebutuhan koordinasi latensi jaringan antar pusat data",
+      "Teorema PACELC, karena selain memilih Availability vs Consistency saat terjadi partisi (P), sistem wajib memilih Latency vs Consistency saat jaringan normal (Else)"
+    ],
+    "answer": 4,
+    "explanation": "PACELC memperluas CAP: jika terjadi Partition (P), pilih Availability atau Consistency; Else (E, operasi normal), tetap ada trade-off antara Latency (respons cepat) dan Consistency (konsistensi kuat).",
+    "ref": "Distributed Systems — CAP vs PACELC Theorem"
+  },
+  {
+    "id": "SIT-081",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Sebuah Data Warehouse perpajakan mencatat fakta penerimaan bulanan. Pada 1 Juli 2025, Wajib Pajak PT X berpindah domisili dari KPP A ke KPP B. Jika analis kebijakan harus tetap melaporkan penerimaan semester I 2025 di bawah KPP A dan semester II 2025 di bawah KPP B secara akurat, strategi pemodelan dimensi manakah yang wajib diterapkan?",
+    "options": [
+      "Slowly Changing Dimension (SCD) Type 2 dengan menambah baris dimensi baru bersurrogate key unik, atribut effective_start_date, effective_end_date, dan penanda is_current",
+      "Slowly Changing Dimension (SCD) Type 1 yang langsung menimpa nilai kode KPP lama menjadi KPP B pada baris yang sama agar ukuran tabel dimensi selalu tetap minimal",
+      "SCD Type 0 murni yang menolak seluruh pembaruan domisili Wajib Pajak selamanya sehingga data semester II 2025 tetap terikat ke KPP A walaupun secara hukum telah pindah",
+      "Menghapus seluruh baris transaksi historis semester I 2025 dari Fact Table setiap kali terjadi perubahan data master di sistem operasional agar tidak muncul ketidaksesuaian",
+      "Mengganti seluruh surrogate key menjadi alamat email aktif Wajib Pajak lalu menyatukan semua kolom historis KPP ke dalam satu string teks dipisahkan tanda koma"
+    ],
+    "answer": 0,
+    "explanation": "SCD Type 2 menjaga histori perubahan atribut secara utuh: baris lama ditutup dengan `effective_end_date` dan `is_current = false`, lalu baris baru dibuat dengan surrogate key baru sehingga Fact Table lama tetap menunjuk ke KPP A dan fakta baru menunjuk ke KPP B.",
+    "ref": "Data Warehousing — Kimball SCD Type 2"
+  },
+  {
+    "id": "SIT-082",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Analis menjalankan kueri berikut untuk mencari wajib pajak yang belum masuk daftar pemeriksaan aktif:\n```sql\nSELECT wp.npwp FROM wajib_pajak wp\nWHERE wp.npwp NOT IN (SELECT pa.npwp FROM pemeriksaan_aktif pa);\n```\nKueri tersebut tiba-tiba mengembalikan 0 baris padahal ada ribuan wajib pajak yang belum diperiksa. Apa akar penyebab dan perbaikan SQL paling aman?",
+    "options": [
+      "Operator NOT IN mengurutkan hasil descending sehingga gagal tanpa indeks; cukup tambahkan klausa ORDER BY wp.npwp ASC",
+      "Terdapat minimal satu nilai NULL di kolom `pa.npwp` sehingga evaluasi NOT IN tak pernah TRUE; ganti dengan NOT EXISTS atau filter IS NOT NULL",
+      "Subquery NOT IN dilarang mengakses tabel berbeda dari kueri utama sehingga harus diganti CROSS JOIN dan fungsi COUNT(*)",
+      "Nilai NULL secara otomatis dianggap sama dengan string kosong sehingga seluruh `wp.npwp` cocok dengan himpunan kosong; perbaikannya adalah mengubah tipe kolom menjadi TEXT",
+      "Klausa NOT IN hanya mengevaluasi baris pertama dari subquery apabila tabel `pemeriksaan_aktif` melebihi sepuluh ribu baris; gunakan DISTINCT di kueri luar untuk memulihkannya"
+    ],
+    "answer": 1,
+    "explanation": "Dalam three-valued logic SQL (TRUE/FALSE/UNKNOWN), `x NOT IN (1, 2, NULL)` berarti `x <> 1 AND x <> 2 AND x <> NULL` yang menghasilkan FALSE atau UNKNOWN (tidak pernah TRUE), sehingga 0 baris dikembalikan. `NOT EXISTS` aman terhadap NULL karena menguji keberadaan baris hasil korelasi.",
+    "ref": "SQL Standard — Three-Valued Logic & NOT EXISTS vs NOT IN"
+  },
+  {
+    "id": "SIT-083",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Dalam audit kualitas data pemadanan identitas, ditemukan dua temuan: (1) kolom `nik` terisi tepat 16 digit numerik namun bukan milik individu sebenarnya karena kesalahan ketik dua angka tengah, dan (2) status `pkp` tercatat \"AKTIF\" di sistem registrasi tetapi masih \"NON-PKP\" di sistem faktur. Berdasarkan 6 dimensi inti kualitas data (DAMA-DMBOK), pasangan dimensi yang dilanggar secara berurutan adalah...",
+    "options": [
+      "Completeness (temuan 1 karena atribut wajib kosong) dan Uniqueness (temuan 2 karena satu wajib pajak tercatat dua kali dalam satu tabel master yang sama)",
+      "Validity (temuan 1 karena sintaks 16 digit numerik melanggar tipe data string) dan Timeliness (temuan 2 karena arsip faktur lama belum dihapus sesuai jadwal)",
+      "Accuracy (temuan 1 karena tidak sesuai realitas meski formatnya valid) dan Consistency (temuan 2 karena nilai saling bertentangan lintas dua sistem berbeda)",
+      "Uniqueness (temuan 1 karena dua digit angka tengah muncul berulang) dan Validity (temuan 2 karena aturan panjang string status PKP melebihi batas karakter)",
+      "Timeliness (temuan 1 karena validasi digit dijalankan di luar jam kerja) dan Accuracy (temuan 2 karena ketiadaan kolom catatan kaki pada layar sistem faktur)"
+    ],
+    "answer": 2,
+    "explanation": "Data dapat lulus Validity (format 16 digit angka sesuai aturan sintaks) namun gagal Accuracy (tidak mencerminkan entitas dunia nyata). Dua nilai berbeda untuk fakta yang sama lintas sistem melanggar dimensi Consistency.",
+    "ref": "DAMA-DMBOK — Six Core Data Quality Dimensions"
+  },
+  {
+    "id": "SIT-084",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Alur microservices pencairan restitusi pajak melibatkan 4 tahap lintas layanan otonom: (1) Verifikasi SPT, (2) Cek Piutang, (3) Penerbitan SPMKP, dan (4) Instruksi Transfer Bank. Bila tahap ke-3 gagal karena pagu belum mencukupi, perubahan pada tahap 1–2 harus dibatalkan dengan jejak audit terpusat tanpa mengunci basis data lintas layanan menggunakan 2PC. Pola transaksi terdistribusi yang paling tepat adalah...",
+    "options": [
+      "Pola Two-Phase Commit (2PC) global lewat satu koneksi ODBC bersama yang mengunci seluruh tabel keempat microservices hingga transfer bank benar-benar selesai",
+      "Pola Saga Choreography tanpa pencatatan status sehingga tiap layanan menebak pembatalan sendiri via broadcast UDP",
+      "Pola Eventual Delete yang membiarkan perubahan pada tahap 1–2 tetap aktif permanen dan mengandalkan pemeriksaan manual auditor internal pada akhir tahun anggaran",
+      "Pola Saga Orchestration dengan koordinator pusat yang mengelola state machine, memantau kegagalan, dan memicu compensating transactions",
+      "Shared Mutable Database tempat keempat layanan menulis langsung ke satu tabel memakai stored procedure sinkron"
+    ],
+    "answer": 3,
+    "explanation": "Saga menjaga konsistensi lintas layanan tanpa distributed lock 2PC melalui transaksi lokal berurutan dan compensating transactions saat gagal. Varian Orchestration unggul untuk alur bisnis kompleks seperti restitusi karena kendali status, error handling, dan auditabilitas terpusat.",
+    "ref": "Microservices Patterns — Saga Orchestration"
+  },
+  {
+    "id": "SIT-085",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Sebuah layanan pembayaran pajak menyimpan status \"LUNAS\" ke basis data lokal lalu mengirim pesan event `PaymentConfirmed` ke message broker. Saat terjadi gangguan jaringan sesaat setelah transaksi basis data berhasil di-commit, pengiriman pesan gagal sehingga sistem penerbitan bukti penerimaan tidak pernah tahu pajak sudah dibayar (*dual-write failure*). Solusi arsitektur paling andal untuk menghilangkan celah inkonsistensi tersebut adalah...",
+    "options": [
+      "Membalik urutan kode agar pesan dikirim ke message broker lebih dahulu sebelum transaksi INSERT ke basis data",
+      "Menjalankan dual-write paralel pada dua thread terpisah sambil memangkas batas timeout jaringan jadi 10 milidetik",
+      "Mengandalkan penangkapan blok try-catch lokal di memori pod yang otomatis membatalkan commit basis data apabila broker mengirim respons kesalahan jaringan",
+      "Menghapus message broker dan menggantinya dengan polling penuh `SELECT *` setiap detik oleh seluruh layanan hilir terhadap tabel produksi berbeban tinggi",
+      "Transactional Outbox: simpan perubahan bisnis serta event ke tabel `outbox` dalam satu transaksi ACID lokal, lalu relay/CDC kirim ke broker"
+    ],
+    "answer": 4,
+    "explanation": "Transactional Outbox memastikan atomicity antara perubahan data dan publikasi event karena keduanya ditulis pada satu transaksi DB lokal yang sama. Proses relay atau CDC kemudian menerbitkan event secara at-least-once sehingga konsumen wajib bersifat idempoten.",
+    "ref": "Distributed Systems — Transactional Outbox Pattern"
+  },
+  {
+    "id": "SIT-086",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Buku besar kredit pajak membutuhkan jejak audit historis tak terbantahkan atas setiap koreksi maupun pembetulan, kemampuan merekonstruksi saldo per tanggal tertentu di masa lalu (*point-in-time*), sekaligus melayani kueri dasbor agregat berskala tinggi tanpa membebani jalur tulis. Kombinasi pola arsitektur yang paling sesuai beserta konsekuensi utamanya adalah...",
+    "options": [
+      "CQRS dan Event Sourcing (append-only event log plus proyeksi baca terpisah), dengan konsekuensi eventual consistency serta evolusi skema event",
+      "CRUD relasional tunggal yang menimpa kolom saldo akhir tiap pembetulan agar disk hemat sekaligus menyimpan jejak kronologis",
+      "Event Sourcing tanpa pemisahan model baca yang memaksa dasbor nasional memindai jutaan event mentah secara sinkron",
+      "CQRS yang menggunakan dua basis data identik dengan sinkronisasi dual-write manual dari peramban pengguna agar konsistensi kuat instan tetap tercapai tanpa antrean event",
+      "Penyimpanan seluruh koreksi kredit pajak di cookie sesi peramban tanpa replikasi log persisten di sisi server"
+    ],
+    "answer": 0,
+    "explanation": "Event Sourcing menyimpan seluruh perubahan sebagai event append-only sehingga auditabilitas dan rekonstruksi kondisi historis alami terjamin; CQRS memisahkan model baca teroptimasi dari model tulis. Trade-off utamanya meliputi eventual consistency, kompleksitas proyeksi, dan event versioning.",
+    "ref": "Enterprise Architecture — CQRS & Event Sourcing"
+  },
+  {
+    "id": "SIT-087",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Tim ingin merilis pembaruan rumus perhitungan pajak baru ke lingkungan produksi terlebih dahulu hanya untuk 5% kelompok Pengusaha Kena Pajak tertentu guna memantau galat nyata, sekaligus memiliki kemampuan mematikan fitur spesifik tersebut dalam hitungan detik langsung dari konfigurasi tanpa menukar seluruh lingkungan server atau melakukan redeploy. Kombinasi strategi rilis yang paling tepat adalah...",
+    "options": [
+      "Big-Bang Cutover yang mengalihkan 100% trafik pada satu malam libur lalu melakukan build ulang seluruh paket kode dari nol apabila muncul galat kalkulasi minor",
+      "Canary Deployment (pengalihan trafik bertahap untuk validasi metrik produksi) dipadukan Feature Flag sebagai kill switch selektif tanpa melakukan redeploy penuh",
+      "Blue-Green Deployment murni yang selalu mewajibkan duplikasi seluruh infrastruktur server penuh bahkan saat hanya ingin menyembunyikan satu menu opsional untuk kelompok uji tertentu",
+      "Rolling Update tanpa pemantauan metrik kesalahan yang langsung memperbarui seluruh node produksi berurutan sekaligus tanpa opsi pengembalian per fitur spesifik",
+      "Shadow Deployment yang langsung memblokir seluruh trafik pengguna nyata dan mengganti basis data produksi dengan tiruan statis selama periode evaluasi satu kuartal"
+    ],
+    "answer": 1,
+    "explanation": "Canary menguji rilis pada persentase kecil trafik nyata secara bertahap. Blue-Green menukar dua lingkungan produksi penuh secara menyeluruh. Feature Flag memisahkan deployment dari release sehingga fitur dapat diaktifkan/dimatikan selektif sebagai kill switch tanpa redeploy.",
+    "ref": "Continuous Delivery — Canary, Blue-Green & Feature Flags"
+  },
+  {
+    "id": "SIT-088",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Sebuah aplikasi inti perpajakan monolitik berusia 15 tahun menopang layanan nasional 24/7 sehingga tidak mungkin dihentikan lama untuk ditulis ulang total (*big-bang rewrite*). Pendekatan migrasi bertahap menuju microservices yang meminimalkan risiko gangguan layanan adalah...",
+    "options": [
+      "Menghentikan sistem lama selama enam bulan penuh agar seluruh tim berfokus membangun ulang microservices secara terpisah lalu memotong seluruh trafik serentak di hari peluncuran",
+      "Menyalin basis data monolit menjadi lima belas salinan tanpa lapisan routing API maupun batas domain yang jelas",
+      "Strangler Fig Pattern: pasang lapisan API Gateway di depan monolit untuk mengalihkan domain bertahap ke layanan baru hingga monolit pensiun",
+      "Mengekspos skema tabel internal monolit langsung ke aplikasi seluler agar pergantian logika terjadi di sisi klien",
+      "Menggabungkan kembali seluruh microservices ke satu monolit dengan berbagi memori global demi menekan biaya server"
+    ],
+    "answer": 2,
+    "explanation": "Strangler Fig Pattern meminimalkan risiko migrasi legacy system: interceptor/API Gateway mengarahkan trafik secara inkremental dari fitur lama ke layanan baru yang sudah teruji, sehingga kedua sistem hidup berdampingan sementara sampai modul lama dapat dipensiunkan.",
+    "ref": "Legacy Modernization — Strangler Fig Pattern"
+  },
+  {
+    "id": "SIT-089",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Pada integrasi *machine-to-machine* (G2G/B2B) berskala sensitif melalui Sistem Penghubung Layanan Pemerintah (SPLP) antara layanan perpajakan, kementerian lain, dan bank persepsi tanpa keterlibatan sesi peramban pengguna, kombinasi mekanisme autentikasi dan otorisasi manakah yang paling tepat untuk memitigasi risiko pencurian kredensial statis?",
+    "options": [
+      "Satu API Key statis yang dibagikan lewat email bersama tanpa kedaluwarsa agar semua mitra memakai header seragam",
+      "OAuth 2.0 Implicit Grant lewat fragment URL untuk peramban lama tanpa verifikasi sertifikat di kedua sisi server",
+      "Autentikasi HTTP Basic memakai nama akun dan kata sandi permanen yang disematkan langsung di kode sumber klien tanpa rotasi rahasia maupun pembatasan cakupan izin akses",
+      "Kombinasi mTLS untuk verifikasi identitas kriptografi dua arah dan OAuth 2.0 Client Credentials untuk token akses berumur pendek berbasis scope",
+      "Kredensial sesi cookie dengan masa aktif satu tahun penuh yang dibuat melalui login formulir manual oleh administrator bank tanpa verifikasi kunci privat sertifikat elektronik"
+    ],
+    "answer": 3,
+    "explanation": "Integrasi G2G/B2B sensitif memerlukan autentikasi dua arah kuat serta otorisasi granular: mTLS membuktikan identitas kriptografi server dan klien pada lapisan transport, sedangkan OAuth 2.0 Client Credentials (tanpa interaksi pengguna akhir) menerbitkan access token berumur pendek dengan pembatasan scope.",
+    "ref": "API Security — mTLS & OAuth 2.0 Client Credentials (RFC 6749/8705)"
+  },
+  {
+    "id": "SIT-090",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Pada klaster Kubernetes, tim menyetel `livenessProbe` aplikasi agar ikut memeriksa koneksi ke basis data eksternal bersama. Saat basis data mengalami lonjakan latensi selama 20 detik, seluruh pod aplikasi justru di-restart serentak dan memperparah pemadaman (*cascading restart storm*). Perbaikan konfigurasi probe yang paling tepat adalah...",
+    "options": [
+      "Menghapus seluruh probe termasuk readinessProbe agar trafik tetap dikirim merata bahkan ke pod yang macet",
+      "Mempercepat interval periodSeconds pada livenessProbe menjadi satu detik agar klaster dapat mendeteksi kelambatan basis data dan me-restart pod lebih agresif ketika terjadi latensi",
+      "Memindahkan cek koneksi DB eksternal ke startupProbe dengan batas waktu penghentian nol detik saat bootstrap",
+      "Mengubah aksi kegagalan livenessProbe agar juga ikut me-restart layanan basis data eksternal utama secara otomatis setiap kali satu pod web gagal merespons pemeriksaan kesehatan",
+      "Jaga livenessProbe hanya untuk proses internal pod, startup untuk inisialisasi lambat, dan readiness guna memutus trafik saat dependensi belum siap"
+    ],
+    "answer": 4,
+    "explanation": "Kegagalan `livenessProbe` memicu restart pod oleh kubelet; menjadikannya bergantung pada DB bersama menciptakan badai restart saat DB tersendat. Gunakan `readinessProbe` agar pod sementara dikeluarkan dari endpoint Service tanpa di-restart, dan `livenessProbe` murni untuk mendeteksi deadlock/hang internal pod.",
+    "ref": "Kubernetes — Liveness, Readiness & Startup Probes"
+  },
+  {
+    "id": "SIT-091",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Dua pusat data Active-Active mengalami putus koneksi interkoneksi WAN sehingga masing-masing menganggap pasangannya mati lalu sama-sama menerima transaksi tulis pajak yang saling bertentangan (*Split-Brain*). Selain itu, perpindahan trafik pengguna via DNS berlangsung lambat akibat cache resolver ISP. Kombinasi mitigasi arsitektur yang paling tepat adalah...",
+    "options": [
+      "Quorum/witness tie-breaker dengan mekanisme fencing agar hanya satu sisi menerima tulis, disertai TTL DNS rendah terukur atau Anycast/GLB",
+      "Menaikkan TTL DNS jadi 48 jam penuh agar resolver eksternal jarang mengkueri DNS otoritatif saat bencana",
+      "Menonaktifkan seluruh mekanisme pemeriksaan kesehatan lintas lokasi dan mengizinkan kedua pusat data menulis bebas lalu menggabungkan konflik saldo pajak secara acak setelah jalur pulih",
+      "Menghapus node witness ketiga karena dua pusat data berjumlah genap dianggap mampu membentuk kuorum mayoritas",
+      "Mengandalkan ubahan manual berkas hosts tiap pengguna sementara DNS tetap mengarah ke pusat data terisolasi"
+    ],
+    "answer": 0,
+    "explanation": "Split-Brain dicegah melalui quorum/tie-breaker (jumlah ganjil/witness node) beserta fencing sehingga hanya satu partisi mayoritas yang boleh menulis. Perpindahan trafik dipercepat melalui TTL DNS rendah yang terukur (trade-off beban kueri DNS) atau routing Anycast/Global Load Balancing.",
+    "ref": "High Availability — Split-Brain, Quorum & DNS Failover TTL"
+  },
+  {
+    "id": "SIT-092",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Portal layanan pajak menghadapi banjir trafik simultan berupa serangan volumetrik UDP/SYN pada jaringan (Layer 3/4) yang menghabiskan kapasitas tautan internet, disertai banjir permintaan HTTP berat ke endpoint pencarian faktur (Layer 7). Mengapa mengandalkan Web Application Firewall (WAF) lokal saja gagal menghentikan pemadaman, dan lapisan pertahanan mana yang tepat?",
+    "options": [
+      "Karena WAF bekerja khusus mengenkripsi lalu lintas routing BGP sehingga tidak bisa membaca header HTTP; solusinya cukup memperbesar kapasitas hard disk penyimpanan log di server web",
+      "Karena pipa bandwidth sudah jenuh di Layer 3/4 sebelum mencapai WAF lokal; padukan Anycast/BGP scrubbing upstream (L3/4) dengan CDN caching, WAF, dan rate limiting (L7)",
+      "Karena serangan Layer 3/4 selalu berhasil dihentikan otomatis oleh validasi input formulir aplikasi web asalkan seluruh sesi klien menggunakan TLS 1.3 tanpa perlindungan upstream",
+      "Karena CDN dan BGP scrubbing dirancang khusus hanya untuk memeriksa kerentanan sintaks kueri SQL pada lapisan basis data sehingga trafik Layer 3/4 tetap harus difilter di kode backend",
+      "Karena menaikkan ukuran timeout TCP dan mematikan rate limiting pada endpoint pencarian memungkinkan server menyerap seluruh banjir paket UDP/SYN secara linear tanpa penurunan layanan"
+    ],
+    "answer": 1,
+    "explanation": "WAF di on-prem/perimeter lokal tetap lumpuh jika kapasitas bandwidth upstream sudah dihabiskan trafik L3/L4. Mitigasi berlapis menempatkan Anycast/BGP scrubbing upstream untuk meredam volumetrik L3/L4, serta CDN caching, WAF, dan adaptive rate limiting untuk memitigasi L7.",
+    "ref": "Network Security — DDoS Mitigation (L3/4 vs L7)"
+  },
+  {
+    "id": "SIT-093",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Tim rekayasa harus memecah satu kolom alamat teks menjadi struktur kolom baru pada tabel transaksi aktif selama *rolling deployment*, saat instans aplikasi versi lama (v1) dan versi baru (v2) masih berjalan berdampingan tanpa downtime. Pola migrasi skema basis data mana yang menjaga kompatibilitas penuh kedua versi?",
+    "options": [
+      "Menjalankan `ALTER TABLE DROP COLUMN` pada kolom lama secara instan tepat sebelum deployment v2 dimulai agar tidak ada redundansi penyimpanan selama proses rilis berlangsung",
+      "Mengunci seluruh tabel transaksi secara eksklusif selama beberapa jam di luar jendela pemeliharaan untuk mengganti nama kolom lama sekaligus memaksa v1 segera gagal beroperasi",
+      "Expand-Contract: tambah kolom baru nullable dengan dual-write dan backfill, alihkan seluruh pembacaan, lalu hapus kolom lama setelah v1 pensiun",
+      "Mengganti nama kolom lama sekaligus tanpa memperbarui v1 karena ORM dianggap otomatis memetakan kolom baru",
+      "Mengekspor seluruh baris ke CSV, membuat ulang tabel dari nol, lalu menaikkan trafik kembali ke klaster"
+    ],
+    "answer": 2,
+    "explanation": "Pola Expand-Contract (parallel change) mencegah breaking schema change selama rolling/zero-downtime deployment: skema lama dan baru hidup berdampingan (expand + dual-write + backfill) hingga semua instans v1 pensiun, baru kolom lama dihapus pada tahap contract.",
+    "ref": "Database Reliability — Expand-Contract Zero-Downtime Migration"
+  },
+  {
+    "id": "SIT-094",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Meskipun dokumen arsitektur mengklaim sistem tahan terhadap kegagalan satu Availability Zone (AZ), kemampuan *failover* tersebut belum pernah diuji nyata karena kekhawatiran risiko operasional. Prinsip pelaksanaan **Chaos Engineering** dan **Game Day DR Drill** yang paling bertanggung jawab adalah...",
+    "options": [
+      "Mematikan seluruh server pusat data utama tanpa pemberitahuan maupun rencana pembatalan darurat di puncak hari pelaporan SPT agar ketangguhan alami tim benar-benar terlihat",
+      "Membatasi pengujian hanya pada pembacaan dokumen diagram arsitektur di ruang rapat setiap akhir tahun tanpa pernah menyuntikkan simulasi kegagalan pada lingkungan uji nyata",
+      "Menyuntikkan gangguan secara acak di luar pengawasan metrik observabilitas tanpa menetapkan hipotesis kondisi normal sehingga tim cukup menunggu munculnya keluhan dari pengguna akhir",
+      "Rumuskan hipotesis steady-state berbasis metrik, batasi blast radius, siapkan tombol abort cepat, dan uji failover bertahap mulai non-produksi hingga Game Day terjadwal",
+      "Menggantikan seluruh pemantauan Distributed Tracing dan metrik SLO dengan pengujian unit lokal karena simulasi gangguan infrastruktur tidak relevan bagi arsitektur cloud multi-AZ"
+    ],
+    "answer": 3,
+    "explanation": "Chaos Engineering bersifat ilmiah dan terkontrol: definisikan steady-state, ajukan hipotesis ketahanan, batasi blast radius, sediakan tombol abort otomatis, dan lakukan peningkatan bertahap (staging → Game Day terjadwal) untuk memverifikasi perilaku failover nyata.",
+    "ref": "Site Reliability Engineering — Chaos Engineering & Game Day"
+  },
+  {
+    "id": "SIT-095",
+    "category": "SKB_IT",
+    "topic": "Keamanan Siber & UU PDP",
+    "difficulty": "hots",
+    "question": "Sebuah modul aplikasi cloud menerima tautan dokumen eksternal yang dikirim pengguna untuk diproses di sisi server. Penelaah keamanan mengidentifikasi risiko **Server-Side Request Forgery (SSRF)** yang berpotensi menyalahgunakan layanan metadata instance cloud pada alamat link-local `169.254.169.254`. Kontrol mitigasi arsitektural paling berlapis dan efektif adalah...",
+    "options": [
+      "Validasi daftar hitam regex di peramban saja tanpa menyaring resolusi DNS maupun membatasi egress server",
+      "Menyembunyikan nomor alamat IP server aplikasi dari respons error sambil tetap mempertahankan izin layanan metadata berbasis permintaan HTTP polos tanpa kewajiban token sesi",
+      "Pengkodean Base64 tautan di basis data tanpa memisahkan peran IAM maupun memasang kebijakan egress ketat",
+      "Mengganti metode pemanggilan keluar server menjadi pengalihan permanen HTTP tanpa memvalidasi skema protokol, daftar domain tujuan yang diizinkan, maupun blok jaringan internal",
+      "Egress allowlist ketat, blokir IP privat dan link-local, wajibkan token sesi metadata (IMDSv2) atau nonaktifkan, serta terapkan least-privilege IAM"
+    ],
+    "answer": 4,
+    "explanation": "Pertahanan SSRF yang kokoh membatasi tujuan keluar lewat allowlist, memblokir alamat internal/link-local setelah resolusi DNS, mengamankan metadata cloud dengan mekanisme token sesi (IMDSv2) atau mematikannya, dan meminimalkan hak IAM instance.",
+    "ref": "OWASP SSRF Prevention & Cloud Metadata Hardening"
+  },
+  {
+    "id": "SIT-096",
+    "category": "SKB_IT",
+    "topic": "Keamanan Siber & UU PDP",
+    "difficulty": "hots",
+    "question": "Saat meninjau keamanan portal web internal, tim pengembang mengira pengaktifan header CORS ketat otomatis mencegah seluruh serangan **CSRF (Cross-Site Request Forgery)** yang menumpang cookie sesi pengguna. Evaluasi arsitektural yang paling tepat mengenai perbedaan dan mitigasi kedua mekanisme tersebut adalah...",
+    "options": [
+      "CORS mengatur izin peramban membaca respons lintas origin dan bukan pengganti kontrol CSRF; CSRF dicegah dengan token anti-CSRF, atribut cookie SameSite, serta validasi Origin/Referer",
+      "CORS secara otomatis mencegah peramban mengirimkan seluruh permintaan modifikasi ber-cookie lintas situs sehingga token anti-CSRF tidak pernah dibutuhkan pada formulir aplikasi web",
+      "Mengatur header `Access-Control-Allow-Origin: *` bersama `Access-Control-Allow-Credentials: true` merupakan praktik standar terbaik untuk menutup risiko CSRF sekaligus mengizinkan integrasi portal",
+      "Atribut cookie `HttpOnly` dirancang khusus untuk memblokir seluruh permintaan lintas origin secara penuh sebagaimana peran atribut `SameSite` maupun mekanisme token anti-CSRF sisi server",
+      "CSRF hanya dapat terjadi pada permintaan yang menggunakan protokol HTTP polos tanpa enkripsi sehingga migrasi situs ke TLS 1.3 sudah sepenuhnya menghilangkan kebutuhan mitigasi tambahan"
+    ],
+    "answer": 0,
+    "explanation": "CORS mengendalikan siapa yang boleh membaca respons lintas origin di peramban, bukan menahan semua pengiriman request state-changing secara bawaan. Mitigasi CSRF yang efektif memadukan cookie `SameSite`, token anti-CSRF yang diverifikasi server, serta pemeriksaan header `Origin`/`Referer`.",
+    "ref": "OWASP — CSRF Prevention & CORS Security"
+  },
+  {
+    "id": "SIT-097",
+    "category": "SKB_IT",
+    "topic": "Keamanan Siber & UU PDP",
+    "difficulty": "hots",
+    "question": "Dalam pengembangan aplikasi layanan publik modern yang bergantung pada ratusan pustaka sumber terbuka dari internet, kebijakan tata kelola rantai pasok perangkat lunak (*software supply chain*) manakah yang paling komprehensif untuk mencegah masuknya dependensi berbahaya ke produksi?",
+    "options": [
+      "Mengizinkan pipeline CI/CD selalu menarik versi terbaru (`latest`) langsung dari registri publik setiap kali build berjalan agar pembaruan fitur pihak ketiga masuk tanpa tinjauan manual",
+      "Kelola SBOM, terapkan dependency pinning ber-hash, verifikasi provenansi build bertanda tangan (prinsip SLSA), dan gunakan registri internal terkurasi",
+      "Menghapus pemindaian dependensi otomatis dan cukup mengandalkan jumlah bintang repositori publik di internet",
+      "Menonaktifkan verifikasi checksum paket di mesin build guna mempercepat durasi deployment kontainer sekaligus menyatukan kredensial registri produksi dengan lingkungan eksperimen pengembang",
+      "Mengubah nama folder pustaka pihak ketiga tiap rilis tanpa mencatat daftar komponen maupun asal-usul artefak"
+    ],
+    "answer": 1,
+    "explanation": "Keamanan rantai pasok perangkat lunak bertumpu pada visibilitas komponen (SBOM), reproduksibilitas dan integritas (dependency pinning dengan checksum/hash), provenansi build terverifikasi (prinsip SLSA/signed artifacts), serta kurasi repositori internal.",
+    "ref": "Supply Chain Security — SBOM & SLSA Framework"
+  },
+  {
+    "id": "SIT-098",
+    "category": "SKB_IT",
+    "topic": "Keamanan Siber & UU PDP",
+    "difficulty": "hots",
+    "question": "Dataset statistik fiskal terbuka telah dihapus nama dan NPWP-nya, namun kombinasi lokasi kecamatan, sektor usaha langka, dan kelas omzet masih menyisakan satu entitas tunggal yang mudah dikenali ulang (*singling out*). Jika dibandingkan antara **k-anonymity** dan **Differential Privacy**, pernyataan teknis yang paling akurat adalah...",
+    "options": [
+      "Penghapusan kolom nama dan NPWP saja sudah setara dengan jaminan matematis Differential Privacy walaupun baris unik berdasarkan kombinasi wilayah dan sektor usaha tetap ditampilkan apa adanya",
+      "k-anonymity memberikan jaminan matematis mutlak terhadap serangan pengetahuan latar belakang (*background knowledge*) tanpa memerlukan generalisasi nilai maupun supresi kelompok kecil",
+      "k-anonymity menjamin tiap quasi-identifier muncul minimal k kali (rentan atribut seragam), sedangkan Differential Privacy menambah derau matematis terukur beranggaran privasi ε",
+      "Differential Privacy dilakukan dengan mengenkripsi seluruh berkas CSV memakai satu kunci simetris bersama yang kemudian dipublikasikan berdampingan bersama dataset statistik terbuka tersebut",
+      "k-anonymity wajib menambah derau acak tidak terkendali pada tiap agregat sehingga total penerimaan nasional selalu berubah drastis setiap kali data yang sama diunduh oleh peneliti berbeda"
+    ],
+    "answer": 2,
+    "explanation": "k-anonymity mengelompokkan data agar minimal k rekaman berbagi quasi-identifier yang sama, namun masih rawan jika atribut sensitif seragam atau penyerang punya informasi latar belakang. Differential Privacy memberikan jaminan privasi formal dengan menambahkan noise terkalibrasi (anggaran ε) pada hasil kueri/statistik.",
+    "ref": "Privacy Engineering — k-Anonymity & Differential Privacy"
+  },
+  {
+    "id": "SIT-099",
+    "category": "SKB_IT",
+    "topic": "Keamanan Siber & UU PDP",
+    "difficulty": "hots",
+    "question": "Instansi berencana mengoperasikan sistem penilaian risiko kepatuhan otomatis berskala besar yang menggabungkan beberapa kumpulan data pribadi termasuk informasi keuangan pribadi, di mana keluarannya berdampak signifikan terhadap prioritas pengawasan. Menurut UU No. 27 Tahun 2022 (UU PDP), kombinasi kewajiban hukum yang paling tepat adalah...",
+    "options": [
+      "Cukup mengandalkan persetujuan eksplisit satu halaman tanpa kajian risiko karena diproses internal oleh AI",
+      "Menunda tata kelola sampai insiden terjadi karena Pasal 34 UU PDP dianggap hanya mengikat swasta asing",
+      "Menyatakan seluruh aktivitas pemrosesan bebas dari kewajiban dasar pemrosesan Pasal 20 ayat (2) maupun kajian dampak selama data diarsipkan di pusat data domestik instansi",
+      "Tetapkan dasar pemrosesan sah sesuai Pasal 20 ayat (2) dan wajib jalankan DPIA berisiko tinggi menurut Pasal 34 ayat (2) UU PDP",
+      "Mengganti kewajiban DPIA dengan perjanjian kerahasiaan pegawai tanpa mengevaluasi risiko hak subjek data"
+    ],
+    "answer": 3,
+    "explanation": "Pasal 34 ayat (2) UU No. 27/2022 mewajibkan DPIA untuk pemrosesan berisiko tinggi (keputusan otomatis berdampak signifikan, data spesifik, skala besar, evaluasi/scoring, pencocokan/penggabungan data, teknologi baru). Dasar pemrosesan instansi publik berlandaskan Pasal 20 ayat (2) seperti kewajiban hukum, pelayanan publik, atau pelaksanaan kewenangan.",
+    "ref": "UU No. 27 Tahun 2022 Pasal 20 & Pasal 34"
+  },
+  {
+    "id": "SIT-100",
+    "category": "SKB_IT",
+    "topic": "Keamanan Siber & UU PDP",
+    "difficulty": "hots",
+    "question": "Arsitektur manajemen identitas (IAM) terpadu instansi pemerintah harus melayani tiga skenario sekaligus: (1) autentikasi workstation dan direktori internal on-premises, (2) federasi SSO web korporasi klasik berbasis asersi XML lintas lembaga, dan (3) aplikasi web/mobile modern berbasis REST API. Pemetaan protokol yang paling tepat secara berurutan adalah...",
+    "options": [
+      "OIDC untuk Active Directory internal, Kerberos bagi REST API publik, dan SAML 2.0 untuk hashing sandi",
+      "SAML 2.0 untuk workstation LAN, LDAP polos bagi aplikasi seluler, dan Kerberos untuk federasi XML",
+      "RADIUS untuk federasi SSO lintas browser eksternal, OAuth 2.0 tanpa TLS untuk jaringan kabel kantor, dan mTLS murni sebagai pengganti identitas pengguna aplikasi seluler",
+      "Kerberos untuk portal web publik lintas organisasi tanpa VPN, OIDC khusus untuk transaksi batch berkas FTP malam hari, dan SAML 2.0 untuk penyeimbangan beban trafik DNS",
+      "Kerberos untuk jaringan internal/AD berbasis tiket, SAML 2.0 untuk federasi SSO XML enterprise, dan OIDC (OAuth 2.0/JWT) untuk aplikasi modern/API"
+    ],
+    "answer": 4,
+    "explanation": "Kerberos ideal di lingkungan internal berbasis domain/AD dengan tiket berumur pendek; SAML 2.0 mapan untuk federasi SSO enterprise berbasis asersi XML; OpenID Connect (OIDC) ringan dan ramah mobile/SPA/REST API karena memanfaatkan OAuth 2.0 dan JWT.",
+    "ref": "Enterprise IAM — Kerberos, SAML 2.0 & OpenID Connect"
   }
 ]

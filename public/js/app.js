@@ -172,9 +172,9 @@ function computeTopicMastery() {
 }
 
 function getLatestSkdScore() {
-  const skd = (state.progress.attempts || []).find((a) => a.type === 'skd_full' || a.type === 'skd_mini');
+  const skd = (state.progress.attempts || []).find((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots');
   if (!skd) return null;
-  if (skd.type === 'skd_full') return skd.summary.totalScore;
+  if (skd.type === 'skd_full' || skd.type === 'skd_hots') return skd.summary.totalScore;
   // Normalize mini to 550 scale for estimator
   return Math.round((skd.summary.totalScore / Math.max(1, skd.summary.maxScore)) * 550);
 }
@@ -304,7 +304,7 @@ function navigate(view) {
 function renderDashboard(container) {
   const f = state.meta.formation;
   const attempts = state.progress.attempts || [];
-  const skdAttempts = attempts.filter((a) => a.type === 'skd_full' || a.type === 'skd_mini');
+  const skdAttempts = attempts.filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots');
   const skbAttempts = attempts.filter((a) => String(a.type).startsWith('skb_'));
   const latestSkd = getLatestSkdScore();
   const latestSkb = getLatestSkbPct();
@@ -574,25 +574,37 @@ function renderTryoutHub(container) {
       <div class="preset-card">
         <span class="badge badge-skb" style="width:fit-content;">Spesialis IT</span>
         <h3>Try Out SKB IT &amp; Sistem Informasi</h3>
-        <p class="small muted">Seluruh 70 soal: COBIT/ITIL, SPBE/SPLP, SQL Window/Anti-Join, CDC, API Idempotency, DRP, IDOR/PKI/SIEM &amp; UU PDP.</p>
+        <p class="small muted">Seluruh 100 soal: COBIT/ITIL, SPBE/SPLP, SQL Isolation/Composite/Partitioning, Saga/Outbox, K8s, SSRF/DPIA &amp; UU PDP.</p>
         <div class="preset-specs">
-          <div class="spec-box"><b>70</b><small>Soal</small></div>
-          <div class="spec-box"><b>65</b><small>Menit</small></div>
+          <div class="spec-box"><b>100</b><small>Soal</small></div>
+          <div class="spec-box"><b>90</b><small>Menit</small></div>
           <div class="spec-box"><b>100</b><small>Skor %</small></div>
         </div>
-        <button class="btn btn-secondary" data-preset="skb_it">Mulai SKB IT (70)</button>
+        <button class="btn btn-secondary" data-preset="skb_it">Mulai SKB IT (100)</button>
       </div>
 
       <div class="preset-card">
         <span class="badge badge-tkp" style="width:fit-content;">Spesialis DJP</span>
         <h3>Try Out SKB Kebijakan &amp; Perpajakan</h3>
-        <p class="small muted">Seluruh 70 soal: RIA, Sandbox, Telaahan Staf, PBJ, SAKIP, UU 17/2003, Coretax/TAM, Tax Gap, BEPS &amp; PPh 21 TER.</p>
+        <p class="small muted">Seluruh 100 soal: MCDA, DiD, Nudge, Omnibus, Tax Buoyancy, SBN/PIPK, Coretax, EoIR/CbCR, Pajak Karbon &amp; PPN JLN.</p>
         <div class="preset-specs">
-          <div class="spec-box"><b>70</b><small>Soal</small></div>
-          <div class="spec-box"><b>65</b><small>Menit</small></div>
+          <div class="spec-box"><b>100</b><small>Soal</small></div>
+          <div class="spec-box"><b>90</b><small>Menit</small></div>
           <div class="spec-box"><b>100</b><small>Skor %</small></div>
         </div>
-        <button class="btn btn-secondary" data-preset="skb_keb">Mulai SKB Kebijakan (70)</button>
+        <button class="btn btn-secondary" data-preset="skb_keb">Mulai SKB Kebijakan (100)</button>
+      </div>
+
+      <div class="preset-card featured">
+        <span class="badge badge-fail" style="width:fit-content;">Mode Ekstrem · 100% HOTS</span>
+        <h3>SKD Neraka (Khusus HOTS)</h3>
+        <p class="small muted">30 TWK HOTS + 35 TIU HOTS (kurasi + generator matriks 3×3/tabel/berpapasan) + 45 TKP jebakan tipis 4 vs 5.</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>110</b><small>Soal</small></div>
+          <div class="spec-box"><b>100</b><small>Menit</small></div>
+          <div class="spec-box"><b>550</b><small>Skor Maks</small></div>
+        </div>
+        <button class="btn btn-danger" data-preset="skd_hots">Mulai SKD HOTS Ekstrem</button>
       </div>
     </div>
 
@@ -648,14 +660,27 @@ function startPreset(presetKey, { strict = false } = {}) {
     questions = shuffle([...pickByCategory('SKB_IT', 50), ...pickByCategory('SKB_KEBIJAKAN', 50)]);
     title = 'Try Out SKB Full — Standar CAT BKN (100 Soal)';
     durationSec = 90 * 60;
+  } else if (presetKey === 'skd_hots') {
+    const pickHots = (cat, n) => {
+      const hots = shuffle(state.questions.filter((q) => q.category === cat && q.difficulty === 'hots'));
+      const rest = shuffle(state.questions.filter((q) => q.category === cat && q.difficulty !== 'hots'));
+      return [...hots, ...rest].slice(0, n);
+    };
+    const twk = pickHots('TWK', 30);
+    const tiuCurated = pickHots('TIU', 23);
+    const tiuGen = generateTiuQuestions(12);
+    const tkp = pickHots('TKP', 45);
+    questions = [...twk, ...shuffle([...tiuCurated, ...tiuGen]), ...tkp];
+    title = 'SKD Ekstrem — 100% HOTS (110 Soal)';
+    durationSec = 100 * 60;
   } else if (presetKey === 'skb_it') {
-    questions = shuffle(pickByCategory('SKB_IT', 70));
-    title = 'Try Out SKB IT & Sistem Informasi (70 Soal)';
-    durationSec = 65 * 60;
+    questions = shuffle(pickByCategory('SKB_IT', 100));
+    title = 'Try Out SKB IT & Sistem Informasi (100 Soal)';
+    durationSec = 90 * 60;
   } else if (presetKey === 'skb_keb') {
-    questions = shuffle(pickByCategory('SKB_KEBIJAKAN', 70));
-    title = 'Try Out SKB Kebijakan, Fiskal & DJP (70 Soal)';
-    durationSec = 65 * 60;
+    questions = shuffle(pickByCategory('SKB_KEBIJAKAN', 100));
+    title = 'Try Out SKB Kebijakan, Fiskal & DJP (100 Soal)';
+    durationSec = 90 * 60;
   }
 
   launchExam({ type: presetKey, title, questions, durationSec, instant: false, strict });
@@ -1086,7 +1111,7 @@ async function finishExam() {
   const ex = state.exam;
   if (!ex) return;
   const elapsedSec = Math.max(1, Math.round((Date.now() - ex.startedAt) / 1000));
-  const isSkd = ex.type === 'skd_full' || ex.type === 'skd_mini';
+  const isSkd = ex.type === 'skd_full' || ex.type === 'skd_mini' || ex.type === 'skd_hots';
   const isSkb = String(ex.type).startsWith('skb_');
 
   const catScores = { TWK: 0, TIU: 0, TKP: 0, SKB_IT: 0, SKB_KEBIJAKAN: 0 };
@@ -1141,7 +1166,7 @@ async function finishExam() {
   const pct = maxScore ? Math.round((totalScore / maxScore) * 100) : 0;
   let pass = null;
   let passDetail = '';
-  if (ex.type === 'skd_full') {
+  if (ex.type === 'skd_full' || ex.type === 'skd_hots') {
     const ev = evaluateSkdPass({ twk: catScores.TWK, tiu: catScores.TIU, tkp: catScores.TKP }, state.progress.profile?.jalur || 'umum');
     pass = ev.pass;
     passDetail = ev.detail;
@@ -1195,7 +1220,7 @@ async function finishExam() {
 // ===== 5. POST-EXAM REPORT & REVIEW MODAL =====
 function openReportModal(attempt) {
   const s = attempt.summary;
-  const isSkd = attempt.type === 'skd_full' || attempt.type === 'skd_mini';
+  const isSkd = attempt.type === 'skd_full' || attempt.type === 'skd_mini' || attempt.type === 'skd_hots';
   let reviewFilter = 'all';
 
   // Compute sub-topic breakdown for this attempt
@@ -1502,7 +1527,7 @@ function renderBankView(container) {
       <p class="small muted mb-2">Menampilkan <strong>${list.length}</strong> soal (HOTS: <strong>${list.filter((q) => q.difficulty === 'hots').length}</strong>).</p>
       <div class="table-wrap"><table class="data-table">
         <thead><tr><th>ID</th><th>Kategori</th><th>Level</th><th>Topik</th><th>Cuplikan Soal</th><th></th></tr></thead>
-        <tbody>${list.slice(0, 350).map((q) => `<tr>
+        <tbody>${list.slice(0, 600).map((q) => `<tr>
           <td class="mono xs nowrap">${esc(q.id)}</td>
           <td><span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category] || q.category}</span></td>
           <td><span class="badge ${q.difficulty === 'hots' ? 'badge-fail' : q.difficulty === 'menengah' ? 'badge-warn' : ''}">${esc((q.difficulty || 'menengah').toUpperCase())}</span></td>
@@ -1514,7 +1539,7 @@ function renderBankView(container) {
           </td>
         </tr>`).join('')}</tbody>
       </table></div>
-      ${list.length > 350 ? `<p class="xs muted mt-2">Menampilkan 350 pertama. Gunakan pencarian untuk mempersempit.</p>` : ''}
+      ${list.length > 600 ? `<p class="xs muted mt-2">Menampilkan 600 pertama. Gunakan pencarian untuk mempersempit.</p>` : ''}
     </div>
   `;
 
@@ -1665,9 +1690,9 @@ function openAddQuestionModal() {
 // ===== 9. RIWAYAT & ANALITIK =====
 function renderHistoryView(container) {
   const attempts = state.progress.attempts || [];
-  const skdPts = [...attempts].filter((a) => a.type === 'skd_full' || a.type === 'skd_mini').reverse().map((a, i) => ({
+  const skdPts = [...attempts].filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots').reverse().map((a, i) => ({
     label: `#${i + 1}`,
-    value: a.type === 'skd_full' ? a.summary.totalScore : Math.round((a.summary.totalScore / Math.max(1, a.summary.maxScore)) * 550)
+    value: (a.type === 'skd_full' || a.type === 'skd_hots') ? a.summary.totalScore : Math.round((a.summary.totalScore / Math.max(1, a.summary.maxScore)) * 550)
   }));
   const skbPts = [...attempts].filter((a) => String(a.type).startsWith('skb_')).reverse().map((a, i) => ({
     label: `#${i + 1}`,

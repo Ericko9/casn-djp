@@ -1608,5 +1608,695 @@
     ],
     "explanation": "Skor 5 menonjolkan keteladanan aktif ASN di ruang digital: santun, anti-provokasi, verifikasi fakta, dan netralitas. Skor 4 disiplin menjaga batasan netralitas pribadi, namun belum menekankan tanggung jawab aktif verifikasi fakta.",
     "ref": "TKP — Anti-Radikalisme & Etika Digital"
+  },
+  {
+    "id": "TKP-071",
+    "category": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "hots",
+    "question": "Seorang konsultan pajak membawa surat ketentuan lama yang bertentangan dengan petunjuk teknis Coretax terbaru saat mengurus permohonan mendesak kliennya di loket Anda. Keduanya tampak memiliki dasar penafsiran yang cukup kuat. Tindakan paling tepat adalah...",
+    "options": [
+      "Mengikuti panduan Coretax yang tampil di aplikasi layanan dan mempersilakan pemohon mengajukan penegasan tertulis terpisah",
+      "Mendokumentasikan perbedaan aturan, berkoordinasi dengan seksi peraturan, dan memberi kepastian tertulis beserta jadwalnya",
+      "Memproses sementara menurut preseden aturan lama yang dibawa pemohon agar layanan klien tidak tertunda pada hari tersebut",
+      "Menjelaskan ketentuan Coretax terbaru dengan tenang sembari mencatat rujukan aturan lama untuk diteruskan ke atasan langsung",
+      "Menyarankan pemohon menunggu terbitnya surat edaran harmonisasi dari kantor pusat sebelum mengajukan kembali permohonannya"
+    ],
+    "scores": [
+      3,
+      5,
+      1,
+      4,
+      2
+    ],
+    "explanation": "Skor 5 menuntaskan dilema regulasi secara akuntabel lewat dokumentasi, koordinasi resmi seksi peraturan, dan kepastian tertulis berjadwal. Skor 4 sopan dan patuh eskalasi ke atasan, namun belum mengoordinasikan kejelasan jadwal bagi pemohon.",
+    "ref": "TKP HOTS — Pelayanan Publik"
+  },
+  {
+    "id": "TKP-072",
+    "category": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "hots",
+    "question": "Seorang figur publik yang dikenal luas datang terburu-buru ke aula layanan bersama stafnya dan dengan nada sopan meminta didahulukan karena jadwal siaran langsung. Di belakangnya terdapat antrean warga lain yang telah menunggu sejak pagi. Sikap Anda adalah...",
+    "options": [
+      "Menolak santun demi kesetaraan antrean, menawarkan jalur daring atau janji temu resmi, lalu memandu prosesnya cepat",
+      "Meminta izin terlebih dahulu kepada beberapa pengantre terdepan supaya pemohon dapat dilayani singkat tanpa memicu keluhan",
+      "Menyambut kedatangan dengan ramah, menjelaskan aturan urutan layanan berlaku setara, dan mempersilakannya mengambil nomor",
+      "Melayani cepat di meja konsultasi kosong terpisah agar ruang tunggu tetap tertib serta jadwal publik figur tidak terganggu",
+      "Mengarahkan permintaan tersebut kepada kepala seksi pelayanan agar kebijakan prioritas ditinjau resmi sesuai tata tertib"
+    ],
+    "scores": [
+      5,
+      2,
+      4,
+      1,
+      3
+    ],
+    "explanation": "Skor 5 menegakkan keadilan antrean secara tegas sekaligus ramah lewat alternatif sah (kanal daring/janji temu) tanpa mengorbankan warga lain. Skor 4 adil dan sopan, namun belum menawarkan opsi resmi bagi kebutuhan mendesak pemohon.",
+    "ref": "TKP HOTS — Pelayanan Publik"
+  },
+  {
+    "id": "TKP-073",
+    "category": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "hots",
+    "question": "Seorang wajib pajak tunanetra hadir menjelang batas akhir pelaporan dengan membawa dokumen lengkap, namun fitur pembaca layar pada sistem pelaporan daring sedang mengalami pelambatan teknis. Langkah terbaik Anda adalah...",
+    "options": [
+      "Mencatat nomor kontak pemohon lalu berjanji menghubunginya begitu sistem pulih supaya tidak perlu terlalu lama di loket",
+      "Membantu membacakan tiap kolom layar dan mendampingi pengisian hingga proses pengiriman SPT berhasil masuk ke dalam sistem",
+      "Menempatkan pemohon pada antrean prioritas sembari menunggu performa server kembali normal agar verifikasi tetap akurat",
+      "Mendampingi langsung di ruang aksesibel, menyiapkan tanda terima manual resmi, dan melaporkan kendala akses ke tim TI",
+      "Menyarankan pendamping keluarga hadir pada kunjungan esok pagi sambil melampirkan catatan gangguan sebagai alasan terlambat"
+    ],
+    "scores": [
+      2,
+      4,
+      3,
+      5,
+      1
+    ],
+    "explanation": "Skor 5 menjamin layanan inklusif tuntas meski sistem melambat sekaligus melaporkan cacat aksesibilitas agar diperbaiki sistemik. Skor 4 empatik dan membantu penuh secara langsung, namun tidak menyiapkan opsi darurat maupun tiket perbaikan sistem.",
+    "ref": "TKP HOTS — Pelayanan Publik"
+  },
+  {
+    "id": "TKP-074",
+    "category": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "hots",
+    "question": "Pagi ini ruang layanan mendadak dipadati puluhan wajib pajak yang panik akibat pesan berantai keliru tentang pemblokiran NPWP serentak jika tidak memperbarui data hari itu juga. Situasi mulai bising dan menghambat antrean layanan inti. Respons Anda...",
+    "options": [
+      "Menutup sementara pengambilan nomor antrean baru hingga kerumunan mereda agar petugas dapat bekerja tenang tanpa tekanan",
+      "Memasang salinan pengumuman resmi pada layar informasi ruang tunggu sambil melayani pertanyaan warga dengan tenang dan ramah",
+      "Meluruskan informasi lewat pengumuman resmi, membuka meja klarifikasi singkat, dan mengusulkan rilis resmi bagi pimpinan",
+      "Tetap fokus melayani antrean terjadwal seperti biasa dan mengimbau warga memastikan kebenaran berita melalui situs resmi",
+      "Menenangkan warga dengan penjelasan faktual secara langsung di ruang tunggu lalu memisahkan alur informasi dari loket inti"
+    ],
+    "scores": [
+      1,
+      3,
+      5,
+      2,
+      4
+    ],
+    "explanation": "Skor 5 memadamkan kepanikan secara cepat di lokasi, menjaga kelancaran antrean inti, sekaligus mendorong klarifikasi publik resmi bagi masyarakat luas. Skor 4 sangat sigap menenangkan aula, namun belum memitigasi penyebaran isu di luar kantor.",
+    "ref": "TKP HOTS — Pelayanan Publik"
+  },
+  {
+    "id": "TKP-075",
+    "category": "TKP",
+    "topic": "Pelayanan Publik",
+    "difficulty": "hots",
+    "question": "Saat mengevaluasi kampanye edukasi pajak di kecamatan pedesaan, Anda menemukan warga lansia dan penyandang disabilitas sulit hadir karena lokasi jauh serta materi hanya tersedia dalam brosur teks kecil daring. Usulan perbaikan Anda adalah...",
+    "options": [
+      "Menambah cetak brosur berhuruf besar dan menggandeng perangkat desa agar informasi menjangkau warga yang minim akses daring",
+      "Mengalihkan anggaran cetak desa untuk penguatan kanal media sosial kabupaten agar efisiensi jangkauan massa lebih optimal",
+      "Mempertahankan format kampanye standar sesuai petunjuk pusat sambil memperbanyak titik lokasi pada triwulan berikutnya",
+      "Menyediakan video edukasi rekaman pajak yang dapat diputar ulang melalui balai desa apabila jaringan internet telah memadai",
+      "Merancang layanan jemput bola di balai desa, materi audio-visual huruf besar, dan evaluasi capaian bersama kader setempat"
+    ],
+    "scores": [
+      4,
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "Skor 5 menutup seluruh kesenjangan akses (jarak, media, keterlibatan lokal, dan evaluasi terukur). Skor 4 adaptif memperbaiki media cetak dan menjangkau lewat desa, namun belum mengatasi hambatan mobilitas fisik warga secara langsung.",
+    "ref": "TKP HOTS — Pelayanan Publik"
+  },
+  {
+    "id": "TKP-076",
+    "category": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "hots",
+    "question": "Program rekonsiliasi data pajak daerah antara DJP, Dukcapil, Pemda, dan bank pembangunan daerah tersendat dua bulan karena masing-masing pihak mengkhawatirkan aspek hukum kerahasiaan data berbeda. Peran paling konstruktif Anda adalah...",
+    "options": [
+      "Menginisiasi rapat lintas instansi guna menyamakan pemahaman batas kerahasiaan data sesuai regulasi masing-masing pihak",
+      "Melanjutkan program memakai basis data internal yang sudah tersedia sambil menunggu kesepakatan hukum antar lembaga rampung",
+      "Memetakan irisan regulasi bersama tim hukum, mengusulkan draf PKS berstandar privasi, dan memfasilitasi uji tukar terbatas",
+      "Mengirimkan nota dinas pengingat komitmen awal secara berkala supaya mitra tidak menunda penyerahan berkas integrasi lagi",
+      "Menyusun laporan hambatan integrasi beserta daftar pasal yang dipersoalkan agar diselesaikan langsung oleh para pimpinan"
+    ],
+    "scores": [
+      4,
+      2,
+      5,
+      1,
+      3
+    ],
+    "explanation": "Skor 5 mengurai kebuntuan lintas lembaga secara solutif dan patuh hukum melalui harmonisasi pasal, draf PKS, dan pilot aman. Skor 4 proaktif mempertemukan semua pihak, tetapi belum menyiapkan instrumen hukum maupun langkah uji coba konkret.",
+    "ref": "TKP HOTS — Jejaring Kerja"
+  },
+  {
+    "id": "TKP-077",
+    "category": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "hots",
+    "question": "Vendor pengembang aplikasi layanan melewati SLA pengujian penerimaan pengguna (UAT) selama sepuluh hari, sementara unit bisnis menyalahkan tim TI internal sebagai penyebab molornya jadwal rilis. Langkah paling efektif Anda adalah...",
+    "options": [
+      "Menjadwalkan ulang tanggal rilis mengikuti estimasi terbaru vendor agar unit bisnis tidak perlu terus memperdebatkan jadwal",
+      "Memetakan akar masalah objektif lewat log tiket, menyepakati rencana pemulihan vendor, dan menyelaraskan prioritas bersama",
+      "Mengumpulkan bukti catatan keterlambatan vendor untuk dilaporkan ke pejabat pembuat komitmen sesuai klausul kontrak aktif",
+      "Meminta tim TI internal mengambil alih sebagian skrip perbaikan mendesak supaya tenggat peluncuran tidak semakin bergeser",
+      "Meredam ketegangan rapat lintas tim dengan mengajak fokus pada daftar perbaikan UAT tersisa ketimbang menelusuri kesalahan"
+    ],
+    "scores": [
+      1,
+      5,
+      3,
+      2,
+      4
+    ],
+    "explanation": "Skor 5 menjaga akuntabilitas kontrak dan kolaborasi dengan membedah bukti objektif, mengunci rencana pemulihan vendor, dan menyelaraskan tim internal. Skor 4 dewasa meredam konflik, namun berisiko mengaburkan akar masalah dan SLA vendor.",
+    "ref": "TKP HOTS — Jejaring Kerja"
+  },
+  {
+    "id": "TKP-078",
+    "category": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "hots",
+    "question": "Dalam proyek integrasi sistem, tim pengembang muda mengusulkan pendekatan Agile dengan dokumentasi ringkas, sedangkan tim senior kepatuhan mewajibkan dokumen Waterfall lengkap sejak awal sebelum pengodean berjalan. Sikap terbaik Anda...",
+    "options": [
+      "Merancang alur hibrida: kunci dokumen kepatuhan inti sejak awal lalu jalankan iterasi Agile disertai catatan audit berkala",
+      "Mengikuti standar dokumentasi Waterfall lama demi keamanan audit sembari mengadopsi rapat harian singkat ala tim pengembang",
+      "Meneruskan perbedaan metode kerja tersebut kepada manajer proyek senior supaya ditetapkan satu pendekatan baku paling aman",
+      "Memfasilitasi diskusi kedua generasi agar masing-masing memahami manfaat kecepatan iterasi sekaligus pentingnya bukti audit",
+      "Mendukung metode Agile lebih dulu agar prototipe cepat selesai baru melengkapi dokumen kepatuhan pada tahap akhir proyek"
+    ],
+    "scores": [
+      5,
+      3,
+      2,
+      4,
+      1
+    ],
+    "explanation": "Skor 5 menyatukan kekuatan dua pendekatan (kepatuhan audit sejak awal dan kelincahan iterasi) dalam tata kelola hibrida. Skor 4 membangun saling pengertian lintas generasi secara santun, namun belum menghasilkan rancangan alur kerja terpadu.",
+    "ref": "TKP HOTS — Jejaring Kerja"
+  },
+  {
+    "id": "TKP-079",
+    "category": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "hots",
+    "question": "Unit Anda berhasil pulih dari temuan audit berat berkat kerja maraton lintas seksi. Saat menyusun laporan capaian untuk penghargaan pimpinan, nama Anda cenderung ditonjolkan sebagai koordinator utama padahal banyak rekan bekerja di balik layar. Anda...",
+    "options": [
+      "Menyerahkan daftar nama peserta lembur lengkap kepada pimpinan jika sewaktu-waktu diminta rincian pembagian kinerja tim",
+      "Menerima penonjolan nama tersebut sebagai tanggung jawab koordinator proyek sambil berjanji berbagi apresiasi secara santai",
+      "Menambahkan ucapan terima kasih kolektif kepada seluruh anggota tim saat pemaparan hasil pemulihan audit di hadapan pimpinan",
+      "Membiarkan susunan nama pada draf laporan sesuai arahan admin sembari mengucapkan terima kasih tulus secara pribadi ke tim",
+      "Menyusun atribusi kontribusi spesifik tiap seksi dalam laporan resmi serta mengusulkan apresiasi proporsional bagi tim"
+    ],
+    "scores": [
+      2,
+      1,
+      4,
+      3,
+      5
+    ],
+    "explanation": "Skor 5 memperkuat kepercayaan lintas seksi lewat atribusi tertulis spesifik dan adil di dokumen resmi organisasi. Skor 4 rendah hati memberi apresiasi lisan kolektif, namun tidak mengoreksi pencatatan resmi kontribusi tiap unit.",
+    "ref": "TKP HOTS — Jejaring Kerja"
+  },
+  {
+    "id": "TKP-080",
+    "category": "TKP",
+    "topic": "Jejaring Kerja",
+    "difficulty": "hots",
+    "question": "Anda memimpin gugus tugas hibrida beranggotakan pegawai dari lima Kantor Wilayah lintas zona waktu WIB, WITA, dan WIT. Sebulan terakhir miskomunikasi jadwal dan duplikasi pekerjaan mulai meningkat akibat kurangnya sinkronisasi. Langkah Anda...",
+    "options": [
+      "Meminta setiap ketua Kanwil mengirim ringkasan progres Jumat sore lewat surel agar perkembangan antar wilayah tetap terpantau",
+      "Menggeser jadwal rapat koordinasi mingguan ke jam irisan tiga zona waktu supaya seluruh perwakilan Kanwil bisa ikut hadir",
+      "Membagi proyek menjadi lima paket terpisah tanpa saling bergantung supaya perbedaan zona waktu tidak mengganggu tenggat",
+      "Menetapkan ritme rapat irisan waktu, papan tugas asinkron tunggal, dan catatan keputusan tertulis yang dapat diakses bersama",
+      "Memusatkan jadwal kerja pada jam kantor pusat WIB demi keseragaman serta mengizinkan rekaman rapat ditonton wilayah lain"
+    ],
+    "scores": [
+      3,
+      4,
+      1,
+      5,
+      2
+    ],
+    "explanation": "Skor 5 membangun sistem kolaborasi jarak jauh utuh: irisan jam adil, sumber kebenaran tugas tunggal, dan dokumentasi asinkron. Skor 4 inklusif memilih jam irisan rapat, namun belum mengatasi duplikasi pekerjaan harian secara sistemik.",
+    "ref": "TKP HOTS — Jejaring Kerja"
+  },
+  {
+    "id": "TKP-081",
+    "category": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "hots",
+    "question": "Menjelang musim libur hari besar keagamaan yang berdekatan, muncul rasa kurang adil di antara pegawai lintas agama terkait jadwal piket layanan terbatas karena sebagian merasa terlalu sering bertugas saat perayaan. Tindakan Anda sebagai penyusun jadwal...",
+    "options": [
+      "Mempertahankan susunan piket tahun lalu yang dinilai lancar dengan revisi kecil bagi pegawai yang mengajukan izin mendesak",
+      "Menyusun jadwal rotasi silang transparan berbasis riwayat tahunan, membuka tukar piket terdata, dan mengesahkannya bersama",
+      "Menerapkan pengundian acak terbuka untuk seluruh slot piket tersisa supaya tidak ada kesan keberpihakan kepada kelompok",
+      "Menugaskan otomatis pegawai di luar kelompok perayaan pada seluruh slot piket utama demi kelancaran cuti rekan yang merayakan",
+      "Mengajak perwakilan pegawai berdiskusi santai guna menampung aspirasi jadwal piket lalu merangkum usulan sesuai kebutuhan"
+    ],
+    "scores": [
+      2,
+      5,
+      3,
+      1,
+      4
+    ],
+    "explanation": "Skor 5 menghadirkan keadilan struktural jangka panjang lewat data riwayat rotasi silang, fleksibilitas tukar resmi, dan konsensus terbuka. Skor 4 partisipatif menampung aspirasi, namun belum menyiapkan mekanisme transparan terukur.",
+    "ref": "TKP HOTS — Sosial Budaya"
+  },
+  {
+    "id": "TKP-082",
+    "category": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "hots",
+    "question": "Saat sosialisasi kebijakan pendaftaran objek pajak di daerah adat, sejumlah tetua menolak kalimat baku dalam SOP nasional karena satu istilah dianggap bernada kurang hormat dalam tradisi lokal meski maknanya netral secara hukum. Sikap Anda...",
+    "options": [
+      "Menjelaskan maksud hukum kalimat baku secara sabar menggunakan contoh budaya lokal agar masyarakat tidak merasa tersinggung",
+      "Mengubah isi ketentuan teknis dalam selebaran lokal sementara waktu agar tokoh adat cepat menerima sosialisasi pemerintah",
+      "Tetap membacakan teks resmi kata demi kata supaya tidak terjadi tafsir berbeda sembari menjaga intonasi bicara tetap halus",
+      "Menggunakan padanan santun saat dialog tanpa mengubah makna hukum, lalu mengusulkan catatan adaptasi bahasa ke kantor pusat",
+      "Menahan pembacaan bagian istilah sensitif selama rapat berlangsung dan meneruskan keluhan tetua kepada kepala kantor daerah"
+    ],
+    "scores": [
+      4,
+      1,
+      2,
+      5,
+      3
+    ],
+    "explanation": "Skor 5 merangkai empati budaya dan akurasi hukum sekaligus mendorong perbaikan adaptif pada pedoman pusat. Skor 4 bijak mengontekstualisasikan istilah di forum, namun belum merapikan panduan resmi untuk pertemuan selanjutnya.",
+    "ref": "TKP HOTS — Sosial Budaya"
+  },
+  {
+    "id": "TKP-083",
+    "category": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "hots",
+    "question": "Seorang investor asing yang belum fasih berbahasa Indonesia datang mengurus kewajiban perpajakan dengan membawa penerjemah tidak resmi yang tampak keliru menyampaikan istilah penting. Etika pelayanan terbaik Anda adalah...",
+    "options": [
+      "Menunda konfirmasi berisiko, menyediakan materi dwibahasa resmi, dan memfasilitasi pendamping berbahasa sesuai kompetensi",
+      "Menggunakan bahasa Inggris dasar secara hati-hati serta meminta bantuan rekan yang mahir guna memastikan maksud tetap akurat",
+      "Menggunakan aplikasi penerjemah daring bebas di ponsel pribadi dengan mengetik rincian kasus agar layanan selesai hari itu",
+      "Menyerahkan tautan panduan dwibahasa resmi kementerian lalu menyarankan pemohon kembali bersama penerjemah tersumpah resmi",
+      "Tetap melanjutkan proses memakai penerjemah bawaan pemohon sambil menuliskan angka inti di kertas untuk mencegah kekeliruan"
+    ],
+    "scores": [
+      5,
+      4,
+      1,
+      3,
+      2
+    ],
+    "explanation": "Skor 5 menjaga presisi hukum, keamanan data, dan penghormatan lintas budaya melalui materi resmi dan penerjemahan kompeten. Skor 4 responsif mencari bantuan rekan mahir, namun tidak mendokumentasikan konfirmasi resmi dwibahasa.",
+    "ref": "TKP HOTS — Sosial Budaya"
+  },
+  {
+    "id": "TKP-084",
+    "category": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "hots",
+    "question": "Di grup obrolan resmi proyek, seorang rekan menuliskan komentar halus yang menyindir aksen daerah anggota lain sehingga percakapan mendadak hening dan rekan tersebut mengurangi kontribusinya. Sebagai anggota tim, respons paling tepat adalah...",
+    "options": [
+      "Memilih tetap diam supaya suasana grup tidak semakin canggung dan membiarkan koordinator proyek menilai kelayakan komentar",
+      "Mengalihkan diskusi grup langsung ke agenda tenggat kerja lalu menyapa rekan terdampak secara terpisah di luar forum tim",
+      "Mengajak rekan pengirim komentar berbicara empat mata dengan tenang untuk menjelaskan dampak kalimatnya terhadap kohesi tim",
+      "Mencatat tangkapan layar percakapan tersebut sebagai bahan evaluasi budaya kerja apabila komentar serupa muncul kembali",
+      "Mengembalikan fokus ke substansi di grup, menyapa rekan terdampak dengan hangat, dan memberi umpan balik personal empat mata"
+    ],
+    "scores": [
+      1,
+      3,
+      4,
+      2,
+      5
+    ],
+    "explanation": "Skor 5 memulihkan rasa aman psikologis seluruh tim sekaligus menjaga martabat kedua rekan lewat penenangan publik, dukungan korban, dan koreksi privat. Skor 4 santun menegur empat mata, namun membiarkan keheningan grup tanpa pemulihan.",
+    "ref": "TKP HOTS — Sosial Budaya"
+  },
+  {
+    "id": "TKP-085",
+    "category": "TKP",
+    "topic": "Sosial Budaya",
+    "difficulty": "hots",
+    "question": "Anda ditugaskan mengedukasi kewajiban pajak usaha kecil di kepulauan nelayan yang mayoritas warga melaut sejak subuh hingga siang, tidak terbiasa istilah akuntansi formal, dan hanya berkumpul di dermaga sore hari. Strategi Anda adalah...",
+    "options": [
+      "Menitipkan materi cetak bergambar kepada pengurus koperasi nelayan supaya dibagikan ketika seluruh kapal kembali ke darat",
+      "Tetap menyelenggarakan sosialisasi pagi di kantor kecamatan sesuai jadwal tugas resmi dengan mengundang perwakilan nelayan",
+      "Menyesuaikan jadwal sore dekat dermaga, memakai simulasi hasil tangkapan lokal, dan membina pendamping warga secara berkala",
+      "Menggeser jam sosialisasi ke sore hari dan menyederhanakan materi menggunakan contoh pembukuan sederhana harian para nelayan",
+      "Membagikan tautan video edukasi singkat lewat grup pesan warga agar dapat disimak kapan pun tanpa perlu hadir di dermaga"
+    ],
+    "scores": [
+      3,
+      2,
+      5,
+      4,
+      1
+    ],
+    "explanation": "Skor 5 memadukan adaptasi waktu, konteks bahasa/ekonomi lokal, dan keberlanjutan lewat kader pendamping warga. Skor 4 peka terhadap ritme kerja dan menyederhanakan materi, namun belum membangun mekanisme pendampingan lanjutan.",
+    "ref": "TKP HOTS — Sosial Budaya"
+  },
+  {
+    "id": "TKP-086",
+    "category": "TKP",
+    "topic": "TIK",
+    "difficulty": "hots",
+    "question": "Anda mendapati sejumlah rekan lintas seksi saling membagikan berkas Excel bermakro buatan sendiri melalui aplikasi pesan instan untuk mempercepat rekap data, padahal berkas itu memuat NIK dan NPWP wajib pajak. Langkah terbaik Anda adalah...",
+    "options": [
+      "Mengizinkan pemakaian terbatas selama akhir pekan tenggat saja sembari menjanjikan penghapusan serentak pada Senin pagi",
+      "Mengingatkan rekan tentang risiko kebocoran data pribadi di aplikasi pesan dan menyarankan pemindahan data ke folder internal",
+      "Melaporkan risiko ke unit keamanan informasi, menghentikan sebaran secara santun, dan mengusulkan templat resmi terproteksi",
+      "Menolak mengunduh berkas makro tersebut serta meminta arahan atasan langsung mengenai keabsahan alat bantu pengolahan itu",
+      "Menyarankan rekan menghapus kolom NIK dan NPWP sebelum dikirim ulang di grup agar pemakaian makro tetap efisien membantu"
+    ],
+    "scores": [
+      1,
+      4,
+      5,
+      3,
+      2
+    ],
+    "explanation": "Skor 5 memitigasi risiko shadow IT dan kebocoran PII secara tuntas: pelaporan insiden, penghentian sebaran, dan penyediaan alternatif resmi aman. Skor 4 peduli keamanan dan mengingatkan rekan, namun tidak mengaudit insiden atau memberi solusi sistemik.",
+    "ref": "TKP HOTS — TIK & Keamanan Data"
+  },
+  {
+    "id": "TKP-087",
+    "category": "TKP",
+    "topic": "TIK",
+    "difficulty": "hots",
+    "question": "Rekan Anda memakai alat AI resmi instansi untuk merangkum bahan rapat pimpinan, tetapi saat meninjau draf akhir Anda menyadari AI mengarang nomor pasal peraturan pajak yang terdengar sangat meyakinkan padahal tidak pernah ada. Tindakan Anda...",
+    "options": [
+      "Menandai kalimat rujukan mencurigakan pada draf sebagai catatan tinjauan supaya diperiksa ulang oleh pejabat penandatangan",
+      "Mengurangi penggunaan fitur ringkasan AI untuk seluruh draf berikutnya dan kembali merangkum manual agar bebas salah kutip",
+      "Memperhalus kalimat kutipan menjadi frasa umum sesuai peraturan berlaku tanpa memeriksa pasal spesifik agar rapat tepat waktu",
+      "Mengoreksi pasal dari sumber hukum resmi, memberi tahu tim sebelum beredar, dan mengusulkan daftar periksa verifikasi AI",
+      "Menghapus kutipan pasal keliru tersebut, memverifikasi ulang rujukan melalui JDIH resmi, lalu menyampaikan catatan ke rekan"
+    ],
+    "scores": [
+      3,
+      2,
+      1,
+      5,
+      4
+    ],
+    "explanation": "Skor 5 menangani halusinasi AI secara komprehensif: verifikasi sumber primer, peringatan dini tim, dan kontrol pencegahan sistemik (daftar periksa). Skor 4 teliti memperbaiki dokumen secara akurat, namun belum membangun mekanisme pencegahan bersama tim.",
+    "ref": "TKP HOTS — TIK & Tata Kelola AI"
+  },
+  {
+    "id": "TKP-088",
+    "category": "TKP",
+    "topic": "TIK",
+    "difficulty": "hots",
+    "question": "Seorang peneliti keamanan siber independen mengirim surel sopan ke kotak masuk layanan yang merinci potensi celah kerentanan kritis (zero-day) pada portal pelaporan pajak beserta bukti konsep terbatas tanpa mempublikasikannya. Respons Anda...",
+    "options": [
+      "Memverifikasi identitas pengirim seperlunya lalu meneruskan isi surel secara tertutup kepada pengelola keamanan TI kantor",
+      "Tidak menguji ulang sendiri, segera eskalasi aman ke CSIRT sesuai protokol, dan menjaga kerahasiaan laporan serta peneliti",
+      "Menyimpan surel sebagai arsip penting sambil memantau portal layanan guna memastikan tidak terjadi gangguan akses harian",
+      "Mencoba langkah bukti konsep di peramban pribadi untuk memastikan validitas celah sebelum melaporkannya kepada pihak TI",
+      "Mengucapkan terima kasih singkat dan mengarahkan peneliti mengirimkan laporan ulang melalui kanal aduan resmi kementerian"
+    ],
+    "scores": [
+      4,
+      5,
+      2,
+      1,
+      3
+    ],
+    "explanation": "Skor 5 mengikuti protokol responsible disclosure penuh: tanpa uji coba mandiri berisiko, eskalasi tertutup ke CSIRT, dan jaga kerahasiaan. Skor 4 tepat menjaga kerahasiaan dan melapor, namun belum langsung memakai kanal CSIRT baku.",
+    "ref": "TKP HOTS — TIK & Keamanan Informasi"
+  },
+  {
+    "id": "TKP-089",
+    "category": "TKP",
+    "topic": "TIK",
+    "difficulty": "hots",
+    "question": "Penerapan autentikasi ganda (MFA) wajib pada aplikasi lapangan memicu keluhan dari sejumlah petugas senior karena dianggap memperlambat layanan dan menyulitkan saat sinyal daerah lemah. Usulan paling seimbang dari Anda adalah...",
+    "options": [
+      "Menyarankan keringanan sementara tanpa MFA bagi petugas senior tertentu supaya kecepatan pelayanan tetap terjaga stabil",
+      "Mengizinkan petugas berbagi satu kode verifikasi cadangan resmi bersama koordinator guna mengatasi kendala sinyal lemah",
+      "Mengumpulkan data kendala sinyal tiap kantor lapangan lalu meneruskannya ke tim keamanan TI untuk evaluasi kebijakan",
+      "Menjelaskan pentingnya perlindungan MFA secara empatik serta menyusun panduan ringkas agar petugas lebih terbiasa memakainya",
+      "Menjaga MFA tetap aktif, mengusulkan metode luring aman seperti token fisik, dan membuka pendampingan bagi para petugas"
+    ],
+    "scores": [
+      2,
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Skor 5 menolak pelemahan keamanan sambil memecahkan friksi nyata lewat opsi MFA luring aman dan pendampingan. Skor 4 edukatif membantu adaptasi, namun belum menyediakan solusi teknis saat jaringan lapangan benar-benar lemah.",
+    "ref": "TKP HOTS — TIK & Cyber Hygiene"
+  },
+  {
+    "id": "TKP-090",
+    "category": "TKP",
+    "topic": "TIK",
+    "difficulty": "hots",
+    "question": "Tim pusat berencana menghentikan layanan API integrasi versi lama dalam tiga bulan, padahal puluhan aplikasi pembukuan UMKM daerah masih bergantung padanya dan belum siap bermigrasi. Langkah pengelolaan transisi terbaik Anda adalah...",
+    "options": [
+      "Menyusun transisi bertahap, merilis panduan migrasi sandbox, dan membuka pendampingan teknis bersama para pengembang UMKM",
+      "Meneruskan daftar pengembang UMKM yang terdampak kepada pimpinan proyek sebagai pertimbangan perpanjangan masa transisi",
+      "Mengirim pemberitahuan penghentian API lebih dini beserta tautan dokumentasi teknis versi baru agar pengembang bersiap",
+      "Mempertahankan tenggat penghentian semula demi disiplin proyek sambil membuka tiket layanan bantuan setelah API diputus",
+      "Menjalankan penghentian lebih dulu pada sebagian kecil mitra daerah tanpa pengumuman luas guna menguji kesiapan sistem baru"
+    ],
+    "scores": [
+      5,
+      3,
+      4,
+      2,
+      1
+    ],
+    "explanation": "Skor 5 memadukan modernisasi sistem dengan manajemen perubahan berorientasi ekosistem: transisi bertahap, sandbox, dan pendampingan aktif. Skor 4 komunikatif memberi tahu dini beserta dokumentasi, namun belum membantu mitigasi migrasi nyata.",
+    "ref": "TKP HOTS — TIK & Transformasi Digital"
+  },
+  {
+    "id": "TKP-091",
+    "category": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "hots",
+    "question": "Satu jam sebelum rapat pimpinan tingkat menteri dimulai, Anda tidak sengaja menemukan memo paparan atasan Anda masih memakai asumsi tarif pajak lama yang telah dicabut bulan lalu. Tindakan paling profesional adalah...",
+    "options": [
+      "Menyampaikan koreksi sopan empat mata, melampirkan draf revisi berdasar regulasi aktif, dan menandai angka terdampaknya",
+      "Memperbaiki langsung angka di slide presentasi bersama tanpa mengabarkan atasan terlebih dahulu agar materi rapat aman",
+      "Segera memberi tahu atasan secara pribadi mengenai tarif lama tersebut sambil mengirim tautan regulasi terbaru sebagai acuan",
+      "Tetap menunggu hingga rapat selesai sebelum melaporkan selisih tarif supaya konsentrasi paparan atasan tidak terganggu",
+      "Menyiapkan catatan koreksi terpisah dan menyerahkannya kepada sekretaris rapat agar disisipkan bila atasan memerlukannya"
+    ],
+    "scores": [
+      5,
+      1,
+      4,
+      2,
+      3
+    ],
+    "explanation": "Skor 5 menjaga integritas keputusan pimpinan dengan koreksi privat tepat waktu sekaligus menyiapkan solusi revisi lengkap siap pakai. Skor 4 jujur dan sigap melapor regulasi baru, namun membebankan atasan merevisi angka di menit kritis.",
+    "ref": "TKP HOTS — Profesionalisme"
+  },
+  {
+    "id": "TKP-092",
+    "category": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "hots",
+    "question": "Dua minggu menjelang tenggat pelaporan undang-undang, beban kerja tim memuncak hingga sebagian anggota menunjukkan kelelahan berat dan mulai membuat kesalahan hitung kecil. Sebagai anggota kunci tim, sikap Anda adalah...",
+    "options": [
+      "Meningkatkan jam lembur pribadi untuk menambal bagian anggota yang lelah supaya tenggat undang-undang tetap terpenuhi",
+      "Menyampaikan kondisi kelelahan tim secara jujur kepada atasan serta menawarkan diri membantu memeriksa ulang kerja rekan",
+      "Mengajak evaluasi beban realistis ke atasan, memprioritaskan keluaran kritis, dan menambah pemeriksaan silang terukur",
+      "Mengingatkan tim menjaga jadwal istirahat cukup sembari menyusun daftar periksa sederhana agar kesalahan dapat diminimalkan",
+      "Memangkas sementara beberapa rincian rekonsiliasi pendukung agar seluruh laporan selesai cepat tanpa menekan fisik tim"
+    ],
+    "scores": [
+      2,
+      4,
+      5,
+      3,
+      1
+    ],
+    "explanation": "Skor 5 melindungi akurasi keluaran sekaligus keberlanjutan tim lewat manajemen prioritas bersama atasan dan kontrol mutu silang. Skor 4 jujur dan peduli membantu rekan, namun belum merapikan ulang cakupan prioritas secara terstruktur.",
+    "ref": "TKP HOTS — Profesionalisme"
+  },
+  {
+    "id": "TKP-093",
+    "category": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "hots",
+    "question": "Pada pertengahan proyek pengembangan dasbor, pejabat dari unit mitra meminta penambahan tiga laporan analisis baru secara lisan di sela pertemuan tanpa mengajukan tiket perubahan resmi, dengan alasan kebutuhan pimpinan sangat mendesak. Sikap Anda...",
+    "options": [
+      "Meneruskan permintaan lisan tersebut dalam surel rangkuman kepada manajer proyek guna menunggu arahan eksekusi resmi",
+      "Menyambut kebutuhan secara positif, mencatat dampak jadwal serta biaya, dan mengonfirmasinya melalui tiket perubahan resmi",
+      "Memasukkan seluruh permintaan tambahan langsung ke sprint aktif agar hubungan baik dengan pejabat mitra tetap terpelihara",
+      "Menjelaskan sopan pentingnya pengajuan tertulis agar tambahan cakupan terdokumentasi dan disetujui sebelum mulai dikerjakan",
+      "Mengerjakan satu laporan paling ringan dahulu sebagai wujud layanan baik sementara dua lainnya menunggu tiket formal masuk"
+    ],
+    "scores": [
+      3,
+      5,
+      1,
+      4,
+      2
+    ],
+    "explanation": "Skor 5 menjaga disiplin tata kelola proyek tanpa kaku: responsif, menilai dampak jadwal/biaya, lalu mengunci persetujuan formal. Skor 4 tegas taat prosedur tertulis, namun belum membantu memetakan konsekuensi cakupan dan jadwal.",
+    "ref": "TKP HOTS — Profesionalisme"
+  },
+  {
+    "id": "TKP-094",
+    "category": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "hots",
+    "question": "Laporan kajian fiskal tim Anda baru saja memperoleh pujian luas dari pimpinan eselon atas karena dinilai sangat tajam. Memasuki penyusunan kajian edisi berikutnya, sebagian rekan merasa cukup memakai pola lama dengan tinjauan ringan saja. Sikap Anda...",
+    "options": [
+      "Tetap menjaga standar pengecekan teliti pada porsi kerja pribadi serta mengingatkan santun agar tinjauan mutu tetap terjaga",
+      "Mengikuti pola laporan sebelumnya yang terbukti sukses sembari menambahkan catatan pembaruan indikator makro yang penting",
+      "Memercayai ketepatan kerangka yang sudah dipuji pimpinan sehingga waktu pengerjaan difokuskan pada kerapian visual paparan",
+      "Mempersingkat proses tinjauan sejawat edisi baru supaya laporan selesai lebih cepat dan mempertahankan kesan tangkas tim",
+      "Mengapresiasi capaian tim, tetap menerapkan verifikasi ketat penuh, dan memperbarui asumsi sesuai dinamika data terbaru"
+    ],
+    "scores": [
+      4,
+      3,
+      2,
+      1,
+      5
+    ],
+    "explanation": "Skor 5 melawan rasa puas diri dengan tetap menjaga rigor analitik, verifikasi menyeluruh, dan pembaruan asumsi bagi seluruh tim. Skor 4 disiplin pada porsi sendiri dan santun mengingatkan, namun belum memastikan pembaruan metode kolektif.",
+    "ref": "TKP HOTS — Profesionalisme"
+  },
+  {
+    "id": "TKP-095",
+    "category": "TKP",
+    "topic": "Profesionalisme",
+    "difficulty": "hots",
+    "question": "Menjelang penutupan tahun anggaran kuartal IV, seorang rekan sejawat meminta Anda menandatangani berita acara UAT lebih dulu agar anggaran proyek dapat segera diserap, meski dua skenario keamanan utama belum selesai diuji. Respons Anda...",
+    "options": [
+      "Menyetujui penandatanganan agar target serapan instansi aman asalkan rekan berkomitmen menyelesaikan uji minggu berikutnya",
+      "Bersedia menandatangani sementara dengan catatan kaki khusus di lembar terpisah bahwa pengujian lanjutan segera dilakukan",
+      "Meminta rekan menanyakan kebijakan penyesuaian serapan anggaran kepada bagian keuangan dan inspektorat sebelum melangkah",
+      "Menolak santun penandatanganan dini, menyusun uji cepat terfokus, dan melaporkan risiko jadwal resmi beserta alternatifnya",
+      "Menolak tegas namun sopan menandatangani berita acara sebelum seluruh skenario uji keamanan selesai diverifikasi lengkap"
+    ],
+    "scores": [
+      1,
+      2,
+      3,
+      5,
+      4
+    ],
+    "explanation": "Skor 5 menegakkan integritas serah terima sekaligus solutif mempercepat pengujian kritis dan membuka risiko jadwal secara resmi. Skor 4 kuat secara integritas menolak tanda tangan palsu, namun belum mengupayakan percepatan uji terfokus.",
+    "ref": "TKP HOTS — Profesionalisme"
+  },
+  {
+    "id": "TKP-096",
+    "category": "TKP",
+    "topic": "Anti-Radikalisme",
+    "difficulty": "hots",
+    "question": "Saat rapat panitia seleksi tim proyek strategis, seorang anggota senior mengusulkan secara halus agar pelamar dari latar belakang tertentu tidak dipilih demi menjaga kenyamanan suasana kerja homogen. Sebagai sesama anggota panitia, sikap Anda...",
+    "options": [
+      "Tetap memberi skor objektif pada lembar penilaian pribadi sesuai indikator teknis sembari tidak menyetujui usulan tersebut",
+      "Mengikuti kesepakatan umum forum terkait komposisi nyaman selama nilai teknis kandidat terpilih masih melewati batas minimal",
+      "Meneruskan dinamika rapat secara informal kepada ketua panitia selepas diskusi agar arah penilaian tetap dijaga berimbang",
+      "Menolak bias dengan santun berbasis sistem merit konstitusional, mengunci rubrik objektif, dan mencatat proses di berita acara",
+      "Mengingatkan secara tenang bahwa penilaian seleksi wajib mengacu pada kompetensi serta menolak pertimbangan identitas pelamar"
+    ],
+    "scores": [
+      3,
+      1,
+      2,
+      5,
+      4
+    ],
+    "explanation": "Skor 5 menjaga prinsip anti-diskriminasi dan sistem merit secara struktural lewat penguncian rubrik objektif serta pencatatan resmi. Skor 4 berani meluruskan bias dengan tenang, namun belum mengamankan bukti prosedural dalam berita acara.",
+    "ref": "TKP HOTS — Anti-Radikalisme"
+  },
+  {
+    "id": "TKP-097",
+    "category": "TKP",
+    "topic": "Anti-Radikalisme",
+    "difficulty": "hots",
+    "question": "Sebuah video deepfake yang menampilkan pejabat tinggi seolah mengumumkan pemotongan dana daerah secara diskriminatif menjadi viral dan memicu sentimen perpecahan NKRI di grup warga sekitar Anda. Tindakan paling tepat adalah...",
+    "options": [
+      "Memverifikasi ke kanal resmi, meluruskan fakta dengan tenang tanpa menyebar ulang, dan melaporkan konten ke otoritas resmi",
+      "Menahan penyebaran video, memeriksa klarifikasi media kredibel, lalu membagikan informasi resmi yang menenangkan grup warga",
+      "Tidak meneruskan tautan video tersebut serta mengimbau anggota grup agar menunggu penjelasan resmi dari humas pemerintah",
+      "Meneruskan video itu ke beberapa rekan sejawat dengan pertanyaan singkat guna membantu menilai tingkat kemiripan suaranya",
+      "Memilih mengamati perkembangan isu dari luar grup agar tidak memicu perdebatan sengit mengenai keaslian rekaman digital"
+    ],
+    "scores": [
+      5,
+      4,
+      3,
+      1,
+      2
+    ],
+    "explanation": "Skor 5 memutus rantai disinformasi pemecah persatuan lewat verifikasi, kontra-narasi sejuk berbasis fakta, dan pelaporan kanal resmi. Skor 4 bijak mengklarifikasi grup warga, namun belum melaporkan konten manipulasi ke pihak berwenang.",
+    "ref": "TKP HOTS — Anti-Radikalisme"
+  },
+  {
+    "id": "TKP-098",
+    "category": "TKP",
+    "topic": "Anti-Radikalisme",
+    "difficulty": "hots",
+    "question": "Seorang rekan kerja yang dikenal ramah mengajak beberapa pegawai menyisihkan sumbangan rutin untuk kelompok solidaritas yang tidak terdaftar resmi dan menurut penelusuran membawa narasi penolakan terhadap demokrasi. Sikap terbaik Anda...",
+    "options": [
+      "Memberi sumbangan kecil satu kali tanpa mencantumkan nama unit karena menilai niat kemanusiaan rekan tetap layak dihargai",
+      "Menolak santun, menjelaskan risiko hukum serta alternatif lembaga resmi, lalu melapor objektif ke unit kepatuhan internal",
+      "Menolak ajakan secara halus, tidak ikut menyebarkan pesan donasi, dan mengingatkan rekan soal pentingnya lembaga terdaftar",
+      "Menunda memberi keputusan sambil mencari tahu informasi tambahan mengenai aktivitas kelompok dari beberapa kenalan kantor",
+      "Menghindari keikutsertaan donasi tersebut secara sopan dengan alasan memilih menyalurkan bantuan melalui rekening lembaga resmi"
+    ],
+    "scores": [
+      1,
+      5,
+      4,
+      2,
+      3
+    ],
+    "explanation": "Skor 5 menggabungkan ketegasan menolak pendanaan ideologis ilegal, edukasi saluran resmi, dan pelaporan objektif sesuai prosedur ASN. Skor 4 menjaga integritas pribadi dan mengingatkan rekan, namun belum mengeskalasi temuan ke kepatuhan.",
+    "ref": "TKP HOTS — Anti-Radikalisme"
+  },
+  {
+    "id": "TKP-099",
+    "category": "TKP",
+    "topic": "Anti-Radikalisme",
+    "difficulty": "hots",
+    "question": "Seorang mahasiswa magang di unit Anda menyampaikan argumen bergaya sovereign-citizen bahwa warga tidak wajib membayar pajak karena tidak pernah menandatangani kontrak negara secara pribadi. Sebagai pembimbing magang, respons Anda...",
+    "options": [
+      "Meluruskan kesalahpahaman tersebut dengan sopan melalui penjelasan UUD 1945 serta contoh nyata layanan publik dari pajak",
+      "Mengalihkan percakapan menuju tugas teknis magang harian supaya pandangan pribadi mahasiswa tidak melebar menjadi perdebatan",
+      "Berdialog tenang berbasis konstitusi dan manfaat fiskal, membimbing rujukan kredibel, lalu memantau pemahamannya berkala",
+      "Menyarankan mahasiswa membaca modul edukasi pajak resmi dari situs DJP agar memperoleh landasan hukum bernegara yang tepat",
+      "Menghargai kebebasan pendapat akademis mahasiswa sepenuhnya tanpa memberi koreksi karena statusnya bukan pegawai tetap"
+    ],
+    "scores": [
+      4,
+      2,
+      5,
+      3,
+      1
+    ],
+    "explanation": "Skor 5 menunaikan peran pembinaan konstitusional secara persuasif, rujukan kredibel, dan pemantauan berkelanjutan agar paham tak mengakar. Skor 4 edukatif dan tenang meluruskan di tempat, namun tanpa rujukan terstruktur dan tindak lanjut.",
+    "ref": "TKP HOTS — Anti-Radikalisme"
+  },
+  {
+    "id": "TKP-100",
+    "category": "TKP",
+    "topic": "Anti-Radikalisme",
+    "difficulty": "hots",
+    "question": "Pada musim pemilu, grup keluarga dan alumni memanas karena perdebatan pilihan calon hingga kerabat mendesak Anda mendukung kandidat tertentu dan membagikan penilaian internal soal kebijakan fiskal. Sikap ASN paling tepat adalah...",
+    "options": [
+      "Mengamati diskusi tanpa berkomentar lalu menonaktifkan notifikasi grup sementara sampai tahapan pemilu resmi berakhir",
+      "Tidak menanggapi desakan dukungan politik di grup dan mengirim pesan singkat pribadi untuk menenangkan suasana keluarga",
+      "Memberikan respons ringan tentang kelebihan program ekonomi salah satu calon tanpa atribut dinas agar suasana tetap akrab",
+      "Menolak halus membagikan penilaian internal maupun memilih kubu politik dengan mengingatkan kewajiban netralitas ASN",
+      "Menegaskan batas netralitas ASN dan kerahasiaan dinas dengan santun, mengajak diskusi damai, serta membatasi tanggapan bias"
+    ],
+    "scores": [
+      2,
+      3,
+      1,
+      4,
+      5
+    ],
+    "explanation": "Skor 5 menjaga netralitas politik, kerahasiaan data fiskal, dan peran perekat kerukunan secara santun namun tegas di ruang privat. Skor 4 disiplin menjaga aturan netralitas dan kerahasiaan, namun belum aktif meredakan polarisasi grup.",
+    "ref": "TKP HOTS — Anti-Radikalisme & Netralitas ASN"
   }
 ]

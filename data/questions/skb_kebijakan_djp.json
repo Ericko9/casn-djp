@@ -1188,5 +1188,515 @@
     "answer": 3,
     "explanation": "TER menyederhanakan administrasi pemotongan bulanan dan sangat ramah otomasi sistem HR/Coretax; pada masa Desember (atau masa berhenti kerja) tetap dilakukan penghitungan ulang tahunan dengan tarif progresif Pasal 17 UU HPP.",
     "ref": "PP No. 58 Tahun 2023 — PPh 21 TER"
+  },
+  {
+    "id": "SKB-071",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Dalam pemilihan arsitektur pengawasan faktur digital menggunakan **Multi-Criteria Decision Analysis (MCDA)**, tim kebijakan DJP menetapkan bobot kriteria: Efektivitas Kepatuhan **40%**, Efisiensi Biaya **30%**, dan Risiko Operasional **30%** (skor lebih tinggi = lebih baik). Skor tiga opsi:\n• Opsi I (Bangun Internal Penuh): Efektivitas **90**, Biaya **45**, Risiko **60**\n• Opsi II (Hybrid Kemitraan PJAP): Efektivitas **75**, Biaya **80**, Risiko **75**\n• Opsi III (Ekspansi Portal Lama): Efektivitas **55**, Biaya **95**, Risiko **85**\n\nBerdasarkan matriks skor terbobot (*weighted scoring matrix*), rekomendasi kebijakan yang paling tepat adalah...",
+    "options": [
+      "Opsi I karena memperoleh skor tertinggi pada kriteria paling strategis yaitu efektivitas kepatuhan (90), meskipun efisiensi biaya paling rendah",
+      "Opsi III karena menghasilkan rata-rata aritmetika tanpa bobot tertinggi sebesar 78,3 dibanding kedua opsi lainnya pada ketiga kriteria",
+      "Opsi II karena mencapai skor terbobot tertinggi sebesar 76,5 (mengungguli Opsi III sebesar 76,0 dan Opsi I sebesar 67,5)",
+      "Opsi III karena biaya dan risiko di atas 80 sehingga skor terbobotnya melampaui 80,0",
+      "Ketiga opsi memiliki skor terbobot identik sebesar 75,0 sehingga pimpinan harus memilih murni berdasarkan preferensi subjektif anggaran"
+    ],
+    "answer": 2,
+    "explanation": "Perhitungan MCDA terbobot: Opsi I = (0,4×90)+(0,3×45)+(0,3×60) = 36+13,5+18 = 67,5; Opsi II = (0,4×75)+(0,3×80)+(0,3×75) = 30+24+22,5 = 76,5; Opsi III = (0,4×55)+(0,3×95)+(0,3×85) = 22+28,5+25,5 = 76,0. Kesalahan umum adalah memakai rata-rata tanpa bobot (III = 78,3) atau hanya melihat satu kriteria tunggal (I = 90), yang mengabaikan struktur prioritas kebijakan.",
+    "ref": "Analisis Kebijakan Publik — MCDA / Weighted Scoring Matrix"
+  },
+  {
+    "id": "SKB-072",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "DJP mengevaluasi dampak kausal program uji coba integrasi *e-invoicing* pada KPP Wilayah A (kelompok perlakuan) dibandingkan KPP Wilayah B yang karakteristik ekonomi dan sektor usahanya serupa (kelompok kontrol), dengan asumsi *parallel trends* terpenuhi. Tingkat kepatuhan pelaporan tepat waktu sebelum dan sesudah program adalah:\n• Wilayah A: **62%** (sebelum) → **78%** (sesudah)\n• Wilayah B: **58%** (sebelum) → **64%** (sesudah)\n\nBerdasarkan metode kuasi-eksperimental **Difference-in-Differences (DiD)**, estimasi dampak kausal bersih program tersebut adalah...",
+    "options": [
+      "Meningkat sebesar 10 poin persentase setelah mengurangkan tren perubahan wilayah kontrol",
+      "Meningkat sebesar 16 poin persentase dengan membandingkan capaian sesudah terhadap kondisi awal Wilayah A saja",
+      "Meningkat sebesar 14 poin persentase karena selisih tingkat kepatuhan pasca-intervensi antara kedua wilayah mencapai 14%",
+      "Meningkat sebesar 22 poin persentase karena tren kenaikan positif kedua wilayah harus dijumlahkan sebagai efek limpahan",
+      "Meningkat sebesar 4 poin persentase sesuai perbedaan kondisi dasar kedua wilayah sebelum program uji coba dilaksanakan"
+    ],
+    "answer": 0,
+    "explanation": "Estimator DiD = (Y_A,sesudah − Y_A,sebelum) − (Y_B,sesudah − Y_B,sebelum) = (78 − 62) − (64 − 58) = 16 − 6 = +10 poin persentase. Memakai perbandingan before-after semata (+16 pp) atau post-only (+14 pp) akan membiaskan estimasi karena gagal memisahkan tren makro/ekonomi umum (+6 pp) dan selisih baseline (+4 pp).",
+    "ref": "Evaluasi Kebijakan Kuasi-Eksperimental — Difference-in-Differences"
+  },
+  {
+    "id": "SKB-073",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Untuk mempercepat pencapaian target penerimaan, sebuah unit mengusulkan KPI tunggal bagi Account Representative berupa **jumlah surat imbauan (SP2DK) yang diterbitkan per bulan**. Enam bulan kemudian, volume surat melonjak drastis namun tingkat realisasi pencairan pajak justru stagnan, banyak surat bersifat dangkal/salah hitung, dan beban pengaduan wajib pajak melonjak. Fenomena distorsi desain KPI ini paling tepat dijelaskan oleh...",
+    "options": [
+      "Prinsip Pareto bahwa 80% penerimaan selalu dihasilkan semata-mata oleh 20% wajib pajak dengan peredaran usaha terbesar",
+      "Fenomena Fiscal Illusion ketika wajib pajak meremehkan biaya layanan publik akibat pembiayaan negara berbasis utang baru",
+      "Bias Survivorship karena evaluasi hanya menyampel surat imbauan yang berhasil dilunasi",
+      "Efek Crowding-Out regulasi karena penerbitan surat imbauan otomatis menurunkan kapasitas konsumsi domestik wajib pajak",
+      "Hukum Goodhart (perverse incentives) ketika ukuran aktivitas dijadikan target sehingga kualitas outcome dikorbankan"
+    ],
+    "answer": 4,
+    "explanation": "Goodhart’s Law menyatakan: “ketika suatu ukuran menjadi target, ia berhenti menjadi ukuran yang baik.” Menargetkan volume SP2DK (output/aktivitas) memicu perilaku oportunistik (gaming the metric) dan mengorbankan kualitas analisis serta kepatuhan berkelanjutan (outcome). Solusinya adalah balanced KPI yang mengaitkan ketepatan analisis, rasio penyelesaian berkualitas, dan kepuasan/keadilan layanan.",
+    "ref": "Desain KPI Kebijakan Publik — Goodhart’s Law"
+  },
+  {
+    "id": "SKB-074",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Sebuah kajian *Cost-Benefit Analysis* (CBA) atas proyek otomasi analitik data perpajakan mensyaratkan investasi awal (t=0) sebesar **Rp100 miliar** dengan manfaat bersih terukur pada tahun ke-1 sebesar **Rp55 miliar** dan tahun ke-2 sebesar **Rp60,5 miliar**. Dalam **analisis sensitivitas** terhadap perubahan tingkat diskonto sosial (*social discount rate*), pernyataan yang paling akurat mengenai titik balik kelayakan proyek adalah...",
+    "options": [
+      "Pada tingkat diskonto 12%, nilai kini manfaat tetap melampaui Rp100 miliar sehingga proyek masih sangat layak dijalankan segera",
+      "Pada tingkat diskonto 10%, NPV tepat Rp0 (BCR = 1,00); jika naik di atas 10%, proyek menjadi tidak layak secara finansial",
+      "Pada tingkat diskonto 5%, nilai kini manfaat turun di bawah investasi awal akibat faktor pendiskontoan yang terlalu kecil",
+      "Perubahan tingkat diskonto sosial tidak memengaruhi BCR selama manfaat nominal melebihi biaya",
+      "Titik impas kelayakan proyek terjadi tepat pada tingkat diskonto 15,5% karena selisih nominal manfaat dan biaya sebesar Rp15,5 miliar"
+    ],
+    "answer": 1,
+    "explanation": "PV pada r = 10%: 55/1,1 + 60,5/(1,1)² = 50 + 50 = Rp100 miliar, sehingga NPV = 0 dan BCR = 1,00 (switching value = 10%, sekaligus IRR proyek). Jika r = 5%, PV = 52,38 + 54,88 = Rp107,26 miliar (NPV > 0, layak). Jika r = 12%, PV = 49,11 + 48,23 = Rp97,34 miliar (NPV < 0, tidak layak). Analisis sensitivitas mencegah rekomendasi rapuh akibat asumsi diskonto tunggal.",
+    "ref": "Cost-Benefit Analysis — Sensitivity Analysis & Switching Value"
+  },
+  {
+    "id": "SKB-075",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Saat menyusun **Logical Framework (LogFrame)** untuk program penurunan *tax gap* sektor ekonomi digital, tim kebijakan awalnya membuat *Problem Tree* dengan cabang akar penyebab: “kurangnya validasi silang data transaksi *marketplace*” yang memicu masalah inti: “rendahnya tingkat kepatuhan pelaporan PPN digital” dan berdampak pada “hilangnya potensi penerimaan negara”. Langkah transformasi paling tepat saat mengonversinya menjadi **Objective Tree** adalah...",
+    "options": [
+      "Menghapus seluruh cabang akar penyebab teknis dan menggantinya langsung dengan rincian pagu anggaran tiap satuan kerja pelaksana",
+      "Mengubah masalah inti menjadi daftar sosialisasi harian tanpa menautkan dampak makro",
+      "Membalik arah panah kausal dari dampak fiskal ke bawah agar struktur anggaran dapat langsung disusun sebelum tujuan didefinisikan",
+      "Mengonversi pernyataan negatif sebab-akibat menjadi kondisi positif yang realistis sebagai hierarki sarana-tujuan terukur",
+      "Menyalin ulang kalimat masalah inti sebagai indikator risiko eksternal karena asumsi asalnya berada di luar kendali pembuat kebijakan"
+    ],
+    "answer": 3,
+    "explanation": "Dalam Logical Framework Approach (LFA), Objective Tree dibangun dengan memformulasikan ulang pernyataan negatif Problem Tree menjadi kondisi positif yang dapat dicapai (misal: “terbangunnya validasi silang data transaksi marketplace” → “meningkatnya kepatuhan pelaporan PPN digital” → “optimalnya potensi penerimaan negara”), sehingga logika sarana-tujuan (means-ends) terjaga sebelum dipilih strategi program ke matriks LogFrame.",
+    "ref": "Perencanaan Kebijakan — Problem Tree & Objective Tree (LogFrame)"
+  },
+  {
+    "id": "SKB-076",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Hasil uji coba acak (*randomized trial*) pengiriman surat pengingat SPT Tahunan kepada WP orang pribadi menunjukkan bahwa pesan berisi kalimat norma sosial (*“9 dari 10 wajib pajak di wilayah Anda telah melaporkan SPT tepat waktu”*) disertai tautan langsung pengisian **pre-populated SPT** mampu menaikkan kepatuhan lebih signifikan dibanding surat ancaman denda administratif standar. Intervensi tersebut menerapkan prinsip...",
+    "options": [
+      "Deterrence Theory klasik yang mengandalkan eskalasi besaran sanksi pidana serta perluasan cakupan pemeriksaan lapangan wajib",
+      "Command-and-Control Regulation melalui penambahan kewajiban pelaporan bulanan baru dan audit mandatori tanpa opsi keringanan",
+      "Nudge Theory (choice architecture) berbasis ekonomi perilaku guna mendorong kepatuhan sukarela tanpa membatasi kebebasan memilih",
+      "Fiscal Federalism yang mendistribusikan kembali insentif potongan pajak daerah kepada kelompok wajib pajak berpenghasilan rendah",
+      "Official Assessment System karena negara sepenuhnya menetapkan angka pajak terutang tanpa melibatkan verifikasi mandiri wajib pajak"
+    ],
+    "answer": 2,
+    "explanation": "Nudge Theory (Thaler & Sunstein) memanfaatkan arsitektur pilihan dan wawasan perilaku—seperti social norms framing, penyederhanaan/penurunan friksi (sludge reduction) lewat tautan pre-populated SPT, dan salience—untuk mendorong kepatuhan pajak sukarela secara murah dan efektif tanpa paksaan regulasi baru maupun pengurangan pilihan warga.",
+    "ref": "Ekonomi Perilaku & Kebijakan Pajak — Nudge Theory"
+  },
+  {
+    "id": "SKB-077",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Usulan reformasi integrasi data transaksi digital antar-kementerian sempat tertunda tiga tahun di meja perumus kebijakan meski kajian teknisnya sudah matang. Barulah setelah laporan audit BPK mengungkap lonjakan kebocoran penerimaan signifikan (*focusing event*), muncul pergantian agenda prioritas nasional menjelang tahun anggaran baru, dan tim DJP sudah siap dengan draf arsitektur siap pakai, rancangan itu langsung masuk prioritas legislasi. Dinamika *agenda setting* ini paling akurat dianalisis dengan **Kingdon’s Multiple Streams Framework**, yakni...",
+    "options": [
+      "Bertemunya aliran masalah, kebijakan, dan politik membuka policy window yang dimanfaatkan policy entrepreneur",
+      "Model rasional-komprehensif yang mensyaratkan perbandingan seluruh alternatif global hingga tercapai keseimbangan biaya sempurna",
+      "Teori inkrementalisme murni karena anggaran hanya digeser beberapa persen dari tahun lalu",
+      "Pendekatan Top-Down Implementation yang mengasumsikan seluruh instansi pelaksana tidak memiliki diskresi maupun dinamika politik",
+      "Siklus Advocacy Coalition yang melarang perubahan kebijakan apabila koalisi oposisi masih memiliki perwakilan di lembaga legislatif"
+    ],
+    "answer": 0,
+    "explanation": "Kingdon’s Multiple Streams Framework menjelaskan bahwa isu masuk agenda utama ketika tiga aliran independen bertemu pada policy window (jendela kebijakan): Problem Stream (focusing event berupa temuan audit), Policy Stream (solusi teknis siap pakai), dan Politics Stream (momentum/kemauan politik nasional), yang disambungkan secara strategis oleh policy entrepreneur.",
+    "ref": "Ilmu Kebijakan Publik — Kingdon’s Multiple Streams Framework"
+  },
+  {
+    "id": "SKB-078",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Pemerintah dan DPR berencana menyusun rancangan undang-undang yang mengubah sekaligus lima undang-undang perpajakan dan bea cukai dalam satu naskah guna menciptakan harmonisasi fiskal. Apabila tim perumus mengajukan rancangan tersebut menggunakan **metode omnibus** di tengah proses pembahasan paripurna tanpa pernah dicantumkan dalam dokumen perencanaan sebelumnya, konsekuensi yuridis sesuai **UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022** adalah...",
+    "options": [
+      "Metode omnibus sah digunakan kapan saja selama naskah akademik selesai disusun sesudah rapat kerja tingkat pertama bersama DPR",
+      "Metode omnibus hanya diperbolehkan untuk menggabungkan peraturan berbeda hierarki, misalnya undang-undang dengan peraturan pemerintah",
+      "Kewajiban Prolegnas hanya berlaku bagi usulan DPR sehingga draf pemerintah dikecualikan",
+      "Partisipasi masyarakat yang bermakna baru wajib dibuka sesudah undang-undang disahkan agar tidak menghambat proses harmonisasi pasal",
+      "Melanggar syarat formal Pasal 42A karena penggunaan metode omnibus wajib ditetapkan terlebih dahulu di dokumen perencanaan"
+    ],
+    "answer": 4,
+    "explanation": "UU No. 13 Tahun 2022 (perubahan kedua UU 12/2011) menyisipkan Pasal 42A yang mewajibkan penggunaan metode omnibus ditetapkan dalam dokumen perencanaan (Prolegnas/Propemperda). Pasal 64 ayat (1b) juga menegaskan omnibus hanya mencakup peraturan yang jenis dan hierarkinya sama (bukan lintas hierarki), disertai pemenuhan meaningful participation (Pasal 96) sejak tahap penyusunan.",
+    "ref": "UU No. 12/2011 jo. UU No. 13/2022 Pasal 42A & 64"
+  },
+  {
+    "id": "SKB-079",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Seorang analis hukum perpajakan menghadapi dua norma yang bertentangan dalam penanganan data nasabah perbankan untuk kepentingan pajak: di satu sisi, aturan umum kerahasiaan perbankan melarang pembukaan data rekening; di sisi lain, undang-undang khusus yang lebih baru mengenai akses informasi keuangan perpajakan (UU No. 9/2017) serta sebuah Peraturan Menteri memuat ketentuan teknis pengecualian. Jika diuji dengan asas penyelesaian konflik norma (*antinomie*), pasangan asas yang tepat saat menyandingkan (i) dua UU setara namun berbeda kekhususan materi dan (ii) satu Peraturan Menteri yang bertentangan dengan Undang-Undang adalah...",
+    "options": [
+      "(i) Lex superior derogat legi inferiori dan (ii) Lex posterior derogat legi priori berdasarkan tanggal pengundangan terbitan",
+      "(i) Lex specialis derogat legi generali dan (ii) Lex superior derogat legi inferiori sesuai tata urutan perundang-undangan",
+      "(i) Lex posterior derogat legi priori secara mutlak tanpa meninjau kekhususan dan (ii) Asas kebebasan diskresi menteri",
+      "(i) Lex superior derogat legi inferiori dan (ii) Lex specialis derogat legi generali untuk mengutamakan aturan teknis instansi",
+      "(i) Presumption of innocence dalam hukum pidana dan (ii) Asas retroaktif penuh terhadap seluruh transaksi perbankan lama"
+    ],
+    "answer": 1,
+    "explanation": "Untuk dua norma setara (sama-sama UU) yang salah satunya mengatur materi khusus, berlaku lex specialis derogat legi generali (norma khusus mengesampingkan norma umum). Sementara bila Peraturan Menteri (hierarki lebih rendah) bertentangan dengan UU (lebih tinggi), berlaku lex superior derogat legi inferiori sehingga ketentuan UU yang mengikat. Adapun lex posterior berlaku bagi dua norma setara yang berbeda waktu pengesahan dengan cakupan sejenis.",
+    "ref": "Ilmu Perundang-Undangan — Asas Penyelesaian Konflik Norma"
+  },
+  {
+    "id": "SKB-080",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Seorang pelaku usaha mengajukan permohonan penetapan perizinan lengkap secara elektronik kepada pejabat pemerintahan yang tidak memiliki batas waktu khusus dalam undang-undang sektoralnya. Pejabat tersebut membiarkan permohonan selama 14 hari kerja tanpa keputusan maupun penjelasan tertulis. Berdasarkan **UU No. 30 Tahun 2014 tentang Administrasi Pemerintahan** sebagaimana diubah dengan **UU No. 6 Tahun 2023 (Cipta Kerja)** serta ketentuan alasan penetapan keputusan (**Pasal 55**), analisis hukum yang paling tepat adalah...",
+    "options": [
+      "Permohonan otomatis dianggap ditolak (fiktif negatif) dan pemohon wajib menunggu tenggat 90 hari sebelum mengajukan banding",
+      "Permohonan wajib terlebih dahulu diputus oleh Pengadilan Tata Usaha Negara agar asas fiktif positif dapat berlaku secara sah",
+      "Pejabat berhak menerbitkan surat penolakan singkat tanpa mencantumkan alasan yuridis, sosiologis, maupun filosofis di dalamnya",
+      "Permohonan dianggap dikabulkan secara hukum (fiktif positif) melewati 5 hari kerja, serta tiap keputusan wajib memuat alasan tertulis",
+      "Batas waktu fiktif positif tetap 30 hari kerja sejak berkas masuk sehingga pejabat masih memiliki kelonggaran 16 hari kerja lagi"
+    ],
+    "answer": 3,
+    "explanation": "Pasal 53 UU 30/2014 pasca-perubahan UU Cipta Kerja (UU 6/2023) memangkas batas waktu default dari 10 hari kerja menjadi paling lama 5 hari kerja (jika tidak diatur khusus di UU sektoral) dan menjadikan permohonan otomatis dianggap dikabulkan secara hukum tanpa perlu putusan PTUN terlebih dahulu. Selain itu, Pasal 55 UU 30/2014 mewajibkan setiap Keputusan didasarkan pada alasan pertimbangan yuridis, sosiologis, dan filosofis.",
+    "ref": "UU No. 30/2014 Pasal 53 (jo. UU 6/2023) & Pasal 55"
+  },
+  {
+    "id": "SKB-081",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Sebuah kementerian di bidang fiskal membutuhkan talenta analis data senior untuk mengisi posisi strategis pada unit transformasi digital yang sedang menghadapi kekosongan kompetensi kritis. Berdasarkan pembaruan **UU No. 20 Tahun 2023 tentang Aparatur Sipil Negara**, arah kebijakan manajemen ASN yang paling tepat untuk menjawab persoalan tersebut adalah...",
+    "options": [
+      "Membatasi pengisian jabatan hanya dari PNS internal unit kerja yang sama berdasarkan urutan senioritas pangkat golongan tertua",
+      "Melarang mutlak pegawai berstatus PPPK untuk mengikuti pemetaan kelompok talenta maupun menduduki jabatan strategis instansi",
+      "Mengoptimalkan manajemen dan mobilitas talenta berbasis sistem merit lintas unit, instansi, atau ke luar instansi secara digital",
+      "Menghapus seluruh perbedaan jenis pengadaan serta sistem kontrak PPPK menjadi pengangkatan PNS otomatis tanpa uji kompetensi",
+      "Menangguhkan transformasi digital manajemen ASN sampai seluruh pemerintah daerah menyelesaikan rekrutmen pegawai tetap baru"
+    ],
+    "answer": 2,
+    "explanation": "UU No. 20/2023 Pasal 46 mengatur pengembangan talenta dan karier melalui mobilitas talenta berbasis sistem merit (dalam satu instansi, antar-instansi, dan ke luar instansi) dengan dukungan digitalisasi manajemen ASN. UU ini juga mengikis sekat kaku pengelolaan PNS dan PPPK pada akses pengembangan karier/talenta sesuai syarat jabatan, namun tetap mempertahankan dua jenis status kepegawaian (PNS dan PPPK)—bukan otomatis mengubah kontrak PPPK menjadi PNS.",
+    "ref": "UU No. 20 Tahun 2023 tentang ASN Pasal 46"
+  },
+  {
+    "id": "SKB-082",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Seorang Penelaah Teknis Kebijakan di DJP menyusun **Sasaran Kinerja Pegawai (SKP)** awal tahun di bawah skema **PermenPANRB No. 6 Tahun 2022** (selaras kerangka manajemen PNS **PP No. 11/2017 jo. PP No. 17/2020**). Apabila IKU kepala direktorat menargetkan “penurunan waktu penyelesaian kajian regulasi pajak dari 30 hari menjadi 15 hari kerja”, praktik *cascading* dan penilaian SKP yang paling sesuai adalah...",
+    "options": [
+      "Menyelaraskan target keluaran SKP dengan IKU pimpinan lewat dialog kinerja serta menilai perilaku BerAKHLAK dan umpan balik",
+      "Menetapkan rencana kerja rutin harian tanpa mengaitkannya dengan IKU direktorat",
+      "Menggunakan sepenuhnya bobot angka kredit jabatan fungsional lama sebagai pengganti evaluasi ekspektasi hasil dan perilaku kerja",
+      "Menilai keberhasilan SKP hanya di akhir Desember tanpa perlu dialog ekspektasi, pemantauan tengah tahun, maupun coaching pimpinan",
+      "Menyamakan persentase pencapaian seluruh staf satu tim secara seragam dengan nilai serapan anggaran kantor tanpa umpan balik"
+    ],
+    "answer": 0,
+    "explanation": "PermenPANRB 6/2022 mengubah paradigma SKP menjadi performance dialogue yang menyelaraskan (cascading) hasil kerja individu ke IKU pimpinan secara linier/non-linier, dipadukan penilaian perilaku kerja berbasis Core Values BerAKHLAK serta umpan balik berkelanjutan—berbeda dari rezim lama yang kaku dan hanya berorientasi daftar kegiatan atau angka kredit semata.",
+    "ref": "PP No. 11/2017 jo. PP 17/2020 & PermenPANRB No. 6/2022"
+  },
+  {
+    "id": "SKB-083",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Dalam pengadaan perangkat jaringan kantor pusat secara berulang sepanjang tahun anggaran, PPK memilih **Kontrak Payung** agar satuan kerja dapat memesan bertahap dengan harga satuan terkunci; sementara pada pembangunan gedung pusat data terpadu siap pakai, digunakan skema **Kontrak Putar Kunci (*Turnkey*)**. Apabila di tengah proses pemilihan terungkap seorang peserta menyampaikan dokumen sertifikat **TKDN** palsu—padahal instansi wajib mengutamakan produk dalam negeri dengan akumulasi **TKDN + BMP minimal 40%**—maka sanksi paling tepat sesuai **Perpres No. 16/2018 jo. Perpres No. 12/2021** adalah...",
+    "options": [
+      "Memberikan teguran lisan administratif tanpa menggugurkan peserta karena nilai penawaran harganya paling rendah di antara kompetitor",
+      "Mengenakan sanksi daftar hitam selama 6 bulan khusus di satu satuan kerja tanpa memblokir kepesertaannya di kementerian lain",
+      "Menetapkan denda keterlambatan 1 permil per hari dari total nilai kontrak meski perjanjian pengadaan belum pernah ditandatangani",
+      "Mengubah kontrak turnkey menjadi harga satuan agar penyedia menaikkan komponen impor",
+      "Mengenakan sanksi daftar hitam selama 2 tahun atas pemalsuan dokumen persyaratan pemilihan sesuai Pasal 78 dan Pasal 80"
+    ],
+    "answer": 4,
+    "explanation": "Sesuai Pasal 78 jo. Pasal 80 Perpres 16/2018 jo. Perpres 12/2021, peserta pemilihan yang menyampaikan dokumen atau keterangan palsu/tidak benar, bersekongkol, atau terindikasi KKN dikenai sanksi Daftar Hitam selama 2 tahun (berbeda dari mengundurkan diri tanpa alasan yang dapat diterima sebelum kontrak: 1 tahun). Pasal 66 juga mewajibkan penggunaan produk dalam negeri bila penjumlahan TKDN + BMP paling sedikit 40%.",
+    "ref": "Perpres No. 16/2018 jo. Perpres No. 12/2021 Pasal 66, 78, & 80"
+  },
+  {
+    "id": "SKB-084",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Saat perekonomian nasional melambat tajam, penerimaan PPh Badan dan PPN turun secara otomatis seiring menyusutnya laba usaha dan konsumsi rumah tangga, sementara belanja perlindungan sosial berbasis kriteria kemiskinan otomatis meningkat. Di saat yang sama, pemerintah mengusulkan revisi UU APBN untuk memberikan insentif potongan pajak sementara dan paket infrastruktur padat karya. Perbedaan tepat antara kedua instrumen fiskal tersebut adalah...",
+    "options": [
+      "Paket infrastruktur dan insentif pajak baru merupakan stabilisator otomatis karena dirancang cepat untuk meredam gejolak resesi",
+      "Penurunan pajak progresif dan naiknya bansos sesuai kriteria adalah automatic stabilizers; paket stimulus baru adalah discretionary policy",
+      "Keduanya tergolong kebijakan moneter otomatis yang dijalankan langsung tanpa melibatkan persetujuan badan legislatif atas APBN",
+      "Automatic stabilizers memerlukan jeda pengesahan legislasi lebih panjang (decision lag) dibanding perumusan kebijakan diskresioner",
+      "Kebijakan fiskal diskresioner bersifat prosiklikal saat resesi karena sengaja memangkas belanja negara guna menjaga surplus primer"
+    ],
+    "answer": 1,
+    "explanation": "Automatic stabilizers (pajak penghasilan progresif, PPN, bansos berbasis eligibility) bekerja langsung tanpa perubahan UU maupun decision lag untuk meredam siklus bisnis (counter-cyclical). Sebaliknya, discretionary fiscal policy (stimulus pajak baru, proyek padat karya khusus) menuntut keputusan kebijakan aktif/persetujuan anggaran sehingga rentan mengalami recognition, decision, dan implementation lag.",
+    "ref": "Kebijakan Fiskal Makro — Automatic Stabilizers vs Discretionary Policy"
+  },
+  {
+    "id": "SKB-085",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Pada suatu tahun anggaran, pertumbuhan PDB nominal tercatat **8%**. Realisasi penerimaan pajak tumbuh **12%** (termasuk tambahan penerimaan dari perubahan tarif dan kebijakan baru), sementara setelah mensterilkan dampak perubahan kebijakan diskresioner (*constant tax structure*), pertumbuhan penerimaan pajak organik tercatat hanya **6%**. Nilai dan implikasi kebijakan yang paling tepat atas **Tax Buoyancy** dan **Tax Elasticity** tersebut adalah...",
+    "options": [
+      "Buoyancy 0,75 dan Elasticity 1,50, menandakan struktur pajak inheren melampaui PDB",
+      "Buoyancy 1,50 dan Elasticity 1,50, membuktikan seluruh tambahan penerimaan tahun tersebut murni berasal dari kenaikan konsumsi riil",
+      "Buoyancy 1,25 dan Elasticity 0,50, menunjukkan bahwa setiap perubahan kebijakan diskresioner selalu menurunkan kepatuhan wajib pajak",
+      "Buoyancy 1,50 dan Elasticity 0,75, artinya pertumbuhan cepat didorong kebijakan baru sedangkan basis organik masih tertinggal",
+      "Buoyancy 0,67 dan Elasticity 1,33, menegaskan pemerintah tidak perlu lagi melakukan perluasan basis maupun perbaikan administrasi"
+    ],
+    "answer": 3,
+    "explanation": "Tax Buoyancy = %Δ Penerimaan Aktual / %Δ PDB = 12%/8% = 1,50 (> 1, responsif secara total). Tax Elasticity = %Δ Penerimaan (tanpa perubahan kebijakan/diskresioner) / %Δ PDB = 6%/8% = 0,75 (< 1, inelastis secara inheren). Gap ini menyiratkan ketergantungan pada kebijakan ad-hoc/kenaikan tarif; reformasi struktural perlu diarahkan untuk memperluas basis pajak agar elastisitas organik mendekati atau melampaui 1.",
+    "ref": "Analisis Penerimaan Perpajakan — Tax Buoyancy vs Tax Elasticity"
+  },
+  {
+    "id": "SKB-086",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Sebuah kabupaten dengan ketergantungan transfer pusat tinggi mengalami penurunan insentif pengumpulan pajak daerah (*tax effort*) dan justru memperbesar porsi belanja pegawai karena mengasumsikan defisit layanan akan selalu ditutup Dana Alokasi Umum (DAU) tahun berikutnya—fenomena *fiscal illusion* dan *moral hazard* (flypaper effect). Reformasi **UU No. 1 Tahun 2022 tentang HKPD** yang secara langsung memitigasi risiko tersebut adalah...",
+    "options": [
+      "Mengarahkan sebagian DAU menjadi specific grant, membatasi belanja pegawai maks 30%, dan belanja infrastruktur min 40% APBD",
+      "Mengubah seluruh Transfer ke Daerah menjadi block grant murni tanpa indikator kinerja maupun standar pelayanan minimal daerah",
+      "Menghapus seluruh kewajiban daerah memungut pajak lokal agar penerimaan negara terpusat seluruhnya pada kementerian teknis pusat",
+      "Menaikkan batas belanja pegawai daerah hingga minimal 50% APBD guna meningkatkan daya beli aparatur di wilayah tertinggal",
+      "Membebaskan pemerintah daerah dari batasan rasio defisit maupun kewajiban pelaporan kinerja penggunaan dana transfer tahunan"
+    ],
+    "answer": 0,
+    "explanation": "UU No. 1/2022 (HKPD) membenahi insentif fiskal daerah lewat: (1) porsi DAU yang ditentukan penggunaannya (specific/earmarked grant) untuk layanan dasar seperti pendidikan, kesehatan, dan pekerjaan umum; (2) batas belanja pegawai maks 30% APBD di luar tunjangan guru TKD (Pasal 146); dan (3) batas minimal belanja infrastruktur pelayanan publik 40% APBD di luar bagi hasil/transfer ke daerah/desa (Pasal 147), dengan masa transisi penyesuaian.",
+    "ref": "UU No. 1 Tahun 2022 (HKPD) Pasal 146–147 & Reformasi DAU"
+  },
+  {
+    "id": "SKB-087",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Dalam telaahan kesinambungan utang (*debt sustainability*), diketahui rasio utang pemerintah terhadap PDB (*d*) saat ini **40%**, rata-rata tingkat bunga nominal tertimbang utang (*r*) sebesar **7%**, dan laju pertumbuhan PDB nominal (*g*) melambat ke **5%**. Menggunakan aproksimasi dinamika utang linier **Δd ≈ (r − g)d − pb**, agar rasio utang terhadap PDB **stabil (Δd = 0)** tanpa melonjak terus-menerus, posisi **keseimbangan primer (*pb*)** minimal yang harus dicapai adalah...",
+    "options": [
+      "Defisit primer sebesar 0,8% dari PDB karena pertumbuhan ekonomi positif selalu cukup menurunkan beban utang secara otomatis",
+      "Surplus primer sebesar 2,0% dari PDB yang dihitung langsung dari selisih bunga dan pertumbuhan tanpa dikalikan rasio utang",
+      "Keseimbangan primer 0,0% karena defisit hanya memengaruhi biaya penerbitan sukuk",
+      "Defisit primer sebesar 2,8% dari PDB akibat selisih tingkat bunga terhadap pertumbuhan yang selalu memperlonggar ruang fiskal",
+      "Surplus primer sebesar 0,8% dari PDB untuk menetralkan efek bunga-pertumbuhan (r − g > 0) terhadap kenaikan rasio utang"
+    ],
+    "answer": 4,
+    "explanation": "Dari aproksimasi Δd ≈ (r − g)d − pb, agar Δd = 0 maka pb = (r − g)d = (0,07 − 0,05) × 40% = +0,008 atau surplus primer 0,8% dari PDB. Ketika r > g (snowball effect positif), rasio utang terhadap PDB akan naik terus kecuali pemerintah menghasilkan surplus primer yang cukup (catatan: formula eksak (r−g)/(1+g)×d menghasilkan sekitar 0,76% PDB).",
+    "ref": "Analisis Kesinambungan Fiskal — Debt-to-GDP Dynamics (r − g)"
+  },
+  {
+    "id": "SKB-088",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Untuk membiayai pelebaran defisit APBN di tengah kondisi likuiditas pasar domestik yang ketat, pemerintah menerbitkan Surat Berharga Negara (SBN/SUN) tenor menengah-panjang dalam jumlah besar di pasar dalam negeri sehingga **imbal hasil (*yield*) SBN melonjak** dan kurva imbal hasil (*yield curve*) menanjak lebih curam (*bear steepening*). Dampak lanjutan yang paling relevan diwaspadai analis kebijakan fiskal terhadap sektor riil dikenal sebagai...",
+    "options": [
+      "Ricardian Equivalence penuh karena kenaikan imbal hasil SBN otomatis mendorong rumah tangga menambah konsumsi barang mewah saat ini",
+      "Automatic Fiscal Consolidation karena imbal hasil tinggi menekan beban bunga APBN",
+      "Crowding-out effect ketika kenaikan imbal hasil acuan SBN menaikkan biaya pinjaman swasta dan menahan investasi produktif",
+      "Tax Incidence Shift karena naiknya kupon SUN seluruhnya ditanggung oleh pemerintah daerah melalui pemotongan Dana Bagi Hasil",
+      "Paradox of Thrift karena penurunan tabungan perbankan memicu inflasi negatif serta mempercepat pertumbuhan kredit investasi"
+    ],
+    "answer": 2,
+    "explanation": "Imbal hasil SBN menjadi benchmark (risk-free rate) penetapan suku bunga kredit dan obligasi korporasi domestik. Penerbitan SBN masif saat likuiditas ketat menyerap dana pasar modal/perbankan, menaikkan yield, memperbesar biaya pembiayaan APBN ke depan, dan berpotensi memicu crowding-out effect—yakni menyusutnya investasi swasta akibat naiknya biaya modal (cost of borrowing).",
+    "ref": "Pembiayaan APBN — Kurva Yield SBN & Crowding-Out Effect"
+  },
+  {
+    "id": "SKB-089",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Pada akhir tahun anggaran, sebuah satuan kerja kementerian belum membayar tagihan jasa pemeliharaan sistem informasi yang pekerjaannya telah selesai 100% dan diserahterimakan per 28 Desember, serta terdapat piutang pajak yang telah ditetapkan secara sah namun belum dilunasi wajib pajak. Dalam penyusunan **Laporan Keuangan Pemerintah Pusat (LKPP)** berbasis **akrual** sesuai **PP No. 71 Tahun 2010** (berbeda dari basis *Cash Towards Accrual* sebelumnya), perlakuan pencatatan yang tepat adalah...",
+    "options": [
+      "Kewajiban dan beban pemeliharaan baru boleh dicatat tahun depan saat kas dicairkan oleh KPPN melalui penerbitan SP2D resmi",
+      "Beban dan utang jasa diakui di LO/Neraca tahun berjalan; realisasi belanja/pendapatan di LRA tetap berbasis kas (7 komponen LKPP)",
+      "Laporan Realisasi Anggaran ikut diubah menjadi berbasis akrual penuh sehingga Laporan Operasional tidak perlu lagi disusun tahunan",
+      "Piutang pajak yang belum diterima kasnya wajib dihilangkan seluruhnya dari Neraca dan hanya diungkapkan dalam surat dinas internal",
+      "Standar akrual hanya terdiri dari Neraca, LRA, dan LAK tanpa memerlukan Laporan Perubahan SAL maupun Laporan Perubahan Ekuitas"
+    ],
+    "answer": 1,
+    "explanation": "PP No. 71/2010 (Lampiran I — SAP Berbasis Akrual) menerapkan sistem ganda yang selaras: transaksi ekonomi diakui saat terjadinya pada Laporan Operasional (LO) dan Neraca (beban/utang jasa serta pendapatan-LO/piutang pajak), sedangkan Laporan Realisasi Anggaran (LRA) tetap disusun berbasis kas untuk menguji otorisasi pagu APBN. Total ada 7 komponen LKPP: LRA, LPSAL, Neraca, LO, LAK, LPE, dan CaLK.",
+    "ref": "PP No. 71 Tahun 2010 — SAP Berbasis Akrual"
+  },
+  {
+    "id": "SKB-090",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Dalam pemeriksaan atas Laporan Keuangan Kementerian, BPK menyampaikan temuan kelemahan pengendalian pencatatan piutang pajak dan menerbitkan rekomendasi perbaikan dalam Laporan Hasil Pemeriksaan (LHP). Di lingkungan Kementerian Keuangan, kombinasi kewajiban **PIPK (PMK No. 17/PMK.09/2019)** dan tindak lanjut rekomendasi BPK menurut **Pasal 20 UU No. 15 Tahun 2004** yang benar adalah...",
+    "options": [
+      "Penilaian PIPK dilaksanakan eksklusif oleh BPK, sedangkan jawaban tindak lanjut LHP wajib disampaikan paling lama 120 hari kerja",
+      "Manajemen cukup menjalankan SPIP umum tanpa reviu PIPK, lalu menindaklanjuti rekomendasi BPK pada akhir masa jabatan menteri",
+      "Reviu PIPK dilakukan unit anggaran, dan tanggapan LHP bersifat sukarela 30 hari",
+      "Manajemen menilai PIPK, APIP mereviu independen; jawaban tindak lanjut LHP wajib disampaikan ke BPK paling lama 60 hari",
+      "Tindak lanjut rekomendasi BPK hanya mengikat apabila opini LKPP berupa TMP dan dibebaskan jika kementerian meraih opini WTP"
+    ],
+    "answer": 3,
+    "explanation": "PMK 17/PMK.09/2019 membagi peran tiga lini PIPK: penerapan dan penilaian mandiri (self-assessment) oleh manajemen entitas akuntansi/pelaporan, serta reviu independen oleh APIP (Inspektorat Jenderal) untuk menjaga keandalan pelaporan keuangan. Sesuai Pasal 20 ayat (3) UU 15/2004, pejabat wajib menindaklanjuti rekomendasi LHP BPK dan menyampaikan jawaban/penjelasan selambat-lambatnya 60 hari setelah LHP diterima.",
+    "ref": "PMK No. 17/PMK.09/2019 (PIPK) & UU No. 15/2004 Pasal 20"
+  },
+  {
+    "id": "SKB-091",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Guna mempersempit *compliance gap* pada kelompok korporasi besar tanpa membengkakkan biaya sengketa, DJP mengkaji penerapan skema ***cooperative compliance*** (kepatuhan kooperatif) melalui keterbukaan transaksi real-time dan kepastian hukum lebih awal. Apabila seorang wajib pajak berpendapatan sama persis namun diperlakukan berbeda hanya karena status saluran usahanya (daring vs luring), dan di sisi lain tarif progresif membebankan persentase pajak lebih tinggi pada wajib pajak berpenghasilan jauh lebih besar, kedua prinsip keadilan pajak yang secara berurutan diuji adalah...",
+    "options": [
+      "Keadilan horizontal (tarif setara bagi kemampuan sama) dan keadilan vertikal (beban lebih tinggi bagi kemampuan lebih besar)",
+      "Keadilan vertikal (kesetaraan lintas saluran usaha) dan keadilan horizontal (progresivitas berdasarkan jumlah beban tanggungan)",
+      "Asas manfaat (benefit principle) dan asas kemudahan administrasi yang menghapus kewajiban pemungutan pajak penghasilan progresif",
+      "Asas netralitas fiskal mutlak yang mewajibkan satu tarif datar (flat tax) seragam bagi seluruh lapisan penghasilan individu",
+      "Asas kepastian prosedural yang membenarkan perbedaan tarif antar pelaku usaha sejenis selama disepakati bersama melalui mediasi"
+    ],
+    "answer": 0,
+    "explanation": "Horizontal equity menuntut wajib pajak dengan kemampuan membayar (ability to pay) yang sama menanggung beban pajak yang setara (mendasari kesetaraan pajak daring vs luring), sedangkan vertical equity menuntut pihak berkemampuan lebih besar berkontribusi proporsional lebih tinggi (tercermin pada tarif progresif PPh OP). Cooperative compliance membangun kepercayaan timbal balik berbasis transparansi guna menjaga kepastian dan efisiensi kedua prinsip tersebut.",
+    "ref": "Kebijakan Perpajakan — Cooperative Compliance & Equity Principles"
+  },
+  {
+    "id": "SKB-092",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Pada satu masa pajak, PT Nusantara melakukan tiga transaksi pembayaran kepada pihak ber-NPWP di dalam negeri:\n1. Honorarium narasumber seminar kepada dosen independen (orang pribadi bukan pegawai) sebesar **Rp10 juta**\n2. Jasa konsultansi manajemen kepada PT Solusi Akurasi (WP Badan dalam negeri) sebesar **Rp50 juta**\n3. Sewa ruang kantor selama satu tahun kepada PT Griya Sentosa sebesar **Rp240 juta**\n\nKlasifikasi pemotongan pajak penghasilan yang paling tepat atas transaksi (1), (2), dan (3) secara berurutan adalah...",
+    "options": [
+      "PPh Pasal 21, PPh Final Pasal 4 ayat (2) tarif 10%, dan PPh Pasal 23 tarif 2% karena seluruh penyewa berstatus badan hukum",
+      "PPh Pasal 23 tarif 2%, PPh Pasal 21 bukan pegawai, dan PPh Final Pasal 4 ayat (2) tarif 10% atas pembayaran sewa gedung",
+      "PPh Pasal 21 (bukan pegawai), PPh Pasal 23 (jasa badan 2%), dan PPh Final Pasal 4 ayat (2) (sewa bangunan 10%)",
+      "PPh Pasal 21 (bukan pegawai), PPh Pasal 23 (jasa badan 2%), dan PPh Pasal 23 (sewa bangunan 2% non-final tahunan)",
+      "PPh Final Pasal 4 ayat (2) seluruhnya karena pemberi penghasilan berstatus pemotong pajak wajib badan dalam negeri"
+    ],
+    "answer": 2,
+    "explanation": "Transaksi (1): imbalan kepada OP bukan pegawai (narasumber independen) dipotong PPh Pasal 21. Transaksi (2): imbalan jasa konsultansi manajemen kepada WP Badan DN dipotong PPh Pasal 23 sebesar 2% dari jumlah bruto (Rp1 juta). Transaksi (3): sewa tanah dan/atau bangunan selalu dikenai PPh Final Pasal 4 ayat (2) tarif 10% (Rp24 juta)—bukan PPh 23 (PPh 23 hanya berlaku untuk sewa harta selain tanah/bangunan).",
+    "ref": "UU PPh Pasal 21, Pasal 23, & Pasal 4 ayat (2) (PP 34/2017)"
+  },
+  {
+    "id": "SKB-093",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "PT Karya Digital (PKP yang ditetapkan sebagai **Wajib Pajak Kriteria Tertentu / Pasal 17C UU KUP**) melaporkan Pajak Keluaran sebesar **Rp400 juta** dan mengkreditkan Pajak Masukan sebesar **Rp520 juta** dalam satu Masa Pajak. Namun, hasil penelitian menunjukkan terdapat Faktur Pajak Masukan senilai **Rp45 juta** yang tidak mencantumkan keterangan identitas/kode seri secara lengkap sesuai **Pasal 13 ayat (5) UU PPN**. Bila PT Karya Digital memohon pengembalian pendahuluan (restitusi dipercepat), nilai PPN Lebih Bayar yang dapat dikembalikan serta batas waktu penerbitan SKPPKP yang tepat adalah...",
+    "options": [
+      "Rp120 juta karena kekurangan formal faktur dapat dikesampingkan sepenuhnya bagi seluruh WP Kriteria Tertentu, dalam 12 bulan",
+      "Rp75 juta dengan batas penerbitan SKPPKP paling lama 15 hari kerja karena mengikuti batas tercepat WP Orang Pribadi Pasal 17D",
+      "Rp120 juta dengan batas penerbitan SKPPKP paling lama 3 bulan karena seluruh fasilitas Pasal 17C disamakan dengan jenis PPh",
+      "Rp0 karena satu faktur pajak cacat secara otomatis menggugurkan seluruh hak pengkreditan Pajak Masukan dalam masa tersebut",
+      "Rp75 juta (PM sah Rp475 juta − PK Rp400 juta) dengan batas penerbitan SKPPKP paling lama 1 bulan sejak lengkap"
+    ],
+    "answer": 4,
+    "explanation": "Berdasarkan Pasal 9 ayat (8) huruf f UU PPN, Pajak Masukan dari Faktur Pajak yang tidak memenuhi syarat formal Pasal 13 ayat (5) tidak dapat dikreditkan (Rp45 juta gugur). Maka PM sah = Rp520 jt − Rp45 jt = Rp475 jt, sehingga Lebih Bayar = Rp475 jt − Rp400 jt = Rp75 jt. Sesuai Pasal 17C ayat (1) UU KUP, SKPPKP PPN diterbitkan paling lama 1 bulan sejak permohonan diterima lengkap (untuk PPh Ps. 17C paling lama 3 bulan; sementara 15 hari kerja berlaku khusus PPh OP Ps. 17D PMK 39/2018).",
+    "ref": "UU PPN Pasal 9(8)(f) & 13(5); UU KUP Pasal 17C–17D; PMK 39/2018"
+  },
+  {
+    "id": "SKB-094",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Dalam arsitektur **Coretax Administration System**, validasi *real-time* penerbitan *e-Faktur* terintegrasi langsung pada *Taxpayer Portal* serta berinteroperasi dengan layanan pihak ketiga (**PJAP**) dan basis data lintas instansi (**Dukcapil, Ditjen AHU, serta DJBC dalam *Joint Program* Kemenkeu**). Nilai tambah kebijakan yang paling tepat dibandingkan proses terpisah lama adalah...",
+    "options": [
+      "Menghilangkan kewajiban PKP memeriksa kesesuaian transaksi karena seluruh sengketa faktur otomatis dilimpahkan kepada pihak PJAP",
+      "Memverifikasi keabsahan subjek, transaksi, dan faktur seketika sehingga menekan risiko faktur fiktif serta mempercepat layanan",
+      "Mengalihkan kewenangan penerbitan kode seri faktur dan pemungutan PPN impor seluruhnya kepada Dukcapil dan Kementerian Hukum",
+      "Memungkinkan wajib pajak mengubah nilai Pajak Keluaran sepihak di akhir tahun tanpa menerbitkan dokumen pembetulan atau retur",
+      "Menyimpan seluruh data kepabeanan dan perpajakan pada basis data terpisah agar proses rekonsiliasi tetap dilakukan secara manual"
+    ],
+    "answer": 1,
+    "explanation": "Interoperabilitas real-time Coretax memvalidasi identitas (NIK/Dukcapil), struktur legal/kepemilikan (AHU), data impor/ekspor (DJBC dalam Joint Program), dan penerbitan e-Faktur baik lewat Taxpayer Portal maupun PJAP resmi secara instan. Hasilnya, risiko faktur pajak fiktif/tidak lengkap berkurang drastis sejak hulu sekaligus mendorong pre-populated SPT PPN dan penurunan beban administrasi.",
+    "ref": "Coretax DJP — Validasi e-Faktur & Interoperabilitas Joint Program"
+  },
+  {
+    "id": "SKB-095",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Sebuah tim pemeriksa pajak internasional DJP sedang menelusuri transaksi afiliasi grup multinasional besar beromzet konsolidasi global di atas €750 juta. DJP ingin membandingkan tiga instrumen transparansi global: (1) meminta bukti kontrak khusus transaksi tertentu di yurisdiksi mitra karena terindikasi tidak wajar, (2) menerima data saldo rekening keuangan luar negeri secara rutin setiap tahun, dan (3) memetakan alokasi laba, pajak dibayar, pegawai, dan aset grup per negara secara global. Pasangan instrumen yang tepat secara berurutan adalah...",
+    "options": [
+      "(1) AEoI, (2) CbCR, dan (3) EoIR karena permintaan dokumen kasus spesifik selalu dikirimkan secara massal otomatis",
+      "(1) CbCR, (2) EoIR, dan (3) AEoI karena laporan per negara wajib diajukan khusus untuk tiap pemeriksaan transaksi",
+      "(1) Mutual Agreement Procedure, (2) Advance Pricing Agreement, dan (3) EoIR untuk menyelesaikan sengketa pajak berganda",
+      "(1) EoIR (permintaan kasus spesifik), (2) AEoI (data rekening otomatis), dan (3) CbCR (pelaporan alokasi laba grup)",
+      "(1) EoIR, (2) CbCR, dan (3) Beneficial Ownership Registry yang hanya digunakan guna mendaftarkan pemegang saham domestik"
+    ],
+    "answer": 3,
+    "explanation": "EoIR (Exchange of Information on Request) dipakai untuk meminta bukti/data kasus spesifik berdasarkan relevansi yang diperkirakan (foreseeably relevant). AEoI (Automatic Exchange of Information / CRS) mengirimkan data rekening keuangan lintas negara secara periodik otomatis. CbCR (Country-by-Country Reporting, BEPS Action 13) memetakan indikator ekonomi, laba, dan pajak MNE besar (≥ €750 juta) per yurisdiksi sebagai alat penilaian risiko transfer pricing.",
+    "ref": "Perpajakan Internasional — EoIR, AEoI, & CbCR (BEPS Action 13)"
+  },
+  {
+    "id": "SKB-096",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Sebuah perusahaan periklanan digital asing meraup pendapatan ratusan miliar rupiah dari pengguna di Indonesia tanpa mendirikan kantor cabang, gudang, server lokal, maupun agen terikat di wilayah Indonesia. Dalam perdebatan pajak internasional mengenai **Bentuk Usaha Tetap (BUT / *Permanent Establishment*)**, tantangan utama aturan P3B klasik yang melatarbelakangi gagasan ***Significant Economic Presence* (SEP)** dan konsensus BEPS Pillar One adalah...",
+    "options": [
+      "Definisi BUT klasik mensyaratkan kehadiran fisik sehingga laba digital lintas batas berisiko luput dari hak pemajakan negara pasar",
+      "Aturan P3B klasik mewajibkan perusahaan digital asing membayar PPh badan dua kali lebih besar dibanding perusahaan domestik sejenis",
+      "Kehadiran ekonomi signifikan hanya digunakan untuk memungut PPN impor barang berwujud melalui kantor pos maupun kurir udara",
+      "Prinsip BUT digital melarang otoritas negara domisili mengenakan pajak apa pun meski perusahaan tersebut berlokasi di negaranya",
+      "Ketiadaan server di negara pasar otomatis menghapus kewajiban konsumen domestik menanggung PPN atas pemanfaatan jasa digital"
+    ],
+    "answer": 0,
+    "explanation": "Model BUT konvensional (OECD/UN Model) berlandaskan physical presence (fixed place of business atau dependent agent). Ekonomi digital memungkinkan skala pendapatan besar tanpa kehadiran fisik, sehingga memicu erosi hak pemajakan negara pasar (market jurisdiction). Konsep SEP dan konsensus Pillar One (Amount A) dirancang untuk mengalokasikan ulang sebagian hak pemajakan laba residu kepada negara pasar meski tanpa BUT fisik.",
+    "ref": "Perpajakan Internasional — BUT, Significant Economic Presence & Digital Tax"
+  },
+  {
+    "id": "SKB-097",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Sebuah grup investor dari Negara X (tanpa P3B dengan Indonesia) mendirikan perusahaan cangkang (*conduit company*) tanpa substansi ekonomi, kantor operasional, maupun pegawai memadai di Negara Y yang memiliki tarif *withholding tax* dividen rendah dalam P3B dengan Indonesia, semata-mata untuk menghemat pajak dividen. Praktik ini dan instrumen anti-penghindaran dalam **Multilateral Instrument (MLI)** yang dapat menolak manfaat P3B tersebut adalah...",
+    "options": [
+      "Double Non-Taxation yang hanya dapat dikoreksi melalui kenaikan tarif PPN domestik terhadap seluruh transaksi ekspor jasa",
+      "Tax Arbitrage legal yang wajib dilindungi otomatis sepanjang perusahaan di Negara Y menyerahkan sertifikat domisili formal",
+      "Treaty Shopping, yang manfaat P3B-nya dapat ditolak melalui pengujian Principal Purpose Test (PPT) berdasarkan MLI",
+      "Transfer Pricing Misinvoicing, yang solusinya mewajibkan penghapusan seluruh jaringan P3B bilateral Indonesia secara serentak",
+      "Hybrid Mismatch Arrangement, yang hanya dikenakan sanksi bunga keterlambatan tanpa hak menolak klaim tarif P3B rendah"
+    ],
+    "answer": 2,
+    "explanation": "Praktik memanfaatkan jaringan P3B negara ketiga lewat conduit entity disebut treaty shopping (penyalahgunaan P3B). Melalui ratifikasi MLI (BEPS Action 6, Pasal 7 MLI), Indonesia mengadopsi Principal Purpose Test (PPT): manfaat P3B dapat ditolak apabila berdasarkan fakta dan keadaan, memperoleh manfaat pajak tersebut merupakan salah satu tujuan utama (one of the principal purposes) suatu skema/transaksi yang tidak sesuai maksud P3B.",
+    "ref": "Perpajakan Internasional — Treaty Shopping & MLI Principal Purpose Test"
+  },
+  {
+    "id": "SKB-098",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Wajib Pajak Badan menyampaikan SPT Tahunan PPh **Tahun Pajak 2021** tepat waktu (tahun buku Jan–Des 2021). Berdasarkan hasil pemeriksaan pada **Februari 2026** (tidak ada unsur tindak pidana perpajakan), diterbitkan SKPKB dengan pokok kurang bayar sebesar **Rp200 juta**. Apabila menggunakan ilustrasi suku bunga acuan Menteri Keuangan **6% per tahun** pada skema **UU KUP jo. UU HPP Pasal 13 ayat (2)**, status daluwarsa penetapan dan total tagihan SKPKB (pokok + sanksi bunga maksimal 24 bulan) adalah...",
+    "options": [
+      "Sudah daluwarsa karena melewati 3 tahun sejak akhir Tahun Pajak 2021 sehingga DJP tidak berwenang menerbitkan SKPKB",
+      "Belum daluwarsa; dikenai sanksi bunga tetap 2% per bulan dikali 50 bulan penuh (Rp200 juta) sehingga total tagihan Rp400 juta",
+      "Belum daluwarsa; dikenai kenaikan 100% pokok pajak (Rp200 juta) berdasarkan aturan lama sehingga total tagihan Rp400 juta",
+      "Belum daluwarsa; sanksi bunga (6% + 15%)/12 = 1,75% dikali 50 bulan penuh (Rp175 juta) sehingga total menjadi Rp375 juta",
+      "Belum daluwarsa (berakhir 31 Des 2026); bunga 24 × (6% + 15%)/12 × Rp200 juta = Rp84 juta, sehingga total Rp284 juta"
+    ],
+    "answer": 4,
+    "explanation": "Daluwarsa penetapan pajak sesuai Pasal 13 ayat (1) UU KUP adalah 5 tahun setelah berakhirnya Tahun Pajak (untuk TP 2021 berakhir 31 Des 2026), sehingga SKPKB Februari 2026 sah dan belum daluwarsa. Berdasarkan Pasal 13 ayat (2) UU KUP jo. UU HPP, sanksi bunga = [(suku bunga acuan + 15%)/12] per bulan dengan batas paling lama 24 bulan: 24 × (21%/12) × Rp200 jt = 24 × 1,75% × Rp200 jt = Rp84 jt. Total SKPKB = Rp284 jt.",
+    "ref": "UU KUP Pasal 13 ayat (1)–(2) jo. UU No. 7 Tahun 2021 (UU HPP)"
+  },
+  {
+    "id": "SKB-099",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Pemerintah merancang penerapan **Pajak Karbon** pada pembangkit listrik tenaga uap (PLTU) batu bara sesuai amanat **Pasal 13 UU No. 7 Tahun 2021 (UU HPP)** yang terintegrasi dengan pasar karbon domestik. Jika suatu unit pembangkit menghasilkan emisi **di atas batas atas emisi (*cap*)** yang ditetapkan sektornya sementara harga karbon di pasar saat itu turun ke **Rp22 per kg CO2e**, kebijakan pengenaan pajak yang sesuai UU HPP adalah...",
+    "options": [
+      "Pajak karbon dikenakan atas seluruh total emisi kotor dari nol dengan tarif seragam Rp22 per kg CO2e mengikuti harga pasar turun",
+      "Diterapkan mekanisme cap and tax atas selisih emisi di atas batas, dengan tarif paling rendah Rp30 per kg CO2e sesuai UU HPP",
+      "Unit pembangkit dibebaskan penuh dari pajak karbon apabila berhasil membeli kredit karbon luar negeri meski melampaui batas cap",
+      "Pajak karbon otomatis diganti dengan kenaikan tarif PPN listrik rumah tangga sebesar 1% guna menutupi eksternalitas emisi PLTU",
+      "Tarif pajak karbon ditetapkan tetap tidak boleh melebihi Rp15 per kg CO2e agar harga listrik batu bara tetap lebih murah dari EBT"
+    ],
+    "answer": 1,
+    "explanation": "Pasal 13 UU HPP mengatur pengenaan Pajak Karbon berbasis peta jalan emisi melalui skema cap and trade / cap and tax: pelaku usaha hanya dikenai pajak atas kelebihan emisi di atas cap (yang tidak di-offset dengan sertifikat penurunan emisi/kredit karbon sesuai ketentuan). Tarif ditetapkan lebih tinggi atau sama dengan harga pasar karbon, dengan batas minimum Rp30 per kg CO2e bila harga pasar lebih rendah dari Rp30.",
+    "ref": "UU No. 7 Tahun 2021 (UU HPP) Pasal 13 — Pajak Karbon"
+  },
+  {
+    "id": "SKB-100",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "PT Sentosa Logistik di Indonesia berlangganan layanan *cloud analytics/SaaS* B2B secara langsung dari vendor perangkat lunak di Irlandia yang **belum ditunjuk sebagai pemungut PPN PMSE**. Layanan tersebut sepenuhnya dimanfaatkan untuk kegiatan operasional logistik PT Sentosa di Jakarta, dan tagihan dari vendor tidak mencantumkan PPN Indonesia. Kewajiban perpajakan PPN yang paling tepat atas transaksi lintas batas ini sesuai **UU PPN Pasal 4 ayat (1) huruf e jo. Pasal 3A ayat (3)** adalah...",
+    "options": [
+      "Transaksi sepenuhnya bebas PPN karena server fisik dan badan hukum penyedia perangkat lunak berada di luar Daerah Pabean RI",
+      "Vendor di Irlandia tetap wajib memungut PPN dengan mencetak faktur pajak kertas lokal sebelum layanan dapat diakses oleh klien",
+      "PPN tidak terutang di Indonesia karena berdasarkan asas tempat asal (origin principle), seluruh jasa digital hanya dipajaki Irlandia",
+      "PT Sentosa wajib memungut, menyetor, dan melaporkan sendiri PPN JLN (reverse charge) serta dapat mengkreditkannya bila memenuhi syarat",
+      "Pembayaran langganan wajib dikenai Bea Masuk dan PPnBM di pelabuhan udara oleh DJBC karena dikategorikan sebagai impor barang"
+    ],
+    "answer": 3,
+    "explanation": "Sesuai destination principle pada Pasal 4 ayat (1) huruf e dan Pasal 3A ayat (3) UU PPN, pemanfaatan Jasa Kena Pajak (JKP) dari luar Daerah Pabean di dalam Daerah Pabean terutang PPN (PPN JLN). Jika vendor asing belum ditunjuk sebagai pemungut PMSE, berlaku mekanisme reverse charge: penerima jasa (PT Sentosa) wajib memungut, menyetor sendiri (kode billing), dan melaporkannya pada SPT Masa PPN; bagi PKP, SSP/dokumen setara yang valid dapat dikreditkan sebagai Pajak Masukan bila terkait langsung dengan kegiatan usaha.",
+    "ref": "UU PPN Pasal 4 ayat (1) huruf e & Pasal 3A ayat (3) — PPN JLN"
   }
 ]
