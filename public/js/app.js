@@ -508,14 +508,14 @@ function renderTryoutHub(container) {
           <h3 class="card-title">Pengaturan Simulasi Ujian</h3>
           <p class="card-desc">Jalur NAB digunakan untuk evaluasi lulus/tidak lulus otomatis pada SKD.</p>
         </div>
-        <div class="flex-center gap-2">
+        <div class="flex-center flex-wrap gap-2">
           <label class="small muted">Jalur:</label>
-          <select id="simJalur" style="width:auto;">
+          <select id="simJalur" style="width:auto;max-width:100%;">
             <option value="umum" ${state.progress.profile.jalur === 'umum' ? 'selected' : ''}>Umum (TWK≥65, TIU≥80, TKP≥166)</option>
             <option value="cumlaude" ${state.progress.profile.jalur === 'cumlaude' ? 'selected' : ''}>Cumlaude (Total≥311, TIU≥85)</option>
             <option value="disabilitas" ${state.progress.profile.jalur === 'disabilitas' ? 'selected' : ''}>Disabilitas/Papua (Total≥286, TIU≥60)</option>
           </select>
-          <label class="flex-center small" style="cursor:pointer;">
+          <label class="flex-center small" style="cursor:pointer;white-space:nowrap;">
             <input type="checkbox" id="simStrict" /> Mode Ketat (tanpa jeda)
           </label>
         </div>

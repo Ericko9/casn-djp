@@ -307,6 +307,8 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
 }
 .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .card-title { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
@@ -439,10 +441,13 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
 .exam-overlay {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   z-index: 100;
   background: var(--bg);
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 .exam-header {
   background: #0d2236;
@@ -500,13 +505,19 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
   line-height: 1.72;
   margin: 18px 0;
   white-space: pre-wrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
-.q-stem pre {
+.q-stem pre,
+.review-card pre {
   background: var(--surface-muted);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 12px 14px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   font-size: 0.86rem;
   line-height: 1.5;
   white-space: pre;
@@ -808,39 +819,70 @@ table.data-table tr:hover td { background: var(--surface-alt); }
   .countdown-chip { display: none; }
   .topbar-right { gap: 6px; }
   .topbar-right #quickStartBtn { padding: 7px 10px; font-size: 0.76rem; white-space: nowrap; }
-  .content { padding: 14px 12px 36px; }
-  .card { padding: 15px 14px; }
+  .content { padding: 14px 12px 36px; overflow-x: hidden; }
+  .card { padding: 15px 14px; min-width: 0; }
   .hero-banner { flex-direction: column; align-items: flex-start; padding: 18px 16px; border-radius: 14px; }
   .hero-banner h2 { font-size: 1.2rem; }
   .hero-banner p { font-size: 0.84rem; }
   .hero-meta { gap: 8px; font-size: 0.75rem; }
   .hero-actions { flex-direction: row; flex-wrap: wrap; width: 100%; }
   .hero-actions .btn { flex: 1 1 auto; }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .grid-4 { gap: 10px; }
-  .kpi-card { padding: 12px 13px; }
+  .kpi-card { padding: 12px 13px; min-width: 0; }
   .kpi-value { font-size: 1.32rem; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
   .tab-btn { flex: 0 0 auto; white-space: nowrap; font-size: 0.78rem; padding: 6px 12px; }
+  .modal-card .tabs { flex-wrap: wrap; overflow-x: visible; gap: 6px; }
+  .modal-card .tab-btn { white-space: normal; }
 
   /* Mobile CAT Exam Overlay */
-  .exam-header { padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+  .exam-header { padding: 10px 12px; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
   .exam-title { flex: 1 1 100%; min-width: 0; }
   .exam-title strong { font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .exam-header > .flex-center { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .exam-timer { font-size: 1rem; padding: 5px 10px; }
   .exam-header .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
-  .exam-body { grid-template-columns: 1fr; padding: 10px 10px 24px; gap: 12px; overflow-y: auto; }
-  .question-pane { padding: 14px 13px; overflow-y: visible; }
+  .exam-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 10px 28px;
+    gap: 12px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .question-pane {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+    padding: 14px 13px;
+    overflow-y: visible;
+  }
   .q-stem { font-size: 0.95rem; line-height: 1.62; margin: 12px 0; }
-  .option-item { padding: 11px 12px; gap: 10px; }
-  .opt-text { font-size: 0.88rem; }
+  .q-stem pre,
+  .review-card pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 0.8rem;
+    padding: 10px 11px;
+  }
+  .option-item { padding: 11px 12px; gap: 10px; min-width: 0; }
+  .opt-text { font-size: 0.88rem; overflow-wrap: anywhere; }
   .q-footer { padding-top: 12px; gap: 8px; }
   .q-footer > .flex-center { width: 100%; }
   .q-footer .btn { flex: 1 1 auto; padding: 9px 10px; font-size: 0.8rem; }
-  .nav-pane { max-height: 240px; padding: 12px; }
-  .num-grid { grid-template-columns: repeat(7, 1fr); gap: 5px; }
-  .num-btn { height: 34px; font-size: 0.75rem; }
+  .nav-pane {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 14px 12px;
+  }
+  .num-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .num-btn { height: 36px; font-size: 0.76rem; }
 
   /* Mobile Psikotes & Modal */
   .kraepelin-stage { padding: 18px 12px; }
@@ -849,7 +891,8 @@ table.data-table tr:hover td { background: var(--surface-alt); }
   .kc-prompt { font-size: 1.65rem; padding: 10px 16px; gap: 10px; }
   .kc-sym { font-size: 1.4rem; }
   .modal-backdrop { padding: 10px; }
-  .modal-card { padding: 16px 14px; border-radius: 13px; max-height: 92vh; }
+  .modal-card { padding: 16px 14px; border-radius: 13px; max-height: 92vh; overflow-x: hidden; }
+  .review-card { padding: 14px 13px; min-width: 0; }
   .calc-row { grid-template-columns: 1fr 56px; }
   .calc-row input[type="range"] { grid-column: 1 / -1; order: 3; }
 }
