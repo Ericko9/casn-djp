@@ -2,9 +2,10 @@
   {
     "id": "mat-skd-twk",
     "category": "TWK",
-    "title": "Pasal Kunci UUD 1945 & Pilar Negara",
-    "summary": "Pasal-pasal langganan soal TWK Kemenkeu, hierarki perundang-undangan, dan nilai antikorupsi.",
+    "title": "Empat Konsensus Kebangsaan, Pasal UUD 1945 & Bahasa Indonesia",
+    "summary": "Selaras nomenklatur KepmenPANRB No. 674/2026: Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan, dan Bahasa Indonesia.",
     "bullets": [
+      "Empat Konsensus Kebangsaan (pembaruan nomenklatur 2026): Pancasila, UUD NRI 1945, NKRI, dan Bhinneka Tunggal Ika.",
       "Pasal 1(1): Negara Kesatuan berbentuk Republik; Pasal 37(5): Bentuk NKRI tidak dapat diubah.",
       "Pasal 23(1): APBN ditetapkan setiap tahun dengan UU; Pasal 23(3): Bila DPR menolak RAPBN → jalankan APBN tahun lalu.",
       "Pasal 23A: Pajak dan pungutan lain bersifat memaksa wajib diatur dengan UU.",
@@ -12,22 +13,22 @@
       "Pasal 27(3): Hak dan kewajiban bela negara; Pasal 30(2): Sishankamrata (TNI/Polri kekuatan utama, rakyat pendukung).",
       "Hierarki PUU (UU 12/2011 jo. UU 13/2022): UUD 1945 → Tap MPR → UU/Perppu → PP → Perpres → Perda Provinsi → Perda Kab/Kota.",
       "Gratifikasi (UU 20/2001 Pasal 12B–12C): Dianggap suap jika terkait jabatan & berlawanan kewajiban. Lapor ke KPK maks 30 hari kerja.",
-      "9 Nilai Antikorupsi KPK: Jujur, Peduli, Mandiri, Disiplin, Tanggung Jawab, Kerja Keras, Sederhana, Berani, Adil."
+      "Bahasa Indonesia (UU 24/2009 & EYD V): Bahasa persatuan & bahasa negara resmi; fokus penalaran wacana, implikasi logis, dan kalimat efektif naskah dinas."
     ]
   },
   {
     "id": "mat-skd-tiu",
     "category": "TIU",
-    "title": "Rumus Cepat & Pola Logika TIU",
-    "summary": "Trik hemat waktu agar rata-rata pengerjaan < 55 detik per soal TIU.",
+    "title": "Rumus Cepat, Pola Logika & Materi Baru TIU 2026",
+    "summary": "Diperbarui sesuai KepmenPANRB No. 674/2026: Penalaran Induktif, Deret Tabel, Perbandingan 3 Variabel, & Matriks 3×3.",
     "bullets": [
+      "Materi Baru TIU 2026 (KepmenPANRB 674/2026): Verbal Penalaran Induktif, Numerik Deret Tabel & Perbandingan 3 Variabel (P, Q, R), serta Figural Penalaran Matriks 3×3.",
       "Pecahan istimewa: 12,5% = 1/8 | 25% = 1/4 | 37,5% = 3/8 | 62,5% = 5/8 | 87,5% = 7/8 | 16,67% = 1/6 | 33,33% = 1/3 | 66,67% = 2/3.",
-      "Identitas aljabar: a² − b² = (a − b)(a + b) dan (a ± b)² = a² ± 2ab + b².",
-      "Pekerja & Hari (berbalik nilai): Total beban = Pekerja × Hari. Jika libur di tengah, hitung sisa beban ÷ sisa hari efektif.",
+      "Identitas aljabar: a² − b² = (a − b)(a + b) dan (a ± b)² = a² ± 2ab + b²; rasionalisasi 1/(√a − b) = (√a + b)/(a − b²).",
+      "Pekerja & Hari (berbalik nilai): Total beban = Pekerja × Hari. Kecepatan rata-rata PP = 2·v₁·v₂ / (v₁ + v₂) (harmonik).",
       "Persentase bertingkat: Naik x% lalu turun x% selalu menghasilkan nilai lebih kecil sebesar (x²/100)% dari awal.",
       "Silogisme: Modus Ponens (p→q, p ⇒ q) | Modus Tollens (p→q, ~q ⇒ ~p) | Kontraposisi (p→q ≡ ~q→~p) | Negasi ~(p→q) ≡ p ∧ ~q.",
-      "Strategi Deret: Cek selisih tingkat-1 → tingkat-2 → rasio → pola loncat (genap/ganjil) → kuadrat/prima/Fibonacci.",
-      "Dadu standar: Dua sisi berhadapan selalu berjumlah 7 → (1,6), (2,5), (3,4)."
+      "Penalaran Induktif: Tarik simpulan paling aman yang didukung seluruh bukti khusus; hindari hasty generalization & false cause (korelasi ≠ kausalitas)."
     ]
   },
   {
@@ -39,7 +40,7 @@
       "Pelayanan Publik: Ramah, empatik, tuntas, inklusif (ramah lansia/disabilitas), gratis/transparan, tanpa pilih kasih.",
       "Jejaring Kerja: Proaktif membangun kolaborasi lintas unit, mediasi berbasis data, berbagi pengetahuan & memberi apresiasi.",
       "Sosial Budaya: Adaptif terhadap budaya lokal, moderat, toleran beribadah, tidak stereotip, efektif menyesuaikan cara komunikasi.",
-      "TIK: Cepat mengadopsi teknologi resmi, mengedukasi rekan, waspada phishing/kebocoran data, jaga least privilege & MFA.",
+      "TIK (Diperbarui 2026): Cepat memanfaatkan & beradaptasi terhadap perkembangan teknologi resmi (Coretax/SPBE/AI aman), mengedukasi rekan, waspada phishing/deepfake, jaga least privilege & MFA.",
       "Profesionalisme: Prioritas matang & komunikasi transparan, jujur akui salah + perbaikan sistem, deklarasi benturan kepentingan.",
       "Anti-Radikalisme: Setia Pancasila/NKRI, netralitas politik ASN, saring sebelum sharing, lapor jalur resmi (bukan main hakim sendiri)."
     ]
@@ -60,7 +61,8 @@
       "Keamanan: CIA Triad, Prepared Statement (anti-SQLi), Output Encoding + CSP (anti-XSS), Argon2id/bcrypt + salt, Zero Trust, RBAC + Least Privilege.",
       "UU PDP No. 27/2022: Notifikasi kebocoran data tertulis maks 3 × 24 jam. Data Spesifik: kesehatan, biometrik, genetika, anak, kejahatan, keuangan pribadi. Wajib tunjuk PPDP/DPO untuk layanan publik berskala besar (Pasal 53).",
       "API & Distributed Resilience: Idempotency Key (cegah bayar ganda), Message Queue + Rate Limiting + Circuit Breaker (lonjakan SPT Maret), OAuth 2.0 (otorisasi) & OIDC (autentikasi), Blue-Green Deployment.",
-      "Keamanan Lanjutan: Broken Access Control/IDOR (validasi ownership di backend), PKI/Digital Signature (authenticity, integrity, non-repudiation), Anonimisasi (ireversibel) vs Pseudonimisasi, SIEM & Aturan Backup 3-2-1."
+      "Keamanan Lanjutan: Broken Access Control/IDOR (validasi ownership di backend), PKI/Digital Signature (authenticity, integrity, non-repudiation), Anonimisasi (ireversibel) vs Pseudonimisasi, SIEM & Aturan Backup 3-2-1.",
+      "Statistika Kebijakan & AI Governance: Mean vs Median (distribusi skewed), Simpson's Paradox, Type I/II error, IQR vs Z-score outlier, ISO/IEC 42001:2023 (AIMS), SLO/Error Budget, KMS Envelope Encryption, DLP, & DPIA Ps. 34 UU PDP."
     ]
   },
   {
@@ -79,7 +81,9 @@
       "Coretax (PSIAP): Integrasi end-to-end proses bisnis DJP, Taxpayer Account Management (TAM), pre-populated SPT, Compliance Risk Management (CRM).",
       "Batas SPT Tahunan: 31 Maret (Orang Pribadi) & 30 April (Badan). Rahasia jabatan wajib pajak diatur Pasal 34 UU KUP.",
       "Istilah Fiskal & Pajak Lanjutan: Tax Gap (potensi vs realisasi), Tax Expenditure (insentif pajak), Sengketa (Keberatan → Banding → PK MA), PPh 21 TER (PP 58/2023), Arm's Length Principle (transfer pricing), BEPS Pillar Two (pajak minimum global 15%).",
-      "PBJ & Kinerja ASN: E-Katalog/E-Purchasing (Perpres 16/2018 jo. 12/2021, cegah vendor lock-in), SMART KPI/IKU, SAKIP/LKj (Perpres 29/2014), SKP BerAKHLAK (PermenPANRB 6/2022), Regulatory Sandbox & Cost-Effectiveness Analysis (CEA)."
+      "PBJ & Kinerja ASN: E-Katalog/E-Purchasing (Perpres 16/2018 jo. 12/2021, cegah vendor lock-in), SMART KPI/IKU, SAKIP/LKj (Perpres 29/2014), SKP BerAKHLAK (PermenPANRB 6/2022), Regulatory Sandbox & Cost-Effectiveness Analysis (CEA).",
+      "PermenPANRB No. 18 Tahun 2026 (Pengadaan PNS): Peserta SKB maks 3× kebutuhan formasi, ikatan wajib kerja min 5 tahun (Ps. 55), sanksi mundur setelah NIP 2 tahun anggaran, sanksi kecurangan seleksi 3 tahun.",
+      "Teknis DJP Lanjutan: PP 55/2022 (UMKM 0,5% & omzet Rp500 jt bebas OP), PKP Rp4,8 M, PPN Dibebaskan vs Tidak Dipungut, Nota Retur, Pembetulan SPT Ps. 8 KUP, SP2DK pengawasan, & penagihan aktif UU PPSP."
     ]
   },
   {

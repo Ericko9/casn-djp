@@ -1527,7 +1527,7 @@ function renderBankView(container) {
       <p class="small muted mb-2">Menampilkan <strong>${list.length}</strong> soal (HOTS: <strong>${list.filter((q) => q.difficulty === 'hots').length}</strong>).</p>
       <div class="table-wrap"><table class="data-table">
         <thead><tr><th>ID</th><th>Kategori</th><th>Level</th><th>Topik</th><th>Cuplikan Soal</th><th></th></tr></thead>
-        <tbody>${list.slice(0, 600).map((q) => `<tr>
+        <tbody>${list.slice(0, 800).map((q) => `<tr>
           <td class="mono xs nowrap">${esc(q.id)}</td>
           <td><span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category] || q.category}</span></td>
           <td><span class="badge ${q.difficulty === 'hots' ? 'badge-fail' : q.difficulty === 'menengah' ? 'badge-warn' : ''}">${esc((q.difficulty || 'menengah').toUpperCase())}</span></td>
@@ -1539,7 +1539,7 @@ function renderBankView(container) {
           </td>
         </tr>`).join('')}</tbody>
       </table></div>
-      ${list.length > 600 ? `<p class="xs muted mt-2">Menampilkan 600 pertama. Gunakan pencarian untuk mempersempit.</p>` : ''}
+      ${list.length > 800 ? `<p class="xs muted mt-2">Menampilkan 800 pertama. Gunakan pencarian untuk mempersempit.</p>` : ''}
     </div>
   `;
 

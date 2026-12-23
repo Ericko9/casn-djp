@@ -588,16 +588,174 @@ function genFiguralMatrix3x3() {
   };
 }
 
+// 11. Perbandingan Kuantitatif 3 Variabel (P, Q, R) — Kisi-kisi Baru CPNS 2026!
+function genPerbandingan3Variabel() {
+  const mode = pick(['urut_akar', 'urut_eksponen', 'urut_pecahan', 'urut_persen']);
+  if (mode === 'urut_akar') {
+    const a = pick([2, 3, 5, 6, 7]);
+    const k = pick([2, 3]);
+    // P = k*sqrt(a), Q = a + 1, R = sqrt(k^2 * a + 3)
+    const pVal = k * Math.sqrt(a);
+    const qVal = a + 1;
+    const rVal = Math.sqrt(k * k * a + 3);
+    const items = [
+      { lbl: 'P', val: pVal },
+      { lbl: 'Q', val: qVal },
+      { lbl: 'R', val: rVal }
+    ];
+    if (Math.abs(pVal - qVal) < 0.01 || Math.abs(qVal - rVal) < 0.01 || Math.abs(pVal - rVal) < 0.01) {
+      return genPerbandinganHots();
+    }
+    const sorted = [...items].sort((x, y) => x.val - y.val);
+    const correctTxt = `${sorted[0].lbl} < ${sorted[1].lbl} < ${sorted[2].lbl}`;
+    const allPerms = [
+      'P < Q < R', 'P < R < Q', 'Q < P < R', 'Q < R < P', 'R < P < Q', 'R < Q < P'
+    ].filter((s) => s !== correctTxt);
+    const opts = shuffle([correctTxt, ...shuffle(allPerms).slice(0, 4)]);
+    return {
+      id: nextId('P3A'),
+      category: 'TIU',
+      topic: 'Numerik — Perbandingan Kuantitatif (3 Variabel)',
+      difficulty: 'hots',
+      question: `Bandingkan ketiga kuantitas berikut tanpa kalkulator:\n• P = ${k}√${a}\n• Q = ${a + 1}\n• R = √(${k * k * a + 3})\nUrutan dari yang TERKECIL ke TERBESAR adalah...`,
+      options: opts,
+      answer: opts.indexOf(correctTxt),
+      explanation: `Kuadratkan ketiganya (semua positif):\n• P² = ${k * k} × ${a} = ${k * k * a}\n• Q² = ${a + 1}² = ${(a + 1) * (a + 1)}\n• R² = ${k * k * a + 3}\nUrutan dari terkecil: ${correctTxt}.`,
+      ref: 'TIU 2026 (KepmenPANRB 674/2026) — Perbandingan 3 Variabel',
+      source: 'generator'
+    };
+  }
+  if (mode === 'urut_eksponen') {
+    const k = pick([4, 5, 6]);
+    const pBase = 16; // 2^(4k)
+    const qBase = 27; // 3^(3k)
+    const rBase = 25; // 5^(2k)
+    const optsAll = ['P < Q < R', 'P < R < Q', 'Q < P < R', 'R < P < Q', 'Q < R < P'];
+    const correctTxt = 'P < R < Q';
+    const opts = shuffle(optsAll);
+    return {
+      id: nextId('P3E'),
+      category: 'TIU',
+      topic: 'Numerik — Perbandingan Kuantitatif (3 Variabel)',
+      difficulty: 'hots',
+      question: `Diketahui tiga bilangan eksponen besar:\n• P = 2^(${4 * k})\n• Q = 3^(${3 * k})\n• R = 5^(${2 * k})\nUrutan yang benar dari yang TERKECIL ke TERBESAR adalah...`,
+      options: opts,
+      answer: opts.indexOf(correctTxt),
+      explanation: `Sederhanakan dengan FPB pangkat (${k}):\n• P = (2⁴)^${k} = ${pBase}^${k}\n• Q = (3³)^${k} = ${qBase}^${k}\n• R = (5²)^${k} = ${rBase}^${k}\nKarena ${pBase} < ${rBase} < ${qBase}, maka ${correctTxt}.`,
+      ref: 'TIU 2026 (KepmenPANRB 674/2026) — Perbandingan 3 Variabel',
+      source: 'generator'
+    };
+  }
+  if (mode === 'urut_pecahan') {
+    const neg = Math.random() > 0.45;
+    const correctTxt = neg ? 'R < P < Q' : 'R < Q < P';
+    const opts = shuffle(['P < Q < R', 'P < R < Q', 'Q < P < R', 'R < P < Q', 'R < Q < P']);
+    return {
+      id: nextId('P3F'),
+      category: 'TIU',
+      topic: 'Numerik — Perbandingan Kuantitatif (3 Variabel)',
+      difficulty: 'hots',
+      question: neg
+        ? `Diketahui −1 < x < 0. Tentukan urutan terkecil ke terbesar dari:\n• P = x\n• Q = x²\n• R = 1/x`
+        : `Diketahui 0 < x < 1. Tentukan urutan terkecil ke terbesar dari:\n• P = 1/x\n• Q = √x\n• R = x²`,
+      options: opts,
+      answer: opts.indexOf(correctTxt),
+      explanation: neg
+        ? `Uji nilai x = −1/2:\n• P = −0,5\n• Q = (−1/2)² = +0,25\n• R = 1/(−1/2) = −2\nMaka urutan terkecil ke terbesar: R (−2) < P (−0,5) < Q (+0,25).`
+        : `Uji nilai x = 1/4 = 0,25:\n• P = 1/0,25 = 4\n• Q = √0,25 = 0,5\n• R = (0,25)² = 0,0625\nMaka urutan terkecil ke terbesar: R < Q < P.`,
+      ref: 'TIU 2026 (KepmenPANRB 674/2026) — Perbandingan 3 Variabel',
+      source: 'generator'
+    };
+  }
+  // urut_persen
+  const x = pick([10, 20, 25, 30]);
+  const pVal = 100 * (1 + x / 100) * (1 - x / 100);
+  const qVal = 100 * (1 - x / 100) * (1 + x / 100);
+  const rVal = 100;
+  const correctTxt = 'P = Q < R';
+  const opts = shuffle(['P = Q < R', 'P < Q < R', 'Q < P < R', 'R < P = Q', 'P = Q = R']);
+  return {
+    id: nextId('P3P'),
+    category: 'TIU',
+    topic: 'Numerik — Perbandingan Kuantitatif (3 Variabel)',
+    difficulty: 'hots',
+    question: `Harga awal tiga barang sama yaitu R:\n• P adalah harga akhir setelah naik ${x}%, lalu turun ${x}%.\n• Q adalah harga akhir setelah turun ${x}%, lalu naik ${x}%.\n• R adalah harga awal tanpa perubahan.\nHubungan yang benar antara P, Q, dan R adalah...`,
+    options: opts,
+    answer: opts.indexOf(correctTxt),
+    explanation: `Ambil R = 100:\n• P = 100 × ${(1 + x / 100).toFixed(2)} × ${(1 - x / 100).toFixed(2)} = ${pVal.toFixed(2)}\n• Q = 100 × ${(1 - x / 100).toFixed(2)} × ${(1 + x / 100).toFixed(2)} = ${qVal.toFixed(2)}\n• R = ${rVal}\nKarena sifat perkalian komutatif dan keduanya turun (${(x * x) / 100}%), maka ${correctTxt}.`,
+    ref: 'TIU 2026 (KepmenPANRB 674/2026) — Perbandingan 3 Variabel',
+    source: 'generator'
+  };
+}
+
+// 12. Deret Tabel Angka SVG (3×3) — Kisi-kisi Baru CPNS 2026!
+function genDeretTabelSvg() {
+  const op = pick(['mul_add', 'mul_sub', 'sq_diff']);
+  const rows = [];
+  let desc = '';
+  for (let i = 0; i < 3; i++) {
+    const a = randInt(3, 9);
+    const b = randInt(2, 8);
+    let c = 0;
+    if (op === 'mul_add') {
+      const k = 3;
+      c = a * b + k;
+      desc = 'Kolom 3 = (Kolom 1 × Kolom 2) + 3';
+    } else if (op === 'mul_sub') {
+      const d = 2 * a;
+      c = a * b + d;
+      desc = 'Kolom 3 = Kolom 1 × (Kolom 2 + 2)';
+    } else {
+      c = a * a - b;
+      desc = 'Kolom 3 = (Kolom 1)² − Kolom 2';
+    }
+    rows.push([a, b, c]);
+  }
+  const ans = rows[2][2];
+  const { options, answer } = makeNumericOptions(ans, [-9, -6, -4, -3, -2, -1, 1, 2, 3, 4, 6, 9]);
+
+  const cellsSvg = rows.map((row, r) => row.map((val, col) => {
+    const x = 20 + col * 100;
+    const y = 44 + r * 44;
+    const isMissing = r === 2 && col === 2;
+    return `<rect x="${x}" y="${y}" width="92" height="38" rx="6" fill="${isMissing ? '#fffbeb' : (r % 2 ? '#f8fafc' : '#ffffff')}" stroke="${isMissing ? '#d97706' : '#cbd5e1'}" stroke-width="${isMissing ? 2 : 1.3}" ${isMissing ? 'stroke-dasharray="5 3"' : ''}/>
+      <text x="${x + 46}" y="${y + 24}" text-anchor="middle" font-size="${isMissing ? 18 : 15}" font-weight="800" fill="${isMissing ? '#b45309' : '#0f2942'}">${isMissing ? '?' : val}</text>`;
+  }).join('')).join('');
+
+  const svg = `<svg viewBox="0 0 332 184" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;">
+    <rect x="20" y="10" width="92" height="28" rx="4" fill="#0f2942"/><text x="66" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Kolom 1</text>
+    <rect x="120" y="10" width="92" height="28" rx="4" fill="#0f2942"/><text x="166" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">Kolom 2</text>
+    <rect x="220" y="10" width="92" height="28" rx="4" fill="#19446e"/><text x="266" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#fde047">Kolom 3</text>
+    ${cellsSvg}
+  </svg>`;
+
+  return {
+    id: nextId('DTB'),
+    category: 'TIU',
+    topic: 'Numerik — Deret Tabel SVG',
+    difficulty: 'hots',
+    question: 'Amati pola operasi antar kolom pada tabel angka berikut. Bilangan yang tepat untuk menggantikan tanda (?) pada baris ke-3 adalah...',
+    svg,
+    options,
+    answer,
+    explanation: `Pola setiap baris: ${desc}.\n• Baris 1: ${rows[0][0]}, ${rows[0][1]} → ${rows[0][2]}\n• Baris 2: ${rows[1][0]}, ${rows[1][1]} → ${rows[1][2]}\n• Baris 3: ${rows[2][0]}, ${rows[2][1]} → ${ans}.`,
+    ref: 'TIU 2026 (KepmenPANRB 674/2026) — Deret Tabel',
+    source: 'generator'
+  };
+}
+
 export function generateTiuQuestions(count = 10) {
   const pool = [
     genDeretCampuran,
     genDeretLarikTiga,
     genDeretTingkatDua,
+    genDeretTabelSvg,
     genHitungHots,
     genPekerjaBerhenti,
     genKecepatanHots,
     genDiskonUntung,
     genPerbandinganHots,
+    genPerbandingan3Variabel,
     genTabelDataSvg,
     genFiguralMatrix3x3
   ];
