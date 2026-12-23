@@ -569,7 +569,7 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
 .option-item.correct .opt-key { background: var(--green); color: #fff; border-color: var(--green); }
 .option-item.wrong .opt-key { background: var(--red); color: #fff; border-color: var(--red); }
 .opt-text { flex: 1; font-size: 0.94rem; line-height: 1.52; padding-top: 2px; }
-.opt-score-pill { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); flex-shrink: 0; }
+.opt-score-pill { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); flex-shrink: 0; white-space: nowrap; }
 
 .explain-box {
   margin-top: 16px;

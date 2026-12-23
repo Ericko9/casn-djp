@@ -1294,7 +1294,7 @@ function openReportModal(attempt) {
                 <span class="badge">${esc(o.topic)}</span>
                 ${o.doubt ? '<span class="badge badge-warn">Ragu-ragu</span>' : ''}
               </div>
-              <span class="badge ${o.isCorrect ? 'badge-pass' : 'badge-fail'}">${o.category === 'TKP' ? `Skor ${o.score}/5` : (o.isCorrect ? 'Benar (+5)' : (o.chosen === null ? 'Kosong (0)' : 'Salah (0)'))}</span>
+              <span class="badge ${o.isCorrect ? 'badge-pass' : 'badge-fail'}">${o.category === 'TKP' ? (o.chosen === null ? 'Kosong (0/5)' : `Skor ${o.score}/5`) : (o.isCorrect ? 'Benar (+5)' : (o.chosen === null ? 'Kosong (0)' : 'Salah (0)'))}</span>
             </div>
             <div class="small" style="white-space:pre-wrap;margin-bottom:10px;">${renderStem(o.question)}</div>
             ${o.svg ? `<div class="q-svg" style="padding:10px;">${o.svg}</div>` : ''}
@@ -1304,9 +1304,9 @@ function openReportModal(attempt) {
                 const isPicked = oi === o.chosen;
                 const bg = isBest ? 'var(--green-bg)' : (isPicked && !isBest ? 'var(--red-bg)' : 'var(--surface-alt)');
                 const bc = isBest ? 'var(--green-border)' : (isPicked && !isBest ? 'var(--red-border)' : 'var(--border)');
-                return `<div class="small" style="display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:8px;background:${bg};border:1px solid ${bc};">
-                  <span><strong class="mono">${KEYS[oi]}.</strong> ${esc(opt)} ${isPicked ? '<em>(Pilihan Anda)</em>' : ''}</span>
-                  ${o.category === 'TKP' ? `<span class="mono xs" style="font-weight:700;">${o.scores[oi]} pt</span>` : (isBest ? '<span class="xs" style="color:var(--green);font-weight:700;">Kunci</span>' : '')}
+                return `<div class="small" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 11px;border-radius:8px;background:${bg};border:1px solid ${bc};">
+                  <span style="flex:1;min-width:0;"><strong class="mono">${KEYS[oi]}.</strong> ${esc(opt)} ${isPicked ? '<em>(Pilihan Anda)</em>' : ''}</span>
+                  ${o.category === 'TKP' ? `<span class="mono xs" style="font-weight:700;white-space:nowrap;flex-shrink:0;padding-top:1px;">${o.scores[oi]} pt</span>` : (isBest ? '<span class="xs" style="color:var(--green);font-weight:700;white-space:nowrap;flex-shrink:0;padding-top:1px;">Kunci</span>' : '')}
                 </div>`;
               }).join('')}
             </div>
