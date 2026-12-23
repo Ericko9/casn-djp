@@ -2,70 +2,70 @@
   {
     "id": "TIU-001",
     "category": "TIU",
-    "topic": "Analogi Verbal",
+    "topic": "Verbal — Penalaran Induktif",
     "difficulty": "hots",
-    "question": "Hubungan kalimat yang PALING setara dengan: \"Seorang pemeriksa pajak menerbitkan surat ketetapan hanya setelah bukti audit memastikan adanya selisih pembayaran.\" adalah...",
+    "question": "Sebuah inspektorat memilih 10 unit layanan dengan skor keluhan TERTINGGI ekstrem pada semester I lalu memberikan pendampingan khusus. Pada semester II, skor keluhan kesepuluh unit itu turun rata-rata 30%. Pimpinan langsung menyimpulkan pendampingan pasti menyebabkan seluruh penurunan tersebut. Tanpa kelompok pembanding, fenomena statistik-induktif paling mungkin yang dilewatkan pimpinan adalah...",
     "options": [
-      "Seorang dokter meresepkan antibiotik hanya setelah hasil uji laboratorium memastikan adanya infeksi bakteri.",
-      "Seorang arsitek memperbaiki struktur bangunan sebelum survei tanah menemukan potensi pergeseran fondasi.",
-      "Seorang jaksa mengajukan tuntutan pidana tanpa menunggu pemeriksaan saksi mengungkap kronologi peristiwa.",
-      "Seorang analis kredit menolak pengajuan pinjaman karena nasabah belum memiliki rekening tabungan prioritas.",
-      "Seorang teknisi jaringan memperbarui sistem keamanan meskipun laporan pemantauan tidak mencatat adanya ancaman."
+      "Nilai ekstrem cenderung bergeser mendekati rata-rata secara alamiah pada pengukuran ulang.",
+      "Kenaikan beban layanan membuat warga enggan mengisi kuesioner keluhan pada akhir periode.",
+      "Sampel unit layanan terbaik seharusnya dipakai untuk menghitung laju kenaikan skor keluhan.",
+      "Hasil survei kepuasan publik selalu mengikuti kurva pertumbuhan yang sama pada tiap daerah.",
+      "Skor keluhan di suatu unit tidak pernah berkaitan dengan kualitas pendampingan dari pusat."
     ],
     "answer": 0,
-    "explanation": "Pola logis kalimat soal: [Profesi] + [tindakan korektif/penetapan] + HANYA SETELAH + [verifikasi bukti objektif] + memastikan adanya + [temuan/kondisi spesifik]. Opsi A memiliki hubungan syarat perlu yang identik; opsi lain menggunakan pola \"sebelum\", \"tanpa menunggu\", syarat administratif, atau \"meskipun tidak ada\".",
-    "ref": "TIU Verbal — Analogi Kalimat HOTS"
+    "explanation": "Kasus ini menggambarkan jebakan regresi ke rata-rata (regression to the mean): kelompok yang dipilih semata karena nilai ekstrem pada satu periode cenderung bergerak kembali mendekati rata-rata pada pengukuran berikutnya secara alamiah, meski tanpa intervensi. Tanpa kelompok pembanding yang juga berawal dari skor ekstrem serupa, besaran dampak murni pendampingan tidak dapat dipisahkan dari penurunan alamiah.",
+    "ref": "TIU Verbal — Penalaran Induktif: Regresi ke Rata-Rata"
   },
   {
     "id": "TIU-002",
     "category": "TIU",
-    "topic": "Analogi Verbal",
-    "difficulty": "menengah",
-    "question": "ARSITEK : BLUEPRINT = ... : ...",
+    "topic": "Verbal — Penalaran Induktif",
+    "difficulty": "hots",
+    "question": "Data agregat tingkat provinsi menunjukkan daerah dengan rata-rata konsumsi listrik tertinggi justru memiliki angka pengangguran terendah. Seorang analis kemudian menyimpulkan bahwa setiap rumah tangga dengan tagihan listrik tinggi pasti memiliki kepala keluarga berpekerjaan tetap. Cacat penalaran induktif utama pada kesimpulan analis tersebut adalah...",
     "options": [
-      "Dokter : Pasien",
-      "Petani : Panen",
-      "Guru : Sekolah",
-      "Sopir : Jalan Raya",
-      "Analis Kebijakan : Naskah Akademik"
+      "Mengabaikan perbedaan musim kemarau dan musim hujan saat membandingkan tarif energi listrik.",
+      "Menyamakan dua peristiwa yang terjadi berurutan sebagai hubungan sebab-akibat yang pasti.",
+      "Menolak seluruh bukti statistik lapangan hanya karena ada satu kasus rumah tangga pengecualian.",
+      "Menggunakan definisi pengangguran yang berubah-ubah tanpa melampirkan sumber resmi statistik.",
+      "Menarik simpulan pasti tentang individu semata dari korelasi pada data agregat tingkat wilayah."
     ],
     "answer": 4,
-    "explanation": "Hubungan: Profesi dan dokumen rancangan teknis yang dihasilkannya. Arsitek merancang blueprint; analis kebijakan merancang naskah akademik.",
-    "ref": "TIU Verbal — Analogi"
+    "explanation": "Simpulan ini terjebak kekeliruan ekologis (ecological fallacy), yaitu menyimpulkan karakteristik satu individu atau rumah tangga secara pasti hanya dari pola agregat kelompok/wilayah. Tingginya konsumsi listrik daerah bisa didominasi kawasan industri atau bisnis, bukan merata pada setiap rumah tangga.",
+    "ref": "TIU Verbal — Penalaran Induktif: Kekeliruan Ekologis"
   },
   {
     "id": "TIU-003",
     "category": "TIU",
-    "topic": "Analogi Verbal",
-    "difficulty": "menengah",
-    "question": "ENKRIPSI : DATA = ... : ...",
+    "topic": "Verbal — Penalaran Induktif",
+    "difficulty": "hots",
+    "question": "Sebuah sistem deteksi anomali faktur pajak memiliki sensitivitas 95% (menangkap 95% faktur fiktif) dan laju salah alarm 5% pada faktur normal. Dalam populasi data, hanya 1% faktur yang benar-benar fiktif. Ketika sistem menandai sebuah faktur sebagai anomali, petugas menyimpulkan peluang faktur itu fiktif pasti 95%. Evaluasi induktif yang PALING tepat terhadap simpulan itu adalah...",
     "options": [
-      "Tembok : Pintu",
-      "Cahaya : Gelap",
-      "Hapus : Berkas",
-      "Kertas : Tinta",
-      "Gembok : Brankas"
+      "Simpulan petugas sudah benar karena angka sensitivitas identik dengan peluang faktur fiktif.",
+      "Peluang sejatinya mendekati 99% sebab sistem gagal menangkap hanya 5% dari seluruh faktur.",
+      "Peluang sejatinya tepat 50% selama jumlah faktur normal tidak dipisahkan dari sampel uji.",
+      "Sistem tidak dapat dievaluasi sebelum seluruh faktur diuji manual oleh tim pemeriksa pusat.",
+      "Peluang sejatinya jauh di bawah 95% akibat besarnya jumlah faktur normal memicu salah alarm."
     ],
     "answer": 4,
-    "explanation": "Hubungan: Mekanisme pengamanan terhadap objek berharga. Enkripsi mengamankan data; gembok mengamankan brankas.",
-    "ref": "TIU Verbal — Analogi"
+    "explanation": "Petugas mengabaikan laju dasar (base-rate neglect). Dari 10.000 faktur: terdapat 100 faktur fiktif (95 tertangkap sistem) dan 9.900 faktur normal (5% × 9.900 = 495 salah alarm). Total yang ditandai = 95 + 495 = 590 faktur, sehingga peluang faktur bertanda benar-benar fiktif hanya 95 ÷ 590 ≈ 16,1%, jauh di bawah 95%.",
+    "ref": "TIU Verbal — Penalaran Induktif: Pengabaian Laju Dasar"
   },
   {
     "id": "TIU-004",
     "category": "TIU",
-    "topic": "Analogi Verbal",
+    "topic": "Verbal — Penalaran Induktif",
     "difficulty": "hots",
-    "question": "KALIBRASI : AKURASI = ... : ...",
+    "question": "Catatan bulanan sebuah kota menunjukkan penjualan es krim berkorelasi positif kuat dengan jumlah kasus tenggelam di kolam umum (r = 0,88). Tim riset menduga suhu udara harian yang tinggi merupakan variabel perancu (confounder) yang memicu kedua peristiwa secara bersamaan. Bukti empiris tambahan yang PALING kuat mendukung dugaan tim riset tersebut adalah...",
     "options": [
-      "Evaluasi : Kinerja",
-      "Diskusi : Debat",
-      "Korupsi : Anggaran",
-      "Irigasi : Kekeringan",
-      "Audit : Transparansi"
+      "Survei menunjukkan pengunjung kolam umum hampir seluruhnya menggemari rasa es krim vanila.",
+      "Catatan pajak daerah membuktikan omzet toko es krim selalu naik pada bulan libur sekolah.",
+      "Pada musim dingin, jumlah pengunjung kolam renang terbuka turun lebih tajam dibanding restoran.",
+      "Beberapa kios es krim berdiri berjarak kurang dari seratus meter dari pintu masuk kolam umum.",
+      "Saat dianalisis khusus pada hari bersuhu sama, korelasi penjualan es krim dan tenggelam hilang."
     ],
     "answer": 4,
-    "explanation": "Hubungan: Proses pengujian/penyelarasan yang dilakukan secara sistematis untuk memastikan atau meningkatkan standar tertentu. Kalibrasi menjaga akurasi; audit menjaga transparansi (dan akuntabilitas).",
-    "ref": "TIU Verbal — Analogi"
+    "explanation": "Cara paling langsung membuktikan suatu faktor sebagai variabel perancu (confounder) adalah mengendalikannya (stratifikasi/kontrol). Jika korelasi antara penjualan es krim dan kasus tenggelam lenyap ketika data diuji pada suhu udara yang sama, maka hubungan sebelumnya memang dipicu oleh suhu udara, bukan kausalitas langsung antar kedua variabel.",
+    "ref": "TIU Verbal — Penalaran Induktif: Pengendalian Variabel Perancu"
   },
   {
     "id": "TIU-005",
@@ -291,7 +291,7 @@
   {
     "id": "TIU-018",
     "category": "TIU",
-    "topic": "Figural — Analogi & Pola",
+    "topic": "Figural — Serial Gambar",
     "difficulty": "hots",
     "question": "Perhatikan rangkaian tiga gambar pertama berikut. Dengan pola yang konsisten pada seluruh atributnya, deskripsi Gambar 4 yang paling tepat adalah...",
     "svg": "<svg viewBox='0 0 420 116' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='49.0,34.0 69.8,70.0 28.2,70.0' fill='#1b4d7e' opacity='0.9'/><circle cx='27.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='38.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='49.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='60.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='71.0' cy='21' r='3.2' fill='#dc2626'/><text x='49' y='111' text-anchor='middle' font-size='10' fill='#64748b'>Gambar 1</text><rect x='110' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='172.0,41.0 172.0,75.0 138.0,75.0 138.0,41.0' fill='#c9972c' opacity='0.9'/><circle cx='138.5' cy='21' r='3.2' fill='#dc2626'/><circle cx='149.5' cy='21' r='3.2' fill='#dc2626'/><circle cx='160.5' cy='21' r='3.2' fill='#dc2626'/><circle cx='171.5' cy='21' r='3.2' fill='#dc2626'/><text x='155' y='111' text-anchor='middle' font-size='10' fill='#64748b'>Gambar 2</text><rect x='216' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='261.0,34.0 283.8,50.6 275.1,77.4 246.9,77.4 238.2,50.6' fill='#1b4d7e' opacity='0.9'/><circle cx='250.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='261.0' cy='21' r='3.2' fill='#dc2626'/><circle cx='272.0' cy='21' r='3.2' fill='#dc2626'/><text x='261' y='111' text-anchor='middle' font-size='10' fill='#64748b'>Gambar 3</text><rect x='322' y='8' width='90' height='90' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2' stroke-dasharray='5 4'/><text x='367' y='63' text-anchor='middle' font-size='28' font-weight='700' fill='#b45309'>?</text><text x='367' y='111' text-anchor='middle' font-size='10' fill='#b45309'>Gambar 4</text></svg>",
@@ -309,7 +309,7 @@
   {
     "id": "TIU-019",
     "category": "TIU",
-    "topic": "Figural — Analogi & Pola",
+    "topic": "Figural — Serial Gambar",
     "difficulty": "menengah",
     "question": "Amati perubahan orientasi panah dan jumlah titik merah pada tiga kotak pertama berikut. Konfigurasi kotak ke-4 yang benar adalah...",
     "svg": "<svg viewBox='0 0 420 110' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><g transform='translate(49,53)'><line x1='0' y1='18' x2='0' y2='-18' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><polygon points='0,-26 -8,-14 8,-14' fill='#0f2942'/></g><circle cx='20' cy='24' r='4' fill='#dc2626'/><rect x='110' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><g transform='translate(155,53) rotate(90)'><line x1='0' y1='18' x2='0' y2='-18' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><polygon points='0,-26 -8,-14 8,-14' fill='#0f2942'/></g><circle cx='126' cy='24' r='4' fill='#dc2626'/><circle cx='138' cy='24' r='4' fill='#dc2626'/><rect x='216' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><g transform='translate(261,53) rotate(180)'><line x1='0' y1='18' x2='0' y2='-18' stroke='#0f2942' stroke-width='4' stroke-linecap='round'/><polygon points='0,-26 -8,-14 8,-14' fill='#0f2942'/></g><circle cx='232' cy='24' r='4' fill='#dc2626'/><circle cx='244' cy='24' r='4' fill='#dc2626'/><circle cx='256' cy='24' r='4' fill='#dc2626'/><rect x='322' y='8' width='90' height='90' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2' stroke-dasharray='5 4'/><text x='367' y='62' text-anchor='middle' font-size='28' font-weight='700' fill='#b45309'>?</text></svg>",
@@ -327,20 +327,20 @@
   {
     "id": "TIU-020",
     "category": "TIU",
-    "topic": "Figural — Penalaran Ruang",
+    "topic": "Figural — Serial Gambar",
     "difficulty": "hots",
-    "question": "Perhatikan jaring-jaring kubus berbentuk tangga berikut (huruf tercetak pada sisi luar kubus). Jika jaring-jaring ini dilipat membentuk kubus tertutup sedemikian rupa sehingga sisi C menjadi alas (bawah) dan sisi A menghadap tepat ke depan (pengamat), sisi manakah yang berada di sebelah kanan?",
-    "svg": "<svg viewBox='0 0 400 246' xmlns='http://www.w3.org/2000/svg'><rect x='118' y='14' width='54' height='54' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2.5'/><text x='145' y='49' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>A</text><rect x='118' y='68' width='54' height='54' fill='#fef3c7' stroke='#b45309' stroke-width='2.5'/><text x='145' y='103' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>B</text><rect x='172' y='68' width='54' height='54' fill='#e0f2fe' stroke='#0369a1' stroke-width='2.5'/><text x='199' y='103' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>C</text><rect x='172' y='122' width='54' height='54' fill='#fef3c7' stroke='#b45309' stroke-width='2.5'/><text x='199' y='157' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>D</text><rect x='226' y='122' width='54' height='54' fill='#eff6ff' stroke='#1d4ed8' stroke-width='2.5'/><text x='253' y='157' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>E</text><rect x='226' y='176' width='54' height='54' fill='#f1f5f9' stroke='#475569' stroke-width='2.5'/><text x='253' y='211' text-anchor='middle' font-size='22' font-weight='800' fill='#0f2942' font-family='sans-serif'>F</text><text x='200' y='241' text-anchor='middle' font-size='10.5' fill='#64748b' font-family='sans-serif'>Huruf tercetak pada sisi LUAR kubus (dilipat ke belakang)</text></svg>",
+    "question": "Perhatikan rangkaian empat gambar pertama berikut (1 sampai 4) yang mengikuti tiga aturan perubahan sekaligus: arah panah, corak kepala panah, dan jumlah titik merah. Deskripsi Gambar ke-5 (?) yang paling tepat adalah...",
+    "svg": "<svg viewBox='0 0 526 132' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><defs><pattern id='tiu020_hatch' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='6' height='6' fill='#fef3c7'/><line x1='0' y1='0' x2='0' y2='6' stroke='#d97706' stroke-width='2.4'/></pattern></defs><rect x='4' y='8' width='90' height='104' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='49' cy='44' r='25' fill='#ffffff' stroke='#e2e8f0' stroke-width='1.2' stroke-dasharray='3 3'/><circle cx='49' cy='44' r='2' fill='#94a3b8'/><g transform='translate(49,44) rotate(0)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3.6' stroke-linecap='round'/><polygon points='0,-22 -9,-3 9,-3' fill='#0f2942' stroke='#0f2942' stroke-width='2' stroke-linejoin='round'/></g><line x1='16' y1='77' x2='82' y2='77' stroke='#e2e8f0' stroke-width='1'/><circle cx='49' cy='94' r='3.6' fill='#dc2626'/><text x='49' y='127' text-anchor='middle' font-size='11' font-weight='600' fill='#475569'>1</text><rect x='110' y='8' width='90' height='104' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='155' cy='44' r='25' fill='#ffffff' stroke='#e2e8f0' stroke-width='1.2' stroke-dasharray='3 3'/><circle cx='155' cy='44' r='2' fill='#94a3b8'/><g transform='translate(155,44) rotate(135)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3.6' stroke-linecap='round'/><polygon points='0,-22 -9,-3 9,-3' fill='#ffffff' stroke='#0f2942' stroke-width='2' stroke-linejoin='round'/></g><line x1='122' y1='77' x2='188' y2='77' stroke='#e2e8f0' stroke-width='1'/><circle cx='148' cy='94' r='3.6' fill='#dc2626'/><circle cx='162' cy='94' r='3.6' fill='#dc2626'/><text x='155' y='127' text-anchor='middle' font-size='11' font-weight='600' fill='#475569'>2</text><rect x='216' y='8' width='90' height='104' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='261' cy='44' r='25' fill='#ffffff' stroke='#e2e8f0' stroke-width='1.2' stroke-dasharray='3 3'/><circle cx='261' cy='44' r='2' fill='#94a3b8'/><g transform='translate(261,44) rotate(270)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3.6' stroke-linecap='round'/><polygon points='0,-22 -9,-3 9,-3' fill='url(#tiu020_hatch)' stroke='#b45309' stroke-width='2' stroke-linejoin='round'/></g><line x1='228' y1='77' x2='294' y2='77' stroke='#e2e8f0' stroke-width='1'/><circle cx='240' cy='94' r='3.6' fill='#dc2626'/><circle cx='254' cy='94' r='3.6' fill='#dc2626'/><circle cx='268' cy='94' r='3.6' fill='#dc2626'/><circle cx='282' cy='94' r='3.6' fill='#dc2626'/><text x='261' y='127' text-anchor='middle' font-size='11' font-weight='600' fill='#475569'>3</text><rect x='322' y='8' width='90' height='104' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><circle cx='367' cy='44' r='25' fill='#ffffff' stroke='#e2e8f0' stroke-width='1.2' stroke-dasharray='3 3'/><circle cx='367' cy='44' r='2' fill='#94a3b8'/><g transform='translate(367,44) rotate(45)'><line x1='0' y1='17' x2='0' y2='-3' stroke='#0f2942' stroke-width='3.6' stroke-linecap='round'/><polygon points='0,-22 -9,-3 9,-3' fill='#0f2942' stroke='#0f2942' stroke-width='2' stroke-linejoin='round'/></g><line x1='334' y1='77' x2='400' y2='77' stroke='#e2e8f0' stroke-width='1'/><circle cx='346' cy='88' r='3.6' fill='#dc2626'/><circle cx='360' cy='88' r='3.6' fill='#dc2626'/><circle cx='374' cy='88' r='3.6' fill='#dc2626'/><circle cx='388' cy='88' r='3.6' fill='#dc2626'/><circle cx='353' cy='100' r='3.6' fill='#dc2626'/><circle cx='367' cy='100' r='3.6' fill='#dc2626'/><circle cx='381' cy='100' r='3.6' fill='#dc2626'/><text x='367' y='127' text-anchor='middle' font-size='11' font-weight='600' fill='#475569'>4</text><rect x='428' y='8' width='90' height='104' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2.2' stroke-dasharray='6 4'/><text x='473' y='70' text-anchor='middle' font-size='32' font-weight='800' fill='#b45309'>?</text><text x='473' y='127' text-anchor='middle' font-size='11' font-weight='700' fill='#b45309'>5 (?)</text><text x='102' y='64' text-anchor='middle' font-size='13' font-weight='800' fill='#94a3b8'>→</text><text x='208' y='64' text-anchor='middle' font-size='13' font-weight='800' fill='#94a3b8'>→</text><text x='314' y='64' text-anchor='middle' font-size='13' font-weight='800' fill='#94a3b8'>→</text><text x='420' y='64' text-anchor='middle' font-size='13' font-weight='800' fill='#94a3b8'>→</text></svg>",
     "options": [
-      "Sisi A",
-      "Sisi B",
-      "Sisi D",
-      "Sisi E",
-      "Sisi F"
+      "Panah menghadap atas (0°), kepala putih bertepi, dengan 11 titik merah",
+      "Panah menghadap bawah (180°), kepala arsir emas, dengan 11 titik merah",
+      "Panah menghadap bawah (180°), kepala putih bertepi, dengan 10 titik merah",
+      "Panah menghadap bawah (180°), kepala putih bertepi, dengan 11 titik merah",
+      "Panah menghadap kanan-bawah (135°), kepala solid biru, dengan 10 titik merah"
     ],
     "answer": 3,
-    "explanation": "Lipat dengan C sebagai acuan (menghadap depan): B berada di kiri, D di bawah, E di kanan (terhubung ke D), A di atas (terhubung ke B), dan F di belakang (terhubung ke E). Pasangan sisi berhadapan: (A, D), (B, E), dan (C, F). Kemudian putar kubus 90° agar C pindah ke alas (bawah) dan A menghadap ke depan: orientasi kiri-kanan tidak berubah sehingga sisi B tetap di kiri dan sisi E berada di sebelah kanan.",
-    "ref": "TIU Figural — Jaring-Jaring Kubus 2-2-2"
+    "explanation": "Tiga pola bekerja simultan: (1) Arah panah berputar +135° searah jarum jam tiap langkah: 0° (Atas) → 135° (Kanan-Bawah) → 270° (Kiri) → 45° (Kanan-Atas) → 180° (Bawah). (2) Corak kepala panah berulang dalam siklus 3: Solid Biru → Putih Bertepi → Arsir Emas → Solid Biru → Putih Bertepi. (3) Jumlah titik merah bertambah dengan selisih naik (+1, +2, +3, +4): 1 → 2 → 4 → 7 → 11. Maka Gambar ke-5 adalah panah menghadap bawah (180°), kepala putih bertepi, dengan 11 titik merah.",
+    "ref": "TIU Figural — Serial 3 Atribut (+135°, Siklus Isi, +1..+4)"
   },
   {
     "id": "TIU-021",
@@ -430,70 +430,70 @@
   {
     "id": "TIU-026",
     "category": "TIU",
-    "topic": "Analogi Verbal",
+    "topic": "Verbal — Penalaran Induktif",
     "difficulty": "hots",
-    "question": "Hubungan kalimat yang PALING setara dengan: \"Seorang auditor memeriksa bukti transaksi untuk memastikan kewajaran laporan keuangan.\" adalah...",
+    "question": "Setelah sebuah pabrik membuka kanal pelaporan insiden keselamatan kerja secara anonim, jumlah insiden tercatat melonjak 60% pada tiga bulan pertama. Manajemen segera menyimpulkan bahwa kondisi kerja pabrik mendadak menjadi jauh lebih berbahaya. Fakta tambahan yang PALING kuat melemahkan kesimpulan manajemen tersebut adalah...",
     "options": [
-      "Seorang penyiar membaca teks berita untuk memengaruhi opini publik tentang kebijakan daerah.",
-      "Seorang petugas loket mencetak nomor antrean untuk membatasi jumlah pengunjung harian.",
-      "Seorang editor mengoreksi ejaan naskah untuk mengganti alur cerita yang ditulis pengarang.",
-      "Seorang kurir memindai kode resi untuk menyimpan catatan riwayat alamat pengirim paket.",
-      "Seorang penguji keamanan memindai kerentanan aplikasi untuk memastikan keandalan sistem."
+      "Pabrik lain pada sektor yang sama baru saja membeli mesin pengemasan otomatis berkecepatan tinggi.",
+      "Biaya pemeliharaan rutin seluruh peralatan produksi naik tipis sesuai indeks inflasi tahunan.",
+      "Jadwal pelatihan keselamatan dasar bagi pekerja baru tetap berjalan dua kali setiap semester.",
+      "Jumlah jam lembur divisi logistik turun sedikit pada bulan kedua setelah sistem baru diluncurkan.",
+      "Sebelumnya banyak pekerja menyembunyikan insiden ringan karena takut memengaruhi penilaian kerja."
     ],
     "answer": 4,
-    "explanation": "Pola kalimat: [Profesi verifikator] + [aktivitas pengujian/inspeksi] + [objek/indikator] + untuk memastikan + [standar mutu objek]. Penguji keamanan memindai kerentanan aplikasi untuk memastikan keandalan sistem memiliki relasi verifikasi-tujuan yang identik. Opsi lain bertujuan membatasi, mengubah substansi, mengarsipkan, atau memengaruhi opini.",
-    "ref": "TIU Verbal — Analogi Kalimat"
+    "explanation": "Lonjakan angka catatan belum tentu mencerminkan lonjakan kejadian nyata (reporting/measurement bias). Jika sebelum kanal anonim dibuka banyak pekerja menahan laporan insiden ringan karena khawatir berdampak pada penilaian kerja, kenaikan 60% lebih mungkin akibat terbukanya pelaporan, bukan memburuknya keamanan pabrik.",
+    "ref": "TIU Verbal — Penalaran Induktif: Bias Pengukuran Laporan"
   },
   {
     "id": "TIU-027",
     "category": "TIU",
-    "topic": "Analogi Verbal",
-    "difficulty": "menengah",
-    "question": "HIPOTESIS : PENGUJIAN = ... : ...",
+    "topic": "Verbal — Penalaran Induktif",
+    "difficulty": "hots",
+    "question": "Uji coba tilang elektronik di tiga ruas tol utama berakses kamera rapat dan pencahayaan konstan berhasil menekan pelanggaran kecepatan sebesar 38%. Dinas berencana mereplikasi hasil yang sama persis di jalan kabupaten tanpa lampu penerangan serta berjaringan seluler tidak stabil. Kelemahan analogi induktif paling krusial dalam rencana replikasi itu adalah...",
     "options": [
-      "Draf Regulasi : Uji Publik",
-      "Keputusan : Penyesalan",
-      "Buku : Perpustakaan",
-      "Kamera : Lensa",
-      "Kertas : Gunting"
+      "Perbedaan infrastruktur kritis memengaruhi mekanisme kerja alat sehingga dampak sulit disamakan.",
+      "Pengemudi di jalan kabupaten pada umumnya memiliki usia kendaraan lebih tua dari pengguna jalan tol.",
+      "Target penurunan pelanggaran 38% terlalu rendah dibandingkan biaya pengadaan kamera digital baru.",
+      "Tiga ruas tol uji coba seluruhnya berada di bawah pengelolaan kementerian yang sama sejak awal.",
+      "Jumlah petugas patroli manual di lapangan sebaiknya tetap ditambah tanpa menunggu hasil uji coba."
     ],
     "answer": 0,
-    "explanation": "Hubungan: Usulan/rancangan sementara yang harus melalui tahap verifikasi sebelum ditetapkan. Hipotesis diverifikasi melalui pengujian; draf regulasi diverifikasi melalui uji publik.",
-    "ref": "TIU Verbal — Analogi"
+    "explanation": "Analogi induktif lintas lokasi hanya kuat apabila kondisi relevan yang menentukan cara kerja kebijakan sebanding. Penerangan dan jaringan seluler adalah syarat teknis langsung bagi tilang elektronik; tanpa keduanya di jalan kabupaten, tingkat keberhasilan 38% dari ruas tol tidak dapat diekstrapolasi langsung.",
+    "ref": "TIU Verbal — Penalaran Induktif: Batas Analogi Uji Coba"
   },
   {
     "id": "TIU-028",
     "category": "TIU",
-    "topic": "Analogi Verbal",
+    "topic": "Verbal — Penalaran Induktif",
     "difficulty": "hots",
-    "question": "ANOMALI : STANDAR = ... : ...",
+    "question": "Survei pada 120 kelurahan menemukan bahwa wilayah yang sering menerima tambahan patroli malam justru mencatat laporan gangguan keamanan lebih tinggi dibandingkan wilayah yang jarang dipatroli. Seorang pengamat menyimpulkan bahwa tambahan patroli malam memicu meningkatnya gangguan keamanan. Penjelasan tandingan yang PALING kuat melemahkan klaim pengamat tersebut adalah...",
     "options": [
-      "Harmoni : Nada",
-      "Deviasi : Prosedur",
-      "Kepatuhan : Aturan",
-      "Kualitas : Produk",
-      "Sinergi : Tim"
+      "Sebagian warga di wilayah pinggiran lebih memilih memasang kamera pengawas mandiri di teras.",
+      "Penempatan patroli tambahan sejak awal diprioritaskan pada wilayah berriwayat gangguan tinggi.",
+      "Durasi rata-rata satu putaran patroli malam meningkat lima menit pada awal tahun anggaran.",
+      "Jumlah lampu jalan yang menyala di seluruh kelurahan sampel tercatat stabil selama survei.",
+      "Beberapa kendaraan patroli baru baru saja menerima pembaruan sistem komunikasi radio digital."
     ],
     "answer": 1,
-    "explanation": "Hubungan: Penyimpangan terhadap tolok ukur yang berlaku. Anomali adalah penyimpangan dari standar; deviasi adalah penyimpangan dari prosedur.",
-    "ref": "TIU Verbal — Analogi"
+    "explanation": "Klaim pengamat rentan terhadap kausalitas terbalik (reverse causality). Alih-alih patroli memicu gangguan keamanan, tingginya riwayat gangguan justru menjadi alasan mengapa kelurahan tersebut menerima alokasi patroli lebih banyak.",
+    "ref": "TIU Verbal — Penalaran Induktif: Kausalitas Terbalik"
   },
   {
     "id": "TIU-029",
     "category": "TIU",
-    "topic": "Analogi Verbal",
+    "topic": "Verbal — Penalaran Induktif",
     "difficulty": "hots",
-    "question": "MITIGASI : RISIKO = ... : ...",
+    "question": "Data evaluasi lima cabang koperasi tercatat sebagai berikut:\n• K1: Aplikasi aktif, Pendampingan intensif, Audit rutin → Kredit bermasalah (NPL) rendah (1,8%)\n• K2: Aplikasi aktif, Pendampingan minim, Audit rutin → NPL rendah (2,1%)\n• K3: Aplikasi pasif, Pendampingan intensif, Audit rutin → NPL sedang (4,9%)\n• K4: Aplikasi aktif, Pendampingan minim, Audit jarang → NPL tinggi (7,4%)\n• K5: Aplikasi pasif, Pendampingan intensif, Audit jarang → NPL tinggi (8,1%)\nSimpulan induktif yang PALING didukung oleh seluruh tabel pengamatan tersebut adalah...",
     "options": [
-      "Amplifikasi : Masalah",
-      "Prokrastinasi : Tenggat",
-      "Ekspansi : Batas",
-      "Reduksi : Emisi",
-      "Komplikasi : Solusi"
+      "Pendampingan intensif merupakan satu-satunya faktor penentu tercapainya NPL di bawah 2,5%.",
+      "Aplikasi aktif otomatis menjamin NPL rendah meskipun audit rutin jarang dilaksanakan cabang.",
+      "Ketiadaan pendampingan selalu menyebabkan lonjakan NPL melampaui ambang batas 7% di cabang.",
+      "Audit rutin menahan lonjakan NPL, dan kombinasi dengan aplikasi aktif memberi NPL terendah.",
+      "Aplikasi pasif menghasilkan NPL sedang yang stabil selama audit jarang tetap dipertahankan cabang."
     ],
     "answer": 3,
-    "explanation": "Hubungan: Upaya terencana untuk memperkecil dampak atau besaran sesuatu. Mitigasi memperkecil risiko; reduksi memperkecil emisi.",
-    "ref": "TIU Verbal — Analogi"
+    "explanation": "Membandingkan kelima baris: (1) Ketika audit jarang (K4, K5), NPL selalu tinggi (7,4%–8,1%) walaupun aplikasi aktif (K4) atau pendampingan intensif (K5). (2) Ketika audit rutin (K1, K2, K3), NPL tidak pernah tinggi (1,8%–4,9%). (3) Di antara cabang beraudit rutin, kombinasi dengan aplikasi aktif (K1, K2) menghasilkan NPL terendah (1,8%–2,1%) terlepas dari intensitas pendampingan, sedangkan aplikasi pasif (K3) berada di tingkat sedang (4,9%).",
+    "ref": "TIU Verbal — Penalaran Induktif: Tabel Observasi Multi-Kasus"
   },
   {
     "id": "TIU-030",
@@ -821,7 +821,7 @@
   {
     "id": "TIU-049",
     "category": "TIU",
-    "topic": "Figural — Analogi & Pola",
+    "topic": "Figural — Analogi Gambar",
     "difficulty": "hots",
     "question": "Perhatikan hubungan transformasi pada pasangan pertama (A → B). Jika aturan transformasi yang SAMA persis diterapkan pada gambar C, maka gambar D yang tepat adalah...",
     "svg": "<svg viewBox='0 0 430 116' xmlns='http://www.w3.org/2000/svg'><rect x='4' y='8' width='86' height='86' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='25' y='37' width='44' height='26' fill='#0f2942'/><text x='47' y='110' text-anchor='middle' font-size='10' fill='#64748b'>A</text><text x='101' y='57' text-anchor='middle' font-size='18' font-weight='800' fill='#c9972c'>→</text><rect x='112' y='8' width='86' height='86' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='142' y='29' width='26' height='44' fill='none' stroke='#0f2942' stroke-width='3'/><text x='155' y='110' text-anchor='middle' font-size='10' fill='#64748b'>B</text><text x='214' y='57' text-anchor='middle' font-size='20' font-weight='800' fill='#64748b'>::</text><rect x='230' y='8' width='86' height='86' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><polygon points='251,70 295,70 251,32' fill='#b45309'/><text x='273' y='110' text-anchor='middle' font-size='10' fill='#64748b'>C</text><text x='327' y='57' text-anchor='middle' font-size='18' font-weight='800' fill='#c9972c'>→</text><rect x='338' y='8' width='86' height='86' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='2' stroke-dasharray='5 4'/><text x='381' y='60' text-anchor='middle' font-size='26' font-weight='800' fill='#b45309'>?</text><text x='381' y='110' text-anchor='middle' font-size='10' fill='#b45309'>D</text></svg>",
@@ -839,20 +839,20 @@
   {
     "id": "TIU-050",
     "category": "TIU",
-    "topic": "Figural — Analogi & Pola",
-    "difficulty": "menengah",
-    "question": "Perhatikan keempat gambar berikut. Manakah SATU kotak yang TIDAK mengikuti pola yang sama (ketidaksamaan) dibandingkan tiga kotak lainnya?",
-    "svg": "<svg viewBox='0 0 420 116' xmlns='http://www.w3.org/2000/svg'><rect x='6' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='24' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='35' cy='37' r='4' fill='#19446e'/><circle cx='67' cy='69' r='4' fill='#19446e'/><text x='51' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 1</text><rect x='112' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='130' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='173' cy='37' r='4' fill='#19446e'/><circle cx='141' cy='69' r='4' fill='#19446e'/><text x='157' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 2</text><rect x='218' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='236' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='247' cy='37' r='4' fill='#19446e'/><circle cx='279' cy='37' r='4' fill='#19446e'/><text x='263' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 3</text><rect x='324' y='8' width='90' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1' stroke-width='2'/><rect x='342' y='26' width='54' height='54' fill='none' stroke='#19446e' stroke-width='2.5'/><circle cx='353' cy='69' r='4' fill='#19446e'/><circle cx='385' cy='37' r='4' fill='#19446e'/><text x='369' y='110' text-anchor='middle' font-size='10' fill='#64748b'>Kotak 4</text></svg>",
+    "topic": "Figural — Matriks 3×3",
+    "difficulty": "hots",
+    "question": "Perhatikan matriks figural 3×3 berikut yang memuat tiga atribut: bangun luar, garis jari-jari dari titik pusat (atas/kanan/bawah/kiri), dan jumlah titik emas di bagian atas. Gambar yang paling tepat mengisi kotak \"?\" adalah...",
+    "svg": "<svg viewBox='0 0 306 306' xmlns='http://www.w3.org/2000/svg' width='320' height='320' font-family='sans-serif'><rect x='2' y='2' width='302' height='302' rx='12' fill='#e2e8f0' stroke='#94a3b8' stroke-width='1.5'/><rect x='12' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='27.5' cy='25' r='3' fill='#d97706'/><circle cx='37' cy='25' r='3' fill='#d97706'/><circle cx='46.5' cy='25' r='3' fill='#d97706'/><circle cx='56' cy='25' r='3' fill='#d97706'/><circle cx='65.5' cy='25' r='3' fill='#d97706'/><circle cx='75' cy='25' r='3' fill='#d97706'/><circle cx='84.5' cy='25' r='3' fill='#d97706'/><polygon points='81,64 68.5,85.7 43.5,85.7 31,64 43.5,42.3 68.5,42.3' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2' stroke-linejoin='round'/><line x1='56' y1='64' x2='56' y2='49' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='56' y1='64' x2='71' y2='64' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='56' y1='64' x2='56' y2='79' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='56' cy='64' r='3.6' fill='#0f2942'/><rect x='109' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='148.3' cy='25' r='3' fill='#d97706'/><circle cx='157.8' cy='25' r='3' fill='#d97706'/><polygon points='153,39 178,64 153,89 128,64' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2' stroke-linejoin='round'/><line x1='153' y1='64' x2='168' y2='64' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='153' y1='64' x2='138' y2='64' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='153' cy='64' r='3.6' fill='#0f2942'/><rect x='206' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='231' cy='25' r='3' fill='#d97706'/><circle cx='240.5' cy='25' r='3' fill='#d97706'/><circle cx='250' cy='25' r='3' fill='#d97706'/><circle cx='259.5' cy='25' r='3' fill='#d97706'/><circle cx='269' cy='25' r='3' fill='#d97706'/><circle cx='250' cy='64' r='23.5' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2'/><line x1='250' y1='64' x2='250' y2='49' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='250' y1='64' x2='250' y2='79' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='250' cy='64' r='3.6' fill='#0f2942'/><rect x='12' y='109' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='41.8' cy='122' r='3' fill='#d97706'/><circle cx='51.3' cy='122' r='3' fill='#d97706'/><circle cx='60.8' cy='122' r='3' fill='#d97706'/><circle cx='70.3' cy='122' r='3' fill='#d97706'/><polygon points='56,136 81,161 56,186 31,161' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2' stroke-linejoin='round'/><line x1='56' y1='161' x2='71' y2='161' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='56' y1='161' x2='56' y2='176' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='56' y1='161' x2='41' y2='161' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='56' cy='161' r='3.6' fill='#0f2942'/><rect x='109' y='109' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='153' cy='122' r='3' fill='#d97706'/><circle cx='153' cy='161' r='23.5' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2'/><line x1='153' y1='161' x2='153' y2='146' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='153' y1='161' x2='153' y2='176' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='153' cy='161' r='3.6' fill='#0f2942'/><rect x='206' y='109' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='240.5' cy='122' r='3' fill='#d97706'/><circle cx='250' cy='122' r='3' fill='#d97706'/><circle cx='259.5' cy='122' r='3' fill='#d97706'/><polygon points='275,161 262.5,182.7 237.5,182.7 225,161 237.5,139.3 262.5,139.3' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2' stroke-linejoin='round'/><line x1='250' y1='161' x2='265' y2='161' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='250' y1='161' x2='235' y2='161' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='250' cy='161' r='3.6' fill='#0f2942'/><rect x='12' y='206' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='46.5' cy='219' r='3' fill='#d97706'/><circle cx='56' cy='219' r='3' fill='#d97706'/><circle cx='65.5' cy='219' r='3' fill='#d97706'/><circle cx='56' cy='258' r='23.5' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2'/><line x1='56' y1='258' x2='56' y2='243' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='56' y1='258' x2='56' y2='273' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='56' y1='258' x2='41' y2='258' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='56' cy='258' r='3.6' fill='#0f2942'/><rect x='109' y='206' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='153' cy='219' r='3' fill='#d97706'/><polygon points='178,258 165.5,279.7 140.5,279.7 128,258 140.5,236.3 165.5,236.3' fill='#f8fafc' stroke='#1b4d7e' stroke-width='2.2' stroke-linejoin='round'/><line x1='153' y1='258' x2='153' y2='243' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><line x1='153' y1='258' x2='168' y2='258' stroke='#0f2942' stroke-width='3.8' stroke-linecap='round'/><circle cx='153' cy='258' r='3.6' fill='#0f2942'/><rect x='206' y='206' width='88' height='88' rx='8' fill='#fffbeb' stroke='#d97706' stroke-width='2.2' stroke-dasharray='6 4'/><text x='250' y='262' text-anchor='middle' font-size='38' font-weight='800' fill='#b45309'>?</text></svg>",
     "options": [
-      "Kotak 1",
-      "Kotak 2",
-      "Kotak 3",
-      "Kotak 4",
-      "Semua memiliki pola identik"
+      "Belah ketupat, garis bawah dan kiri saja, dengan total 3 titik emas di atas",
+      "Belah ketupat, garis kanan, bawah, dan kiri, dengan 2 titik emas di bagian atas",
+      "Belah ketupat, garis bawah dan kiri saja, dengan tepat 2 titik emas di atas",
+      "Heksagon, garis bawah dan kiri saja, dengan tepat 2 titik emas di bagian atas",
+      "Belah ketupat, satu garis atas saja, dengan tepat 2 titik emas di bagian atas"
     ],
     "answer": 2,
-    "explanation": "Pada Kotak 1, 2, dan 4, dua titik biru selalu berada pada sudut yang saling BERSEBERANGAN secara diagonal. Hanya pada Kotak 3 kedua titik terletak berdampingan pada sisi atas (sejajar horizontal).",
-    "ref": "TIU Figural — Ketidaksamaan"
+    "explanation": "Tiga aturan simultan pada matriks: (1) Bangun luar mengikuti pola Latin Square tiap baris dan kolom {Heksagon, Belah Ketupat, Lingkaran}. Baris 3 memuat Lingkaran dan Heksagon (Kolom 3 memuat Lingkaran dan Heksagon), sehingga kotak \"?\" wajib Belah Ketupat. (2) Jari-jari pusat mengikuti selisih himpunan baris (Kolom 3 = Kolom 1 \\ Kolom 2): Baris 1 {N,E,S} \\ {E,W} = {N,S}; Baris 2 {E,S,W} \\ {N,S} = {E,W}; Baris 3 {N,S,W} \\ {N,E} = {S,W} (garis bawah dan kiri saja). (3) Jumlah titik emas memenuhi pengurangan baris sekaligus kolom: Baris 3 memberi 3 − 1 = 2 (Kolom 3 memberi 5 − 3 = 2).",
+    "ref": "TIU Figural — Matriks 3×3: Latin Square, Selisih Garis & Pengurangan"
   },
   {
     "id": "TIU-051",
@@ -1781,20 +1781,20 @@
   {
     "id": "TIU-105",
     "category": "TIU",
-    "topic": "Figural — Penalaran Ruang",
+    "topic": "Figural — Matriks 3×3",
     "difficulty": "hots",
-    "svg": "<svg viewBox='0 0 580 304' xmlns='http://www.w3.org/2000/svg' font-family='sans-serif'><rect x='0' y='0' width='580' height='304' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='0' y='0' width='580' height='34' rx='10' fill='#0f2942'/><rect x='0' y='18' width='580' height='16' fill='#0f2942'/><text x='18' y='22' font-size='12' font-weight='700' fill='#ffffff'>Jaring-Jaring Kubus (Sisi Luar) &amp; 5 Proyeksi Kubus Isometrik (1)–(5)</text><rect x='12' y='44' width='214' height='196' rx='8' fill='#f8fafc' stroke='#e2e8f0' stroke-width='1'/><text x='119' y='62' text-anchor='middle' font-size='10.5' font-weight='700' fill='#334155'>Jaring-Jaring (dilipat ke belakang)</text><rect x='73' y='74' width='46' height='46' fill='#eff6ff' stroke='#475569' stroke-width='1.6'/><polygon points='96.0,81.4 107.0,96.1 100.1,96.1 100.1,111.7 91.9,111.7 91.9,96.1 85.0,96.1' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.8'/><rect x='27' y='120' width='46' height='46' fill='#ecfdf5' stroke='#475569' stroke-width='1.6'/><circle cx='50.0' cy='143.0' r='11.5' fill='none' stroke='#059669' stroke-width='3'/><circle cx='50.0' cy='143.0' r='4.1' fill='#059669'/><rect x='73' y='120' width='46' height='46' fill='#fef2f2' stroke='#475569' stroke-width='1.6'/><line x1='83.1' y1='155.9' x2='108.9' y2='130.1' stroke='#dc2626' stroke-width='3.4' stroke-linecap='round'/><circle cx='87.3' cy='134.3' r='4.6' fill='#dc2626'/><rect x='119' y='120' width='46' height='46' fill='#fffbeb' stroke='#475569' stroke-width='1.6'/><polygon points='128.2,130.1 155.8,130.1 155.8,137.5 145.7,137.5 145.7,156.8 138.3,156.8 138.3,137.5 128.2,137.5' fill='#d97706' stroke='#92400e' stroke-width='0.8'/><rect x='119' y='166' width='46' height='46' fill='#f5f3ff' stroke='#475569' stroke-width='1.6'/><polygon points='138.3,175.2 145.7,175.2 145.7,185.3 155.8,185.3 155.8,192.7 145.7,192.7 145.7,202.8 138.3,202.8 138.3,192.7 128.2,192.7 128.2,185.3 138.3,185.3' fill='#7c3aed' stroke='#4c1d95' stroke-width='0.8'/><rect x='165' y='166' width='46' height='46' fill='#f1f5f9' stroke='#475569' stroke-width='1.6'/><polygon points='174.2,184.4 174.7,188.0 176.0,191.3 178.2,194.2 181.1,196.4 184.4,197.7 188.0,198.2 191.6,197.7 194.9,196.4 197.8,194.2 200.0,191.3 201.3,188.0 201.8,184.4' fill='#0f2942' stroke='#0f2942' stroke-width='0.8'/><line x1='174.2' y1='184.4' x2='201.8' y2='184.4' stroke='#0f2942' stroke-width='2' stroke-linecap='round'/><circle cx='188.0' cy='177.5' r='3.4' fill='#0f2942'/><rect x='238.0' y='48.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='290.0,62.0 324.6,82.0 290.0,102.0 255.4,82.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='301.8,88.8 282.4,87.2 287.6,84.2 275.8,77.4 282.0,73.8 293.8,80.6 299.0,77.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='255.4,82.0 290.0,102.0 290.0,142.0 255.4,122.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='262.3,94.8 283.1,106.8 283.1,113.2 275.5,108.8 275.5,125.6 269.9,122.4 269.9,105.6 262.3,101.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='290.0,102.0 324.6,82.0 324.6,122.0 290.0,142.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='304.5,101.6 310.1,98.4 310.1,107.2 317.7,102.8 317.7,109.2 310.1,113.6 310.1,122.4 304.5,125.6 304.5,116.8 296.9,121.2 296.9,114.8 304.5,110.4' fill='#7c3aed' stroke='#4c1d95' stroke-width='0.7' stroke-linejoin='round'/><text x='290' y='154.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(1)</text><rect x='352.0' y='48.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='404.0,62.0 438.6,82.0 404.0,102.0 369.4,82.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='392.2,75.2 411.6,76.8 406.4,79.8 418.2,86.6 412.0,90.2 400.2,83.4 395.0,86.4' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='369.4,82.0 404.0,102.0 404.0,142.0 369.4,122.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='376.3,94.8 397.1,106.8 397.1,113.2 389.5,108.8 389.5,125.6 383.9,122.4 383.9,105.6 376.3,101.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='404.0,102.0 438.6,82.0 438.6,122.0 404.0,142.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='417.9,126.0 420.5,124.0 423.1,121.4 425.2,118.2 426.9,114.8 427.9,111.3 428.2,108.0 427.9,105.1 426.9,102.8 425.2,101.3 423.1,100.6 420.5,100.9 417.9,102.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='417.9' y1='126.0' x2='417.9' y2='102.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='412.7,114.0 411.7,114.8 410.8,115.9 410.3,117.2 410.1,118.5 410.3,119.5 410.8,120.2 411.7,120.3 412.7,120.0 413.7,119.2 414.5,118.1 415.1,116.8 415.3,115.5 415.1,114.5 414.5,113.8 413.7,113.7' fill='#0f2942' stroke='none'/><text x='404' y='154.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(2)</text><rect x='466.0' y='48.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='518.0,62.0 552.6,82.0 518.0,102.0 483.4,82.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='529.8,88.8 510.4,87.2 515.6,84.2 503.8,77.4 510.0,73.8 521.8,80.6 527.0,77.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='483.4,82.0 518.0,102.0 518.0,142.0 483.4,122.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='510.4,105.6 510.4,129.6 504.8,126.4 504.8,117.6 490.3,109.2 490.3,102.8 504.8,111.2 504.8,102.4' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='518.0,102.0 552.6,82.0 552.6,122.0 518.0,142.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='531.9,126.0 534.5,124.0 537.1,121.4 539.2,118.2 540.9,114.8 541.9,111.3 542.2,108.0 541.9,105.1 540.9,102.8 539.2,101.3 537.1,100.6 534.5,100.9 531.9,102.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='531.9' y1='126.0' x2='531.9' y2='102.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='526.7,114.0 525.7,114.8 524.8,115.9 524.3,117.2 524.1,118.5 524.3,119.5 524.8,120.2 525.7,120.3 526.7,120.0 527.7,119.2 528.5,118.1 529.1,116.8 529.3,115.5 529.1,114.5 528.5,113.8 527.7,113.7' fill='#0f2942' stroke='none'/><text x='518' y='154.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(3)</text><rect x='295.0' y='174.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='347.0,188.0 381.6,208.0 347.0,228.0 312.4,208.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='358.8,214.8 339.4,213.2 344.6,210.2 332.8,203.4 339.0,199.8 350.8,206.6 356.0,203.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='312.4,208.0 347.0,228.0 347.0,268.0 312.4,248.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='319.3,220.8 340.1,232.8 340.1,239.2 332.5,234.8 332.5,251.6 326.9,248.4 326.9,231.6 319.3,227.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><polygon points='347.0,228.0 381.6,208.0 381.6,248.0 347.0,268.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='360.9,252.0 363.5,250.0 366.1,247.4 368.2,244.2 369.9,240.8 370.9,237.3 371.2,234.0 370.9,231.1 369.9,228.8 368.2,227.3 366.1,226.6 363.5,226.9 360.9,228.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='360.9' y1='252.0' x2='360.9' y2='228.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='355.7,240.0 354.7,240.8 353.8,241.9 353.3,243.2 353.1,244.5 353.3,245.5 353.8,246.2 354.7,246.3 355.7,246.0 356.7,245.2 357.5,244.1 358.1,242.8 358.3,241.5 358.1,240.5 357.5,239.8 356.7,239.7' fill='#0f2942' stroke='none'/><text x='347' y='280.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(4)</text><rect x='409.0' y='174.0' width='104' height='114' rx='8' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.1'/><polygon points='461.0,188.0 495.6,208.0 461.0,228.0 426.4,208.0' fill='#ffffff' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='472.8,214.8 453.4,213.2 458.6,210.2 446.8,203.4 453.0,199.8 464.8,206.6 470.0,203.6' fill='#1d4ed8' stroke='#1e3a8a' stroke-width='0.7' stroke-linejoin='round'/><polygon points='426.4,208.0 461.0,228.0 461.0,268.0 426.4,248.0' fill='#f1f5f9' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='433.3,228.0 433.6,231.3 434.7,234.8 436.3,238.2 438.5,241.4 441.0,244.0 443.7,246.0 446.4,247.1 448.9,247.4 451.0,246.7 452.7,245.2 453.7,242.9 454.1,240.0' fill='#0f2942' stroke='#0f2942' stroke-width='0.7' stroke-linejoin='round'/><line x1='433.3' y1='228.0' x2='454.1' y2='240.0' stroke='#0f2942' stroke-width='3' stroke-linecap='round'/><polygon points='446.3,229.5 446.1,228.2 445.5,226.9 444.7,225.8 443.7,225.0 442.7,224.7 441.8,224.8 441.3,225.5 441.1,226.5 441.3,227.8 441.8,229.1 442.7,230.2 443.7,231.0 444.7,231.3 445.5,231.2 446.1,230.5' fill='#0f2942' stroke='none'/><polygon points='461.0,228.0 495.6,208.0 495.6,248.0 461.0,268.0' fill='#e2e8f0' stroke='#334155' stroke-width='1.5' stroke-linejoin='round'/><polygon points='467.9,232.8 488.7,220.8 488.7,227.2 481.1,231.6 481.1,248.4 475.5,251.6 475.5,234.8 467.9,239.2' fill='#d97706' stroke='#92400e' stroke-width='0.7' stroke-linejoin='round'/><text x='461' y='280.0' text-anchor='middle' font-size='11.5' font-weight='800' fill='#0f2942'>(5)</text><text x='119' y='262' text-anchor='middle' font-size='9.8' fill='#475569'>Pilih SATU kubus isometrik (1)–(5)</text><text x='119' y='276' text-anchor='middle' font-size='9.8' fill='#475569'>yang benar-benar dapat dibentuk</text><text x='119' y='290' text-anchor='middle' font-size='9.8' fill='#475569'>dengan posisi &amp; arah simbol tepat.</text></svg>",
-    "question": "Perhatikan jaring-jaring kubus dengan simbol pada sisi LUAR di sebelah kiri (dilipat ke arah belakang membentuk kubus tertutup). Manakah SATU kubus isometrik bernomor (1)–(5) yang BENAR-BENAR dapat dibentuk dengan posisi sisi serta arah orientasi simbol yang tepat?",
+    "question": "Amati matriks figural 3×3 berikut yang terdiri atas tiga atribut: kisi 2×2 kuadran terarsir, warna/corak arsiran kuadran aktif, dan satu titik merah pada lintasan tepi kotak. Konfigurasi yang paling tepat untuk mengisi kotak \"?\" adalah...",
+    "svg": "<svg viewBox='0 0 306 306' xmlns='http://www.w3.org/2000/svg' width='320' height='320' font-family='sans-serif'><defs><pattern id='tiu105_hatch' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='6' height='6' fill='#fef3c7'/><line x1='0' y1='0' x2='0' y2='6' stroke='#d97706' stroke-width='2.6'/></pattern></defs><rect x='2' y='2' width='302' height='302' rx='12' fill='#e2e8f0' stroke='#94a3b8' stroke-width='1.5'/><rect x='12' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='23' y='23' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='35' y='35' width='21' height='21' fill='#0f2942' stroke='#475569' stroke-width='1.5'/><rect x='56' y='35' width='21' height='21' fill='#0f2942' stroke='#475569' stroke-width='1.5'/><rect x='35' y='56' width='21' height='21' fill='#0f2942' stroke='#475569' stroke-width='1.5'/><rect x='56' y='56' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><circle cx='56' cy='23' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='109' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='120' y='23' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='132' y='35' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><rect x='153' y='35' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><rect x='132' y='56' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><rect x='153' y='56' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><circle cx='186' cy='56' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='206' y='12' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='217' y='23' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='229' y='35' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><rect x='250' y='35' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><rect x='229' y='56' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><rect x='250' y='56' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><circle cx='250' cy='89' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='12' y='109' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='23' y='120' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='35' y='132' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><rect x='56' y='132' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><rect x='35' y='153' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><rect x='56' y='153' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><circle cx='89' cy='120' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='109' y='109' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='120' y='120' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='132' y='132' width='21' height='21' fill='#0f2942' stroke='#475569' stroke-width='1.5'/><rect x='153' y='132' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><rect x='132' y='153' width='21' height='21' fill='#0f2942' stroke='#475569' stroke-width='1.5'/><rect x='153' y='153' width='21' height='21' fill='#0f2942' stroke='#475569' stroke-width='1.5'/><circle cx='186' cy='186' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='206' y='109' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='217' y='120' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='229' y='132' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><rect x='250' y='132' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><rect x='229' y='153' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><rect x='250' y='153' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><circle cx='217' cy='186' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='12' y='206' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='23' y='217' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='35' y='229' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><rect x='56' y='229' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><rect x='35' y='250' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><rect x='56' y='250' width='21' height='21' fill='url(#tiu105_hatch)' stroke='#475569' stroke-width='1.5'/><circle cx='89' cy='250' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='109' y='206' width='88' height='88' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><rect x='120' y='217' width='66' height='66' rx='6' fill='none' stroke='#e2e8f0' stroke-width='1' stroke-dasharray='3 3'/><rect x='132' y='229' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><rect x='153' y='229' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><rect x='132' y='250' width='21' height='21' fill='#0f766e' stroke='#475569' stroke-width='1.5'/><rect x='153' y='250' width='21' height='21' fill='#f8fafc' stroke='#475569' stroke-width='1.5'/><circle cx='153' cy='283' r='4.8' fill='#dc2626' stroke='#ffffff' stroke-width='1.5'/><rect x='206' y='206' width='88' height='88' rx='8' fill='#fffbeb' stroke='#d97706' stroke-width='2.2' stroke-dasharray='6 4'/><text x='250' y='262' text-anchor='middle' font-size='38' font-weight='800' fill='#b45309'>?</text></svg>",
     "options": [
-      "Kubus (1)",
-      "Kubus (2)",
-      "Kubus (3)",
-      "Kubus (4)",
-      "Kubus (5)"
+      "Dua kuadran kanan (kanan-atas dan kanan-bawah), biru tua solid, titik merah di sisi kiri.",
+      "Dua kuadran kiri (kiri-atas dan kiri-bawah), corak arsir emas, titik merah di sisi kiri.",
+      "Dua kuadran kiri (kiri-atas dan kiri-bawah), biru tua solid, titik merah di sisi bawah.",
+      "Dua kuadran kiri (kiri-atas dan kiri-bawah), biru tua solid, titik merah di sisi kiri.",
+      "Satu kuadran kanan-bawah saja, hijau zamrud solid, dengan titik merah di kiri-bawah kotak."
     ],
     "answer": 3,
-    "explanation": "Lipat jaring-jaring dengan sisi diagonal+titik (merah) sebagai pusat depan: sisi panah (biru) menjadi atas; sisi T (oranye) menjadi kanan; sisi plus (ungu) menjadi bawah; sisi setengah lingkaran (hitam) menjadi belakang (berhadapan dengan diagonal+titik); dan sisi cincin (hijau) menjadi kiri. Sisi panah biru dan plus ungu adalah sisi yang BERHADAPAN. Putar kubus agar panah biru menghadap ke atas, sisi T oranye di depan-kiri, dan sisi setengah lingkaran hitam di depan-kanan: (1) mustahil karena panah biru dan plus ungu berhadapan (tidak pernah bertetangga); (2) salah karena panah biru mengarah terbalik (berputar 180° dari posisi asli terhadap sisi T dan setengah lingkaran); (3) salah karena batang huruf T oranye berputar 90°; (5) salah karena pencerminan (urutan siklik T oranye dan setengah lingkaran hitam tertukar terhadap panah biru); (4) tepat sesuai proyeksi rotasi 3D sejati.",
-    "ref": "TIU Figural — Lipatan Jaring-Jaring Kubus & Orientasi Simbol 3D"
+    "explanation": "Tiga aturan independen bekerja simultan: (1) Posisi kuadran aktif mengikuti irisan baris (AND: Kolom 3 = Kolom 1 ∩ Kolom 2). Pada Baris 3, Kolom 1 mengarsir {kiri-atas, kiri-bawah, kanan-bawah} dan Kolom 2 mengarsir {kiri-atas, kanan-atas, kiri-bawah}; irisannya adalah dua kuadran sisi kiri (kiri-atas dan kiri-bawah). (2) Corak/warna arsiran mengikuti Latin Square {Biru Tua, Arsir Emas, Hijau Zamrud}; Baris 3 sudah memiliki Arsir Emas dan Hijau Zamrud, sehingga kotak \"?\" wajib biru tua solid. (3) Titik merah berpindah searah jarum jam +2 langkah (+90°) per kolom dan +1 langkah (+45°) per baris pada 8 posisi tepi: Baris 3 berurutan Kanan → Bawah → Kiri.",
+    "ref": "TIU Figural — Matriks 3×3: Irisan Kuadran, Latin Square & Orbit Tepi"
   },
   {
     "id": "TIU-106",

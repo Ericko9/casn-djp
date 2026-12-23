@@ -1738,7 +1738,7 @@
     "category": "SKB_KEBIJAKAN",
     "topic": "Regulasi Administrasi & ASN",
     "difficulty": "hots",
-    "question": "Sebuah instansi membuka **4 kebutuhan jabatan** Penelaah Teknis Kebijakan. Setelah SKD berakhir, tercatat **25 peserta** memenuhi nilai ambang batas (*passing grade*). Pada batas kuota peserta SKB peringkat ke-12, dua peserta (**P** dan **Q**) memiliki nilai total SKD yang persis sama, yakni **435**. Mekanisme penentuan peserta yang berhak melaju ke tahap SKB sesuai **PermenPANRB No. 18 Tahun 2026** adalah...",
+    "question": "Sebuah instansi membuka **4 kebutuhan jabatan** Penelaah Teknis Kebijakan. Setelah SKD berakhir, tercatat **25 peserta** memenuhi nilai ambang batas (*passing grade*). Pada batas kuota peserta SKB peringkat ke-12, dua peserta (**P** dan **Q**) memiliki nilai total SKD yang persis sama, yakni **435**. Mekanisme penentuan peserta yang berhak melaju ke tahap SKB sesuai **PermenPANRB No. 18 Tahun 2026 Pasal 28 ayat (6)** adalah...",
     "options": [
       "Seluruh 25 peserta yang melampaui ambang batas otomatis mengikuti SKB agar asas kompetisi terbuka terlaksana tanpa pembatasan apa pun",
       "Kuota dibatasi 8 peserta (2 × formasi) lalu nilai yang sama diputuskan berdasarkan usia tertua dan urutan abjad nama peserta",
@@ -1747,8 +1747,8 @@
       "Nilai yang sama pada peringkat batas kuota diputuskan langsung dari skor TWK tertinggi terlebih dahulu, baru kemudian TIU dan TKP"
     ],
     "answer": 2,
-    "explanation": "Dalam PermenPANRB No. 18 Tahun 2026, jumlah peserta yang berhak mengikuti SKB paling banyak 3 kali jumlah kebutuhan jabatan (3 × 4 = 12 peserta) berdasarkan peringkat tertinggi dari peserta yang memenuhi nilai ambang batas. Apabila terdapat nilai total SKD yang sama pada batas akhir kuota, penentuan peringkat dilakukan secara berurutan mulai dari nilai TKP tertinggi, lalu TIU tertinggi, dan terakhir TWK tertinggi.",
-    "ref": "PermenPANRB No. 18 Tahun 2026 — Ketentuan Kelulusan SKD ke SKB (3× Formasi)"
+    "explanation": "Dalam PermenPANRB No. 18 Tahun 2026 (termasuk ketentuan tie-breaker Pasal 28 ayat (6)), jumlah peserta yang berhak mengikuti SKB paling banyak 3 kali jumlah kebutuhan jabatan (3 × 4 = 12 peserta) berdasarkan peringkat tertinggi dari peserta yang memenuhi nilai ambang batas. Apabila terdapat nilai total SKD yang sama pada batas akhir kuota, penentuan peringkat dilakukan secara berurutan mulai dari nilai TKP tertinggi, lalu TIU tertinggi, dan terakhir TWK tertinggi.",
+    "ref": "PermenPANRB No. 18 Tahun 2026 Pasal 28 ayat (6) — Kelulusan SKD ke SKB (3× Formasi)"
   },
   {
     "id": "SKB-104",
