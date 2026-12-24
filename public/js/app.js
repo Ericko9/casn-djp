@@ -1,7 +1,7 @@
 import { api } from './api.js';
 import { generateTiuQuestions } from './generators.js';
-import { renderLineChart, renderMasteryBars } from './charts.js';
-import { mountPsikotesView } from './psikotes.js';
+import { renderLineChart, renderMasteryBars, renderKraepelinCurve } from './charts.js';
+import { mountPsikotesView, launchPsikotesExam } from './psikotes.js';
 
 const CAT_LABELS = {
   TWK: 'TWK',
@@ -61,6 +61,7 @@ const state = {
     instant: true
   },
   strictMode: false,
+  historyFilter: 'all',
   bankFilter: { search: '', category: 'ALL', source: 'ALL', difficulty: 'ALL' },
   materiFilter: 'ALL'
 };
@@ -321,11 +322,27 @@ function navigate(view) {
   else if (view === 'psikotes') {
     state.cleanupView = mountPsikotesView(container, {
       progress: state.progress,
-      toast,
-      onLogSaved: async (log) => {
-        const res = await api.savePsikotesLog(log);
-        state.progress.psikotesLogs = res.psikotesLogs;
-        updateChrome();
+      strictMode: state.strictMode,
+      onStrictChange: (val) => { state.strictMode = val; },
+      onStartTest: (kind, config, strict) => startPsikotes(kind, config, strict),
+      onViewLog: (log) => openPsikotesReportModal(log, {
+        onRetry: () => {
+          const isKr = !String(log.type).startsWith('Kecermatan');
+          startPsikotes(
+            isKr ? 'kraepelin' : 'kecermatan',
+            isKr ? { cols: log.columns || 8, secPerCol: log.secPerCol || 20 } : { duration: log.secPerCol || 60, mode: log.mode || 'symbols' },
+            Boolean(state.strictMode)
+          );
+        }
+      }),
+      onDeleteLog: async (id) => {
+        try {
+          const res = await api.deletePsikotesLog(id);
+          state.progress.psikotesLogs = res.psikotesLogs;
+          toast('Riwayat psikotes dihapus.');
+        } catch (err) {
+          toast(`Gagal menghapus riwayat: ${err.message}`);
+        }
       }
     });
   } else if (view === 'tkk') renderTkkView(container);
@@ -338,6 +355,7 @@ function navigate(view) {
 function renderDashboard(container) {
   const f = state.meta.formation;
   const attempts = state.progress.attempts || [];
+  const psiLogs = state.progress.psikotesLogs || [];
   const skdAttempts = attempts.filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots');
   const skbAttempts = attempts.filter((a) => String(a.type).startsWith('skb_'));
   const drillAttempts = attempts.filter((a) => String(a.type).startsWith('drill_'));
@@ -375,8 +393,8 @@ function renderDashboard(container) {
     <section class="grid-4 mt-3">
       <div class="kpi-card">
         <div class="kpi-label">Total Sesi Selesai</div>
-        <div class="kpi-value">${attempts.length}</div>
-        <div class="kpi-sub">${skdAttempts.length} SKD · ${skbAttempts.length} SKB · ${drillAttempts.length} Latihan</div>
+        <div class="kpi-value">${attempts.length + psiLogs.length}</div>
+        <div class="kpi-sub">${skdAttempts.length} SKD · ${skbAttempts.length} SKB · ${drillAttempts.length} Latihan · ${psiLogs.length} Psikotes</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Estimasi SKD Terakhir</div>
@@ -803,11 +821,16 @@ function renderDrillHub(container) {
         </div>
       </div>
 
-      <div class="flex-between mt-3" style="padding-top:14px;border-top:1px solid var(--border);">
-        <label class="flex-center small" style="cursor:pointer;">
-          <input type="checkbox" id="drInstant" ${cfg.instant ? 'checked' : ''} />
-          <strong>Mode Belajar Instan</strong> <span class="muted">(tampilkan kunci &amp; pembahasan langsung setelah memilih jawaban)</span>
-        </label>
+      <div class="flex-between mt-3" style="padding-top:14px;border-top:1px solid var(--border);gap:12px;">
+        <div class="flex-center flex-wrap gap-3">
+          <label class="flex-center small" style="cursor:pointer;">
+            <input type="checkbox" id="drInstant" ${cfg.instant ? 'checked' : ''} />
+            <strong>Mode Belajar Instan</strong> <span class="muted">(kunci &amp; pembahasan langsung tampil)</span>
+          </label>
+          <label class="flex-center small" style="cursor:pointer;white-space:nowrap;">
+            <input type="checkbox" id="drStrict" ${state.strictMode ? 'checked' : ''} /> Mode Ketat (tanpa jeda)
+          </label>
+        </div>
         <div class="flex-center gap-2">
           <span class="small muted">Tersedia: <strong>${cfg.mode === 'gen_tiu' ? '∞' : matched.length}</strong> soal</span>
           <button class="btn btn-primary" id="drStartBtn" ${matched.length === 0 && cfg.mode !== 'gen_tiu' ? 'disabled' : ''}>Mulai Latihan Fokus</button>
@@ -841,6 +864,9 @@ function renderDrillHub(container) {
   container.querySelector('#drInstant').addEventListener('change', (e) => {
     cfg.instant = e.target.checked;
   });
+  container.querySelector('#drStrict').addEventListener('change', (e) => {
+    state.strictMode = e.target.checked;
+  });
   container.querySelector('#drStartBtn').addEventListener('click', () => {
     const selected = cfg.mode === 'gen_tiu'
       ? generateTiuQuestions(Number(cfg.count))
@@ -859,7 +885,7 @@ function renderDrillHub(container) {
       questions: selected,
       durationSec: Math.max(300, selected.length * 60),
       instant: cfg.instant,
-      strict: false
+      strict: Boolean(state.strictMode)
     });
   });
 }
@@ -954,9 +980,106 @@ function moveTo(nextIdx) {
   renderExam({ resetScroll: true });
 }
 
+function startPsikotes(kind, config, strict = false) {
+  const overlay = document.getElementById('examOverlay');
+  if (typeof state.cleanupView === 'function') {
+    state.cleanupView();
+    state.cleanupView = null;
+  }
+  state.cleanupView = launchPsikotesExam({
+    kind,
+    config,
+    strict,
+    overlay,
+    profileName: state.progress.profile?.name || 'Peserta',
+    formationKode: state.meta?.formation?.kode || 'JP4291044',
+    formatClock,
+    openModal,
+    closeModal,
+    onCancel: () => {
+      state.cleanupView = null;
+      navigate(state.activeView);
+    },
+    onComplete: async (log) => {
+      state.cleanupView = null;
+      try {
+        const res = await api.savePsikotesLog(log);
+        state.progress.psikotesLogs = res.psikotesLogs;
+        updateChrome();
+        toast('Hasil psikotes tersimpan!');
+        openPsikotesReportModal(res.log, {
+          onRetry: () => startPsikotes(kind, config, Boolean(state.strictMode))
+        });
+      } catch (err) {
+        toast(`Gagal menyimpan hasil psikotes: ${err.message}`);
+        openPsikotesReportModal({ ...log, createdAt: new Date().toISOString() }, {
+          onRetry: () => startPsikotes(kind, config, Boolean(state.strictMode))
+        });
+      }
+      navigate(state.activeView);
+    }
+  });
+}
+
+function openPsikotesReportModal(log, { onRetry } = {}) {
+  const isKecermatan = String(log.type).startsWith('Kecermatan');
+  const elapsed = log.elapsedSec || (isKecermatan ? log.secPerCol : (log.columns || 1) * (log.secPerCol || 0));
+  const good = isKecermatan ? log.accuracy >= 85 : log.accuracy >= 85 && log.stability >= 70;
+  const bd = document.getElementById('modalBackdrop');
+  const card = document.getElementById('modalCard');
+  card.style.width = 'min(940px, 100%)';
+
+  card.innerHTML = `
+    <div class="flex-between mb-2">
+      <div>
+        <h2 style="font-size:1.25rem;font-weight:800;">${esc(log.type)}</h2>
+        <p class="xs muted">Selesai ${new Date(log.createdAt || Date.now()).toLocaleString('id-ID')} · Durasi ${formatClock(elapsed)}${log.strict ? ' · Mode Ketat' : ''}</p>
+      </div>
+      <div class="flex-center gap-2">
+        <span class="badge ${good ? 'badge-pass' : 'badge-warn'}">${good ? 'OPTIMAL' : 'LATIHAN'}</span>
+        <button class="icon-btn" id="psiRepCloseBtn">✕</button>
+      </div>
+    </div>
+
+    <div class="grid-4 mt-2">
+      <div class="kpi-card"><div class="kpi-label">Total Benar</div><div class="kpi-value" style="color:var(--green);">${log.correct}</div><div class="kpi-sub">dari ${log.correct + log.wrong} dijawab</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Salah</div><div class="kpi-value" style="color:var(--red);">${log.wrong}</div><div class="kpi-sub">Ketelitian</div></div>
+      <div class="kpi-card"><div class="kpi-label">Akurasi</div><div class="kpi-value">${log.accuracy}%</div><div class="kpi-sub">Target aman: ≥85%</div></div>
+      <div class="kpi-card"><div class="kpi-label">${isKecermatan ? 'Kecepatan' : 'Stabilitas Grafik'}</div><div class="kpi-value" style="color:var(--gold);">${log.stability}${isKecermatan ? '/mnt' : '%'}</div><div class="kpi-sub">${isKecermatan ? 'Respons per menit' : 'Target stabil: ≥70%'}</div></div>
+    </div>
+
+    <div class="explain-box mt-2">
+      <strong>Evaluasi Sesi</strong>
+      ${isKecermatan
+        ? `Akurasi pemindaian ${log.accuracy}% dengan ritme ${log.stability} respons/menit. Pertahankan ketelitian di atas 85% sambil menaikkan tempo bertahap.`
+        : `Akurasi hitung cepat ${log.accuracy}% dengan stabilitas grafik ${log.stability}%. Pada tes Pauli/Kraepelin, grafik yang datar atau menanjak lebih disukai dibanding cepat di awal lalu anjlok.`}
+    </div>
+
+    ${!isKecermatan && Array.isArray(log.detail) && log.detail.length ? `
+      <div class="mt-3">
+        <h4 class="card-title mb-2">Kurva Performa per Kolom (Benar)</h4>
+        ${renderKraepelinCurve(log.detail)}
+      </div>
+    ` : ''}
+
+    <div class="flex-between mt-3" style="padding-top:14px;border-top:1px solid var(--border);">
+      <button class="btn btn-secondary" id="psiRepCloseBtn2">Tutup</button>
+      ${onRetry ? `<button class="btn btn-primary" id="psiRepRetryBtn">Ulangi Tes</button>` : ''}
+    </div>
+  `;
+
+  card.querySelector('#psiRepCloseBtn').onclick = closeModal;
+  card.querySelector('#psiRepCloseBtn2').onclick = closeModal;
+  card.querySelector('#psiRepRetryBtn')?.addEventListener('click', () => {
+    closeModal();
+    onRetry();
+  });
+  bd.classList.remove('hidden');
+}
+
 function toggleDoubt() {
   const ex = state.exam;
-  if (!ex || ex.paused) return;
+  if (!ex || ex.paused || ex.instant) return;
   if (ex.doubts.has(ex.idx)) ex.doubts.delete(ex.idx);
   else ex.doubts.add(ex.idx);
   renderExam();
@@ -1022,9 +1145,9 @@ function renderExam({ resetScroll = false } = {}) {
             <span class="badge">${esc(q.topic)}</span>
             ${q.difficulty ? `<span class="badge">${esc(q.difficulty.toUpperCase())}</span>` : ''}
           </div>
-          <button class="btn btn-sm ${isBm ? 'btn-gold' : 'btn-secondary'}" id="bmBtn" title="Bookmark (B)">
+          ${!String(q.id).startsWith('GEN-') ? `<button class="btn btn-sm ${isBm ? 'btn-gold' : 'btn-secondary'}" id="bmBtn" title="Bookmark (B)">
             ${isBm ? '★ Ditandai' : '☆ Tandai'}
-          </button>
+          </button>` : ''}
         </div>
 
         <div class="q-stem">${renderStem(q.question)}</div>
@@ -1063,9 +1186,9 @@ function renderExam({ resetScroll = false } = {}) {
         <div class="q-footer">
           <div class="flex-center gap-2">
             <button class="btn btn-secondary" id="prevBtn" ${ex.idx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-            <button class="btn ${ex.doubts.has(ex.idx) ? 'btn-gold' : 'btn-secondary'}" id="doubtBtn">
+            ${!ex.instant ? `<button class="btn ${ex.doubts.has(ex.idx) ? 'btn-gold' : 'btn-secondary'}" id="doubtBtn">
               ${ex.doubts.has(ex.idx) ? '✓ Ragu-ragu' : 'Ragu-ragu (R)'}
-            </button>
+            </button>` : ''}
           </div>
           <div class="flex-center gap-2">
             ${ex.idx < ex.questions.length - 1
@@ -1096,7 +1219,7 @@ function renderExam({ resetScroll = false } = {}) {
           <span><i class="legend-dot" style="background:var(--surface-alt);border:1px solid var(--border-strong);"></i>Kosong</span>
         </div>
         <div class="xs muted" style="margin-top:auto;">
-          Tips: Gunakan <code>A–E</code> / <code>1–5</code> untuk memilih, <code>← →</code> navigasi cepat, <code>R</code> ragu-ragu.
+          Tips: Gunakan <code>A–E</code> / <code>1–5</code> untuk memilih, <code>← →</code> navigasi cepat${!ex.instant ? ', <code>R</code> ragu-ragu' : ''}.
         </div>
       </aside>
       `}
@@ -1245,8 +1368,9 @@ async function finishExam() {
     pass = ev.pass;
     passDetail = `Konversi skala 550 → ${ev.detail}`;
   } else if (isSkb) {
-    pass = pct >= (state.progress.profile?.targetSkb || 75);
-    passDetail = `Skor SKB ${pct}% (Target: ${state.progress.profile?.targetSkb || 75}%)`;
+    const targetSkb = state.progress.profile?.targetSkb ?? 80;
+    pass = pct >= targetSkb;
+    passDetail = `Skor SKB ${pct}% (Target: ${targetSkb}%)`;
   }
 
   const isTkpOnly = !isSkd && !isSkb && catMax.TKP > 0 && catMax.TKP === maxScore;
@@ -1418,9 +1542,21 @@ function openReportModal(attempt) {
           </div>`;
         }).join('') || `<p class="muted small">Tidak ada soal pada filter ini.</p>`}
       </div>
+
+      <div class="flex-between mt-3" style="padding-top:14px;border-top:1px solid var(--border);">
+        <button class="btn btn-secondary" id="repCloseBtn2">Tutup</button>
+        <button class="btn btn-primary" id="repRetryBtn">Ulangi Sesi</button>
+      </div>
     `;
 
     card.querySelector('#repCloseBtn').onclick = closeModal;
+    card.querySelector('#repCloseBtn2').onclick = closeModal;
+    card.querySelector('#repRetryBtn').onclick = () => {
+      closeModal();
+      const presets = ['skd_full', 'skd_mini', 'skb_60', 'skb_100', 'skb_it', 'skb_keb', 'skd_hots'];
+      if (presets.includes(attempt.type)) startPreset(attempt.type, { strict: Boolean(state.strictMode) });
+      else navigate('drill');
+    };
     card.querySelectorAll('[data-rf]').forEach((b) => {
       b.onclick = () => { reviewFilter = b.dataset.rf; render(); };
     });
@@ -1850,6 +1986,10 @@ function openAddQuestionModal() {
 // ===== 9. RIWAYAT & ANALITIK =====
 function renderHistoryView(container) {
   const attempts = state.progress.attempts || [];
+  const psiLogs = state.progress.psikotesLogs || [];
+  const targetSkb = state.progress.profile?.targetSkb ?? 80;
+  const hf = state.historyFilter || 'all';
+
   const skdPts = [...attempts].filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots').slice(0, 12).reverse().map((a, i) => ({
     label: `#${i + 1}`,
     value: (a.type === 'skd_full' || a.type === 'skd_hots') ? a.summary.totalScore : Math.round((a.summary.totalScore / Math.max(1, a.summary.maxScore)) * 550)
@@ -1859,6 +1999,43 @@ function renderHistoryView(container) {
     value: a.summary.pct
   }));
   const mastery = computeTopicMastery();
+
+  const unified = [
+    ...attempts.map((a) => {
+      const kind = (a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots')
+        ? 'skd'
+        : String(a.type).startsWith('skb_') ? 'skb' : 'drill';
+      return {
+        kind,
+        isPsi: false,
+        id: a.id,
+        title: a.title,
+        createdAt: a.createdAt,
+        duration: a.elapsedSec,
+        displayScore: a.summary.displayScore,
+        pass: a.summary.pass,
+        raw: a
+      };
+    }),
+    ...psiLogs.map((l) => {
+      const isKec = String(l.type).startsWith('Kecermatan');
+      const dur = l.elapsedSec || (isKec ? l.secPerCol : (l.columns || 1) * (l.secPerCol || 0));
+      const good = isKec ? l.accuracy >= 85 : l.accuracy >= 85 && l.stability >= 70;
+      return {
+        kind: 'psikotes',
+        isPsi: true,
+        id: l.id,
+        title: `Psikotes · ${l.type}`,
+        createdAt: l.createdAt,
+        duration: dur,
+        displayScore: `${l.accuracy}% · ${l.stability}${isKec ? '/mnt' : '%'}`,
+        pass: good ? true : null,
+        raw: l
+      };
+    })
+  ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const filtered = hf === 'all' ? unified : unified.filter((u) => u.kind === hf);
 
   container.innerHTML = `
     <div class="grid-2">
@@ -1870,9 +2047,9 @@ function renderHistoryView(container) {
       </div>
       <div class="card">
         <div class="card-header">
-          <div><h3 class="card-title">Tren Akurasi SKB (%)</h3><p class="card-desc">Target aman persaingan Kemenkeu DJP: ≥ 75%.</p></div>
+          <div><h3 class="card-title">Tren Akurasi SKB (%)</h3><p class="card-desc">Garis putus = target pribadi SKB (${targetSkb}%).</p></div>
         </div>
-        ${renderLineChart(skbPts, { maxVal: 100, minVal: 0, threshold: 75, thresholdLabel: 'Target 75%', color: '#c9972c', unit: '%' })}
+        ${renderLineChart(skbPts, { maxVal: 100, minVal: 0, threshold: targetSkb, thresholdLabel: `Target ${targetSkb}%`, color: '#c9972c', unit: '%' })}
       </div>
     </div>
 
@@ -1883,37 +2060,73 @@ function renderHistoryView(container) {
 
     <div class="card mt-3">
       <div class="card-header">
-        <div><h3 class="card-title">Daftar Riwayat Ujian (${attempts.length})</h3><p class="card-desc">Klik "Pembahasan" untuk meninjau ulang jawaban dan penjelasan.</p></div>
+        <div><h3 class="card-title">Daftar Riwayat Ujian &amp; Psikotes (${unified.length})</h3><p class="card-desc">Semua sesi SKD, SKB, Latihan Fokus, dan Psikotes tersimpan dalam satu riwayat terpadu.</p></div>
         <button class="btn btn-sm btn-danger" id="resetAllBtn">Reset Semua Progres</button>
       </div>
-      ${attempts.length ? `<div class="table-wrap"><table class="data-table">
+      <div class="tabs mb-2">
+        ${[
+          ['all', `Semua (${unified.length})`],
+          ['skd', `SKD (${unified.filter((u) => u.kind === 'skd').length})`],
+          ['skb', `SKB (${unified.filter((u) => u.kind === 'skb').length})`],
+          ['drill', `Latihan (${unified.filter((u) => u.kind === 'drill').length})`],
+          ['psikotes', `Psikotes (${unified.filter((u) => u.kind === 'psikotes').length})`]
+        ].map(([k, lbl]) => `<button class="tab-btn ${hf === k ? 'active' : ''}" data-hf="${k}">${lbl}</button>`).join('')}
+      </div>
+      ${filtered.length ? `<div class="table-wrap"><table class="data-table">
         <thead><tr><th>Tanggal</th><th>Judul Sesi</th><th>Durasi</th><th>Skor</th><th>Status</th><th></th></tr></thead>
-        <tbody>${attempts.map((a) => `<tr>
-          <td class="xs muted">${new Date(a.createdAt).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</td>
-          <td><strong>${esc(a.title)}</strong></td>
-          <td class="mono small">${formatClock(a.elapsedSec)}</td>
-          <td class="mono"><strong>${esc(a.summary.displayScore)}</strong></td>
-          <td>${a.summary.pass === true ? '<span class="badge badge-pass">Lulus</span>' : a.summary.pass === false ? '<span class="badge badge-fail">Belum</span>' : '<span class="badge">Latihan</span>'}</td>
+        <tbody>${filtered.map((u) => `<tr>
+          <td class="xs muted">${new Date(u.createdAt).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</td>
+          <td><strong>${esc(u.title)}</strong></td>
+          <td class="mono small">${formatClock(u.duration)}</td>
+          <td class="mono"><strong>${esc(u.displayScore)}</strong></td>
+          <td>${u.isPsi ? (u.pass === true ? '<span class="badge badge-pass">Optimal</span>' : '<span class="badge badge-warn">Latihan</span>') : (u.pass === true ? '<span class="badge badge-pass">Lulus</span>' : u.pass === false ? '<span class="badge badge-fail">Belum</span>' : '<span class="badge">Latihan</span>')}</td>
           <td style="white-space:nowrap;">
-            <button class="btn btn-sm btn-secondary" data-open-h="${esc(a.id)}">Pembahasan</button>
-            <button class="btn btn-sm btn-ghost" style="color:var(--red);" data-del-h="${esc(a.id)}">Hapus</button>
+            <button class="btn btn-sm btn-secondary" data-open-kind="${u.kind}" data-open-id="${esc(u.id)}">${u.isPsi ? 'Hasil' : 'Pembahasan'}</button>
+            <button class="btn btn-sm btn-ghost" style="color:var(--red);" data-del-kind="${u.kind}" data-del-id="${esc(u.id)}">Hapus</button>
           </td>
         </tr>`).join('')}</tbody>
-      </table></div>` : `<p class="muted small">Belum ada riwayat ujian.</p>`}
+      </table></div>` : `<p class="muted small">Belum ada riwayat pada kategori ini.</p>`}
     </div>
   `;
 
-  container.querySelectorAll('[data-open-h]').forEach((b) => {
+  container.querySelectorAll('[data-hf]').forEach((b) => {
     b.addEventListener('click', () => {
-      const att = attempts.find((x) => x.id === b.dataset.openH);
-      if (att) openReportModal(att);
+      state.historyFilter = b.dataset.hf;
+      renderHistoryView(container);
     });
   });
-  container.querySelectorAll('[data-del-h]').forEach((b) => {
+  container.querySelectorAll('[data-open-id]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const { openKind, openId } = b.dataset;
+      if (openKind === 'psikotes') {
+        const log = psiLogs.find((x) => x.id === openId);
+        if (log) {
+          const isKr = !String(log.type).startsWith('Kecermatan');
+          openPsikotesReportModal(log, {
+            onRetry: () => startPsikotes(
+              isKr ? 'kraepelin' : 'kecermatan',
+              isKr ? { cols: log.columns || 8, secPerCol: log.secPerCol || 20 } : { duration: log.secPerCol || 60, mode: log.mode || 'symbols' },
+              Boolean(state.strictMode)
+            )
+          });
+        }
+      } else {
+        const att = attempts.find((x) => x.id === openId);
+        if (att) openReportModal(att);
+      }
+    });
+  });
+  container.querySelectorAll('[data-del-id]').forEach((b) => {
     b.addEventListener('click', async () => {
+      const { delKind, delId } = b.dataset;
       try {
-        await api.deleteAttempt(b.dataset.delH);
-        state.progress.attempts = state.progress.attempts.filter((x) => x.id !== b.dataset.delH);
+        if (delKind === 'psikotes') {
+          const res = await api.deletePsikotesLog(delId);
+          state.progress.psikotesLogs = res.psikotesLogs;
+        } else {
+          await api.deleteAttempt(delId);
+          state.progress.attempts = state.progress.attempts.filter((x) => x.id !== delId);
+        }
         toast('Riwayat dihapus.');
         renderHistoryView(container);
       } catch (err) {

@@ -1,5 +1,3 @@
-import { renderKraepelinCurve } from './charts.js';
-
 function esc(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -18,45 +16,354 @@ function shuffle(arr) {
   return out;
 }
 
-export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
-  let activeTab = 'kraepelin';
-  let timerId = null;
-  let activeKeyHandler = null;
+export function launchPsikotesExam({
+  kind,
+  config = {},
+  strict = false,
+  overlay,
+  profileName = 'Peserta',
+  formationKode = 'JP4291044',
+  formatClock,
+  openModal,
+  closeModal,
+  onComplete,
+  onCancel
+}) {
+  const isKraepelin = kind === 'kraepelin';
+  const totalCols = Number(config.cols || 8);
+  const secPerCol = Number(config.secPerCol || 20);
+  const duration = isKraepelin ? totalCols * secPerCol : Number(config.duration || 60);
+  const mode = config.mode || 'symbols';
 
-  function stopTimer() {
+  const sets = {
+    symbols: [['◆', '▲', '●', '★', '■'], ['⊕', '⊗', '◇', '▽', '⬟'], ['♣', '♠', '♥', '♦', '✦']],
+    letters: [['p', 'q', 'b', 'd', 'o'], ['M', 'W', 'N', 'V', 'Z'], ['E', 'F', 'L', 'T', 'I']],
+    digits: [['2', '5', '8', '6', '9'], ['1', '7', '4', '0', '3']]
+  };
+  const keys = ['A', 'B', 'C', 'D', 'E'];
+
+  let colIdx = 0;
+  let colTimeLeft = secPerCol;
+  let totalLeftSec = duration;
+  let paused = false;
+  let finished = false;
+  let timerId = null;
+
+  let topNum = 1 + Math.floor(Math.random() * 9);
+  let botNum = 1 + Math.floor(Math.random() * 9);
+  let correct = 0;
+  let wrong = 0;
+  const colStats = Array.from({ length: totalCols }, () => ({ correct: 0, wrong: 0 }));
+
+  let pool = sets[mode]?.[Math.floor(Math.random() * (sets[mode]?.length || 1))] || sets.symbols[0];
+  let missingIdx = 0;
+  let promptSyms = [];
+
+  function nextKecermatanRound() {
+    if ((correct + wrong) % 12 === 0 && (correct + wrong) > 0) {
+      const modeSets = sets[mode] || sets.symbols;
+      pool = modeSets[Math.floor(Math.random() * modeSets.length)];
+    }
+    missingIdx = Math.floor(Math.random() * 5);
+    promptSyms = shuffle(pool.filter((_, i) => i !== missingIdx));
+  }
+
+  if (!isKraepelin) nextKecermatanRound();
+
+  function cleanup() {
     if (timerId) {
       clearInterval(timerId);
       timerId = null;
     }
+    window.removeEventListener('keydown', onKey);
+    overlay.classList.add('hidden');
+    document.body.style.overflow = '';
   }
 
-  function cleanup() {
-    stopTimer();
-    if (activeKeyHandler) {
-      window.removeEventListener('keydown', activeKeyHandler);
-      activeKeyHandler = null;
+  function submitKraepelin(d) {
+    if (paused || finished) return;
+    const expected = (topNum + botNum) % 10;
+    if (d === expected) {
+      correct++;
+      colStats[colIdx].correct++;
+    } else {
+      wrong++;
+      colStats[colIdx].wrong++;
+    }
+    botNum = topNum;
+    topNum = 1 + Math.floor(Math.random() * 9);
+    paint();
+  }
+
+  function submitKecermatan(idx) {
+    if (paused || finished) return;
+    if (idx === missingIdx) correct++;
+    else wrong++;
+    nextKecermatanRound();
+    paint();
+  }
+
+  function onKey(e) {
+    if (finished || paused) return;
+    if (!document.getElementById('modalBackdrop')?.classList.contains('hidden')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return;
+
+    if (isKraepelin) {
+      if (e.key >= '0' && e.key <= '9') {
+        e.preventDefault();
+        submitKraepelin(Number(e.key));
+      }
+    } else {
+      const k = e.key.toUpperCase();
+      if (keys.includes(k)) {
+        e.preventDefault();
+        submitKecermatan(keys.indexOf(k));
+      } else if (k >= '1' && k <= '5') {
+        e.preventDefault();
+        submitKecermatan(Number(k) - 1);
+      }
     }
   }
 
-  function isKeyBlocked(e) {
-    if (e.ctrlKey || e.metaKey || e.altKey) return true;
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return true;
-    if (!document.getElementById('modalBackdrop')?.classList.contains('hidden')) return true;
-    if (!document.getElementById('examOverlay')?.classList.contains('hidden')) return true;
-    return false;
+  function confirmExit() {
+    openModal(`
+      <h3 class="card-title">Keluar dari sesi psikotes?</h3>
+      <p class="small muted mt-1">Progres sesi ini belum disimpan ke riwayat.</p>
+      <div class="flex-between mt-3">
+        <button class="btn btn-secondary" id="mCancel">Lanjut Tes</button>
+        <button class="btn btn-danger" id="mQuit">Ya, Keluar</button>
+      </div>
+    `);
+    document.getElementById('mCancel').onclick = closeModal;
+    document.getElementById('mQuit').onclick = () => {
+      closeModal();
+      finished = true;
+      cleanup();
+      if (onCancel) onCancel();
+    };
   }
 
-  function renderShell() {
+  function confirmFinish() {
+    const total = correct + wrong;
+    openModal(`
+      <h3 class="card-title">Akhiri &amp; Simpan Hasil Psikotes?</h3>
+      <p class="small muted mt-1">Ringkasan sementara sesi ${isKraepelin ? 'Kraepelin / Pauli' : 'Kecermatan'}:</p>
+      <div class="modal-stats-3 mt-2">
+        <div class="spec-box"><b>${total}</b><small>Dijawab</small></div>
+        <div class="spec-box"><b style="color:var(--green);">${correct}</b><small>Benar</small></div>
+        <div class="spec-box"><b style="color:var(--red);">${wrong}</b><small>Salah</small></div>
+      </div>
+      <div class="flex-between mt-3">
+        <button class="btn btn-secondary" id="mKeep">Lanjut Mengerjakan</button>
+        <button class="btn btn-gold" id="mSubmit">Kirim &amp; Lihat Hasil</button>
+      </div>
+    `);
+    document.getElementById('mKeep').onclick = closeModal;
+    document.getElementById('mSubmit').onclick = () => {
+      closeModal();
+      finish();
+    };
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
     cleanup();
-    const recentLogs = (progress.psikotesLogs || []).slice(0, 8);
+    const totalAns = correct + wrong;
+    const accuracy = totalAns ? Math.round((correct / totalAns) * 100) : 0;
+    const elapsedSec = Math.max(1, duration - totalLeftSec);
+
+    let log;
+    if (isKraepelin) {
+      const usedCols = colStats.slice(0, colIdx + 1);
+      const avgPerCol = usedCols.reduce((a, b) => a + b.correct, 0) / Math.max(1, usedCols.length);
+      const variance = usedCols.reduce((a, b) => a + Math.pow(b.correct - avgPerCol, 2), 0) / Math.max(1, usedCols.length);
+      const stdDev = Math.sqrt(variance);
+      const stability = avgPerCol > 0 ? Math.max(0, Math.min(100, Math.round(100 - (stdDev / avgPerCol) * 100))) : 0;
+      log = {
+        type: 'Kraepelin/Pauli',
+        correct,
+        wrong,
+        accuracy,
+        stability,
+        columns: totalCols,
+        secPerCol,
+        elapsedSec,
+        strict,
+        detail: usedCols
+      };
+    } else {
+      const rpm = Math.round((totalAns / Math.max(1, elapsedSec)) * 60);
+      log = {
+        type: `Kecermatan (${mode})`,
+        correct,
+        wrong,
+        accuracy,
+        stability: rpm,
+        columns: 1,
+        secPerCol: duration,
+        elapsedSec,
+        strict,
+        mode
+      };
+    }
+    if (onComplete) onComplete(log, { kind, config, strict });
+  }
+
+  function paint() {
+    const ratio = totalLeftSec / Math.max(1, duration);
+    const title = isKraepelin ? 'Tes Pauli / Kraepelin (Hitung Cepat)' : 'Tes Kecermatan (Simbol Hilang)';
+    const subtitle = isKraepelin
+      ? `${esc(profileName)} · ${esc(formationKode)} · Kolom ${colIdx + 1} dari ${totalCols}`
+      : `${esc(profileName)} · ${esc(formationKode)} · ${correct + wrong} dijawab`;
+
+    const cStat = colStats[colIdx] || { correct: 0, wrong: 0 };
+
+    overlay.innerHTML = `
+      <div class="exam-header">
+        <div class="exam-title">
+          <strong>${title}</strong>
+          <span>${subtitle}</span>
+        </div>
+        <div class="flex-center gap-2">
+          <div class="exam-timer ${paused ? 'warn' : (totalLeftSec <= 10 || ratio <= 0.1 ? 'danger' : ratio <= 0.25 ? 'warn' : '')}" id="examTimer">${paused ? `JEDA · ${formatClock(totalLeftSec)}` : formatClock(totalLeftSec)}</div>
+          ${!strict ? `<button class="btn btn-sm btn-secondary" id="pauseBtn">${paused ? 'Lanjut' : 'Jeda'}</button>` : ''}
+          <button class="btn btn-sm btn-danger" id="exitExamBtn">Keluar</button>
+          <button class="btn btn-sm btn-gold" id="submitExamBtn">Selesai &amp; Nilai</button>
+        </div>
+      </div>
+      <div class="exam-body single-pane">
+        ${paused ? `
+          <section class="exam-pause-card">
+            <div class="badge badge-warn mb-2">TIMER DIHENTIKAN</div>
+            <h3 class="card-title" style="font-size:1.3rem;">Tes Psikotes Dijeda</h3>
+            <p class="small muted mt-2">Stimulus disembunyikan sementara agar latihan tetap objektif. Klik tombol di bawah untuk melanjutkan sisa waktu <strong>${formatClock(totalLeftSec)}</strong>.</p>
+            <button class="btn btn-gold btn-lg mt-3" id="resumeExamBtn">Lanjutkan Tes</button>
+          </section>
+        ` : `
+          <section class="question-pane">
+            <div class="q-head">
+              <div class="flex-center flex-wrap">
+                <span class="badge badge-skb">${isKraepelin ? `Kolom ${colIdx + 1} / ${totalCols}` : esc(mode.toUpperCase())}</span>
+                <span class="badge badge-pass">Benar: ${correct}</span>
+                <span class="badge badge-fail">Salah: ${wrong}</span>
+                ${isKraepelin ? `<span class="badge">Kolom ini: ${formatClock(colTimeLeft)}</span>` : ''}
+              </div>
+              <span class="xs muted">${strict ? 'Mode Ketat' : 'Mode Normal'}</span>
+            </div>
+
+            ${isKraepelin ? `
+              <div class="kraepelin-stage mt-3">
+                <div class="muted xs">Kolom ini: ${cStat.correct} benar · ${cStat.wrong} salah</div>
+                <div class="kr-pair">
+                  <div>${topNum}</div>
+                  <div class="kr-plus">+</div>
+                  <div>${botNum}</div>
+                </div>
+                <div class="kr-keypad">
+                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<button class="kr-key" data-digit="${n}" type="button">${n}</button>`).join('')}
+                </div>
+                <p class="xs soft">Tekan angka <code>0–9</code> di keyboard atau klik keypad (ambil digit satuan hasil penjumlahan).</p>
+              </div>
+            ` : `
+              <div class="kraepelin-stage mt-3">
+                <div class="xs muted" style="font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Tabel Referensi</div>
+                <div class="kecermatan-ref">
+                  ${pool.map((s, i) => `<div class="kc-cell"><div class="kc-sym">${s}</div><div class="kc-lbl">${keys[i]} (${i + 1})</div></div>`).join('')}
+                </div>
+                <div class="xs muted mt-2">Manakah simbol yang <strong>HILANG</strong> di bawah ini?</div>
+                <div class="kc-prompt">${promptSyms.map((s) => `<span>${s}</span>`).join('')}</div>
+                <div class="flex flex-wrap gap-2">
+                  ${keys.map((k, i) => `<button class="btn btn-secondary" style="min-width:64px;font-family:var(--mono);" data-kci="${i}" type="button">${k}</button>`).join('')}
+                </div>
+                <p class="xs soft">Tekan <code>A–E</code> atau <code>1–5</code> di keyboard atau klik tombol jawaban.</p>
+              </div>
+            `}
+          </section>
+        `}
+      </div>
+    `;
+
+    overlay.querySelector('#resumeExamBtn')?.addEventListener('click', () => {
+      paused = false;
+      paint();
+    });
+    overlay.querySelector('#pauseBtn')?.addEventListener('click', () => {
+      paused = !paused;
+      paint();
+    });
+    overlay.querySelector('#exitExamBtn')?.addEventListener('click', confirmExit);
+    overlay.querySelector('#submitExamBtn')?.addEventListener('click', confirmFinish);
+    overlay.querySelectorAll('[data-digit]').forEach((b) => {
+      b.addEventListener('click', () => submitKraepelin(Number(b.dataset.digit)));
+    });
+    overlay.querySelectorAll('[data-kci]').forEach((b) => {
+      b.addEventListener('click', () => submitKecermatan(Number(b.dataset.kci)));
+    });
+  }
+
+  overlay.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  window.addEventListener('keydown', onKey);
+  paint();
+
+  timerId = setInterval(() => {
+    if (paused || finished) return;
+    totalLeftSec--;
+    if (isKraepelin) {
+      colTimeLeft--;
+      if (colTimeLeft <= 0 && totalLeftSec > 0) {
+        if (colIdx < totalCols - 1) {
+          colIdx++;
+          colTimeLeft = secPerCol;
+          topNum = 1 + Math.floor(Math.random() * 9);
+          botNum = 1 + Math.floor(Math.random() * 9);
+        }
+      }
+    }
+    if (totalLeftSec <= 0) {
+      totalLeftSec = 0;
+      finish();
+      return;
+    }
+    paint();
+  }, 1000);
+
+  return cleanup;
+}
+
+export function mountPsikotesView(container, { progress, strictMode = false, onStrictChange, onStartTest, onViewLog, onDeleteLog }) {
+  let activeTab = 'kraepelin';
+
+  function renderShell() {
+    const recentLogs = (progress.psikotesLogs || []).slice(0, 15);
     container.innerHTML = `
+      <div class="card mb-2">
+        <div class="flex-between">
+          <div>
+            <h3 class="card-title">Pengaturan Sesi Psikotes</h3>
+            <p class="card-desc">Semua simulasi menggunakan layar ujian terfokus yang sama dengan Try Out CAT (timer MM:SS, jeda, konfirmasi, dan modal laporan).</p>
+          </div>
+          <label class="flex-center small" style="cursor:pointer;white-space:nowrap;">
+            <input type="checkbox" id="psiStrict" ${strictMode ? 'checked' : ''} /> Mode Ketat (tanpa jeda)
+          </label>
+        </div>
+      </div>
+
       <div class="tabs">
         <button class="tab-btn ${activeTab === 'kraepelin' ? 'active' : ''}" data-ptab="kraepelin">Tes Pauli / Kraepelin (Hitung Cepat)</button>
         <button class="tab-btn ${activeTab === 'kecermatan' ? 'active' : ''}" data-ptab="kecermatan">Tes Kecermatan (Simbol Hilang)</button>
-        <button class="tab-btn ${activeTab === 'riwayat' ? 'active' : ''}" data-ptab="riwayat">Riwayat &amp; Tips Psikotes (${recentLogs.length})</button>
+        <button class="tab-btn ${activeTab === 'riwayat' ? 'active' : ''}" data-ptab="riwayat">Riwayat &amp; Tips Psikotes (${(progress.psikotesLogs || []).length})</button>
       </div>
       <div id="psikotesStage"></div>
     `;
+
+    container.querySelector('#psiStrict').addEventListener('change', (e) => {
+      strictMode = e.target.checked;
+      if (onStrictChange) onStrictChange(strictMode);
+    });
+
     container.querySelectorAll('[data-ptab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTab = btn.dataset.ptab;
@@ -110,147 +417,8 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     stage.querySelector('#krStartBtn').addEventListener('click', () => {
       const cols = Number(stage.querySelector('#krCols').value);
       const secPerCol = Number(stage.querySelector('#krSec').value);
-      startKraepelin(stage, cols, secPerCol);
+      if (onStartTest) onStartTest('kraepelin', { cols, secPerCol }, strictMode);
     });
-  }
-
-  function startKraepelin(stage, totalCols, secPerCol) {
-    let colIdx = 0;
-    let timeLeft = secPerCol;
-    let topNum = 1 + Math.floor(Math.random() * 9);
-    let botNum = 1 + Math.floor(Math.random() * 9);
-    let totalCorrect = 0;
-    let totalWrong = 0;
-    let finished = false;
-    const colStats = Array.from({ length: totalCols }, () => ({ correct: 0, wrong: 0 }));
-
-    function onKey(e) {
-      if (isKeyBlocked(e)) return;
-      if (e.key >= '0' && e.key <= '9') {
-        e.preventDefault();
-        submitDigit(Number(e.key));
-      }
-    }
-
-    function submitDigit(d) {
-      const expected = (topNum + botNum) % 10;
-      if (d === expected) {
-        totalCorrect++;
-        colStats[colIdx].correct++;
-      } else {
-        totalWrong++;
-        colStats[colIdx].wrong++;
-      }
-      botNum = topNum;
-      topNum = 1 + Math.floor(Math.random() * 9);
-      paint();
-    }
-
-    function paint() {
-      const cStat = colStats[colIdx];
-      stage.innerHTML = `
-        <div class="card">
-          <div class="flex-between mb-2">
-            <div>
-              <span class="badge badge-skb">Kolom ${colIdx + 1} / ${totalCols}</span>
-              <span class="badge badge-pass">Benar: ${totalCorrect}</span>
-              <span class="badge badge-fail">Salah: ${totalWrong}</span>
-            </div>
-            <div class="flex-center">
-              <strong class="mono" style="font-size:1.2rem;color:${timeLeft <= 5 ? 'var(--red)' : 'var(--text)'};">${timeLeft}d</strong>
-              <button class="btn btn-sm btn-danger" id="krStopBtn">Akhiri</button>
-            </div>
-          </div>
-          <div class="kraepelin-stage">
-            <div class="muted xs">Kolom ini: ${cStat.correct} benar · ${cStat.wrong} salah</div>
-            <div class="kr-pair">
-              <div>${topNum}</div>
-              <div class="kr-plus">+</div>
-              <div>${botNum}</div>
-            </div>
-            <div class="kr-keypad">
-              ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<button class="kr-key" data-digit="${n}">${n}</button>`).join('')}
-            </div>
-            <p class="xs soft">Tekan angka 0–9 di keyboard atau klik keypad di atas (ambil digit satuan hasil penjumlahan).</p>
-          </div>
-        </div>
-      `;
-      stage.querySelectorAll('[data-digit]').forEach((b) => {
-        b.addEventListener('click', () => submitDigit(Number(b.dataset.digit)));
-      });
-      stage.querySelector('#krStopBtn').addEventListener('click', finish);
-    }
-
-    async function finish() {
-      if (finished) return;
-      finished = true;
-      cleanup();
-      const totalAns = totalCorrect + totalWrong;
-      const accuracy = totalAns ? Math.round((totalCorrect / totalAns) * 100) : 0;
-      const avgPerCol = colStats.reduce((a, b) => a + b.correct, 0) / Math.max(1, colIdx + 1);
-      const usedCols = colStats.slice(0, colIdx + 1);
-      const variance = usedCols.reduce((a, b) => a + Math.pow(b.correct - avgPerCol, 2), 0) / Math.max(1, usedCols.length);
-      const stdDev = Math.sqrt(variance);
-      const stability = avgPerCol > 0 ? Math.max(0, Math.min(100, Math.round(100 - (stdDev / avgPerCol) * 100))) : 0;
-
-      const log = {
-        type: 'Kraepelin/Pauli',
-        correct: totalCorrect,
-        wrong: totalWrong,
-        accuracy,
-        stability,
-        columns: totalCols,
-        secPerCol,
-        detail: usedCols
-      };
-      try {
-        await onLogSaved(log);
-        toast('Hasil Kraepelin tersimpan!');
-      } catch { /* ignore */ }
-
-      stage.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Hasil Tes Kraepelin / Pauli</h3>
-              <p class="card-desc">Analisis kecepatan, akurasi, dan konsistensi grafik kerja per kolom.</p>
-            </div>
-            <button class="btn btn-primary" id="krAgainBtn">Latihan Lagi</button>
-          </div>
-          <div class="grid-4 mt-2">
-            <div class="kpi-card"><div class="kpi-label">Total Benar</div><div class="kpi-value" style="color:var(--green);">${totalCorrect}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Total Salah</div><div class="kpi-value" style="color:var(--red);">${totalWrong}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Akurasi</div><div class="kpi-value">${accuracy}%</div></div>
-            <div class="kpi-card"><div class="kpi-label">Stabilitas Grafik</div><div class="kpi-value" style="color:var(--gold);">${stability}%</div></div>
-          </div>
-          <div class="mt-3">
-            <h4 class="small muted mb-2">Kurva Performa per Kolom (Benar)</h4>
-            ${renderKraepelinCurve(usedCols)}
-          </div>
-        </div>
-      `;
-      stage.querySelector('#krAgainBtn').addEventListener('click', () => renderKraepelinIntro(stage));
-    }
-
-    cleanup();
-    activeKeyHandler = onKey;
-    window.addEventListener('keydown', onKey);
-    paint();
-    timerId = setInterval(() => {
-      timeLeft--;
-      if (timeLeft <= 0) {
-        if (colIdx < totalCols - 1) {
-          colIdx++;
-          timeLeft = secPerCol;
-          topNum = 1 + Math.floor(Math.random() * 9);
-          botNum = 1 + Math.floor(Math.random() * 9);
-        } else {
-          finish();
-          return;
-        }
-      }
-      paint();
-    }, 1000);
   }
 
   function renderKecermatanIntro(stage) {
@@ -287,115 +455,10 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
       </div>
     `;
     stage.querySelector('#kcStartBtn').addEventListener('click', () => {
-      startKecermatan(stage, Number(stage.querySelector('#kcDur').value), stage.querySelector('#kcMode').value);
+      const duration = Number(stage.querySelector('#kcDur').value);
+      const mode = stage.querySelector('#kcMode').value;
+      if (onStartTest) onStartTest('kecermatan', { duration, mode }, strictMode);
     });
-  }
-
-  function startKecermatan(stage, duration, mode) {
-    const sets = {
-      symbols: [['◆', '▲', '●', '★', '■'], ['⊕', '⊗', '◇', '▽', '⬟'], ['♣', '♠', '♥', '♦', '✦']],
-      letters: [['p', 'q', 'b', 'd', 'o'], ['M', 'W', 'N', 'V', 'Z'], ['E', 'F', 'L', 'T', 'I']],
-      digits: [['2', '5', '8', '6', '9'], ['1', '7', '4', '0', '3']]
-    };
-    const keys = ['A', 'B', 'C', 'D', 'E'];
-    let pool = sets[mode][Math.floor(Math.random() * sets[mode].length)];
-    let missingIdx = 0;
-    let promptSyms = [];
-    let correct = 0;
-    let wrong = 0;
-    let timeLeft = duration;
-    let finished = false;
-
-    function nextRound() {
-      if ((correct + wrong) % 12 === 0 && (correct + wrong) > 0) {
-        pool = sets[mode][Math.floor(Math.random() * sets[mode].length)];
-      }
-      missingIdx = Math.floor(Math.random() * 5);
-      promptSyms = shuffle(pool.filter((_, i) => i !== missingIdx));
-    }
-
-    function answer(idx) {
-      if (idx === missingIdx) correct++;
-      else wrong++;
-      nextRound();
-      paint();
-    }
-
-    function onKey(e) {
-      if (isKeyBlocked(e)) return;
-      const k = e.key.toUpperCase();
-      if (keys.includes(k)) { e.preventDefault(); answer(keys.indexOf(k)); }
-      else if (k >= '1' && k <= '5') { e.preventDefault(); answer(Number(k) - 1); }
-    }
-
-    function paint() {
-      stage.innerHTML = `
-        <div class="card">
-          <div class="flex-between mb-2">
-            <div>
-              <span class="badge badge-pass">Benar: ${correct}</span>
-              <span class="badge badge-fail">Salah: ${wrong}</span>
-            </div>
-            <div class="flex-center">
-              <strong class="mono" style="font-size:1.2rem;color:${timeLeft <= 10 ? 'var(--red)' : 'var(--text)'};">${timeLeft}d</strong>
-              <button class="btn btn-sm btn-danger" id="kcStopBtn">Akhiri</button>
-            </div>
-          </div>
-          <div class="kraepelin-stage">
-            <div class="xs muted" style="font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Tabel Referensi</div>
-            <div class="kecermatan-ref">
-              ${pool.map((s, i) => `<div class="kc-cell"><div class="kc-sym">${s}</div><div class="kc-lbl">${keys[i]} (${i + 1})</div></div>`).join('')}
-            </div>
-            <div class="xs muted mt-2">Manakah simbol yang <strong>HILANG</strong> di bawah ini?</div>
-            <div class="kc-prompt">${promptSyms.map((s) => `<span>${s}</span>`).join('')}</div>
-            <div class="flex flex-wrap gap-2">
-              ${keys.map((k, i) => `<button class="btn btn-secondary" style="min-width:64px;font-family:var(--mono);" data-kci="${i}">${k}</button>`).join('')}
-            </div>
-          </div>
-        </div>
-      `;
-      stage.querySelectorAll('[data-kci]').forEach((b) => b.addEventListener('click', () => answer(Number(b.dataset.kci))));
-      stage.querySelector('#kcStopBtn').addEventListener('click', finish);
-    }
-
-    async function finish() {
-      if (finished) return;
-      finished = true;
-      cleanup();
-      const total = correct + wrong;
-      const accuracy = total ? Math.round((correct / total) * 100) : 0;
-      const rpm = Math.round((total / Math.max(1, duration - timeLeft)) * 60);
-      try {
-        await onLogSaved({ type: `Kecermatan (${mode})`, correct, wrong, accuracy, stability: rpm, columns: 1, secPerCol: duration });
-        toast('Hasil Kecermatan tersimpan!');
-      } catch { /* ignore */ }
-      stage.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <div><h3 class="card-title">Hasil Tes Kecermatan</h3><p class="card-desc">Evaluasi ketelitian dan kecepatan pemindaian simbol.</p></div>
-            <button class="btn btn-primary" id="kcAgainBtn">Latihan Lagi</button>
-          </div>
-          <div class="grid-4 mt-2">
-            <div class="kpi-card"><div class="kpi-label">Benar</div><div class="kpi-value" style="color:var(--green);">${correct}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Salah</div><div class="kpi-value" style="color:var(--red);">${wrong}</div></div>
-            <div class="kpi-card"><div class="kpi-label">Akurasi</div><div class="kpi-value">${accuracy}%</div></div>
-            <div class="kpi-card"><div class="kpi-label">Kecepatan</div><div class="kpi-value" style="color:var(--gold);">${rpm}/mnt</div></div>
-          </div>
-        </div>
-      `;
-      stage.querySelector('#kcAgainBtn').addEventListener('click', () => renderKecermatanIntro(stage));
-    }
-
-    nextRound();
-    cleanup();
-    activeKeyHandler = onKey;
-    window.addEventListener('keydown', onKey);
-    paint();
-    timerId = setInterval(() => {
-      timeLeft--;
-      if (timeLeft <= 0) finish();
-      else paint();
-    }, 1000);
   }
 
   function renderHistoryTab(stage, logs) {
@@ -404,13 +467,17 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
         <div class="card">
           <h3 class="card-title mb-2">Riwayat Sesi Psikotes</h3>
           ${logs.length ? `<div class="table-wrap"><table class="data-table">
-            <thead><tr><th>Waktu</th><th>Jenis</th><th>Benar / Salah</th><th>Akurasi</th><th>Skor Stabil/RPM</th></tr></thead>
+            <thead><tr><th>Waktu</th><th>Jenis</th><th>Benar / Salah</th><th>Akurasi</th><th>Skor</th><th></th></tr></thead>
             <tbody>${logs.map((l) => `<tr>
               <td class="xs muted">${new Date(l.createdAt).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</td>
               <td><strong>${esc(l.type)}</strong></td>
               <td class="mono"><span style="color:var(--green);">${l.correct}</span> / <span style="color:var(--red);">${l.wrong}</span></td>
               <td class="mono">${l.accuracy}%</td>
               <td class="mono">${l.stability}${String(l.type).startsWith('Kecermatan') ? '/mnt' : '%'}</td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-sm btn-secondary" data-view-psi="${esc(l.id)}">Hasil</button>
+                <button class="btn btn-sm btn-ghost" style="color:var(--red);" data-del-psi="${esc(l.id)}">Hapus</button>
+              </td>
             </tr>`).join('')}</tbody>
           </table></div>` : `<p class="muted small">Belum ada sesi Psikotes yang tersimpan.</p>`}
         </div>
@@ -425,8 +492,23 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
         </div>
       </div>
     `;
+
+    stage.querySelectorAll('[data-view-psi]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const log = (progress.psikotesLogs || []).find((x) => x.id === b.dataset.viewPsi);
+        if (log && onViewLog) onViewLog(log);
+      });
+    });
+    stage.querySelectorAll('[data-del-psi]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        if (onDeleteLog) {
+          await onDeleteLog(b.dataset.delPsi);
+          renderShell();
+        }
+      });
+    });
   }
 
   renderShell();
-  return cleanup;
+  return null;
 }

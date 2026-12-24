@@ -358,6 +358,18 @@ export const api = {
     );
   },
 
+  deletePsikotesLog(id) {
+    return withLocalFallback(
+      () => request(`/api/psikotes-log/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+      () => {
+        const progress = readLocalProgress();
+        progress.psikotesLogs = (progress.psikotesLogs || []).filter((l) => l.id !== id);
+        writeLocalProgress(progress);
+        return { deleted: id, psikotesLogs: progress.psikotesLogs };
+      }
+    );
+  },
+
   updateTkk(payload) {
     return withLocalFallback(
       () => request('/api/tkk', { method: 'PUT', body: JSON.stringify(payload) }),

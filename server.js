@@ -421,6 +421,14 @@ export default async function requestHandler(req, res) {
       return sendJson(res, 201, { log: entry, psikotesLogs: progress.psikotesLogs });
     }
 
+    if (pathname.startsWith('/api/psikotes-log/') && method === 'DELETE') {
+      const id = decodeURIComponent(pathname.replace('/api/psikotes-log/', ''));
+      const progress = { ...defaultProgress(), ...readJson(PROGRESS_FILE, {}) };
+      progress.psikotesLogs = (progress.psikotesLogs || []).filter((l) => l.id !== id);
+      writeJsonAtomic(PROGRESS_FILE, progress);
+      return sendJson(res, 200, { deleted: id, psikotesLogs: progress.psikotesLogs });
+    }
+
     if (pathname === '/api/tkk' && method === 'PUT') {
       const body = await parseBody(req);
       const progress = { ...defaultProgress(), ...readJson(PROGRESS_FILE, {}) };
