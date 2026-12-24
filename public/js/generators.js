@@ -374,18 +374,20 @@ function genPerbandinganHots() {
 
   if (mode === 'kuadrat_neg') {
     const k = pick([3, 4, 5, 6, 7]);
-    const c = pick([-2, -1, 0, 1, 2]);
     const askCannot = Math.random() > 0.35;
     if (askCannot) {
+      const c = pick([-2, -1, 0]);
+      const yVal = k + c;
+      const posCmp = c === 0 ? 'P = Q' : 'P > Q';
       return {
         id: nextId('PQK'),
         category: 'TIU',
         topic: 'Numerik — Perbandingan Kuantitatif',
         difficulty: 'hots',
-        question: `Diketahui x² = ${k * k} dan y = ${k + c}.\n• P = x\n• Q = y\nManakah hubungan yang benar antara P dan Q?`,
+        question: `Diketahui x² = ${k * k} dan y = ${yVal}.\n• P = x\n• Q = y\nManakah hubungan yang benar antara P dan Q?`,
         options: optsStd,
         answer: 4,
-        explanation: `Jebakan klasik CPNS 2024! Dari x² = ${k * k}, maka x memiliki DUA nilai: x = +${k} atau x = −${k}. Jika c ≤ 0, saat x = +${k} bisa P ≥ Q, tetapi saat x = −${k} pasti P < Q. Jadi hubungan tidak dapat ditentukan tanpa syarat tanda x.`,
+        explanation: `Jebakan klasik CPNS 2024! Dari x² = ${k * k}, maka x memiliki DUA nilai: x = +${k} atau x = −${k}. Dengan y = ${yVal}: saat x = +${k} diperoleh ${posCmp}, tetapi saat x = −${k} diperoleh P < Q. Karena dua kasus memberi hubungan berbeda, informasi tidak cukup untuk menentukan hubungan.`,
         ref: 'TIU 2024 HOTS — Jebakan Persamaan Kuadrat',
         source: 'generator'
       };
@@ -454,6 +456,43 @@ function genPerbandinganHots() {
     };
   }
 
+  if (mode === 'diskon_vs_pct') {
+    const useDiskon = Math.random() > 0.5;
+    if (useDiskon) {
+      const d1 = pick([10, 20, 25, 30]);
+      const d2 = pick([10, 20]);
+      const base = 100;
+      const pVal = base * (1 - d1 / 100) * (1 - d2 / 100);
+      const qVal = base * (1 - (d1 + d2) / 100);
+      return {
+        id: nextId('PQD'),
+        category: 'TIU',
+        topic: 'Numerik — Perbandingan Kuantitatif',
+        difficulty: 'hots',
+        question: `Dua toko menjual barang identik dengan harga label awal yang sama.\n• P = Harga akhir setelah diskon bertingkat ${d1}% + ${d2}%\n• Q = Harga akhir setelah diskon tunggal ${d1 + d2}%\nManakah hubungan yang benar antara P dan Q?`,
+        options: optsStd,
+        answer: 0,
+        explanation: `Misalkan harga awal 100:\n• P = 100 × ${(1 - d1 / 100).toFixed(2)} × ${(1 - d2 / 100).toFixed(2)} = ${pVal.toFixed(1)}\n• Q = 100 × ${(1 - (d1 + d2) / 100).toFixed(2)} = ${qVal.toFixed(1)}\nDiskon bertingkat selalu memberi potongan lebih kecil daripada penjumlahan persennya (selisih ${(d1 * d2) / 100}%), sehingga P > Q.`,
+        ref: 'TIU 2024 HOTS — Diskon Bertingkat vs Tunggal',
+        source: 'generator'
+      };
+    }
+    const x = pick([10, 20, 25, 30]);
+    const pVal = 100 * (1 + x / 100) * (1 - x / 100);
+    return {
+      id: nextId('PQD'),
+      category: 'TIU',
+      topic: 'Numerik — Perbandingan Kuantitatif',
+      difficulty: 'hots',
+      question: `Harga sebuah barang awalnya bernilai Q (Q > 0).\n• P = Harga akhir setelah naik ${x}%, lalu turun ${x}%\n• Q = Harga awal sebelum perubahan\nManakah hubungan yang benar antara P dan Q?`,
+      options: optsStd,
+      answer: 1,
+      explanation: `Ambil harga awal Q = 100:\n• P = 100 × ${(1 + x / 100).toFixed(2)} × ${(1 - x / 100).toFixed(2)} = ${pVal.toFixed(2)}\nKarena selalu turun sebesar (x²/100)% = ${(x * x) / 100}%, maka P < Q sehingga Q > P.`,
+      ref: 'TIU 2024 HOTS — Persentase Naik-Turun Simetris',
+      source: 'generator'
+    };
+  }
+
   // pecahan_x
   const isNeg = Math.random() > 0.5;
   return {
@@ -477,15 +516,13 @@ function genPerbandinganHots() {
 // 9. Analisis Tabel Data (SVG tajam!)
 function genTabelDataSvg() {
   const units = ['KPP Alpha', 'KPP Beta', 'KPP Gamma', 'KPP Delta'];
-  const rows = units.map((name) => {
+  const pcts = shuffle([76, 82, 88, 92, 96, 102, 108, 114]).slice(0, 4);
+  const rows = units.map((name, idx) => {
     const target = pick([200, 250, 300, 400, 500]);
-    const pct = pick([76, 82, 88, 92, 95, 102, 108, 114]);
+    const pct = pcts[idx];
     const real = Math.round((target * pct) / 100);
-    return { name, target, real, pct: Number(((real / target) * 100).toFixed(1)) };
+    return { name, target, real, pct };
   });
-  // Ensure unique max/min pct
-  const sorted = [...rows].sort((a, b) => b.pct - a.pct);
-  if (sorted[0].pct === sorted[1].pct) rows[0].real += 20;
   const best = [...rows].sort((a, b) => b.pct - a.pct)[0];
   const worst = [...rows].sort((a, b) => a.pct - b.pct)[0];
   const askBest = Math.random() > 0.45;
@@ -528,7 +565,7 @@ function genTabelDataSvg() {
 function genFiguralMatrix3x3() {
   const startRot = pick([0, 45, 90]);
   const rowStep = pick([45, 90]);
-  const colDotBase = randInt(1, 2);
+  const dec = Math.random() > 0.5;
 
   function cell(r, c, hidden = false) {
     const x = 14 + c * 94;
@@ -538,13 +575,12 @@ function genFiguralMatrix3x3() {
               <text x="${x + 42}" y="${y + 47}" text-anchor="middle" font-size="26" font-weight="800" fill="#b45309">?</text>`;
     }
     const rot = (startRot + r * 90 + c * rowStep) % 360;
-    const dots = colDotBase + r + c;
+    const dots = dec ? (5 - r - c) : (1 + r + c);
     const fills = ['#0f2942', '#c9972c', 'none'];
     const fill = fills[c];
-    const dotSvg = Array.from({ length: Math.min(dots, 5) }, (_, i) =>
+    const dotSvg = Array.from({ length: dots }, (_, i) =>
       `<circle cx="${x + 12 + i * 9}" cy="${y + 13}" r="3" fill="#dc2626"/>`
     ).join('');
-    // Show count badge if dots > 5? keep <= 5 by picking start=1..1
     return `
       <rect x="${x}" y="${y}" width="84" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.8"/>
       ${dotSvg}
@@ -561,7 +597,8 @@ function genFiguralMatrix3x3() {
     }
   }
   const ansRot = (startRot + 2 * 90 + 2 * rowStep) % 360;
-  const ansDots = Math.min(colDotBase + 4, 5);
+  const ansDots = dec ? 1 : 5;
+  const wrongDots = dec ? 2 : 4;
   const dirLabel = (deg) => ({ 0: 'Atas', 45: 'Kanan-Atas', 90: 'Kanan', 135: 'Kanan-Bawah', 180: 'Bawah', 225: 'Kiri-Bawah', 270: 'Kiri', 315: 'Kiri-Atas' }[deg] || `${deg}°`);
 
   const correctTxt = `Segitiga kosong (garis tepi), arah ${dirLabel(ansRot)} (${ansRot}°), ${ansDots} titik merah`;
@@ -569,7 +606,7 @@ function genFiguralMatrix3x3() {
     `Segitiga terisi biru, arah ${dirLabel(ansRot)} (${ansRot}°), ${ansDots} titik merah`,
     `Segitiga terisi emas, arah ${dirLabel((ansRot + 90) % 360)} (${(ansRot + 90) % 360}°), ${ansDots} titik merah`,
     `Segitiga kosong (garis tepi), arah ${dirLabel((ansRot + 90) % 360)} (${(ansRot + 90) % 360}°), ${ansDots} titik merah`,
-    `Segitiga kosong (garis tepi), arah ${dirLabel(ansRot)} (${ansRot}°), ${ansDots - 1} titik merah`
+    `Segitiga kosong (garis tepi), arah ${dirLabel(ansRot)} (${ansRot}°), ${wrongDots} titik merah`
   ];
   const opts = shuffle([correctTxt, ...wrongs]);
   const svg = `<svg viewBox="0 0 300 272" xmlns="http://www.w3.org/2000/svg" style="max-width:300px;">${body}</svg>`;
@@ -582,7 +619,7 @@ function genFiguralMatrix3x3() {
     svg,
     options: opts,
     answer: opts.indexOf(correctTxt),
-    explanation: `Cek 3 atribut serentak:\n1) Jenis isi mengikuti kolom: Kolom 1 = biru solid, Kolom 2 = emas solid, Kolom 3 = kosong/garis tepi.\n2) Rotasi segitiga: +${rowStep}° tiap kolom ke kanan & +90° tiap baris ke bawah → (${startRot}° + 180° + ${2 * rowStep}°) mod 360° = ${ansRot}° (${dirLabel(ansRot)}).\n3) Titik merah bertambah +1 ke kanan & +1 ke bawah (maks 5 titik) → ${ansDots} titik.`,
+    explanation: `Cek 3 atribut serentak:\n1) Jenis isi mengikuti kolom: Kolom 1 = biru solid, Kolom 2 = emas solid, Kolom 3 = kosong/garis tepi.\n2) Rotasi segitiga: +${rowStep}° tiap kolom ke kanan & +90° tiap baris ke bawah → (${startRot}° + 180° + ${2 * rowStep}°) mod 360° = ${ansRot}° (${dirLabel(ansRot)}).\n3) Titik merah ${dec ? 'berkurang −1' : 'bertambah +1'} ke kanan & ${dec ? '−1' : '+1'} ke bawah → ${ansDots} titik.`,
     ref: 'TIU 2024 HOTS — Figural Matriks 9 Kotak',
     source: 'generator'
   };
@@ -691,11 +728,13 @@ function genPerbandingan3Variabel() {
 // 12. Deret Tabel Angka SVG (3×3) — Kisi-kisi Baru CPNS 2026!
 function genDeretTabelSvg() {
   const op = pick(['mul_add', 'mul_sub', 'sq_diff']);
+  const aVals = shuffle([3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+  const bVals = shuffle([2, 3, 4, 5, 6, 7, 8]).slice(0, 3);
   const rows = [];
   let desc = '';
   for (let i = 0; i < 3; i++) {
-    const a = randInt(3, 9);
-    const b = randInt(2, 8);
+    const a = aVals[i];
+    const b = bVals[i];
     let c = 0;
     if (op === 'mul_add') {
       const k = 3;

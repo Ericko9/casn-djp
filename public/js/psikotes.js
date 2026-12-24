@@ -1,8 +1,27 @@
 import { renderKraepelinCurve } from './charts.js';
 
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function shuffle(arr) {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
 export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
   let activeTab = 'kraepelin';
   let timerId = null;
+  let activeKeyHandler = null;
 
   function stopTimer() {
     if (timerId) {
@@ -11,8 +30,24 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     }
   }
 
-  function renderShell() {
+  function cleanup() {
     stopTimer();
+    if (activeKeyHandler) {
+      window.removeEventListener('keydown', activeKeyHandler);
+      activeKeyHandler = null;
+    }
+  }
+
+  function isKeyBlocked(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return true;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return true;
+    if (!document.getElementById('modalBackdrop')?.classList.contains('hidden')) return true;
+    if (!document.getElementById('examOverlay')?.classList.contains('hidden')) return true;
+    return false;
+  }
+
+  function renderShell() {
+    cleanup();
     const recentLogs = (progress.psikotesLogs || []).slice(0, 8);
     container.innerHTML = `
       <div class="tabs">
@@ -86,9 +121,11 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     let botNum = 1 + Math.floor(Math.random() * 9);
     let totalCorrect = 0;
     let totalWrong = 0;
+    let finished = false;
     const colStats = Array.from({ length: totalCols }, () => ({ correct: 0, wrong: 0 }));
 
     function onKey(e) {
+      if (isKeyBlocked(e)) return;
       if (e.key >= '0' && e.key <= '9') {
         e.preventDefault();
         submitDigit(Number(e.key));
@@ -120,7 +157,7 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
               <span class="badge badge-fail">Salah: ${totalWrong}</span>
             </div>
             <div class="flex-center">
-              <strong class="mono" style="font-size:1.2rem;color:${timeLeft <= 5 ? 'var(--red)' : 'var(--navy)'};">${timeLeft}d</strong>
+              <strong class="mono" style="font-size:1.2rem;color:${timeLeft <= 5 ? 'var(--red)' : 'var(--text)'};">${timeLeft}d</strong>
               <button class="btn btn-sm btn-danger" id="krStopBtn">Akhiri</button>
             </div>
           </div>
@@ -145,8 +182,9 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     }
 
     async function finish() {
-      stopTimer();
-      window.removeEventListener('keydown', onKey);
+      if (finished) return;
+      finished = true;
+      cleanup();
       const totalAns = totalCorrect + totalWrong;
       const accuracy = totalAns ? Math.round((totalCorrect / totalAns) * 100) : 0;
       const avgPerCol = colStats.reduce((a, b) => a + b.correct, 0) / Math.max(1, colIdx + 1);
@@ -194,6 +232,8 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
       stage.querySelector('#krAgainBtn').addEventListener('click', () => renderKraepelinIntro(stage));
     }
 
+    cleanup();
+    activeKeyHandler = onKey;
     window.addEventListener('keydown', onKey);
     paint();
     timerId = setInterval(() => {
@@ -264,13 +304,14 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     let correct = 0;
     let wrong = 0;
     let timeLeft = duration;
+    let finished = false;
 
     function nextRound() {
       if ((correct + wrong) % 12 === 0 && (correct + wrong) > 0) {
         pool = sets[mode][Math.floor(Math.random() * sets[mode].length)];
       }
       missingIdx = Math.floor(Math.random() * 5);
-      promptSyms = pool.filter((_, i) => i !== missingIdx).sort(() => Math.random() - 0.5);
+      promptSyms = shuffle(pool.filter((_, i) => i !== missingIdx));
     }
 
     function answer(idx) {
@@ -281,6 +322,7 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     }
 
     function onKey(e) {
+      if (isKeyBlocked(e)) return;
       const k = e.key.toUpperCase();
       if (keys.includes(k)) { e.preventDefault(); answer(keys.indexOf(k)); }
       else if (k >= '1' && k <= '5') { e.preventDefault(); answer(Number(k) - 1); }
@@ -295,7 +337,7 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
               <span class="badge badge-fail">Salah: ${wrong}</span>
             </div>
             <div class="flex-center">
-              <strong class="mono" style="font-size:1.2rem;color:${timeLeft <= 10 ? 'var(--red)' : 'var(--navy)'};">${timeLeft}d</strong>
+              <strong class="mono" style="font-size:1.2rem;color:${timeLeft <= 10 ? 'var(--red)' : 'var(--text)'};">${timeLeft}d</strong>
               <button class="btn btn-sm btn-danger" id="kcStopBtn">Akhiri</button>
             </div>
           </div>
@@ -317,8 +359,9 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     }
 
     async function finish() {
-      stopTimer();
-      window.removeEventListener('keydown', onKey);
+      if (finished) return;
+      finished = true;
+      cleanup();
       const total = correct + wrong;
       const accuracy = total ? Math.round((correct / total) * 100) : 0;
       const rpm = Math.round((total / Math.max(1, duration - timeLeft)) * 60);
@@ -344,6 +387,8 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
     }
 
     nextRound();
+    cleanup();
+    activeKeyHandler = onKey;
     window.addEventListener('keydown', onKey);
     paint();
     timerId = setInterval(() => {
@@ -362,7 +407,7 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
             <thead><tr><th>Waktu</th><th>Jenis</th><th>Benar / Salah</th><th>Akurasi</th><th>Skor Stabil/RPM</th></tr></thead>
             <tbody>${logs.map((l) => `<tr>
               <td class="xs muted">${new Date(l.createdAt).toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' })}</td>
-              <td><strong>${l.type}</strong></td>
+              <td><strong>${esc(l.type)}</strong></td>
               <td class="mono"><span style="color:var(--green);">${l.correct}</span> / <span style="color:var(--red);">${l.wrong}</span></td>
               <td class="mono">${l.accuracy}%</td>
               <td class="mono">${l.stability}${String(l.type).startsWith('Kecermatan') ? '/mnt' : '%'}</td>
@@ -383,5 +428,5 @@ export function mountPsikotesView(container, { progress, onLogSaved, toast }) {
   }
 
   renderShell();
-  return stopTimer;
+  return cleanup;
 }

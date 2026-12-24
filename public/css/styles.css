@@ -581,6 +581,20 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
   line-height: 1.6;
 }
 .explain-box > strong:first-child { display: block; margin-bottom: 4px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--amber); }
+.explain-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.exam-pause-card {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  width: min(460px, 100%);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 26px;
+  box-shadow: var(--shadow-lg);
+}
+.sidebar-backdrop { display: none; }
 
 .q-footer {
   margin-top: auto;
@@ -785,6 +799,7 @@ table.data-table tr:hover td { background: var(--surface-alt); }
   margin-bottom: 12px;
 }
 .review-card.is-correct { border-left: 4px solid var(--green); }
+.review-card.is-partial { border-left: 4px solid var(--gold); }
 .review-card.is-wrong { border-left: 4px solid var(--red); }
 
 /* ===== CALCULATOR SLIDERS ===== */
@@ -813,6 +828,14 @@ table.data-table tr:hover td { background: var(--surface-alt); }
     box-shadow: var(--shadow-lg);
   }
   .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(9, 20, 32, 0.5);
+    backdrop-filter: blur(2px);
+  }
   .topbar { padding: 10px 12px; gap: 8px; }
   .page-title { font-size: 1.02rem; }
   .page-subtitle { display: none; }

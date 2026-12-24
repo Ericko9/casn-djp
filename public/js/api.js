@@ -69,6 +69,14 @@ function recordStudyDay(progress) {
   }
 }
 
+function isSafeSvg(svg) {
+  if (typeof svg !== 'string') return false;
+  const trimmed = svg.trim();
+  if (!trimmed.startsWith('<svg')) return false;
+  if (/<script\b|<foreignObject\b|\bon[a-z]+\s*=|javascript:/i.test(trimmed)) return false;
+  return true;
+}
+
 function normalizeCustomQuestion(raw) {
   const validCategories = ['TWK', 'TIU', 'TKP', 'SKB_IT', 'SKB_KEBIJAKAN'];
   const category = String(raw.category || '').toUpperCase().trim();
@@ -94,7 +102,7 @@ function normalizeCustomQuestion(raw) {
     ref: String(raw.ref || 'Catatan Pribadi / FR').trim(),
     source: 'kustom'
   };
-  if (raw.svg && typeof raw.svg === 'string' && raw.svg.trim().startsWith('<svg')) {
+  if (isSafeSvg(raw.svg)) {
     normalized.svg = raw.svg.trim();
   }
   if (category === 'TKP') {

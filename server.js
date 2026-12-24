@@ -109,9 +109,18 @@ function readJson(filePath, fallback) {
 }
 
 function writeJsonAtomic(filePath, data) {
-  const tmp = `${filePath}.${process.pid}.tmp`;
+  const unique = `${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2, 8)}`;
+  const tmp = `${filePath}.${unique}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data, null, 2), 'utf8');
   fs.renameSync(tmp, filePath);
+}
+
+function isSafeSvg(svg) {
+  if (typeof svg !== 'string') return false;
+  const trimmed = svg.trim();
+  if (!trimmed.startsWith('<svg')) return false;
+  if (/<script\b|<foreignObject\b|\bon[a-z]+\s*=|javascript:/i.test(trimmed)) return false;
+  return true;
 }
 
 function loadAllQuestions() {
@@ -186,7 +195,7 @@ function normalizeCustomQuestion(raw) {
     ref: String(raw.ref || 'Catatan Pribadi / FR').trim(),
     source: 'kustom'
   };
-  if (raw.svg && typeof raw.svg === 'string' && raw.svg.trim().startsWith('<svg')) {
+  if (isSafeSvg(raw.svg)) {
     normalized.svg = raw.svg.trim();
   }
   if (category === 'TKP') {
@@ -218,7 +227,7 @@ function recordStudyDay(progress) {
 function serveStatic(reqPath, res) {
   const cleanPath = reqPath === '/' ? '/index.html' : reqPath;
   const resolved = path.normalize(path.join(PUBLIC_DIR, cleanPath));
-  if (!resolved.startsWith(PUBLIC_DIR)) {
+  if (resolved !== PUBLIC_DIR && !resolved.startsWith(PUBLIC_DIR + path.sep)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -319,10 +328,6 @@ export default async function requestHandler(req, res) {
       }
       writeJsonAtomic(CUSTOM_Q_FILE, filtered);
       return sendJson(res, 200, { deleted: id });
-    }
-
-    if (pathname === '/api/materi' && method === 'GET') {
-      return sendJson(res, 200, { modules: readJson(MATERI_FILE, []) });
     }
 
     if (pathname === '/api/progress' && method === 'GET') {

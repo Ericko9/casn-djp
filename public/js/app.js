@@ -60,6 +60,7 @@ const state = {
     count: 10,
     instant: true
   },
+  strictMode: false,
   bankFilter: { search: '', category: 'ALL', source: 'ALL', difficulty: 'ALL' },
   materiFilter: 'ALL'
 };
@@ -146,6 +147,7 @@ function toast(msg) {
 function openModal(html) {
   const bd = document.getElementById('modalBackdrop');
   const card = document.getElementById('modalCard');
+  card.style.width = '';
   card.innerHTML = html;
   bd.classList.remove('hidden');
   return card;
@@ -153,6 +155,7 @@ function openModal(html) {
 
 function closeModal() {
   document.getElementById('modalBackdrop').classList.add('hidden');
+  document.getElementById('modalCard').style.width = '';
 }
 
 function computeTopicMastery() {
@@ -218,8 +221,8 @@ function pickByCategory(cat, count, excludeIds = new Set()) {
 async function init() {
   bindShellEvents();
   try {
-    const [meta, qRes, mRes, progress] = await Promise.all([
-      api.getMeta(),
+    const meta = await api.getMeta();
+    const [qRes, mRes, progress] = await Promise.all([
       api.getQuestions('ALL'),
       api.getMateri(),
       api.getProgress()
@@ -255,15 +258,26 @@ function updateChrome() {
   if (streakEl) streakEl.textContent = `${calcStreak(state.progress?.studyDays)} hari`;
 }
 
+function openSidebar() {
+  document.getElementById('sidebar')?.classList.add('open');
+  document.getElementById('sidebarBackdrop')?.classList.remove('hidden');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar')?.classList.remove('open');
+  document.getElementById('sidebarBackdrop')?.classList.add('hidden');
+}
+
 function bindShellEvents() {
   document.querySelectorAll('#navList .nav-item').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.getElementById('sidebar').classList.remove('open');
+      closeSidebar();
       navigate(btn.dataset.view);
     });
   });
-  document.getElementById('openSidebarBtn').addEventListener('click', () => document.getElementById('sidebar').classList.add('open'));
-  document.getElementById('closeSidebarBtn').addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
+  document.getElementById('openSidebarBtn').addEventListener('click', openSidebar);
+  document.getElementById('closeSidebarBtn').addEventListener('click', closeSidebar);
+  document.getElementById('sidebarBackdrop')?.addEventListener('click', closeSidebar);
   document.getElementById('quickStartBtn').addEventListener('click', () => navigate('tryout'));
   document.getElementById('themeToggle').addEventListener('click', async () => {
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -275,6 +289,17 @@ function bindShellEvents() {
   });
   document.getElementById('modalBackdrop').addEventListener('click', (e) => {
     if (e.target.id === 'modalBackdrop') closeModal();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const modalOpen = !document.getElementById('modalBackdrop').classList.contains('hidden');
+    if (modalOpen) {
+      closeModal();
+      return;
+    }
+    if (document.getElementById('sidebar')?.classList.contains('open')) {
+      closeSidebar();
+    }
   });
 }
 
@@ -315,6 +340,7 @@ function renderDashboard(container) {
   const attempts = state.progress.attempts || [];
   const skdAttempts = attempts.filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots');
   const skbAttempts = attempts.filter((a) => String(a.type).startsWith('skb_'));
+  const drillAttempts = attempts.filter((a) => String(a.type).startsWith('drill_'));
   const latestSkd = getLatestSkdScore();
   const latestSkb = getLatestSkbPct();
   const doneChecks = TKK_CHECKLIST_ITEMS.filter((i) => state.progress.tkk?.checklist?.[i.id]).length;
@@ -350,7 +376,7 @@ function renderDashboard(container) {
       <div class="kpi-card">
         <div class="kpi-label">Total Sesi Selesai</div>
         <div class="kpi-value">${attempts.length}</div>
-        <div class="kpi-sub">${skdAttempts.length} SKD · ${skbAttempts.length} SKB / Drill</div>
+        <div class="kpi-sub">${skdAttempts.length} SKD · ${skbAttempts.length} SKB · ${drillAttempts.length} Latihan</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Estimasi SKD Terakhir</div>
@@ -411,13 +437,15 @@ function renderDashboard(container) {
         <div class="timeline">
           ${f.jadwal.map((j) => {
             const d = daysUntil(j.start);
+            const endDiff = daysUntil(j.end);
+            const statusText = endDiff < 0 ? 'Selesai' : (d > 0 ? `H-${d}` : 'Aktif');
             return `<div class="timeline-item ${d > 0 && d <= 50 ? 'upcoming' : ''}">
               <span class="tl-dot"></span>
               <div>
                 <div class="tl-label">${esc(j.label)}</div>
                 <div class="tl-date">${j.start} s.d. ${j.end}</div>
               </div>
-              <div class="tl-days">${d > 0 ? `H-${d}` : 'Aktif'}</div>
+              <div class="tl-days">${statusText}</div>
             </div>`;
           }).join('')}
         </div>
@@ -453,7 +481,7 @@ function renderDashboard(container) {
           <thead><tr><th>Sesi</th><th>Skor</th><th>Status</th><th></th></tr></thead>
           <tbody>${attempts.slice(0, 5).map((a) => `<tr>
             <td><strong>${esc(a.title)}</strong><div class="xs muted">${new Date(a.createdAt).toLocaleDateString('id-ID')}</div></td>
-            <td class="mono"><strong>${a.summary.displayScore}</strong></td>
+            <td class="mono"><strong>${esc(a.summary.displayScore)}</strong></td>
             <td>${a.summary.pass === true ? '<span class="badge badge-pass">Lulus</span>' : a.summary.pass === false ? '<span class="badge badge-fail">Belum</span>' : '<span class="badge">Latihan</span>'}</td>
             <td><button class="btn btn-sm btn-ghost" data-open-att="${esc(a.id)}">Pembahasan</button></td>
           </tr>`).join('')}</tbody>
@@ -525,7 +553,7 @@ function renderTryoutHub(container) {
             <option value="disabilitas" ${state.progress.profile.jalur === 'disabilitas' ? 'selected' : ''}>Disabilitas/Papua (Total≥286, TIU≥60)</option>
           </select>
           <label class="flex-center small" style="cursor:pointer;white-space:nowrap;">
-            <input type="checkbox" id="simStrict" /> Mode Ketat (tanpa jeda)
+            <input type="checkbox" id="simStrict" ${state.strictMode ? 'checked' : ''} /> Mode Ketat (tanpa jeda)
           </label>
         </div>
       </div>
@@ -633,9 +661,13 @@ function renderTryoutHub(container) {
     try { await api.saveProgress({ profile: state.progress.profile }); } catch { /* ignore */ }
   });
 
+  container.querySelector('#simStrict').addEventListener('change', (e) => {
+    state.strictMode = e.target.checked;
+  });
+
   container.querySelectorAll('[data-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const strict = container.querySelector('#simStrict').checked;
+      const strict = Boolean(state.strictMode);
       startPreset(btn.dataset.preset, { strict });
     });
   });
@@ -760,7 +792,7 @@ function renderDrillHub(container) {
           <p class="small muted" style="padding-top:6px;">
             ${cfg.mode === 'wrong' ? 'Menampilkan soal-soal yang sebelumnya pernah salah dijawab (atau TKP bukan skor 5).' : ''}
             ${cfg.mode === 'bookmark' ? 'Menampilkan soal-soal yang Anda tandai dengan tombol Bookmark.' : ''}
-            ${cfg.mode === 'gen_tiu' ? 'Setiap sesi menghasilkan soal baru terverifikasi otomatis: deret angka, pecahan istimewa, pekerja-hari, kecepatan, perbandingan P vs Q, dan figural SVG!' : ''}
+            ${cfg.mode === 'gen_tiu' ? 'Setiap sesi menghasilkan soal baru terverifikasi otomatis: deret angka, deret tabel SVG, pecahan istimewa, pekerja-hari, kecepatan, perbandingan P vs Q &amp; 3 variabel (P, Q, R), serta matriks 3×3 SVG!' : ''}
           </p>
         </div>`}
         <div>
@@ -889,13 +921,15 @@ function launchExam({ type, title, questions, durationSec, instant = false, stri
   }
 
   function onKey(e) {
-    if (!state.exam || document.getElementById('modalBackdrop').classList.contains('hidden') === false) return;
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (!state.exam || !document.getElementById('modalBackdrop').classList.contains('hidden')) return;
+    if (state.exam.paused) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return;
     const k = e.key.toUpperCase();
     if (KEYS.includes(k)) { selectAnswer(KEYS.indexOf(k)); }
     else if (k >= '1' && k <= '5') { selectAnswer(Number(k) - 1); }
-    else if (e.key === 'ArrowRight') { moveTo(state.exam.idx + 1); }
-    else if (e.key === 'ArrowLeft') { moveTo(state.exam.idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); moveTo(state.exam.idx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); moveTo(state.exam.idx - 1); }
     else if (k === 'R') { toggleDoubt(); }
     else if (k === 'B') { toggleExamBookmark(); }
   }
@@ -903,26 +937,26 @@ function launchExam({ type, title, questions, durationSec, instant = false, stri
   state.exam.onKey = onKey;
   state.exam.timerId = setInterval(tick, 1000);
   window.addEventListener('keydown', onKey);
-  renderExam();
+  renderExam({ resetScroll: true });
 }
 
 function selectAnswer(optIdx) {
   const ex = state.exam;
-  if (!ex) return;
+  if (!ex || ex.paused) return;
   ex.answers[ex.idx] = optIdx;
   renderExam();
 }
 
 function moveTo(nextIdx) {
   const ex = state.exam;
-  if (!ex || nextIdx < 0 || nextIdx >= ex.questions.length) return;
+  if (!ex || ex.paused || nextIdx < 0 || nextIdx >= ex.questions.length) return;
   ex.idx = nextIdx;
-  renderExam();
+  renderExam({ resetScroll: true });
 }
 
 function toggleDoubt() {
   const ex = state.exam;
-  if (!ex) return;
+  if (!ex || ex.paused) return;
   if (ex.doubts.has(ex.idx)) ex.doubts.delete(ex.idx);
   else ex.doubts.add(ex.idx);
   renderExam();
@@ -930,7 +964,7 @@ function toggleDoubt() {
 
 async function toggleExamBookmark() {
   const ex = state.exam;
-  if (!ex) return;
+  if (!ex || ex.paused) return;
   const q = ex.questions[ex.idx];
   if (String(q.id).startsWith('GEN-')) return toast('Soal generator acak tidak dapat di-bookmark.');
   try {
@@ -943,10 +977,12 @@ async function toggleExamBookmark() {
   }
 }
 
-function renderExam() {
+function renderExam({ resetScroll = false } = {}) {
   const ex = state.exam;
   if (!ex) return;
   const overlay = document.getElementById('examOverlay');
+  const prevBodyScroll = resetScroll ? 0 : (overlay.querySelector('.exam-body')?.scrollTop || 0);
+  const prevPaneScroll = resetScroll ? 0 : (overlay.querySelector('.question-pane')?.scrollTop || 0);
   const q = ex.questions[ex.idx];
   const chosen = ex.answers[ex.idx];
   const reveal = ex.instant && chosen !== null;
@@ -963,13 +999,21 @@ function renderExam() {
         <span>${esc(state.progress.profile?.name || 'Peserta')} · ${esc(state.meta.formation.kode)} · Soal ${ex.idx + 1} dari ${ex.questions.length}</span>
       </div>
       <div class="flex-center gap-2">
-        <div class="exam-timer ${ex.leftSec <= 120 || ratio <= 0.05 ? 'danger' : ratio <= 0.15 ? 'warn' : ''}" id="examTimer">${formatClock(ex.leftSec)}</div>
+        <div class="exam-timer ${ex.paused ? 'warn' : (ex.leftSec <= 120 || ratio <= 0.05 ? 'danger' : ratio <= 0.15 ? 'warn' : '')}" id="examTimer">${ex.paused ? `JEDA · ${formatClock(ex.leftSec)}` : formatClock(ex.leftSec)}</div>
         ${!ex.strict ? `<button class="btn btn-sm btn-secondary" id="pauseBtn">${ex.paused ? 'Lanjut' : 'Jeda'}</button>` : ''}
         <button class="btn btn-sm btn-danger" id="exitExamBtn">Keluar</button>
         <button class="btn btn-sm btn-gold" id="submitExamBtn">Selesai &amp; Nilai</button>
       </div>
     </div>
     <div class="exam-body">
+      ${ex.paused ? `
+        <section class="exam-pause-card">
+          <div class="badge badge-warn mb-2">TIMER DIHENTIKAN</div>
+          <h3 class="card-title" style="font-size:1.3rem;">Ujian Sedang Dijeda</h3>
+          <p class="small muted mt-2">Soal dan pilihan jawaban disembunyikan sementara agar simulasi tetap adil. Klik tombol di bawah untuk melanjutkan sisa waktu <strong>${formatClock(ex.leftSec)}</strong>.</p>
+          <button class="btn btn-gold btn-lg mt-3" id="resumeExamBtn">Lanjutkan Ujian</button>
+        </section>
+      ` : `
       <section class="question-pane">
         <div class="q-head">
           <div class="flex-center flex-wrap">
@@ -1012,7 +1056,7 @@ function renderExam() {
 
         ${reveal ? `<div class="explain-box">
           <strong>Pembahasan ${q.category === 'TKP' ? `(Skor Anda: ${q.scores[chosen]}/5)` : (chosen === q.answer ? '· Jawaban Benar!' : `· Kunci: ${KEYS[q.answer]}`)}</strong>
-          ${esc(q.explanation)}
+          <div class="explain-body">${renderInline(q.explanation)}</div>
           ${q.ref ? `<div class="xs muted mt-1">Referensi: ${esc(q.ref)}</div>` : ''}
         </div>` : ''}
 
@@ -1055,16 +1099,28 @@ function renderExam() {
           Tips: Gunakan <code>A–E</code> / <code>1–5</code> untuk memilih, <code>← →</code> navigasi cepat, <code>R</code> ragu-ragu.
         </div>
       </aside>
+      `}
     </div>
   `;
 
+  if (!ex.paused && !resetScroll) {
+    const bodyEl = overlay.querySelector('.exam-body');
+    const paneEl = overlay.querySelector('.question-pane');
+    if (bodyEl) bodyEl.scrollTop = prevBodyScroll;
+    if (paneEl) paneEl.scrollTop = prevPaneScroll;
+  }
+
+  overlay.querySelector('#resumeExamBtn')?.addEventListener('click', () => {
+    ex.paused = false;
+    renderExam();
+  });
   overlay.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => selectAnswer(Number(b.dataset.opt))));
   overlay.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => moveTo(Number(b.dataset.jump))));
-  overlay.querySelector('#prevBtn').addEventListener('click', () => moveTo(ex.idx - 1));
+  overlay.querySelector('#prevBtn')?.addEventListener('click', () => moveTo(ex.idx - 1));
   overlay.querySelector('#nextBtn')?.addEventListener('click', () => moveTo(ex.idx + 1));
   overlay.querySelector('#nextFinishBtn')?.addEventListener('click', confirmSubmitExam);
-  overlay.querySelector('#doubtBtn').addEventListener('click', toggleDoubt);
-  overlay.querySelector('#bmBtn').addEventListener('click', toggleExamBookmark);
+  overlay.querySelector('#doubtBtn')?.addEventListener('click', toggleDoubt);
+  overlay.querySelector('#bmBtn')?.addEventListener('click', toggleExamBookmark);
   overlay.querySelector('#submitExamBtn').addEventListener('click', confirmSubmitExam);
   overlay.querySelector('#pauseBtn')?.addEventListener('click', () => {
     ex.paused = !ex.paused;
@@ -1193,6 +1249,13 @@ async function finishExam() {
     passDetail = `Skor SKB ${pct}% (Target: ${state.progress.profile?.targetSkb || 75}%)`;
   }
 
+  const isTkpOnly = !isSkd && !isSkb && catMax.TKP > 0 && catMax.TKP === maxScore;
+  const displayScore = isSkd
+    ? `${totalScore}/${maxScore}`
+    : isTkpOnly
+      ? `${pct}% (${totalScore}/${maxScore} pt)`
+      : `${pct}% (${correctCount}/${ex.questions.length})`;
+
   const attempt = {
     type: ex.type,
     title: ex.title,
@@ -1207,7 +1270,7 @@ async function finishExam() {
       catMax,
       pass,
       passDetail,
-      displayScore: isSkd ? `${totalScore}/${maxScore}` : `${pct}% (${correctCount}/${ex.questions.length})`
+      displayScore
     },
     questionOutcomes
   };
@@ -1230,6 +1293,11 @@ async function finishExam() {
 function openReportModal(attempt) {
   const s = attempt.summary;
   const isSkd = attempt.type === 'skd_full' || attempt.type === 'skd_mini' || attempt.type === 'skd_hots';
+  const isSkb = String(attempt.type).startsWith('skb_');
+  const isTkpOnly = !isSkd && !isSkb && (s.catMax?.TKP || 0) > 0 && s.catMax.TKP === s.maxScore;
+  const answeredTotal = (attempt.questionOutcomes || []).filter((o) => o.chosen !== null).length;
+  const avgSec = Math.round((attempt.elapsedSec || 0) / Math.max(1, s.totalQuestions || (attempt.questionOutcomes || []).length));
+  const numbered = (attempt.questionOutcomes || []).map((o, i) => ({ ...o, origNo: i + 1 }));
   let reviewFilter = 'all';
 
   // Compute sub-topic breakdown for this attempt
@@ -1257,7 +1325,7 @@ function openReportModal(attempt) {
   card.style.width = 'min(940px, 100%)';
 
   function render() {
-    const items = (attempt.questionOutcomes || []).filter((o) => {
+    const items = numbered.filter((o) => {
       if (reviewFilter === 'wrong') return !o.isCorrect;
       if (reviewFilter === 'doubt') return o.doubt;
       if (reviewFilter === 'empty') return o.chosen === null;
@@ -1282,10 +1350,14 @@ function openReportModal(attempt) {
           <div class="kpi-card"><div class="kpi-label">TWK</div><div class="kpi-value" style="color:var(--blue);">${s.catScores.TWK}<span class="xs soft">/${s.catMax.TWK}</span></div><div class="kpi-sub">NAB Umum: 65</div></div>
           <div class="kpi-card"><div class="kpi-label">TIU</div><div class="kpi-value" style="color:var(--amber);">${s.catScores.TIU}<span class="xs soft">/${s.catMax.TIU}</span></div><div class="kpi-sub">NAB Umum: 80</div></div>
           <div class="kpi-card"><div class="kpi-label">TKP</div><div class="kpi-value" style="color:var(--green);">${s.catScores.TKP}<span class="xs soft">/${s.catMax.TKP}</span></div><div class="kpi-sub">NAB Umum: 166</div></div>
-        ` : `
+        ` : isSkb ? `
           <div class="kpi-card"><div class="kpi-label">Benar / Total</div><div class="kpi-value" style="color:var(--green);">${s.correctCount}<span class="xs soft">/${s.totalQuestions}</span></div><div class="kpi-sub">Akurasi</div></div>
           <div class="kpi-card"><div class="kpi-label">SKB IT</div><div class="kpi-value">${s.catMax.SKB_IT ? `${Math.round((s.catScores.SKB_IT / s.catMax.SKB_IT) * 100)}%` : '—'}</div><div class="kpi-sub">${s.catScores.SKB_IT || 0}/${s.catMax.SKB_IT || 0} poin</div></div>
           <div class="kpi-card"><div class="kpi-label">Kebijakan &amp; DJP</div><div class="kpi-value">${s.catMax.SKB_KEBIJAKAN ? `${Math.round((s.catScores.SKB_KEBIJAKAN / s.catMax.SKB_KEBIJAKAN) * 100)}%` : '—'}</div><div class="kpi-sub">${s.catScores.SKB_KEBIJAKAN || 0}/${s.catMax.SKB_KEBIJAKAN || 0} poin</div></div>
+        ` : `
+          <div class="kpi-card"><div class="kpi-label">${isTkpOnly ? 'Skor 5 / Total' : 'Benar / Total'}</div><div class="kpi-value" style="color:var(--green);">${s.correctCount}<span class="xs soft">/${s.totalQuestions}</span></div><div class="kpi-sub">${isTkpOnly ? 'Jawaban optimal' : 'Akurasi'}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Dijawab / Total</div><div class="kpi-value">${answeredTotal}<span class="xs soft">/${s.totalQuestions}</span></div><div class="kpi-sub">${s.totalQuestions - answeredTotal} kosong</div></div>
+          <div class="kpi-card"><div class="kpi-label">Rata-rata / Soal</div><div class="kpi-value" style="color:var(--amber);">${formatClock(avgSec)}</div><div class="kpi-sub">Total ${formatClock(attempt.elapsedSec)}</div></div>
         `}
       </div>
       ${s.passDetail ? `<div class="explain-box mt-2"><strong>Evaluasi NAB</strong>${esc(s.passDetail)}</div>` : ''}
@@ -1306,16 +1378,23 @@ function openReportModal(attempt) {
       </div>
 
       <div>
-        ${items.map((o, idx) => `
-          <div class="review-card ${o.isCorrect ? 'is-correct' : 'is-wrong'}">
+        ${items.map((o) => {
+          const isTkp4 = o.category === 'TKP' && o.score === 4;
+          const cardCls = o.isCorrect ? 'is-correct' : (isTkp4 ? 'is-partial' : 'is-wrong');
+          const badgeCls = o.isCorrect ? 'badge-pass' : (isTkp4 ? 'badge-warn' : 'badge-fail');
+          const badgeTxt = o.category === 'TKP'
+            ? (o.chosen === null ? 'Kosong (0/5)' : `Skor ${o.score}/5`)
+            : (o.isCorrect ? 'Benar (+5)' : (o.chosen === null ? 'Kosong (0)' : 'Salah (0)'));
+          return `
+          <div class="review-card ${cardCls}">
             <div class="flex-between mb-2">
               <div class="flex-center flex-wrap">
-                <strong class="mono">#${idx + 1}</strong>
+                <strong class="mono">#${o.origNo}</strong>
                 <span class="badge ${CAT_BADGE[o.category] || ''}">${CAT_LABELS[o.category] || o.category}</span>
                 <span class="badge">${esc(o.topic)}</span>
                 ${o.doubt ? '<span class="badge badge-warn">Ragu-ragu</span>' : ''}
               </div>
-              <span class="badge ${o.isCorrect ? 'badge-pass' : 'badge-fail'}">${o.category === 'TKP' ? (o.chosen === null ? 'Kosong (0/5)' : `Skor ${o.score}/5`) : (o.isCorrect ? 'Benar (+5)' : (o.chosen === null ? 'Kosong (0)' : 'Salah (0)'))}</span>
+              <span class="badge ${badgeCls}">${badgeTxt}</span>
             </div>
             <div class="small" style="white-space:pre-wrap;margin-bottom:10px;">${renderStem(o.question)}</div>
             ${o.svg ? `<div class="q-svg" style="padding:10px;">${o.svg}</div>` : ''}
@@ -1323,27 +1402,25 @@ function openReportModal(attempt) {
               ${o.options.map((opt, oi) => {
                 const isBest = o.category === 'TKP' ? o.scores[oi] === 5 : oi === o.answer;
                 const isPicked = oi === o.chosen;
-                const bg = isBest ? 'var(--green-bg)' : (isPicked && !isBest ? 'var(--red-bg)' : 'var(--surface-alt)');
-                const bc = isBest ? 'var(--green-border)' : (isPicked && !isBest ? 'var(--red-border)' : 'var(--border)');
+                const isPartialPick = o.category === 'TKP' && isPicked && o.scores[oi] === 4;
+                const bg = isBest ? 'var(--green-bg)' : (isPartialPick ? 'var(--amber-bg)' : (isPicked && !isBest ? 'var(--red-bg)' : 'var(--surface-alt)'));
+                const bc = isBest ? 'var(--green-border)' : (isPartialPick ? 'var(--amber-border)' : (isPicked && !isBest ? 'var(--red-border)' : 'var(--border)'));
                 return `<div class="small" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 11px;border-radius:8px;background:${bg};border:1px solid ${bc};">
-                  <span style="flex:1;min-width:0;"><strong class="mono">${KEYS[oi]}.</strong> ${esc(opt)} ${isPicked ? '<em>(Pilihan Anda)</em>' : ''}</span>
+                  <span style="flex:1;min-width:0;"><strong class="mono">${KEYS[oi]}.</strong> ${renderInline(opt)} ${isPicked ? '<em>(Pilihan Anda)</em>' : ''}</span>
                   ${o.category === 'TKP' ? `<span class="mono xs" style="font-weight:700;white-space:nowrap;flex-shrink:0;padding-top:1px;">${o.scores[oi]} pt</span>` : (isBest ? '<span class="xs" style="color:var(--green);font-weight:700;white-space:nowrap;flex-shrink:0;padding-top:1px;">Kunci</span>' : '')}
                 </div>`;
               }).join('')}
             </div>
             <div class="explain-box mt-2" style="font-size:0.84rem;">
-              <strong>Pembahasan</strong>${esc(o.explanation)}
+              <strong>Pembahasan</strong><div class="explain-body">${renderInline(o.explanation)}</div>
               ${o.ref ? `<div class="xs muted mt-1">Ref: ${esc(o.ref)}</div>` : ''}
             </div>
-          </div>
-        `).join('') || `<p class="muted small">Tidak ada soal pada filter ini.</p>`}
+          </div>`;
+        }).join('') || `<p class="muted small">Tidak ada soal pada filter ini.</p>`}
       </div>
     `;
 
-    card.querySelector('#repCloseBtn').onclick = () => {
-      card.style.width = '';
-      closeModal();
-    };
+    card.querySelector('#repCloseBtn').onclick = closeModal;
     card.querySelectorAll('[data-rf]').forEach((b) => {
       b.onclick = () => { reviewFilter = b.dataset.rf; render(); };
     });
@@ -1428,12 +1505,17 @@ function renderTkkView(container) {
   `;
 
   function updateBmi() {
-    const h = Number(container.querySelector('#bmiH').value) / 100;
-    const w = Number(container.querySelector('#bmiW').value);
-    if (!h || !w) return;
-    const bmi = w / (h * h);
+    const hRaw = Number(container.querySelector('#bmiH').value);
+    const wRaw = Number(container.querySelector('#bmiW').value);
+    const resEl = container.querySelector('#bmiResult');
+    if (!hRaw || !wRaw || hRaw <= 0 || wRaw <= 0) {
+      resEl.innerHTML = `<strong>Masukkan tinggi &amp; berat badan</strong>Isi kedua angka lebih dari 0 untuk menghitung BMI ideal.`;
+      return;
+    }
+    const h = hRaw / 100;
+    const bmi = wRaw / (h * h);
     const status = bmi < 18.5 ? 'Kurus (di bawah ideal)' : bmi < 25 ? 'Normal / Ideal' : bmi < 30 ? 'Berlebih (Overweight)' : 'Obesitas';
-    container.querySelector('#bmiResult').innerHTML = `<strong>BMI: ${bmi.toFixed(1)} — ${status}</strong>Rentang aman pemeriksaan kesehatan umumnya 18,5 – 24,9.`;
+    resEl.innerHTML = `<strong>BMI: ${bmi.toFixed(1)} — ${status}</strong>Rentang aman pemeriksaan kesehatan umumnya 18,5 – 24,9.`;
   }
   container.querySelector('#bmiH').addEventListener('input', updateBmi);
   container.querySelector('#bmiW').addEventListener('input', updateBmi);
@@ -1441,31 +1523,45 @@ function renderTkkView(container) {
 
   container.querySelectorAll('[data-chk]').forEach((cb) => {
     cb.addEventListener('change', async () => {
-      const patch = { [cb.dataset.chk]: cb.checked };
-      const res = await api.updateTkk({ checklist: patch });
-      state.progress.tkk = res.tkk;
-      renderTkkView(container);
+      try {
+        const patch = { [cb.dataset.chk]: cb.checked };
+        const res = await api.updateTkk({ checklist: patch });
+        state.progress.tkk = res.tkk;
+        renderTkkView(container);
+      } catch (err) {
+        cb.checked = !cb.checked;
+        toast(`Gagal memperbarui checklist: ${err.message}`);
+      }
     });
   });
 
   container.querySelector('#tkkSaveLog').addEventListener('click', async () => {
-    const newLog = {
-      date: container.querySelector('#tkkDate').value,
-      run: Number(container.querySelector('#tkkRun').value) || 0,
-      pushup: Number(container.querySelector('#tkkPush').value) || 0,
-      situp: Number(container.querySelector('#tkkSit').value) || 0
-    };
-    const res = await api.updateTkk({ newLog });
-    state.progress.tkk = res.tkk;
-    toast('Log latihan TKK tersimpan!');
-    renderTkkView(container);
+    const date = container.querySelector('#tkkDate').value;
+    const run = Number(container.querySelector('#tkkRun').value) || 0;
+    const pushup = Number(container.querySelector('#tkkPush').value) || 0;
+    const situp = Number(container.querySelector('#tkkSit').value) || 0;
+    if (!date) return toast('Tanggal latihan wajib diisi.');
+    if (run <= 0 && pushup <= 0 && situp <= 0) return toast('Isi minimal satu catatan latihan (lari, push-up, atau sit-up).');
+    try {
+      const res = await api.updateTkk({ newLog: { date, run, pushup, situp } });
+      state.progress.tkk = res.tkk;
+      toast('Log latihan TKK tersimpan!');
+      renderTkkView(container);
+    } catch (err) {
+      toast(`Gagal menyimpan log TKK: ${err.message}`);
+    }
   });
 
   container.querySelectorAll('[data-del-tkk]').forEach((b) => {
     b.addEventListener('click', async () => {
-      const res = await api.updateTkk({ deleteLogId: b.dataset.delTkk });
-      state.progress.tkk = res.tkk;
-      renderTkkView(container);
+      try {
+        const res = await api.updateTkk({ deleteLogId: b.dataset.delTkk });
+        state.progress.tkk = res.tkk;
+        toast('Log latihan dihapus.');
+        renderTkkView(container);
+      } catch (err) {
+        toast(`Gagal menghapus log: ${err.message}`);
+      }
     });
   });
 }
@@ -1507,13 +1603,6 @@ function renderMateriView(container) {
 // ===== 8. BANK SOAL & EDITOR =====
 function renderBankView(container) {
   const bf = state.bankFilter;
-  const list = state.questions.filter((q) => {
-    if (bf.category !== 'ALL' && q.category !== bf.category) return false;
-    if (bf.source !== 'ALL' && q.source !== bf.source) return false;
-    if (bf.difficulty !== 'ALL' && q.difficulty !== bf.difficulty) return false;
-    if (bf.search && !(`${q.question} ${q.topic} ${q.ref}`.toLowerCase().includes(bf.search.toLowerCase()))) return false;
-    return true;
-  });
 
   container.innerHTML = `
     <div class="card mb-2">
@@ -1544,7 +1633,33 @@ function renderBankView(container) {
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="bkResults"></div>
+  `;
+
+  function syncBankMeta() {
+    if (state.meta) {
+      state.meta.totalQuestions = state.questions.length;
+      state.meta.counts = state.questions.reduce((acc, q) => {
+        acc[q.category] = (acc[q.category] || 0) + 1;
+        return acc;
+      }, {});
+    }
+    const allOpt = container.querySelector('#bkCat option[value="ALL"]');
+    if (allOpt) allOpt.textContent = `Semua Kategori (${state.questions.length})`;
+  }
+
+  function renderResults() {
+    const resultsEl = container.querySelector('#bkResults');
+    if (!resultsEl || state.activeView !== 'bank') return;
+    const list = state.questions.filter((q) => {
+      if (bf.category !== 'ALL' && q.category !== bf.category) return false;
+      if (bf.source !== 'ALL' && q.source !== bf.source) return false;
+      if (bf.difficulty !== 'ALL' && q.difficulty !== bf.difficulty) return false;
+      if (bf.search && !(`${q.question} ${q.topic} ${q.ref}`.toLowerCase().includes(bf.search.toLowerCase()))) return false;
+      return true;
+    });
+
+    resultsEl.innerHTML = `
       <p class="small muted mb-2">Menampilkan <strong>${list.length}</strong> soal (HOTS: <strong>${list.filter((q) => q.difficulty === 'hots').length}</strong>).</p>
       <div class="table-wrap"><table class="data-table">
         <thead><tr><th>ID</th><th>Kategori</th><th>Level</th><th>Topik</th><th>Cuplikan Soal</th><th></th></tr></thead>
@@ -1561,59 +1676,73 @@ function renderBankView(container) {
         </tr>`).join('')}</tbody>
       </table></div>
       ${list.length > 800 ? `<p class="xs muted mt-2">Menampilkan 800 pertama. Gunakan pencarian untuk mempersempit.</p>` : ''}
-    </div>
-  `;
+    `;
+
+    resultsEl.querySelectorAll('[data-view-q]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const q = state.questions.find((x) => x.id === b.dataset.viewQ);
+        if (!q) return;
+        openModal(`
+          <div class="flex-between mb-2">
+            <div class="flex-center flex-wrap"><span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category]}</span><span class="badge">${esc(q.topic)}</span></div>
+            <button class="icon-btn" id="mClose">✕</button>
+          </div>
+          <div class="small" style="white-space:pre-wrap;margin-bottom:12px;">${renderStem(q.question)}</div>
+          ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ''}
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${q.options.map((opt, i) => `<div class="small" style="padding:7px 10px;border-radius:8px;background:${(q.category === 'TKP' ? q.scores[i] === 5 : i === q.answer) ? 'var(--green-bg)' : 'var(--surface-alt)'};border:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+              <span style="flex:1;min-width:0;"><strong class="mono">${KEYS[i]}.</strong> ${renderInline(opt)}</span>
+              ${q.category === 'TKP' ? `<strong class="mono xs" style="white-space:nowrap;flex-shrink:0;padding-top:1px;">${q.scores[i]} pt</strong>` : (i === q.answer ? '<strong class="xs" style="color:var(--green);white-space:nowrap;flex-shrink:0;padding-top:1px;">Kunci</strong>' : '')}
+            </div>`).join('')}
+          </div>
+          <div class="explain-box mt-2"><strong>Pembahasan</strong><div class="explain-body">${renderInline(q.explanation)}</div><div class="xs muted mt-1">${esc(q.ref || '')}</div></div>
+        `);
+        document.getElementById('mClose').onclick = closeModal;
+      });
+    });
+
+    resultsEl.querySelectorAll('[data-del-q]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        try {
+          await api.deleteCustomQuestion(b.dataset.delQ);
+          state.questions = state.questions.filter((q) => q.id !== b.dataset.delQ);
+          syncBankMeta();
+          toast('Soal kustom dihapus.');
+          renderResults();
+        } catch (err) { toast(err.message); }
+      });
+    });
+  }
+
+  let searchTimer = null;
+  state.cleanupView = () => {
+    if (searchTimer) {
+      clearTimeout(searchTimer);
+      searchTimer = null;
+    }
+  };
 
   container.querySelector('#bkSearch').addEventListener('input', (e) => {
     bf.search = e.target.value;
-    clearTimeout(container._st);
-    container._st = setTimeout(() => renderBankView(container), 180);
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      if (state.activeView !== 'bank') return;
+      renderResults();
+    }, 180);
   });
-  container.querySelector('#bkCat').addEventListener('change', (e) => { bf.category = e.target.value; renderBankView(container); });
-  container.querySelector('#bkDiff').addEventListener('change', (e) => { bf.difficulty = e.target.value; renderBankView(container); });
-  container.querySelector('#bkSrc').addEventListener('change', (e) => { bf.source = e.target.value; renderBankView(container); });
-
-  container.querySelectorAll('[data-view-q]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const q = state.questions.find((x) => x.id === b.dataset.viewQ);
-      if (!q) return;
-      openModal(`
-        <div class="flex-between mb-2">
-          <div class="flex-center"><span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category]}</span><span class="badge">${esc(q.topic)}</span></div>
-          <button class="icon-btn" id="mClose">✕</button>
-        </div>
-        <div class="small" style="white-space:pre-wrap;margin-bottom:12px;">${renderStem(q.question)}</div>
-        ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ''}
-        <div style="display:flex;flex-direction:column;gap:6px;">
-          ${q.options.map((opt, i) => `<div class="small" style="padding:7px 10px;border-radius:8px;background:${(q.category === 'TKP' ? q.scores[i] === 5 : i === q.answer) ? 'var(--green-bg)' : 'var(--surface-alt)'};border:1px solid var(--border);display:flex;justify-content:space-between;">
-            <span><strong class="mono">${KEYS[i]}.</strong> ${esc(opt)}</span>
-            ${q.category === 'TKP' ? `<strong class="mono xs">${q.scores[i]} pt</strong>` : (i === q.answer ? '<strong class="xs" style="color:var(--green);">Kunci</strong>' : '')}
-          </div>`).join('')}
-        </div>
-        <div class="explain-box mt-2"><strong>Pembahasan</strong>${esc(q.explanation)}<div class="xs muted mt-1">${esc(q.ref || '')}</div></div>
-      `);
-      document.getElementById('mClose').onclick = closeModal;
-    });
-  });
-
-  container.querySelectorAll('[data-del-q]').forEach((b) => {
-    b.addEventListener('click', async () => {
-      try {
-        await api.deleteCustomQuestion(b.dataset.delQ);
-        state.questions = state.questions.filter((q) => q.id !== b.dataset.delQ);
-        toast('Soal kustom dihapus.');
-        renderBankView(container);
-      } catch (err) { toast(err.message); }
-    });
-  });
+  container.querySelector('#bkCat').addEventListener('change', (e) => { bf.category = e.target.value; renderResults(); });
+  container.querySelector('#bkDiff').addEventListener('change', (e) => { bf.difficulty = e.target.value; renderResults(); });
+  container.querySelector('#bkSrc').addEventListener('change', (e) => { bf.source = e.target.value; renderResults(); });
 
   container.querySelector('#bkAddBtn').addEventListener('click', openAddQuestionModal);
   container.querySelector('#bkExportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state.questions, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = url;
     a.download = `bank-soal-cpns-djp-${new Date().toLocaleDateString('en-CA')}.json`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   container.querySelector('#bkImportBtn').addEventListener('click', () => {
     const card = openModal(`
@@ -1633,12 +1762,15 @@ function renderBankView(container) {
         const res = await api.importCustomQuestions(items);
         const qRes = await api.getQuestions('ALL');
         state.questions = qRes.questions;
+        syncBankMeta();
         closeModal();
         toast(`Berhasil mengimpor ${res.added} soal baru!`);
-        renderBankView(container);
+        renderResults();
       } catch (err) { toast(`Gagal impor: ${err.message}`); }
     };
   });
+
+  renderResults();
 }
 
 function openAddQuestionModal() {
@@ -1699,6 +1831,13 @@ function openAddQuestionModal() {
     try {
       const res = await api.addCustomQuestion(payload);
       state.questions.push(res.item);
+      if (state.meta) {
+        state.meta.totalQuestions = state.questions.length;
+        state.meta.counts = state.questions.reduce((acc, q) => {
+          acc[q.category] = (acc[q.category] || 0) + 1;
+          return acc;
+        }, {});
+      }
       closeModal();
       toast('Soal kustom berhasil ditambahkan!');
       navigate('bank');
@@ -1711,11 +1850,11 @@ function openAddQuestionModal() {
 // ===== 9. RIWAYAT & ANALITIK =====
 function renderHistoryView(container) {
   const attempts = state.progress.attempts || [];
-  const skdPts = [...attempts].filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots').reverse().map((a, i) => ({
+  const skdPts = [...attempts].filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots').slice(0, 12).reverse().map((a, i) => ({
     label: `#${i + 1}`,
     value: (a.type === 'skd_full' || a.type === 'skd_hots') ? a.summary.totalScore : Math.round((a.summary.totalScore / Math.max(1, a.summary.maxScore)) * 550)
   }));
-  const skbPts = [...attempts].filter((a) => String(a.type).startsWith('skb_')).reverse().map((a, i) => ({
+  const skbPts = [...attempts].filter((a) => String(a.type).startsWith('skb_')).slice(0, 12).reverse().map((a, i) => ({
     label: `#${i + 1}`,
     value: a.summary.pct
   }));
@@ -1727,7 +1866,7 @@ function renderHistoryView(container) {
         <div class="card-header">
           <div><h3 class="card-title">Tren Skor SKD (Skala 550)</h3><p class="card-desc">Garis putus = total NAB minimum umum (311).</p></div>
         </div>
-        ${renderLineChart(skdPts, { maxVal: 550, minVal: 200, threshold: 311, thresholdLabel: 'Min 311', color: '#19446e' })}
+        ${renderLineChart(skdPts, { maxVal: 550, minVal: 200, threshold: 311, thresholdLabel: 'Min 311', color: 'var(--blue)' })}
       </div>
       <div class="card">
         <div class="card-header">
@@ -1772,10 +1911,14 @@ function renderHistoryView(container) {
   });
   container.querySelectorAll('[data-del-h]').forEach((b) => {
     b.addEventListener('click', async () => {
-      await api.deleteAttempt(b.dataset.delH);
-      state.progress.attempts = state.progress.attempts.filter((x) => x.id !== b.dataset.delH);
-      toast('Riwayat dihapus.');
-      renderHistoryView(container);
+      try {
+        await api.deleteAttempt(b.dataset.delH);
+        state.progress.attempts = state.progress.attempts.filter((x) => x.id !== b.dataset.delH);
+        toast('Riwayat dihapus.');
+        renderHistoryView(container);
+      } catch (err) {
+        toast(`Gagal menghapus riwayat: ${err.message}`);
+      }
     });
   });
   container.querySelector('#resetAllBtn').addEventListener('click', () => {
@@ -1789,11 +1932,15 @@ function renderHistoryView(container) {
     `);
     document.getElementById('mCancel').onclick = closeModal;
     document.getElementById('mReset').onclick = async () => {
-      state.progress = await api.resetProgress();
-      closeModal();
-      updateChrome();
-      toast('Progres berhasil direset.');
-      renderHistoryView(container);
+      try {
+        state.progress = await api.resetProgress();
+        closeModal();
+        updateChrome();
+        toast('Progres berhasil direset.');
+        renderHistoryView(container);
+      } catch (err) {
+        toast(`Gagal mereset progres: ${err.message}`);
+      }
     };
   });
 }

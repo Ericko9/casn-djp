@@ -200,7 +200,7 @@
       "R, S, T"
     ],
     "answer": 1,
-    "explanation": "Cek satu per satu: A melanggar (P tanpa Q, dan R+S bersama). B (P, Q, R): P ada dan Q ada (valid), R+S tidak bersama (valid), Q ada sehingga aturan ketiga tidak terpicu (valid). C melanggar (R+S). D melanggar (P tanpa Q). E melanggar (R+S).",
+    "explanation": "Cek tiap komposisi tim: (P, R, S) melanggar (P tanpa Q, dan R+S bersama). (P, Q, R): P ada dan Q ada (valid), R+S tidak bersama (valid), Q ada sehingga aturan ketiga tidak terpicu (valid). (Q, R, S) melanggar (R+S). (P, S, T) melanggar (P tanpa Q). (R, S, T) melanggar (R+S).",
     "ref": "TIU — Penalaran Analitis Seleksi"
   },
   {
@@ -628,7 +628,7 @@
       "K, L, M, P"
     ],
     "answer": 0,
-    "explanation": "Cek A (K, L, M, O): K ada & M ada (OK); L ada & N tidak ada (OK); O ada sehingga syarat P tidak terpicu (OK); M ada & P tidak ada (OK). Opsi B gagal (L+N & K tanpa M). Opsi C gagal (M+P). Opsi D gagal (L+N). Opsi E gagal (M+P).",
+    "explanation": "Cek tiap himpunan modul: (K, L, M, O) memenuhi seluruh syarat — K ada & M ada (OK); L ada & N tidak ada (OK); O ada sehingga syarat P tidak terpicu (OK); M ada & P tidak ada (OK). (K, L, N, O) gagal (L+N & K tanpa M). (K, M, O, P) gagal (M+P). (L, M, N, O) gagal (L+N). (K, L, M, P) gagal (M+P).",
     "ref": "TIU — Penalaran Analitis Seleksi"
   },
   {
@@ -1107,7 +1107,7 @@
       "Selisih kenaikan nominal KPP Pratama Gamma lebih kecil dibandingkan KPP Pratama Beta selama periode 2022–2024."
     ],
     "answer": 1,
-    "explanation": "Hitung pertumbuhan 2022→2024 tiap KPP: Alpha = +140/400 = 35,0% (nominal terbesar, tapi BUKAN % terbesar!), capaian 540/500 = 108%. Beta = +90/250 = 36,0%, capaian 340/350 = 97,1% (belum capai target). Gamma = +120/320 = 37,5%, capaian 440/400 = 110%. Delta = +80/200 = 40,0% (TERTINGGI!), capaian 280/300 = 93,3% (belum capai target). Hanya opsi B yang akurat seluruhnya.",
+    "explanation": "Hitung pertumbuhan 2022→2024 tiap KPP: Alpha = +140/400 = 35,0% (nominal terbesar, tapi BUKAN % terbesar!), capaian 540/500 = 108%. Beta = +90/250 = 36,0%, capaian 340/350 = 97,1% (belum capai target). Gamma = +120/320 = 37,5%, capaian 440/400 = 110%. Delta = +80/200 = 40,0% (TERTINGGI!), capaian 280/300 = 93,3% (belum capai target). Hanya pernyataan mengenai KPP Pratama Delta (pertumbuhan 40%, belum capai target 2024) yang akurat seluruhnya.",
     "ref": "TIU Numerik — Interpretasi Tabel Multi-Tahun"
   },
   {
