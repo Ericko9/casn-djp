@@ -160,14 +160,23 @@ function computeTopicMastery() {
   for (const att of state.progress.attempts || []) {
     for (const out of att.questionOutcomes || []) {
       const key = `${CAT_LABELS[out.category] || out.category} · ${out.topic || 'Umum'}`;
-      if (!map.has(key)) map.set(key, { label: key, category: out.category, topic: out.topic, correct: 0, total: 0 });
+      if (!map.has(key)) map.set(key, { label: key, category: out.category, topic: out.topic, correct: 0, total: 0, earned: 0, maxPts: 0 });
       const rec = map.get(key);
       rec.total++;
+      rec.maxPts += 5;
+      rec.earned += out.score ?? (out.isCorrect ? 5 : 0);
       if (out.isCorrect) rec.correct++;
     }
   }
   return [...map.values()]
-    .map((r) => ({ ...r, pct: r.total ? (r.correct / r.total) * 100 : 0 }))
+    .map((r) => {
+      const isTkp = r.category === 'TKP';
+      return {
+        ...r,
+        pct: isTkp ? (r.maxPts ? (r.earned / r.maxPts) * 100 : 0) : (r.total ? (r.correct / r.total) * 100 : 0),
+        detail: isTkp ? `${r.earned}/${r.maxPts} pt` : `${r.correct}/${r.total}`
+      };
+    })
     .sort((a, b) => a.pct - b.pct);
 }
 
@@ -1110,7 +1119,7 @@ function teardownExam() {
 async function finishExam() {
   const ex = state.exam;
   if (!ex) return;
-  const elapsedSec = Math.max(1, Math.round((Date.now() - ex.startedAt) / 1000));
+  const elapsedSec = Math.max(1, ex.totalSec - ex.leftSec);
   const isSkd = ex.type === 'skd_full' || ex.type === 'skd_mini' || ex.type === 'skd_hots';
   const isSkb = String(ex.type).startsWith('skb_');
 
@@ -1227,12 +1236,21 @@ function openReportModal(attempt) {
   const subMap = new Map();
   for (const out of attempt.questionOutcomes || []) {
     const key = `${CAT_LABELS[out.category] || out.category} · ${out.topic}`;
-    if (!subMap.has(key)) subMap.set(key, { label: key, correct: 0, total: 0 });
+    if (!subMap.has(key)) subMap.set(key, { label: key, category: out.category, correct: 0, total: 0, earned: 0, maxPts: 0 });
     const r = subMap.get(key);
     r.total++;
+    r.maxPts += 5;
+    r.earned += out.score ?? (out.isCorrect ? 5 : 0);
     if (out.isCorrect) r.correct++;
   }
-  const subItems = [...subMap.values()].map((r) => ({ ...r, pct: (r.correct / r.total) * 100 })).sort((a, b) => a.pct - b.pct);
+  const subItems = [...subMap.values()].map((r) => {
+    const isTkp = r.category === 'TKP';
+    return {
+      ...r,
+      pct: isTkp ? (r.maxPts ? (r.earned / r.maxPts) * 100 : 0) : (r.total ? (r.correct / r.total) * 100 : 0),
+      detail: isTkp ? `${r.earned}/${r.maxPts} pt` : `${r.correct}/${r.total}`
+    };
+  }).sort((a, b) => a.pct - b.pct);
 
   const bd = document.getElementById('modalBackdrop');
   const card = document.getElementById('modalCard');
@@ -1273,8 +1291,11 @@ function openReportModal(attempt) {
       ${s.passDetail ? `<div class="explain-box mt-2"><strong>Evaluasi NAB</strong>${esc(s.passDetail)}</div>` : ''}
 
       <div class="mt-3">
-        <h4 class="card-title mb-2">Evaluasi per Sub-Topik</h4>
-        ${renderMasteryBars(subItems.slice(0, 8))}
+        <div class="flex-between mb-2">
+          <h4 class="card-title">Evaluasi per Sub-Topik</h4>
+          <span class="xs muted">Diurutkan dari capaian terendah ke tertinggi (${subItems.length} sub-topik)</span>
+        </div>
+        ${renderMasteryBars(subItems)}
       </div>
 
       <div class="tabs mt-3">

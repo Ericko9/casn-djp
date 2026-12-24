@@ -72,7 +72,7 @@ export function renderMasteryBars(items) {
     return `<div style="margin-bottom:11px;">
       <div class="flex-between small" style="margin-bottom:4px;">
         <span style="font-weight:600;">${item.label}</span>
-        <span class="mono" style="font-weight:700;color:${barColor};">${pct}% <span class="soft" style="font-weight:500;">(${item.correct}/${item.total})</span></span>
+        <span class="mono" style="font-weight:700;color:${barColor};">${pct}% <span class="soft" style="font-weight:500;">(${item.detail || `${item.correct}/${item.total}`})</span></span>
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${barColor};"></div></div>
     </div>`;
