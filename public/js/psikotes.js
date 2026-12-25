@@ -16,6 +16,27 @@ function shuffle(arr) {
   return out;
 }
 
+function playColumnCue() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = 660;
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.14);
+    osc.onended = () => ctx.close().catch(() => {});
+  } catch {
+    // ignore audio errors when blocked or unsupported
+  }
+}
+
 export function launchPsikotesExam({
   kind,
   config = {},
@@ -42,8 +63,10 @@ export function launchPsikotesExam({
   };
   const keys = ['A', 'B', 'C', 'D', 'E'];
 
+  const COL_BREAK_SEC = 2;
   let colIdx = 0;
   let colTimeLeft = secPerCol;
+  let colBreakLeft = 0;
   let totalLeftSec = duration;
   let paused = false;
   let finished = false;
@@ -81,7 +104,7 @@ export function launchPsikotesExam({
   }
 
   function submitKraepelin(d) {
-    if (paused || finished) return;
+    if (paused || finished || colBreakLeft > 0) return;
     const expected = (topNum + botNum) % 10;
     if (d === expected) {
       correct++;
@@ -112,6 +135,7 @@ export function launchPsikotesExam({
     if (isKraepelin) {
       if (e.key >= '0' && e.key <= '9') {
         e.preventDefault();
+        if (colBreakLeft > 0) return;
         submitKraepelin(Number(e.key));
       }
     } else {
@@ -176,7 +200,10 @@ export function launchPsikotesExam({
 
     let log;
     if (isKraepelin) {
-      const usedCols = colStats.slice(0, colIdx + 1);
+      const usedCount = colBreakLeft > 0 && colStats[colIdx].correct === 0 && colStats[colIdx].wrong === 0
+        ? Math.max(1, colIdx)
+        : colIdx + 1;
+      const usedCols = colStats.slice(0, usedCount);
       const avgPerCol = usedCols.reduce((a, b) => a + b.correct, 0) / Math.max(1, usedCols.length);
       const variance = usedCols.reduce((a, b) => a + Math.pow(b.correct - avgPerCol, 2), 0) / Math.max(1, usedCols.length);
       const stdDev = Math.sqrt(variance);
@@ -219,6 +246,20 @@ export function launchPsikotesExam({
       : `${esc(profileName)} · ${esc(formationKode)} · ${correct + wrong} dijawab`;
 
     const cStat = colStats[colIdx] || { correct: 0, wrong: 0 };
+    const inBreak = isKraepelin && colBreakLeft > 0;
+    const prevStat = inBreak ? (colStats[colIdx - 1] || { correct: 0, wrong: 0 }) : null;
+    const colBadgeCls = inBreak
+      ? 'badge-warn'
+      : colTimeLeft <= 3
+        ? 'badge-fail'
+        : colTimeLeft <= 5
+          ? 'badge-warn'
+          : '';
+    const colBarPct = Math.max(0, Math.min(100, Math.round((colTimeLeft / Math.max(1, secPerCol)) * 100)));
+    const colBarCls = !inBreak && colTimeLeft <= 3 ? 'danger' : (!inBreak && colTimeLeft <= 5 ? 'warn' : '');
+    const stageCls = isKraepelin
+      ? `kraepelin-stage mt-3 ${colIdx % 2 === 0 ? 'col-odd' : 'col-even'}${inBreak ? ' is-transition' : ''}`
+      : 'kraepelin-stage mt-3';
 
     overlay.innerHTML = `
       <div class="exam-header">
@@ -248,23 +289,37 @@ export function launchPsikotesExam({
                 <span class="badge badge-skb">${isKraepelin ? `Kolom ${colIdx + 1} / ${totalCols}` : esc(mode.toUpperCase())}</span>
                 <span class="badge badge-pass">Benar: ${correct}</span>
                 <span class="badge badge-fail">Salah: ${wrong}</span>
-                ${isKraepelin ? `<span class="badge">Kolom ini: ${formatClock(colTimeLeft)}</span>` : ''}
+                ${isKraepelin ? `<span class="badge ${colBadgeCls}">${inBreak ? `Pindah Kolom (${colBreakLeft}d)` : `Kolom ini: ${formatClock(colTimeLeft)}`}</span>` : ''}
               </div>
               <span class="xs muted">${strict ? 'Mode Ketat' : 'Mode Normal'}</span>
             </div>
 
             ${isKraepelin ? `
-              <div class="kraepelin-stage mt-3">
-                <div class="muted xs">Kolom ini: ${cStat.correct} benar · ${cStat.wrong} salah</div>
-                <div class="kr-pair">
-                  <div>${topNum}</div>
-                  <div class="kr-plus">+</div>
-                  <div>${botNum}</div>
+              <div class="${stageCls}">
+                <div class="kr-col-bar" aria-label="Sisa waktu kolom">
+                  <div class="kr-col-bar-fill ${colBarCls}" style="width:${inBreak ? 100 : colBarPct}%;"></div>
                 </div>
+                ${inBreak ? `
+                  <div class="kr-transition-box">
+                    <span class="badge badge-warn">PINDAH KOLOM</span>
+                    <h3>Kolom ${colIdx + 1} / ${totalCols}</h3>
+                    <div class="small muted">Kolom ${colIdx} selesai: <strong style="color:var(--green);">${prevStat.correct} benar</strong> · <strong style="color:var(--red);">${prevStat.wrong} salah</strong></div>
+                    <div class="kr-transition-count">Mulai dalam ${colBreakLeft} detik...</div>
+                    <p class="xs soft">Input dikunci sejenak agar ketikan terakhir tidak salah masuk ke kolom baru.</p>
+                  </div>
+                ` : `
+                  <div class="muted xs">Kolom ini: ${cStat.correct} benar · ${cStat.wrong} salah</div>
+                  ${colTimeLeft <= 3 && colIdx < totalCols - 1 ? `<div class="kr-col-warn">Hampir pindah ke Kolom ${colIdx + 2}... (${colTimeLeft}d)</div>` : ''}
+                  <div class="kr-pair">
+                    <div>${topNum}</div>
+                    <div class="kr-plus">+</div>
+                    <div>${botNum}</div>
+                  </div>
+                `}
                 <div class="kr-keypad">
-                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<button class="kr-key" data-digit="${n}" type="button">${n}</button>`).join('')}
+                  ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<button class="kr-key" data-digit="${n}" type="button" ${inBreak ? 'disabled' : ''}>${n}</button>`).join('')}
                 </div>
-                <p class="xs soft">Tekan angka <code>0–9</code> di keyboard atau klik keypad (ambil digit satuan hasil penjumlahan).</p>
+                <p class="xs soft">${inBreak ? 'Bersiap untuk penjumlahan baru di kolom berikutnya.' : 'Tekan angka <code>0–9</code> di keyboard atau klik keypad (ambil digit satuan hasil penjumlahan).'}</p>
               </div>
             ` : `
               <div class="kraepelin-stage mt-3">
@@ -310,6 +365,11 @@ export function launchPsikotesExam({
 
   timerId = setInterval(() => {
     if (paused || finished) return;
+    if (isKraepelin && colBreakLeft > 0) {
+      colBreakLeft--;
+      paint();
+      return;
+    }
     totalLeftSec--;
     if (isKraepelin) {
       colTimeLeft--;
@@ -319,6 +379,10 @@ export function launchPsikotesExam({
           colTimeLeft = secPerCol;
           topNum = 1 + Math.floor(Math.random() * 9);
           botNum = 1 + Math.floor(Math.random() * 9);
+          colBreakLeft = COL_BREAK_SEC;
+          playColumnCue();
+          paint();
+          return;
         }
       }
     }
@@ -383,7 +447,7 @@ export function mountPsikotesView(container, { progress, strictMode = false, onS
         <div class="card-header">
           <div>
             <h3 class="card-title">Simulasi Tes Pauli / Kraepelin</h3>
-            <p class="card-desc">Jumlahkan dua angka yang tampil dan tekan <strong>digit satuan</strong> hasilnya (mis. 7 + 8 = 15 → tekan <strong>5</strong>). Gunakan tombol keyboard <code>0–9</code> untuk kecepatan maksimal!</p>
+            <p class="card-desc">Jumlahkan dua angka yang tampil dan tekan <strong>digit satuan</strong> hasilnya (mis. 7 + 8 = 15 → tekan <strong>5</strong>). Gunakan tombol keyboard <code>0–9</code> untuk kecepatan maksimal! Saat berpindah kolom tersedia peringatan 3 detik terakhir, warna aksen kolom bergantian, bunyi penanda halus, dan <strong>jeda 2 detik</strong> dengan input terkunci otomatis.</p>
           </div>
           <span class="badge badge-warn">Menggugurkan (30% SKB)</span>
         </div>
