@@ -2208,5 +2208,770 @@
     "answer": 4,
     "explanation": "Pada sistem LLM/RAG, model tak dapat menjamin pemisahan instruksi vs data secara absolut. Karena itu keamanan harus ditegakkan secara arsitektural di luar prompt: enforcement RBAC/ACL per dokumen pada tahap retrieval (jangan sampai konteks terlarang masuk ke LLM), perlakukan teks RAG sebagai data tak tepercaya, batasi tool/egress dengan least privilege + human confirmation untuk aksi sensitif, serta sanitasi/validasi output.",
     "ref": "OWASP Top 10 for LLM Applications — Prompt Injection & RAG Security"
+  },
+  {
+    "id": "SIT-131",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Tim analitik DJP ingin menguji apakah **status kepatuhan penyampaian SPT** (Patuh, Terlambat, Tidak Lapor) memiliki keterkaitan dengan **sektor usaha** (Perdagangan, Manufaktur, Jasa, Konstruksi) pada 1.200 sampel wajib pajak badan. Setelah menyusun tabel kontingensi `3 × 4`, seluruh frekuensi harapan (*expected frequency*) per sel tercatat minimal 12. Uji statistik dan nilai derajat kebebasan (*df*) yang paling tepat adalah...",
+    "options": [
+      "Uji Chi-Square independensi dengan df = (3 − 1) × (4 − 1) = 6 terhadap frekuensi aktual versus harapan tiap sel",
+      "Uji ANOVA satu arah dengan df antar kelompok = 3 karena terdapat empat kategori sektor usaha yang dibandingkan",
+      "Uji-t independen berpasangan dengan df = 1198 untuk menguji selisih rata-rata kategori patuh lintas empat sektor",
+      "Korelasi linear Pearson pada kode numerik acak sektor usaha dengan df = 1198 tanpa memeriksa linearitas data",
+      "Uji Kolmogorov-Smirnov satu sampel dengan df = 12 untuk membandingkan status kepatuhan terhadap distribusi normal"
+    ],
+    "answer": 0,
+    "explanation": "Kedua variabel bersifat kategorikal (nominal), sehingga uji asosiasi yang tepat adalah **Chi-Square (*χ²*) uji independensi**. Syarat asumsi dasar terpenuhi karena seluruh frekuensi harapan sel ≥ 5 (di sini minimal 12). Derajat kebebasan dihitung sebagai `(r − 1) × (c − 1) = (3 − 1) × (4 − 1) = 6`. ANOVA dan uji-t memerlukan variabel dependen numerik kontinu, Pearson menuntut skala interval/rasio serta hubungan linear, dan Kolmogorov-Smirnov satu sampel dipakai untuk menguji kecocokan distribusi satu variabel kontinu.",
+    "ref": "Statistika Kebijakan — Uji Independensi Chi-Square (Tabel Kontingensi)"
+  },
+  {
+    "id": "SIT-132",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Seorang analis hendak membandingkan rata-rata rasio kepatuhan pajak di **5 Kanwil berbeda** pada taraf signifikansi `α = 0,05`. Rekannya mengusulkan menjalankan **uji-t independen berpasangan** untuk seluruh pasangan Kanwil secara terpisah tanpa koreksi. Mengapa pendekatan **ANOVA satu arah** (dilanjutkan uji *post-hoc* seperti Tukey HSD bila signifikan) jauh lebih tepat secara statistik?",
+    "options": [
+      "Menjalankan uji-t berulang kali menurunkan probabilitas Type I error sehingga hasil analisis menjadi terlalu konservatif",
+      "Sepuluh uji-t pada α = 0,05 melambungkan family-wise error rate menjadi ~40%, sedangkan ANOVA mengendalikannya serentak",
+      "Uji-t hanya dapat membandingkan rata-rata jika jumlah sampel di setiap Kanwil sama persis dan berdistribusi seragam",
+      "ANOVA satu arah secara otomatis langsung menunjuk pasangan Kanwil mana saja yang berbeda tanpa memerlukan uji lanjutan",
+      "ANOVA tidak memerlukan asumsi independensi observasi maupun homogenitas varians sehingga cocok bagi semua pola data"
+    ],
+    "answer": 1,
+    "explanation": "Dengan 5 kelompok, terdapat `C(5,2) = 10` perbandingan pasangan. Bila tiap uji memakai `α = 0,05`, probabilitas setidaknya satu hasil *false positive* (*family-wise error rate*, FWER) melonjak hingga `1 − (1 − 0,05)^10 ≈ 0,401` (**40,1%**). **ANOVA satu arah** menguji hipotesis nol serentak (`H0: μ1 = μ2 = ... = μ5`) pada satu tingkat `α = 0,05` terlebih dahulu; jika ditolak, barulah uji *post-hoc* (mis. Tukey HSD atau koreksi Bonferroni) dipakai untuk mengidentifikasi pasangan yang berbeda sembari menjaga FWER tetap terkendali.",
+    "ref": "Statistika Inferensial — One-Way ANOVA & Family-Wise Error Rate"
+  },
+  {
+    "id": "SIT-133",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Tim CRM ingin mengukur kekuatan dan arah hubungan antara **peringkat risiko kepatuhan** (skala ordinal 1–5) dan **nilai denda administrasi** yang distribusinya sangat menceng ke kanan (*skewed*) dengan sejumlah pencilan ekstrem. Apabila analis tetap memakai **korelasi Pearson**, temuan bisa menyesatkan. Metode korelasi alternatif beserta alasan utamanya adalah...",
+    "options": [
+      "Gunakan regresi logistik biner agar skala denda berubah menjadi probabilitas sehingga pengaruh pencilan otomatis hilang",
+      "Gunakan korelasi titik-biserial karena nilai denda administrasi selalu hanya terbagi menjadi dua kategori ekstrem",
+      "Gunakan korelasi rank Spearman karena bekerja berbasis peringkat untuk menangkap hubungan monotonik dan tahan pencilan",
+      "Terapkan koefisien determinasi R² tanpa transformasi agar sensitivitas terhadap pencilan ekstrem tetap terjaga utuh",
+      "Hapus seluruh data denda tinggi lalu hitung kovarians sampel mentah tanpa menstandarkan satuan kedua variabel ukur"
+    ],
+    "answer": 2,
+    "explanation": "**Korelasi Pearson (`r`)** mengukur hubungan *linear* pada data numerik dan sangat sensitif terhadap pencilan ekstrem serta pelanggaran asumsi normalitas. Untuk pasangan variabel **ordinal** dan numerik yang menceng berat (*skewed*), **korelasi rank Spearman (`ρ`)** jauh lebih tepat karena mengubah nilai mentah menjadi peringkat sehingga tahan terhadap pencilan dan mampu mendeteksi hubungan **monotonik** (tidak harus linear).",
+    "ref": "Statistika Non-Parametrik — Korelasi Pearson vs Rank Spearman"
+  },
+  {
+    "id": "SIT-134",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Dari sampel acak 400 UMKM di sebuah kabupaten, estimasi rata-rata pertumbuhan omzet tahunan menghasilkan **Confidence Interval (CI) 95% sebesar [4,2%; 8,6%]**. Dalam rapat pimpinan, seorang peserta menyimpulkan: *\"Ada peluang 95% bahwa parameter rata-rata populasi berada di antara 4,2% dan 8,6%.\"* Koreksi interpretasi **frequentist** yang paling akurat adalah...",
+    "options": [
+      "Sekitar 95% dari seluruh UMKM di kabupaten tersebut dipastikan memiliki pertumbuhan omzet tahunan antara 4,2% hingga 8,6%",
+      "Jika sampel diperbesar menjadi 4.000 UMKM tanpa bias, rentang interval kepercayaan akan melebar mengikuti akar ukuran sampel",
+      "Nilai rata-rata pertumbuhan populasi dipastikan sama persis dengan titik tengah 6,4% sedangkan batas lain hanya galat pembulatan",
+      "Bila pengambilan sampel dan konstruksi CI diulang berkali-kali, sekitar 95% interval yang dihasilkan akan memuat parameter asli",
+      "Terdapat probabilitas sebesar 5% bahwa metode pengumpulan data di lapangan mengalami kecurangan maupun bias non-respons"
+    ],
+    "answer": 3,
+    "explanation": "Dalam statistika *frequentist*, parameter populasi sejati (`μ`) bersifat **tetap** (bukan variabel acak), sehingga setelah satu interval dihitung, `μ` bisa berada di dalamnya atau tidak. Makna **CI 95%** mengacu pada **keandalan prosedur**: jika kita mengambil sampel acak berulang kali dan membentuk CI 95% tiap kali, dalam jangka panjang sekitar **95%** interval tersebut akan mencakup nilai `μ` sebenarnya. Selain itu, memperbesar sampel justru *mempersempit* lebar CI sebanding dengan `1/√n`.",
+    "ref": "Statistika Inferensial — Interpretasi Confidence Interval (Frequentist)"
+  },
+  {
+    "id": "SIT-135",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Sebuah studi nasional mengevaluasi persepsi layanan perpajakan dengan kendala dua skenario berbeda: (1) populasi terbagi atas **strata homogen internal** (WP Besar, Menengah, Kecil) dengan selisih omzet tajam antarstrata sehingga butuh estimasi akurat per kelompok, dan (2) populasi tersebar di ribuan pulau dengan anggaran kunjungan terbatas sehingga dipilih **kecamatan/klaster secara acak**. Kombinasi teknik sampling dan konsekuensi variansnya adalah...",
+    "options": [
+      "Cluster sampling untuk efisiensi per strata dan stratified sampling untuk menghemat biaya perjalanan lintas pulau terpencil",
+      "Snowball sampling untuk memperkecil varians antarstrata dan quota sampling agar semua pulau terwakili secara probabilistik",
+      "Simple random sampling untuk menekan biaya survei lapangan dan systematic sampling untuk menjamin homogenitas antarstrata",
+      "Convenience sampling guna memperoleh presisi estimasi per segmen dan purposive sampling agar selisih antar-klaster mengecil",
+      "Stratified sampling memberi presisi tinggi (varians rendah), sedangkan cluster sampling hemat biaya namun bervarians lebih besar"
+    ],
+    "answer": 4,
+    "explanation": "**Stratified random sampling** mengelompokkan populasi ke dalam strata yang *homogen di dalam* dan *heterogen antarstrata*, lalu mengambil sampel dari **setiap** strata sehingga varians estimasi lebih kecil dan setiap segmen (mis. WP Besar/Menengah/Kecil) terjamin presisinya. **Cluster sampling** memilih sebagian klaster geografis (yang idealnya *heterogen di dalam*) lalu menyurvei isinya; sangat hemat biaya lapangan, tetapi umumnya menghasilkan *sampling variance* lebih besar karena adanya korelasi intraklaster (*design effect* > 1).",
+    "ref": "Metodologi Survei — Stratified Sampling vs Cluster Sampling"
+  },
+  {
+    "id": "SIT-136",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Audit dataset profil wajib pajak menemukan tiga pola *missing data* pada kolom penghasilan: (1) data hilang acak akibat gangguan jaringan saat unggah; (2) wajib pajak berusia muda lebih jarang mengisi namun tidak bergantung nilai penghasilannya; dan (3) wajib pajak berpenghasilan sangat tinggi sengaja mengosongkan kolom tersebut. Klasifikasi mekanisme **MCAR/MAR/MNAR** serta risiko imputasi median sederhana yang tepat adalah...",
+    "options": [
+      "Berturut-turut MCAR, MAR, dan MNAR; imputasi median naif pada kasus MNAR memicu bias sistematis dan mengecilkan varians",
+      "Berturut-turut MAR, MCAR, dan MNAR; imputasi median pada seluruh kasus menjamin tak adanya bias distribusi penghasilan",
+      "Berturut-turut MNAR, MAR, dan MCAR; penghapusan listwise deletion pada pola ketiga menghasilkan estimasi yang paling netral",
+      "Berturut-turut MCAR, MNAR, dan MAR; imputasi regresi linear sederhana otomatis memulihkan nilai yang sengaja disembunyikan",
+      "Berturut-turut MNAR, MCAR, dan MAR; mengisi seluruh kolom kosong dengan angka nol menjadi praktik baku analisis kebijakan"
+    ],
+    "answer": 0,
+    "explanation": "Mekanisme *missing data* (Rubin): **MCAR** (*Missing Completely At Random*) tidak bergantung data teramati maupun hilang (gangguan jaringan acak); **MAR** (*Missing At Random*) bergantung pada variabel lain yang teramati (usia); **MNAR** (*Missing Not At Random*) bergantung pada nilai yang hilang itu sendiri (penghasilan tinggi sengaja disembunyikan). Pada MNAR, *listwise deletion* maupun imputasi median/regresi standar menghasilkan **bias sistematis**; imputasi tunggal seperti median juga **mengempiskan varians** secara artifisial dan memerlukan indikator *missingness* atau pemodelan sensitivitas/seleksi khusus.",
+    "ref": "Statistika Data — Missing Data Mechanisms (MCAR, MAR, MNAR)"
+  },
+  {
+    "id": "SIT-137",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Volume pelaporan SPT Tahunan Orang Pribadi secara konsisten melonjak tajam setiap **bulan Maret** dibandingkan bulan lainnya. Tim kebijakan mengamati kenaikan transaksi pada Maret 2026 sebesar 320% dari Februari 2026, lalu langsung mengklaim keberhasilan kampanye digital baru. Melalui **dekomposisi deret waktu (*time-series decomposition*)**, komponen utama apa yang wajib dipisahkan dan metrik perbandingan yang sahih?",
+    "options": [
+      "Pisahkan komponen residual acak terlebih dahulu lalu bandingkan langsung volume Maret terhadap rata-rata satu minggu sebelumnya",
+      "Pisahkan komponen musiman (seasonal) lalu pakai data seasonally adjusted atau perbandingan YoY terhadap Maret tahun lalu",
+      "Hapus komponen tren jangka panjang agar lonjakan musiman bulan Maret terlihat lebih jelas sebagai dampak kampanye digital",
+      "Gunakan moving average dua bulan tanpa penyesuaian musiman sehingga seluruh pola tahunan tenggelam ke dalam residu murni",
+      "Ubah data deret waktu menjadi tabel frekuensi kategori lalu jalankan uji korelasi Spearman terhadap urutan nomor bulan"
+    ],
+    "answer": 1,
+    "explanation": "Dekomposisi *time-series* memecah data menjadi **Trend (`T`)**, **Seasonal (`S`)**, (opsional *Cyclical*), dan **Residual/Irregular (`R`)**. Lonjakan setiap Maret akibat tenggat pelaporan merupakan pola **musiman (`S`)** yang berulang setiap tahun. Membandingkan Maret vs Februari (*month-on-month*) mencampur efek kampanye dengan efek musiman. Evaluasi yang sahih harus memisahkan komponen `S` terlebih dahulu (melihat data *seasonally adjusted*) atau membandingkan **YoY** (Maret 2026 vs Maret 2025).",
+    "ref": "Analisis Deret Waktu — Dekomposisi Trend, Seasonal, dan Residual"
+  },
+  {
+    "id": "SIT-138",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Dalam pipeline *machine learning* untuk memprediksi risiko tunggakan pajak berbasis **KNN/SVM**, fitur `nilai_aset` (Rp10 juta–Rp500 miliar dengan pencilan ekstrem) dan `rasio_hutang` (0–1) akan disamakan skalanya. Praktik **feature scaling** dan pencegahan ***data leakage*** yang paling benar adalah...",
+    "options": [
+      "Lakukan Min-Max scaling di seluruh dataset sebelum train-test split agar skala fitur latih dan uji selalu identik sempurna",
+      "Hapus proses scaling pada algoritma berbasis jarak seperti KNN karena perbedaan satuan Rupiah tidak memengaruhi jarak Euclidean",
+      "Lakukan train-test split lebih dulu, lalu fit Z-score/Robust scaler hanya pada data latih dan transform ke data latih serta uji",
+      "Lakukan fit scaler terpisah pada data uji menggunakan mean dan standar deviasi data uji sendiri agar distribusi selalu nol",
+      "Terapkan Min-Max scaling pada seluruh fitur dengan pencilan ekstrem karena nilai min dan max kebal terhadap distorsi outlier"
+    ],
+    "answer": 2,
+    "explanation": "Algoritma berbasis jarak (KNN, SVM, K-Means) sangat didominasi oleh fitur berskala besar sehingga **feature scaling** wajib dilakukan. Untuk mencegah ***data leakage***, pembagian **train-test split** harus mendahului scaling: statistik (`mean/std` atau `median/IQR`) di-`fit` **hanya pada data latih**, lalu dipakai untuk `transform` data latih maupun uji. Jika terdapat pencilan ekstrem, **Z-Score** atau **RobustScaler** (berbasis median & IQR) lebih stabil dibanding **Min-Max** yang terkompresi oleh nilai ekstrem.",
+    "ref": "Machine Learning — Feature Scaling & Pencegahan Data Leakage"
+  },
+  {
+    "id": "SIT-139",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Tim pengalaman pengguna menjalankan **A/B testing** desain baru formulir pra-isi SPT guna mendeteksi kenaikan tingkat penyelesaian sebesar minimal **+1,5 poin persentase (MDE)**. Pada konfigurasi awal dipakai `α = 0,05` dan `β = 0,20`. Apabila pimpinan meminta pengujian lebih ketat agar peluang *false negative* turun menjadi `10%` sekaligus mampu mendeteksi efek yang lebih kecil (`MDE = +0,8%`), dampak statistiknya adalah...",
+    "options": [
+      "Statistical power turun menjadi 10% sehingga eksperimen dapat dihentikan lebih cepat memakai ukuran sampel lebih kecil",
+      "Tingkat false positive (α) otomatis berkurang separuh menjadi 0,025 meskipun ambang signifikansi awal tidak diubah tim",
+      "Ukuran sampel tetap konstan karena perubahan MDE hanya menggeser rata-rata kontrol tanpa memengaruhi standar galat uji",
+      "Statistical power naik menjadi 90% dan ukuran sampel minimum yang dibutuhkan meningkat tajam untuk menjaga presisi deteksi",
+      "Probabilitas Type I error berubah menjadi nol mutlak karena nilai β dikendalikan di bawah ambang 10% selama uji berlangsung"
+    ],
+    "answer": 3,
+    "explanation": "**Statistical power** didefinisikan sebagai `1 − β`. Menurunkan `β` (peluang *Type II error / false negative*) dari `0,20` menjadi `0,10` menaikkan *power* dari **80%** menjadi **90%**. Baik menaikkan *power* maupun memperkecil **MDE** (*Minimum Detectable Effect*, dari +1,5% ke +0,8%) membuat sinyal yang harus dibedakan semakin halus sehingga **ukuran sampel minimum** naik drastis (untuk MDE, sampel berbanding terbalik dengan kuadrat MDE).",
+    "ref": "Eksperimen Kebijakan — A/B Testing (Power, α, β, dan MDE)"
+  },
+  {
+    "id": "SIT-140",
+    "category": "SKB_IT",
+    "topic": "Pengolahan Data & Statistika Kebijakan",
+    "difficulty": "hots",
+    "question": "Perbandingan capaian setoran bulanan menunjukkan **KPP Pratama A** memiliki rata-rata Rp200 juta (SD = Rp40 juta), sedangkan **KPP Madya B** memiliki rata-rata Rp2.000 juta (SD = Rp200 juta). Pada visualisasi *boxplot*, median KPP Pratama A berada sangat dekat dengan `Q1` dengan *whisker* atas jauh lebih panjang dari bawah. Interpretasi yang paling akurat adalah...",
+    "options": [
+      "KPP Madya B jauh lebih berfluktuasi secara relatif karena nilai standar deviasinya lima kali lipat KPP Pratama A",
+      "Distribusi setoran KPP Pratama A bersifat simetris normal karena jarak antara nilai median dan kuartil pertama sangat sempit",
+      "Koefisien variasi KPP Pratama A tercatat 5% sementara KPP Madya B sebesar 20% sehingga keduanya sulit dibandingkan langsung",
+      "Nilai standar deviasi absolut kedua KPP wajib dijumlahkan lebih dulu sebelum menilai kestabilan proporsional antarunit kerja",
+      "Setoran KPP Pratama A lebih bervariasi relatif (CV 20% vs 10%) serta menceng kanan akibat dominasi sebagian nilai tinggi"
+    ],
+    "answer": 4,
+    "explanation": "Untuk membandingkan variabilitas dua kelompok yang **berbeda skala**, gunakan **Koefisien Variasi (`CV = SD / Mean × 100%`)**: KPP Pratama A memiliki `CV = (40/200) × 100% = 20%`, sedangkan KPP Madya B memiliki `CV = (200/2.000) × 100% = 10%`. Jadi secara relatif KPP Pratama A justru lebih tidak stabil. Pada *boxplot*, median yang dekat `Q1` dengan *whisker* atas panjang menandakan distribusi **menceng kanan (*positive skew*)**.",
+    "ref": "Statistika Deskriptif — Boxplot & Koefisien Variasi (CV)"
+  },
+  {
+    "id": "SIT-141",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Sebuah kantor memperoleh alokasi jaringan IPv4 **`172.16.40.0/24`** (256 alamat) dan wajib menerapkan **VLSM** secara berurutan dari kebutuhan terbesar untuk tiga segmen: **Layanan Publik** (110 host), **Pengawasan** (25 host), dan **Pemeriksaan** (12 host). Alokasi prefix, *Network ID*, dan sisa alamat IP yang **belum terpakai** secara tepat adalah...",
+    "options": [
+      "Layanan 172.16.40.0/25 (126 usable), Pengawasan 172.16.40.128/27 (30 usable), Pemeriksaan 172.16.40.160/28 (14 usable), sisa 80 IP",
+      "Layanan 172.16.40.0/25 (126 usable), Pengawasan 172.16.40.128/26 (62 usable), Pemeriksaan 172.16.40.192/28 (14 usable), sisa 48 IP",
+      "Layanan 172.16.40.0/26 (62 usable), Pengawasan 172.16.40.64/27 (30 usable), Pemeriksaan 172.16.40.96/28 (14 usable), sisa 144 IP",
+      "Layanan 172.16.40.0/25 (128 usable), Pengawasan 172.16.40.128/27 (32 usable), Pemeriksaan 172.16.40.160/28 (16 usable), sisa 64 IP",
+      "Layanan 172.16.40.0/25 (126 usable), Pengawasan 172.16.40.128/27 (30 usable), Pemeriksaan 172.16.40.164/28 (14 usable), sisa 76 IP"
+    ],
+    "answer": 0,
+    "explanation": "Pada **VLSM**, alokasi diurutkan dari kebutuhan terbesar dengan batas kelipatan ukuran blok. (1) 110 host → **`/25`** (128 IP, **126 usable**): `172.16.40.0/25` (`.1`–`.126`, broadcast `.127`). (2) 25 host → **`/27`** (32 IP, **30 usable**): `172.16.40.128/27` (`.129`–`.158`, broadcast `.159`). (3) 12 host → **`/28`** (16 IP, **14 usable**): `172.16.40.160/28` (`.161`–`.174`, broadcast `.175`). Total terpakai = `128 + 32 + 16 = 176` IP, sehingga sisa belum terpakai = `256 − 176 = 80` IP (`172.16.40.176`–`.255`).",
+    "ref": "Jaringan Komputer — VLSM (Variable Length Subnet Masking) IPv4"
+  },
+  {
+    "id": "SIT-142",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Arsitektur WAN instansi menggabungkan dua kebutuhan routing: (1) pertukaran rute otomatis di **dalam** satu *Autonomous System* (AS) intranet antar-Kanwil dengan konvergensi cepat berbasis topologi biaya tautan (*bandwidth cost*), dan (2) pertukaran rute **antar-AS** menuju dua penyedia ISP *multi-homed* dengan kontrol kebijakan rute. Pasangan protokol yang paling tepat adalah...",
+    "options": [
+      "Static routing di seluruh jaringan inti antar-Kanwil dan RIPv2 berbasis hop-count untuk mengendalikan kebijakan dua ISP",
+      "OSPF (link-state dengan algoritma Dijkstra) untuk intra-AS dan BGP (path-vector berbasis kebijakan) untuk inter-AS ISP",
+      "BGP murni sebagai satu-satunya IGP antarsubnet lantai kantor dan OSPF pada gerbang peering eksternal lintas negara",
+      "RIPv1 broadcast antar-Kanwil untuk konvergensi sub-detik dan DHCP relay antar-AS untuk menjaga redundansi jalur ISP",
+      "Static routing default ke satu ISP tunggal untuk multi-homing penuh dan EIGRP hanya pada kabel serat optik tanpa router"
+    ],
+    "answer": 1,
+    "explanation": "**OSPF** (*Open Shortest Path First*) adalah protokol *Interior Gateway Protocol* (IGP) bertipe *link-state* yang membangun *Link-State Database* dan menghitung jalur terpendek dengan **algoritma Dijkstra** berdasarkan *cost/bandwidth* untuk konvergensi cepat di dalam satu AS. **BGP** (*Border Gateway Protocol*) adalah *Exterior Gateway Protocol* (EGP) bertipe *path-vector* yang menjadi standar pertukaran rute dan penerapan kebijakan (*policy-based routing*) **antar-AS** dengan ISP maupun antarorganisasi.",
+    "ref": "Infrastruktur Jaringan — Static Routing, OSPF (Dijkstra), dan BGP"
+  },
+  {
+    "id": "SIT-143",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Ketika laptop pegawai terhubung ke jaringan LAN kantor, perangkat memperoleh alamat IP secara otomatis melalui empat tahap **DHCP DORA**. Namun di segmen tersebut, seorang penyerang mengirim balasan **ARP palsu** agar lalu lintas menuju *default gateway* dialihkan melalui komputernya (*man-in-the-middle*). Urutan DORA dan mekanisme pencegahan di *access switch* yang tepat adalah...",
+    "options": [
+      "Declare–Obtain–Release–Accept; dicegah dengan mematikan autentikasi port 802.1X dan mengizinkan ARP broadcast bebas",
+      "Dispatch–Offer–Reply–Assign; dicegah dengan menonaktifkan protokol TCP dan mengganti alamat IP menjadi statis manual",
+      "Discover–Offer–Request–Ack; dicegah dengan mengaktifkan DHCP Snooping sebagai basis Dynamic ARP Inspection (DAI)",
+      "Discover–Open–Route–Authenticate; dicegah dengan menaikkan waktu sewa IP DHCP agar tabel ARP klien tidak pernah berubah",
+      "Detect–Offer–Reserve–Ack; dicegah dengan membuka port VLAN trunk ke seluruh jack dinding ruang layanan publik"
+    ],
+    "answer": 2,
+    "explanation": "Siklus **DHCP DORA** terdiri dari **Discover** (*broadcast* klien mencari server), **Offer** (server menawarkan IP), **Request** (klien meminta IP pilihan), dan **Ack** (konfirmasi sewa dari server). Untuk mencegah **ARP spoofing** serta *rogue DHCP server* di *access switch*, aktifkan **DHCP Snooping** (membangun *binding table* sah IP–MAC–Port dari server tepercaya) lalu kaitkan dengan **Dynamic ARP Inspection (DAI)** guna menjatuhkan paket ARP yang tidak cocok dengan tabel *binding*.",
+    "ref": "Jaringan Komputer — DHCP DORA & Mitigasi ARP Spoofing (DAI)"
+  },
+  {
+    "id": "SIT-144",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Seorang insinyur jaringan harus menerapkan translasi alamat IP pada *edge router* untuk tiga kasus: (1) ratusan PC pegawai mengakses internet menggunakan **satu IP publik bersama**, (2) memublikasikan server web internal **`10.10.2.5:443`** agar dapat dijangkau melalui IP publik tertentu dari luar, dan (3) menerjemahkan alamat sumber privat server aplikasi ke blok IP publik saat keluar. Jenis **NAT** yang berurutan paling sesuai adalah...",
+    "options": [
+      "DNAT untuk ratusan PC pegawai, SNAT satu-ke-satu untuk port web eksternal, dan ARP proxy untuk paket keluar server",
+      "Static NAT untuk satu IP publik bersama, PAT untuk memublikasikan port 443 tunggal, dan DHCP relay untuk server internal",
+      "VLAN tagging untuk berbagi satu IP publik, Loopback NAT untuk server web publik, dan IPsec tunnel untuk seluruh klien",
+      "PAT/Overload untuk banyak PC via satu IP, DNAT (port forwarding) untuk server web, dan SNAT untuk translasi alamat sumber",
+      "SNAT satu-ke-satu untuk seluruh PC kantor, PAT untuk mengganti DNS internal, dan DNAT agar gateway bisa meminjam MAC klien"
+    ],
+    "answer": 3,
+    "explanation": "**PAT (*Port Address Translation* / NAT Overload)** memetakan banyak IP privat ke **satu IP publik** menggunakan kombinasi nomor port unik (many-to-one). **DNAT (*Destination NAT* / port forwarding)** mengubah alamat/port *tujuan* trafik masuk sehingga layanan publik (mis. `IP_publik:443`) diarahkan ke server internal `10.10.2.5:443`. **SNAT (*Source NAT*)** mengubah alamat *sumber* paket keluar agar terpetakan ke alamat publik yang sah.",
+    "ref": "Jaringan Komputer — SNAT, DNAT, dan PAT (NAT Overload)"
+  },
+  {
+    "id": "SIT-145",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Tim keamanan infrastruktur memisahkan dua komponen perantara trafik HTTP/S: satu perangkat diletakkan di depan jaringan **klien internal** untuk mengontrol akses pegawai ke internet, melakukan *URL filtering*, serta menyembunyikan IP asli pegawai; satu perangkat lainnya ditempatkan di depan **klaster server aplikasi publik** untuk terminasi TLS, *load balancing*, dan perlindungan WAF. Pasangan peran arsitektur yang tepat adalah...",
+    "options": [
+      "Reverse proxy di sisi klien pegawai untuk menyaring situs terlarang dan forward proxy di depan server guna terminasi TLS",
+      "Load balancer Layer 2 di sisi pengguna internal dan DNS authoritative server sebagai pengganti firewall aplikasi web",
+      "NAT gateway transparan untuk mengganti TLS di komputer pegawai dan DHCP proxy untuk membagi beban server produksi",
+      "Forward proxy ganda di depan basis data inti agar trafik kueri SQL internal selalu dienkripsi memakai sertifikat situs luar",
+      "Forward proxy di sisi klien untuk kontrol akses keluar dan reverse proxy di depan server bagi distribusi serta proteksi masuk"
+    ],
+    "answer": 4,
+    "explanation": "**Forward proxy** bertindak *atas nama klien* (keluar jaringan): menyaring situs, mencatat audit, *caching* konten eksternal, serta menyamarkan IP asli pegawai. Sebaliknya, **reverse proxy** bertindak *atas nama server* (menerima trafik masuk publik): melakukan *TLS termination*, *load balancing*, *caching*, kompresi, integrasi WAF, dan menyembunyikan topologi/IP server *backend*.",
+    "ref": "Arsitektur Jaringan — Forward Proxy vs Reverse Proxy"
+  },
+  {
+    "id": "SIT-146",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Sebuah array penyimpanan server menggunakan **6 buah disk identik @ 4 TB** (kapasitas mentah 24 TB). Unit arsip menuntut **kapasitas *usable* minimal 16 TB** sekaligus **wajib tetap beroperasi tanpa kehilangan data bila 2 disk sembarang gagal bersamaan** selama proses *rebuild*. Konfigurasi **RAID** beserta perhitungan kapasitas *usable* dan toleransi kegagalannya yang paling memenuhi syarat adalah...",
+    "options": [
+      "RAID 6 (kapasitas usable (N−2)×4 = 16 TB, tahan kegagalan hingga 2 disk sembarang melalui dua paritas terdistribusi)",
+      "RAID 5 (kapasitas usable (N−1)×4 = 20 TB, tahan kegagalan hingga 2 disk sembarang berkat satu blok paritas berputar)",
+      "RAID 10 (kapasitas usable (N/2)×4 = 12 TB, selalu aman meski dua disk pada satu pasangan mirror gagal bersamaan)",
+      "RAID 0 (kapasitas usable N×4 = 24 TB, tahan kegagalan dua disk melalui pembagian blok striping tanpa redundansi)",
+      "RAID 5 (kapasitas usable (N−2)×4 = 16 TB, tidak mampu mentoleransi satu pun disk mati saat layanan aktif beroperasi)"
+    ],
+    "answer": 0,
+    "explanation": "Dengan `N = 6` disk × 4 TB: **RAID 0** = 24 TB (tahan 0 disk); **RAID 5** = `(N−1)×4 = 20 TB` (hanya tahan **1 disk**); **RAID 6** = `(N−2)×4 = 16 TB` (tahan **2 disk sembarang** berkat *dual parity*); **RAID 10** = `(N/2)×4 = 12 TB` (di bawah target 16 TB, serta gagal bila 2 disk dari pasangan mirror yang sama mati bersamaan). Maka **RAID 6** satu-satunya yang memenuhi kapasitas ≥ 16 TB dan ketahanan 2 disk sembarang.",
+    "ref": "Infrastruktur Storage — Kalkulasi Kapasitas & Toleransi RAID 0/1/5/6/10"
+  },
+  {
+    "id": "SIT-147",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Saat merancang Pusat Data utama bagi sistem layanan nasional, tim teknis membandingkan standar **Uptime Institute Tier III** dan **Tier IV**. Perbedaan arsitektural paling krusial terkait **pemeliharaan terencana**, toleransi gangguan, serta skema redundansi **N+1 vs 2N** adalah...",
+    "options": [
+      "Tier III hanya menyediakan jalur tunggal tanpa redundansi N+1, sedangkan Tier IV mulai menambahkan satu cadangan UPS pasif",
+      "Tier III concurrently maintainable (lazim N+1, ≥99,982%), sedangkan Tier IV fault tolerant (2N aktif, ≥99,995%) tahan gagal",
+      "Tier III menjamin uptime 99,995% tanpa downtime sama sekali, sedangkan Tier IV mensyaratkan henti layanan saat merawat chiller",
+      "Tier II dan Tier III memiliki arsitektur distribusi listrik 2N identik sehingga selisih biaya hanya berada pada luas ruang server",
+      "Tier IV mengizinkan pemadaman seluruh jalur catu daya selama pemeliharaan rutin tahunan asalkan dijadwalkan pada akhir pekan"
+    ],
+    "answer": 1,
+    "explanation": "Standar **Uptime Institute**: Tier I (*Basic*, ~99,671%), Tier II (*Redundant Components*, ~99,741%), **Tier III (*Concurrently Maintainable*, ≥99,982%)** memiliki banyak jalur namun umumnya 1 aktif sehingga komponen/jalur bisa dirawat tanpa mematikan layanan (biasanya **N+1**), sedangkan **Tier IV (*Fault Tolerant*, ≥99,995%)** memiliki minimal dua jalur distribusi **aktif independen (2N / 2(N+1))** sehingga gangguan satu komponen/jalur secara tak terduga pun tidak menghentikan operasi.",
+    "ref": "Uptime Institute — Data Center Tier I–IV & Redundansi N+1 vs 2N"
+  },
+  {
+    "id": "SIT-148",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Menindaklanjuti maraknya *phishing* yang memalsukan alamat pengirim **`@instansi.go.id`**, administrator DNS harus menata record domain untuk pengiriman surat resmi dan validasi autentikasi email. Kombinasi **DNS record** serta tiga mekanisme autentikasi email (**SPF, DKIM, DMARC**) yang tepat adalah...",
+    "options": [
+      "Record A untuk memetakan nama ke IPv6, CNAME sebagai daftar prioritas server email, dan SPF untuk mengenkripsi isi lampiran",
+      "Record MX untuk memetakan subdomain web ke hostname lain, AAAA untuk alamat IPv4, dan DKIM untuk memblokir port SMTP 25",
+      "Record MX untuk perutean email, TXT bagi SPF (IP sah), DKIM (tanda tangan kriptografi), dan DMARC (kebijakan gagal/laporan)",
+      "Record CNAME untuk menyertakan tanda tangan digital pesan, TXT untuk mengarahkan IPv4 publik, dan DMARC sebagai pengganti TLS",
+      "Record PTR guna mengaktifkan failover server email utama, A untuk kebijakan karantina spam, dan SPF untuk kompresi header"
+    ],
+    "answer": 2,
+    "explanation": "Dasar DNS: **A** (IPv4), **AAAA** (IPv6), **CNAME** (alias nama domain), **MX** (penunjuk *mail server* penerima beserta prioritas), dan **TXT** (teks verifikasi/kebijakan). Autentikasi email berbasis TXT: **SPF** (*Sender Policy Framework*) mendaftar IP/server pengirim yang sah; **DKIM** (*DomainKeys Identified Mail*) menandatangani pesan secara kriptografi dengan kunci privat domain; **DMARC** menentukan kebijakan (`none/quarantine/reject`) dan mekanisme laporan bila pemeriksaan SPF/DKIM gagal atau tidak selaras (*alignment*).",
+    "ref": "Jaringan & Keamanan Email — DNS Records, SPF, DKIM, dan DMARC"
+  },
+  {
+    "id": "SIT-149",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Sebuah kementerian memerlukan dua pola akses aman berbeda: (1) menghubungkan secara permanen jaringan kantor pusat dengan **15 Kanwil daerah** melalui router-ke-router terenkripsi penuh tanpa memasang perangkat lunak pada tiap PC, dan (2) memberi akses jarak jauh sementara kepada auditor ke **portal web internal** dari laptop dinas menggunakan peramban dengan autentikasi MFA. Pilihan **VPN** yang paling tepat adalah...",
+    "options": [
+      "SSL/TLS clientless VPN untuk antarkantor permanen dan Telnet terkompresi agar auditor dapat mengakses portal tanpa sertifikat",
+      "PPTP pada seluruh router Kanwil demi kompatibilitas dan IPsec tunnel mode yang dipaksa berjalan di atas peramban ponsel auditor",
+      "Direct RDP terbuka ke internet untuk 15 Kanwil daerah dan GRE unencrypted tunnel sebagai pengganti TLS di laptop auditor",
+      "IPsec Site-to-Site VPN untuk koneksi permanen antarkantor dan SSL/TLS VPN (remote access) untuk auditor berbasis peramban",
+      "OpenSSH port forwarding manual untuk interkoneksi jaringan Kanwil dan proxy HTTP publik tanpa enkripsi bagi akses auditor"
+    ],
+    "answer": 3,
+    "explanation": "**IPsec Site-to-Site VPN** (biasanya pada Layer 3 memakai ESP/IKEv2) menghubungkan dua jaringan atau *gateway* secara transparan dan permanen tanpa klien tambahan di perangkat pengguna. Untuk pengguna individu jarak jauh (*remote access*) terutama akses aplikasi web lewat peramban atau klien ringan lintas firewall NAT, **SSL/TLS VPN** jauh lebih praktis, granular (per aplikasi), dan mudah terintegrasi dengan MFA/SSO.",
+    "ref": "Jaringan Aman — IPsec Site-to-Site VPN vs SSL/TLS Remote Access VPN"
+  },
+  {
+    "id": "SIT-150",
+    "category": "SKB_IT",
+    "topic": "Infrastruktur & Cloud Computing",
+    "difficulty": "hots",
+    "question": "Arsitek cloud/on-prem memetakan tiga beban kerja penyimpanan: (1) **basis data OLTP inti** yang menuntut IOPS sangat tinggi dan latensi blok mikrodetik, (2) **folder dokumen kerja bersama** antarpegawai melalui SMB/NFS dengan hierarki direktori, dan (3) **arsip miliaran file PDF e-Faktur** berukuran eksabita yang diakses via HTTP REST API beserta metadata kaya. Urutan teknologi storage yang paling tepat adalah...",
+    "options": [
+      "Object Storage untuk basis data OLTP, SAN untuk arsip PDF via REST API, dan NAS untuk menyimpan seluruh blok mentah hypervisor",
+      "NAS untuk transaksi basis data latensi mikrodetik, Object Storage untuk folder SMB harian, dan SAN untuk distribusi CDN publik",
+      "SAN untuk akses direktori bersama SMB, NAS untuk arsip HTTP bermetadata, dan tape linear untuk transaksi OLTP waktu nyata",
+      "Object Storage untuk seluruh tiga kebutuhan karena protokol S3 menggantikan semantik baca-tulis acak blok basis data OLTP",
+      "SAN (block storage) untuk OLTP, NAS (file storage SMB/NFS) untuk folder bersama, dan Object Storage (HTTP/S3) untuk arsip PDF"
+    ],
+    "answer": 4,
+    "explanation": "**SAN (*Storage Area Network*)** menyediakan *block storage* berlatensi sangat rendah (melalui Fibre Channel/iSCSI) sehingga ideal bagi basis data OLTP kritis dan disk VM. **NAS (*Network Attached Storage*)** menyediakan *file storage* berbasis sistem berkas dan protokol SMB/NFS untuk berbagi direktori kerja antarpegawai. **Object Storage** (mis. kompatibel S3) menyimpan data tak terstruktur beserta metadata dalam *flat namespace* via REST/HTTP API yang sangat skalabel dan ekonomis untuk arsip PDF skala besar.",
+    "ref": "Arsitektur Storage — Block (SAN) vs File (NAS) vs Object Storage"
+  },
+  {
+    "id": "SIT-151",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Dalam pemodelan **ERD** aplikasi pemeriksaan pajak, satu **`TimPemeriksa`** dapat memeriksa banyak **`WajibPajak`** dan satu `WajibPajak` dapat diperiksa oleh banyak `TimPemeriksa` pada periode berbeda; selain itu, riwayat **`AnggotaKeluargaTanggungan`** tidak memiliki kunci utama unik sendiri dan hanya bisa diidentifikasi bersama `id_pegawai`. Pendekatan pemodelan relasional yang tepat adalah...",
+    "options": [
+      "Urai relasi M:N lewat tabel asosiatif dengan atribut penugasan serta modelkan tanggungan sebagai weak entity berkunci parsial",
+      "Simpan daftar ID wajib pajak dipisahkan koma di satu kolom tabel TimPemeriksa dan jadikan nama tanggungan primary key global",
+      "Duplikasi seluruh baris data WajibPajak setiap kali diperiksa tim baru dan hapus relasi ketergantungan entitas tanggungan",
+      "Ubah relasi M:N menjadi satu-ke-satu dengan membatasi tiap tim hanya sekali bertugas dan gabungkan tanggungan ke satu teks JSON",
+      "Jadikan atribut tanggal penugasan sebagai satu-satunya primary key tanpa foreign key menuju tabel TimPemeriksa maupun WajibPajak"
+    ],
+    "answer": 0,
+    "explanation": "Relasi **many-to-many (`M:N`)** tidak bisa diimplementasikan langsung di RDBMS tanpa redundansi/anomali; solusinya adalah membuat **tabel asosiatif (*junction/bridge table*)** yang memuat *foreign key* kedua entitas (serta atribut relasi seperti `periode`, `status_tugas`). Adapun entitas yang keberadaannya dan identitasnya bergantung pada entitas induk disebut **weak entity**, memakai *partial key* (diskriminator) yang digabungkan dengan *primary key* induk menjadi kunci komposit.",
+    "ref": "Rekayasa Basis Data — ERD (Junction Table M:N & Weak Entity)"
+  },
+  {
+    "id": "SIT-152",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Sebuah aplikasi perpajakan memiliki tiga kebutuhan desain berorientasi objek: (1) satu logika **perhitungan tarif pajak** yang dapat ditukar saat *runtime* sesuai jenis WP tanpa rangkaian `if-else` panjang, (2) otomatis memberi tahu layanan email, SMS, dan log audit tiap kali **status SPT berubah**, dan (3) membungkus **library pembayaran bank lama** agar antarmukanya cocok dengan antarmuka modern aplikasi. Ketiga **design pattern** berurutan adalah...",
+    "options": [
+      "Singleton untuk bertukar algoritma tarif, Factory untuk mengirim notifikasi event, dan Observer untuk membungkus API bank lama",
+      "Strategy untuk algoritma tarif yang bisa ditukar, Observer untuk notifikasi status, dan Adapter untuk antarmuka lama",
+      "Adapter untuk mengubah tarif pajak dinamis, Singleton untuk meneruskan event status, dan Strategy bagi kompatibilitas API lama",
+      "Factory Method untuk menukar rumus tarif saat runtime, Adapter untuk siaran notifikasi, dan Builder untuk menyamakan interface",
+      "Observer untuk menyusun skema perhitungan tarif, Strategy untuk menyinkronkan log audit, dan Prototype untuk koneksi bank lama"
+    ],
+    "answer": 1,
+    "explanation": "Pada katalog **Gang of Four (GoF)**: **Strategy** membungkus keluarga algoritma agar dapat dipertukarkan secara dinamis saat *runtime*; **Observer** membentuk hubungan satu-ke-banyak (*publish-subscribe*) sehingga saat subjek berubah seluruh pengamat (email/SMS/audit) otomatis terpicu; **Adapter** mengonversi antarmuka kelas lama (*legacy*) agar kompatibel dengan kontrak antarmuka yang diharapkan klien modern. (Sedangkan *Singleton* menjamin satu instance dan *Factory* mengabstraksi pembuatan objek).",
+    "ref": "Arsitektur Perangkat Lunak — GoF Design Patterns"
+  },
+  {
+    "id": "SIT-153",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Tim beranggotakan 6 pengembang akan membangun aplikasi **portal pelaporan internal** baru dengan batas domain bisnis yang masih sering berubah dan tenggat rilis 4 bulan. Sebagian anggota mengusulkan langsung memecah sistem menjadi **18 *microservices*** terpisah dengan basis data masing-masing. Pertimbangan arsitektur **Layered/Modular Monolith vs Microservices** yang paling tepat adalah...",
+    "options": [
+      "Langsung pilih 18 microservices karena selalu lebih hemat biaya operasional dan menghilangkan kebutuhan pengujian integrasi",
+      "Hindari pemisahan modul apa pun di monolith agar seluruh logika bisnis, SQL, dan HTML bercampur di satu berkas tanpa batas",
+      "Mulai dari Modular Monolith/Layered rapi karena batas domain masih kabur, guna menekan overhead transaksi dan orkestrasi jaringan",
+      "Wajibkan microservice terpisah untuk tiap tabel basis data sejak hari pertama agar skala lalu lintas jutaan dapat langsung tercapai",
+      "Gunakan transaksi ACID dua fase (2PC) melintasi 18 layanan REST sinkron agar latensi dan kegagalan parsial dapat diabaikan"
+    ],
+    "answer": 2,
+    "explanation": "**Microservices** unggul ketika organisasi memiliki banyak tim independen dan domain bisnis sudah stabil dengan kebutuhan skala berbeda-beda—namun membawa *operational overhead* berat (observability, CI/CD banyak repo, latensi jaringan, *eventual consistency*, kegagalan parsial). Bagi tim kecil dengan domain yang masih berevolusi, **Layered/Modular Monolith** (sering memakai pola MVC/Clean Architecture) memberikan kecepatan iterasi, transaksi ACID sederhana, dan biaya operasional jauh lebih rendah sambil tetap siap dipecah bila kelak diperlukan.",
+    "ref": "Arsitektur Sistem — Modular Monolith/MVC vs Microservices"
+  },
+  {
+    "id": "SIT-154",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Dalam satu tahun operasional sistem administrasi kepegawaian, tercatat empat jenis tiket pemeliharaan: (1) memperbaiki *bug* salah hitung lembur di produksi, (2) menyesuaikan kode karena **perubahan aturan UU/PMK** dan migrasi versi OS server, (3) menambahkan fitur ekspor grafik baru atas permintaan pimpinan, dan (4) melakukan *refactoring* kode rapuh serta memperbarui dependensi rentan sebelum memicu gangguan. Urutan klasifikasi **4 jenis pemeliharaan perangkat lunak** yang tepat adalah...",
+    "options": [
+      "Adaptive, Corrective, Preventive, dan Perfective karena fokus utama selalu diawali dari perubahan regulasi eksternal instansi",
+      "Preventive, Perfective, Corrective, dan Adaptive sesuai urutan penurunan biaya usaha pemeliharaan pada siklus hidup aplikasi",
+      "Corrective, Perfective, Adaptive, dan Preventive karena penambahan fitur baru dianggap sama dengan penyesuaian lingkungan OS",
+      "Corrective, Adaptive, Perfective, dan Preventive sesuai standar klasifikasi pemeliharaan perangkat lunak ISO/IEC 14764",
+      "Perfective, Adaptive, Preventive, dan Corrective karena refactoring kode dianggap perbaikan atas cacat fungsional yang aktif"
+    ],
+    "answer": 3,
+    "explanation": "Standar **ISO/IEC 14764** membagi *software maintenance* menjadi empat kategori: **Corrective** (memperbaiki cacat/*bug* yang sudah terjadi), **Adaptive** (menyesuaikan perangkat lunak terhadap perubahan lingkungan, regulasi, OS, atau perangkat keras), **Perfective** (meningkatkan fungsionalitas atau kinerja atas kebutuhan pengguna baru), dan **Preventive** (mengubah kode secara proaktif—mis. *refactoring*/*patching*—untuk mencegah masalah laten di masa depan).",
+    "ref": "Rekayasa Perangkat Lunak — ISO/IEC 14764 (4 Jenis Maintenance)"
+  },
+  {
+    "id": "SIT-155",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Dalam rapat evaluasi kuartalan dua tim **Scrum**, manajer melihat *velocity* Tim Alfa naik dari 28 menjadi 48 *story point* setelah tim tersebut membesarkan angka estimasi tugas yang setara dan menandai item \"selesai\" walau belum lolos pengujian keamanan serta UAT. Sementara itu, grafik ***Sprint Burndown*** mereka mendatar hingga hari ke-9 lalu jatuh tegak lurus di hari ke-10. Penilaian tata kelola **Agile Metrics** yang paling akurat adalah...",
+    "options": [
+      "Tim Alfa lebih produktif dibanding tim lain karena kenaikan velocity menjadi tolok ukur baku untuk membandingkan kinerja antar-tim",
+      "Grafik burndown yang jatuh tegak pada hari terakhir menandakan alur kerja terintegrasi mulus dengan beban pengujian yang merata",
+      "Story point wajib dikonversi langsung menjadi jam kerja lembur pegawai agar estimasi tidak berubah sepanjang seluruh proyek",
+      "Definition of Done boleh diabaikan saat mendekati tenggat sprint asalkan sisa tugas sudah dipindahkan ke backlog tahunan",
+      "Velocity tidak sah dipakai membandingkan tim dan tak bermakna tanpa kepatuhan ketat terhadap Definition of Done serta alur stabil"
+    ],
+    "answer": 4,
+    "explanation": "**Velocity** bersifat relatif khusus bagi satu tim untuk merencanakan kapasitas sprint sendiri—tidak valid untuk dibandingkan antar-tim atau dijadikan KPI individu (rentan *Goodhart’s Law*/inflasi *story point*). Sebuah item backlog hanya boleh dihitung dalam *velocity* dan menurunkan ***Sprint Burndown*** jika benar-benar memenuhi **Definition of Done (DoD)** (termasuk lolos *code review*, uji keamanan, dan tes otomatis). *Burndown* yang mendatar lalu jatuh drastis di akhir menandakan *batching* pengujian atau penumpukan hambatan (*bottleneck*).",
+    "ref": "Agile Scrum — Velocity, Sprint Burndown, dan Definition of Done"
+  },
+  {
+    "id": "SIT-156",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Tim QA menghadapi dua tugas pengujian integrasi: (1) menguji alur modul **antarmuka atas (UI/Controller)** saat modul perhitungan pajak lapisan bawah belum selesai dibangun, dan (2) menguji modul **mesin kalkulasi inti di lapisan bawah** sebelum aplikasi pemanggil di atasnya siap. Setelah itu, setiap perbaikan *bug* harus dipastikan tidak merusak fitur lama. Penggunaan komponen tiruan dan jenis pengujian yang tepat adalah...",
+    "options": [
+      "Top-Down memakai Stub, Bottom-Up memakai Driver, dan Regression Testing dijalankan untuk memastikan fitur lama tetap utuh",
+      "Top-Down memakai Driver, Bottom-Up memakai Stub, dan Smoke Testing menggantikan kebutuhan pengujian regresi otomatis",
+      "Unit Testing memakai Mock penuh untuk UI produksi, Load Testing untuk logika inti, dan Exploratory Testing tanpa skrip baku",
+      "Bottom-Up memakai Stub agar memanggil modul bawah tanpa kode pemanggil, lalu Acceptance Testing dijalankan tiap commit kecil",
+      "Top-Down tanpa komponen tiruan sama sekali sehingga tim wajib menunggu seluruh sistem selesai baru mulai mengintegrasikan kode"
+    ],
+    "answer": 0,
+    "explanation": "Pada **Top-Down integration testing**, modul tingkat atas diuji terlebih dahulu dengan mengganti modul bawahan yang belum siap memakai **Stub** (komponen tiruan yang mengembalikan keluaran sederhana). Sebaliknya, pada **Bottom-Up integration testing**, modul tingkat bawah diuji dahulu memakai **Driver** (program pemanggil sementara). Adapun **Regression Testing** dijalankan ulang setiap ada perubahan kode atau *bug fix* untuk memastikan fungsionalitas lama tidak mengalami kemunduran.",
+    "ref": "Pengujian Perangkat Lunak — Stub vs Driver & Regression Testing"
+  },
+  {
+    "id": "SIT-157",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Sebuah proyek integrasi API memiliki empat aktivitas dengan estimasi **PERT** `(O / M / P)` dalam satuan hari kerja: **A** *(Desain)* `2 / 4 / 12` tanpa pendahulu; **B** *(Modul)* `6 / 9 / 18` setelah A; **C** *(Migrasi)* `4 / 8 / 18` setelah A; dan **D** *(Uji)* `3 / 6 / 9` setelah B **dan** C selesai. Berdasarkan perhitungan nilai ekspektasi `E = (O + 4M + P) / 6`, **jalur kritis (*critical path*)**, durasi proyek, serta *slack* aktivitas non-kritis adalah...",
+    "options": [
+      "Jalur kritis A→C→D berdurasi 20 hari kerja dengan slack aktivitas B sebesar 1 hari kerja sebelum tugas integrasi dimulai",
+      "Jalur kritis A→B→D berdurasi 21 hari kerja dengan slack aktivitas C sebesar 1 hari kerja tanpa menunda target selesai",
+      "Jalur kritis A→B→D berdurasi 23 hari kerja dengan slack aktivitas C sebesar 3 hari kerja akibat bobot pesimistis tinggi",
+      "Jalur kritis A→C→D berdurasi 21 hari kerja dengan slack aktivitas B sebesar 2 hari kerja sepanjang fase migrasi data",
+      "Kedua jalur A→B→D dan A→C→D memiliki durasi ekspektasi identik 20 hari kerja sehingga keduanya tidak memiliki kelonggaran"
+    ],
+    "answer": 1,
+    "explanation": "Rumus PERT `E = (O + 4M + P) / 6`: **A** = `(2+16+12)/6 = 5` hari; **B** = `(6+36+18)/6 = 10` hari; **C** = `(4+32+18)/6 = 9` hari; **D** = `(3+24+9)/6 = 6` hari. Durasi jalur paralel: **`A→B→D` = `5 + 10 + 6 = 21` hari** dan **`A→C→D` = `5 + 9 + 6 = 20` hari**. Jalur terpanjang adalah **jalur kritis `A→B→D` (21 hari)**, sehingga aktivitas **C** memiliki *slack/float* = `21 − 20 = 1` hari.",
+    "ref": "Manajemen Proyek TI — Estimasi PERT & Critical Path Method (CPM)"
+  },
+  {
+    "id": "SIT-158",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Unit edukasi meluncurkan platform *webinar* pajak nasional bagi puluhan ribu wajib pajak yang mengakses melalui Wi-Fi kantor berkecepatan tinggi maupun jaringan seluler 3G/4G tak stabil. Agar video tetap hemat *bandwidth* tanpa *buffering* berkepanjangan, pilihan **codec video** serta mekanisme **adaptive bitrate streaming** yang paling tepat adalah...",
+    "options": [
+      "Gunakan berkas video mentah tanpa kompresi dengan satu bitrate 4K tetap agar seluruh penonton melihat ketajaman gambar sama",
+      "Terapkan codec audio WAV untuk kompresi video dan kirim satu file MP4 utuh via FTP agar peramban mengunduh penuh sebelum putar",
+      "Sediakan multi-rendisi codec modern (H.264/H.265/AV1) lewat protokol HLS atau MPEG-DASH yang menyesuaikan bitrate otomatis",
+      "Paksakan streaming satu bitrate tinggi memakai RTMP murni ke semua peramban ponsel supaya kualitas gambar tidak pernah menurun",
+      "Naikkan frame rate ke 120 fps tanpa mengubah kompresi inter-frame agar beban dekode ponsel lama menjadi jauh lebih ringan"
+    ],
+    "answer": 2,
+    "explanation": "Untuk distribusi video web berskala luas di jaringan bervariasi, gunakan **Adaptive Bitrate (ABR) streaming** melalui protokol berbasis HTTP seperti **HLS** atau **MPEG-DASH** yang memecah video ke segmen-segmen pendek dengan banyak tingkat kualitas (*rendition*/*bitrate*), sehingga pemutar otomatis berpindah resolusi mengikuti kondisi jaringan. Secara efisiensi kompresi, **AV1** dan **H.265 (HEVC)** menghasilkan ukuran jauh lebih hemat dibanding **H.264 (AVC)** pada kualitas setara, sementara H.264 tetap penting sebagai *fallback* kompatibilitas luas.",
+    "ref": "Sistem Multimedia — Video Codec (H.264/H.265/AV1) & HLS/DASH"
+  },
+  {
+    "id": "SIT-159",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Saat merancang ulang portal layanan pajak agar menu navigasi mudah dipahami oleh wajib pajak awam, tim UX perlu memetakan pengelompokan informasi dari sudut pandang pengguna sebelum masuk ke desain visual detail. Urutan penggunaan **Card Sorting**, ***Wireframe***, dan ***High-Fidelity Prototype*** yang paling efektif adalah...",
+    "options": [
+      "Bangun high-fidelity prototype lengkap warna dan animasi lebih dulu, lalu uji card sorting setelah aplikasi dirilis ke publik",
+      "Lewati tahap wireframe dan langsung kunci struktur menu sesuai bagan organisasi internal instansi agar lebih cepat disetujui",
+      "Gunakan card sorting hanya untuk memilih palet warna tombol, lalu serahkan wireframe statis sebagai bukti uji beban sistem",
+      "Jalankan card sorting untuk struktur menu, rancang wireframe bagi tata letak alur, lalu high-fidelity prototype untuk uji",
+      "Mulai dari wireframe visual penuh bergambar 4K sebelum mengetahui daftar layanan utama yang paling sering dicari pengguna"
+    ],
+    "answer": 3,
+    "explanation": "Dalam **Information Architecture (IA)** dan proses UX: (1) **Card Sorting** (*open/closed*) membantu memahami *mental model* pengguna dalam mengelompokkan dan menamai menu navigasi; (2) ***Wireframe*** (*low-fidelity*) memvalidasi tata letak, hierarki informasi, dan alur halaman secara cepat dan murah sebelum terdistorsi warna; (3) ***High-Fidelity Prototype*** menambahkan visual realistis dan interaksi klik untuk pengujian kegunaan mendekati produk akhir.",
+    "ref": "Desain Interaksi & UX — Information Architecture & Prototyping"
+  },
+  {
+    "id": "SIT-160",
+    "category": "SKB_IT",
+    "topic": "Arsitektur & Pengembangan Sistem",
+    "difficulty": "hots",
+    "question": "Pengujian kegunaan (*usability testing*) portal baru memakai kuesioner **SUS (*System Usability Scale*)** berisikan 10 pernyataan skala Likert (1–5) dan menghasilkan skor rata-rata **52**. Selain itu, pada versi mobile banyak pengguna salah ketuk karena tombol utama *\"Kirim SPT\"* berukuran kecil dan jauh dari area jangkauan jempol. Interpretasi **SUS** dan prinsip **Fitts’s Law** yang tepat adalah...",
+    "options": [
+      "Skor SUS 52 tergolong sangat unggul di atas tolok ukur rata-rata 68, namun ukuran tombol sebaiknya diperkecil guna menghemat layar",
+      "SUS menggunakan skala 0–50 sehingga skor 52 berarti melampaui batas maksimal dan tidak perlu perbaikan antarmuka lagi",
+      "Menurut Fitts’s Law, semakin kecil target dan semakin jauh jaraknya dari kursor atau jempol maka waktu ketuk semakin singkat",
+      "Gunakan pernyataan ganjil dan genap pada SUS dengan arah skor yang sama persis lalu jumlahkan mentah sebagai persentase akhir",
+      "Skor SUS 52 di bawah rata-rata (~68) sehingga butuh perbaikan, dan tombol utama wajib diperbesar/didekatkan (Fitts’s Law)"
+    ],
+    "answer": 4,
+    "explanation": "**SUS (*System Usability Scale*)** menghasilkan skor **0–100** (bukan persentase), dihitung dengan konversi `(item ganjil − 1)` dan `(5 − item genap)` lalu dikali `2,5`. Tolok ukur rata-rata industri adalah **~68**, sehingga skor **52** termasuk kategori *marginal/below average* dan perlu diperbaiki. Sesuai **Fitts’s Law**, waktu menjangkau target meningkat seiring **jarak (`D`)** dan menurun seiring **ukuran target (`W`)**; karena itu tombol aksi utama harus cukup besar dan ditempatkan dekat zona alami kursor/jempol.",
+    "ref": "Evaluasi Usability — System Usability Scale (SUS) & Fitts’s Law"
+  },
+  {
+    "id": "SIT-161",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Sebagai koordinator evaluasi internal **SPBE**, seorang analis harus menyusun lembar kerja pemetaan penilaian tingkat kematangan berdasarkan **PermenPANRB No. 59 Tahun 2020**. Struktur baku **Indeks SPBE** (jumlah domain, aspek, indikator, serta distribusi bobot terbesarnya) yang tepat adalah...",
+    "options": [
+      "4 domain, 8 aspek, dan 47 indikator; bobot terbesar berada pada Domain Layanan SPBE (45,5%), disusul Tata Kelola SPBE (25%)",
+      "4 domain, 6 aspek, dan 40 indikator; bobot terbesar berada pada Domain Kebijakan Internal (45,5%) dan Audit TIK (25%)",
+      "6 domain, 8 aspek, dan 47 indikator; keempat domain utama memiliki bobot penilaian sama rata masing-masing sebesar 25%",
+      "4 domain, 8 aspek, dan 50 indikator; bobot Domain Manajemen SPBE ditetapkan tertinggi sebesar 45,5% untuk efisiensi biaya",
+      "3 domain, 8 aspek, dan 47 indikator; Domain Layanan Publik tunggal menguasai 60% bobot sementara Kebijakan Internal nol persen"
+    ],
+    "answer": 0,
+    "explanation": "Berdasarkan **PermenPANRB No. 59 Tahun 2020**, instrumen evaluasi SPBE terdiri atas **4 Domain, 8 Aspek, dan 47 Indikator** dengan bobot: **Domain 1 Kebijakan Internal SPBE** (1 aspek, 10 indikator, **13%**), **Domain 2 Tata Kelola SPBE** (3 aspek, 10 indikator, **25%**), **Domain 3 Manajemen SPBE** (2 aspek, 11 indikator, **16,5%**), dan **Domain 4 Layanan SPBE** (2 aspek, 16 indikator, **45,5%** — terdiri dari Layanan Administrasi Pemerintahan 27,5% dan Layanan Publik 18%).",
+    "ref": "PermenPANRB No. 59 Tahun 2020 — Struktur & Bobot Indeks SPBE"
+  },
+  {
+    "id": "SIT-162",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Sebuah unit kerja mengajukan anggaran pembangunan **aplikasi khusus baru** dan pembelian server fisik sendiri pada tahun anggaran mendatang. Namun saat ditinjau melalui mekanisme ***clearance* belanja SPBE** (berbasis **Perpres No. 95/2018** dan **Perpres No. 132/2022**), usulan tersebut belum tercantum dalam **Peta Rencana SPBE** dan duplikatif dengan aplikasi nasional. Keputusan tata kelola yang paling tepat adalah...",
+    "options": [
+      "Setujui anggaran penuh karena setiap unit eselon berhak membangun aplikasi mandiri tanpa harus melapor ke Arsitektur SPBE",
+      "Tahan/tolak rekomendasi clearance hingga usulan selaras Arsitektur SPBE Nasional, masuk Peta Rencana, dan bebas duplikasi",
+      "Ubah nama mata anggaran menjadi biaya pemeliharaan gedung agar mekanisme reviu lintas kementerian dapat dilewati secara resmi",
+      "Pindahkan lokasi server fisik ke gedung sewa swasta tanpa memeriksa interoperabilitas maupun pemanfaatan PDN/SPLP yang tersedia",
+      "Terbitkan aplikasi khusus lebih dahulu baru mengajukan revisi Peta Rencana SPBE setelah kontrak vendor sepenuhnya dibayarkan"
+    ],
+    "answer": 1,
+    "explanation": "Mekanisme ***clearance* belanja SPBE** (kolaborasi lintas K/L terkait KemenPANRB, Bappenas, Komdigi, dan Kemenkeu) memastikan belanja TIK/SPBE sesuai **Perpres 95/2018** serta **Perpres 132/2022 (Arsitektur SPBE Nasional)**. Usulan pembangunan aplikasi/infrastruktur baru wajib tercantum dalam **Peta Rencana SPBE**, selaras domain arsitektur, mengutamakan berbagi pakai/aplikasi umum & PDN/SPLP, serta tidak duplikatif agar belanja negara efisien.",
+    "ref": "Perpres No. 95/2018 & Perpres No. 132/2022 — Clearance Belanja SPBE"
+  },
+  {
+    "id": "SIT-163",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Meskipun kementerian telah membeli perangkat server dan aplikasi terbaru untuk portal layanan daring, keluhan pengguna tetap tinggi akibat lambatnya koordinasi lintas unit, minimnya pelatihan pegawai, serta kontrak pemeliharaan vendor yang tidak mengatur waktu respons insiden. Menurut **ITIL v4 *Four Dimensions of Service Management*** dan semangat *Continual Improvement*, kekeliruan utama instansi adalah...",
+    "options": [
+      "Terlalu banyak menulis perjanjian SLA dengan vendor eksternal sehingga anggaran pengadaan perangkat lunak baru berkurang",
+      "Melupakan prinsip pemisahan server fisik antar-vendor karena ITIL v4 mewajibkan satu vendor mengelola seluruh lapisan jaringan",
+      "Terfokus semata pada dimensi Information & Technology namun mengabaikan dimensi People, Partners/Suppliers, dan Value Streams",
+      "Menerapkan model Continual Improvement pada tiap kuartal sehingga konfigurasi portal menjadi tidak stabil di mata wajib pajak",
+      "Menyatukan seluruh tanggung jawab keamanan siber ke tim helpdesk tingkat pertama tanpa panduan peran organisasi yang formal"
+    ],
+    "answer": 2,
+    "explanation": "**ITIL v4** menekankan bahwa penciptaan nilai layanan memerlukan keseimbangan **Empat Dimensi (*Four Dimensions*)**: (1) *Organizations and People*, (2) *Information and Technology*, (3) *Partners and Suppliers*, serta (4) *Value Streams and Processes* (yang semuanya dipengaruhi faktor eksternal PESTLE). Berinvestasi hanya di sisi teknologi sambil mengabaikan kompetensi orang, kontrak vendor, dan proses lintas unit akan menggagalkan perbaikan layanan berkelanjutan (*Continual Improvement*).",
+    "ref": "ITIL v4 — Four Dimensions of Service Management"
+  },
+  {
+    "id": "SIT-164",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Tim operasional TIK menangani tiga perubahan sekaligus: (1) penambahan akun pengguna standar sesuai templat prosedur yang **sudah disetujui sebelumnya**, (2) peningkatan versi *major* basis data inti akhir bulan yang berdampak lintas layanan, dan (3) *patching* darurat *zero-day* malam ini karena eksploitasi aktif di portal publik. Klasifikasi **ITIL v4 *Change Types*** serta otoritas persetujuannya yang tepat adalah...",
+    "options": [
+      "Normal (tanpa persetujuan), Standard (disetujui ECAB), dan Emergency (ditunda hingga rapat CAB bulan depan agar terdokumentasi)",
+      "Emergency untuk tambah akun, Standard untuk upgrade basis data inti, dan Normal untuk patching celah zero-day yang aktif",
+      "Ketiganya diklasifikasikan sebagai Normal Change agar seluruh tiket operasional rutin wajib menunggu sidang pleno pimpinan puncak",
+      "Standard (pre-authorized otomatis), Normal (reviu risiko & otoritas perubahan/CAB), dan Emergency (jalur cepat ECAB + evaluasi)",
+      "Standard untuk seluruh perubahan yang menyentuh produksi tanpa uji rollback agar waktu tunggu layanan selalu berada di bawah satu jam"
+    ],
+    "answer": 3,
+    "explanation": "Dalam praktik **ITIL v4 *Change Enablement***: **Standard Change** adalah perubahan rutin berisiko rendah yang sudah disetujui terlebih dahulu (*pre-authorized*); **Normal Change** memerlukan penilaian risiko, jadwal, rencana *rollback*, dan persetujuan otoritas perubahan (sering difasilitasi **CAB**); **Emergency Change** dilakukan mendesak untuk memulihkan insiden kritis/celah aktif dengan persetujuan jalur cepat (mis. **ECAB**) dan dokumentasi lengkap sesudahnya (*post-implementation review*).",
+    "ref": "ITIL v4 — Change Enablement (Standard, Normal, Emergency)"
+  },
+  {
+    "id": "SIT-165",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Dalam asesmen tata kelola TI menggunakan **COBIT 2019**, seorang asesor membedakan secara tegas skor **Capability Level** (berbasis CMMI skala 0–5) untuk *Governance/Management Objectives* dari **Maturity Level** untuk *Focus Area*. Apabila sebuah proses manajemen keamanan telah memiliki standar terdokumentasi seragam dan dijalankan konsisten lintas unit, namun **belum diukur kinerja kuantitatif maupun dioptimasi berbasis target statistik**, level kapabilitasnya berada pada...",
+    "options": [
+      "Capability Level 0 (Incomplete) karena belum memiliki otomatisasi penuh dan kecerdasan buatan pada seluruh alur audit",
+      "Capability Level 1 (Initial) karena proses hanya berhasil sesekali secara ad-hoc berkat heroisme individu tertentu saja",
+      "Capability Level 4 (Managed) karena keberadaan dokumen SOP standar sudah cukup membuktikan kestabilan statistik proses",
+      "Capability Level 5 (Optimizing) karena setiap standar seragam dianggap langsung mencapai puncak perbaikan berkelanjutan",
+      "Capability Level 3 (Defined) karena proses sudah terstandardisasi organisasi, namun belum diukur kuantitatif (Level 4)"
+    ],
+    "answer": 4,
+    "explanation": "Dalam **COBIT 2019**, **Capability Level (0–5)** menilai kinerja *setiap proses/objective*: **0** (*Incomplete*), **1** (*Initial*: tercapai ad-hoc), **2** (*Managed*: terencana & dipantau dasar), **3** (*Defined*: terstandardisasi secara seragam tingkat organisasi), **4** (*Quantitatively Measured*: diukur kinerja dengan metrik statistik), dan **5** (*Optimizing*: perbaikan berkelanjutan berbasis analitik/inovasi). Adapun **Maturity Level** (0–5) digunakan untuk menilai keseluruhan *Focus Area* (agregasi sejumlah *objectives*).",
+    "ref": "COBIT 2019 — Process Capability Level vs Focus Area Maturity"
+  },
+  {
+    "id": "SIT-166",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Berdasarkan pedoman **Manajemen Risiko SPBE (PermenPANRB No. 5 Tahun 2020)**, Unit Pemilik Risiko (UPR) menilai risiko gangguan sistem pembayaran negara dengan **Level Kemungkinan = 4** dan **Level Dampak = 5** pada **matriks analisis risiko 5×5**. Sementara itu, **selera risiko (*risk appetite*)** instansi ditetapkan pada batas maksimal **besaran risiko 10 (Level Rendah)**. Tindakan evaluasi risiko yang tepat adalah...",
+    "options": [
+      "Besaran risiko 20 (Level Tinggi, di atas selera 10) sehingga wajib masuk prioritas mitigasi guna menurunkan kemungkinan/dampak",
+      "Besaran risiko 9 (Level Rendah, penjumlahan 4+5) sehingga dapat diterima langsung tanpa perlu menyusun rencana penanganan",
+      "Besaran risiko 20 dikategorikan Sangat Rendah karena level kemungkinan masih belum mencapai angka maksimal lima pada skala",
+      "Selera risiko otomatis dinaikkan menjadi 25 agar UPR tidak perlu mengalokasikan anggaran pengendalian pada sistem pembayaran",
+      "Cukup dicatat dalam daftar aset tanpa pemantauan berkala selama belum pernah menimbulkan keluhan publik di media sosial"
+    ],
+    "answer": 0,
+    "explanation": "Pada **Matriks Analisis Risiko 5×5 (PermenPANRB No. 5/2020)**, pertemuan Level Kemungkinan (1–5) dan Level Dampak (1–5) menghasilkan **besaran risiko** rentang 1–25: **1–5 Sangat Rendah** (biru), **6–10 Rendah** (hijau), **11–15 Sedang** (kuning), **16–20 Tinggi** (jingga), dan **21–25 Sangat Tinggi** (merah). Nilai `4 × 5 = 20` (**Tinggi**) melampaui **kriteria penerimaan/selera risiko** (10), sehingga risiko tidak boleh dibiarkan dan **wajib dimitigasi** beserta penetapan penanggung jawab dan jadwal pengendalian.",
+    "ref": "PermenPANRB No. 5 Tahun 2020 — Matriks Analisis 5×5 & Selera Risiko"
+  },
+  {
+    "id": "SIT-167",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Dalam penyusunan **Business Impact Analysis (BIA)** untuk sistem penerimaan negara, manajemen menetapkan tiga parameter waktu pemulihan: batas maksimal sistem boleh padam sebelum memicu krisis hukum/keuangan tak terpulihkan (**MTPD = 8 jam**), target waktu pemulihan aplikasi kembali berjalan pascabencana (**RTO**), dan toleransi maksimal kehilangan data transaksi terakhir (**RPO**). Hubungan batas yang **sahih secara desain BC/DR** adalah...",
+    "options": [
+      "RTO = 12 jam dan RPO = 24 jam diperbolehkan asalkan perusahaan vendor pusat data bersedia membayar denda perjanjian SLA",
+      "RTO harus ≤ MTPD (mis. 4 jam, menyisakan ruang verifikasi) dan RPO ditentukan frekuensi replikasi/backup (mis. 15 menit)",
+      "RTO mengukur usia data terakhir yang hilang sebelum bencana sedangkan RPO mengukur durasi teknisi mengganti komponen server",
+      "MTPD ditetapkan lebih kecil daripada RTO agar tim pemulihan bencana dapat menunda aktivasi pusat data cadangan lebih lama",
+      "RPO = 0 cukup dicapai dengan pencadangan mingguan satu kali di luar lokasi gedung tanpa memerlukan replikasi antar-situs"
+    ],
+    "answer": 1,
+    "explanation": "Pada **BIA (ISO 22301)**: **MTPD/MAO** (*Maximum Tolerable Period of Disruption*) adalah batas mutlak gangguan sebelum dampak menjadi tak dapat ditoleransi. **RTO** (*Recovery Time Objective*) wajib lebih kecil atau sama dengan MTPD (lazimnya `RTO < MTPD` agar ada jeda validasi/rekonsiliasi). **RPO** (*Recovery Point Objective*) mengukur **kehilangan data maksimal berbasis waktu** dan harus dijawab melalui frekuensi *backup* atau replikasi data (RPO mendekati 0 menuntut replikasi sinkron).",
+    "ref": "ISO 22301 — Business Impact Analysis (MTPD, RTO, RPO)"
+  },
+  {
+    "id": "SIT-168",
+    "category": "SKB_IT",
+    "topic": "Tata Kelola TI & SPBE",
+    "difficulty": "hots",
+    "question": "Dalam audit **Software Asset Management (SAM)** pada proyek aplikasi internal berlisensi tertutup yang akan didistribusikan ke beberapa unit pemerintah daerah, tim menemukan dua pustaka *open source*: pustaka X berlisensi **GPLv3** (*strong copyleft*) yang ditautkan langsung ke kode inti, dan pustaka Y berlisensi **MIT / Apache 2.0** (*permissive*). Implikasi kepatuhan hukum serta tata kelola lisensi yang paling tepat adalah...",
+    "options": [
+      "Semua perangkat lunak open source bebas dipakai tanpa kewajiban menyertakan pemberitahuan hak cipta maupun aturan distribusi",
+      "Lisensi MIT/Apache 2.0 mewajibkan seluruh kode sumber aplikasi tertutup instansi ikut dibuka menjadi domain publik secara penuh",
+      "Lisensi GPLv3 menuntut kode turunan yang didistribusikan ikut dibuka dengan lisensi sama, sedangkan MIT/Apache 2.0 cukup atribusi",
+      "Software Asset Management hanya mengelola pembelian lisensi komersial berbayar dan tidak perlu menginventarisasi komponen OSS",
+      "Menghapus header lisensi asli dari pustaka GPLv3 di dalam repositori internal dapat menghilangkan kewajiban hukum copyleft"
+    ],
+    "answer": 2,
+    "explanation": "Cakupan **SAM** (mis. ISO/IEC 19770) meliputi perangkat lunak komersial maupun ***open source* (OSS)**. Lisensi **permissive (MIT, Apache 2.0, BSD)** membolehkan penggunaan, modifikasi, dan integrasi dalam produk tertutup asalkan mempertahankan atribusi/pemberitahuan hak cipta (Apache 2.0 juga memuat klausul paten & catatan perubahan). Sebaliknya, lisensi ***strong copyleft* (GPLv3)** mewajibkan kode turunan yang didistribusikan dirilis ulang di bawah lisensi kompatibel beserta kode sumbernya.",
+    "ref": "Tata Kelola Aset TI — SAM & Lisensi Open Source (GPL vs MIT/Apache)"
+  },
+  {
+    "id": "SIT-169",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Pimpinan meminta satu kueri SQL pada tabel `penerimaan(kanwil, kpp, tahun, nilai)` untuk menghasilkan subtotal **setiap kombinasi** dimensi—yakni rincian `(kanwil, kpp, tahun)`, subtotal per pasangan `(kanwil, kpp)`, `(kanwil, tahun)`, `(kpp, tahun)`, masing-masing dimensi tunggal, hingga *grand total*. Klausa agregasi SQL yang tepat dibandingkan **`ROLLUP`** adalah...",
+    "options": [
+      "Gunakan GROUP BY ROLLUP(kanwil, kpp, tahun) karena otomatis menghitung seluruh kombinasi silang antar-dimensi secara simetris",
+      "Gunakan klausa DISTINCT ON pada ketiga kolom agar mesin basis data menambahkan baris total keseluruhan secara otomatis",
+      "Gunakan HAVING dengan subkueri berkorelasi untuk memaksa seluruh kombinasi dimensi muncul tanpa memanfaatkan agregasi OLAP",
+      "Gunakan GROUP BY CUBE(kanwil, kpp, tahun) untuk 2³ kombinasi, sebab ROLLUP hanya membentuk hierarki awalan satu arah",
+      "Gunakan ORDER BY DESC pada kolom nilai untuk menggantikan fungsi agregasi subtotal per Kanwil maupun per tahun anggaran"
+    ],
+    "answer": 3,
+    "explanation": "Ekstensi agregasi OLAP SQL: **`GROUP BY ROLLUP(a, b, c)`** hanya menghasilkan `n + 1 = 4` tingkat subtotal **hierarkis dari kiri ke kanan**: `(a,b,c)`, `(a,b)`, `(a)`, dan `()`. Sedangkan **`GROUP BY CUBE(a, b, c)`** menghasilkan seluruh `2^n = 8` kombinasi dimensi silang (termasuk `(a,c)`, `(b,c)`, `(b)`, `(c)`). Kombinasi spesifik yang dikehendaki juga dapat ditulis eksplisit dengan `GROUPING SETS`.",
+    "ref": "SQL Analitik — GROUP BY ROLLUP vs CUBE (OLAP Extensions)"
+  },
+  {
+    "id": "SIT-170",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Dalam penyusunan laporan rasio realisasi terhadap target pajak, sebagian KPP baru belum memiliki baris target sehingga bernilai `0` atau `NULL`. Analis menulis ekspresi: `SELECT kpp, COALESCE(realisasi / NULLIF(target, 0), 0) AS rasio FROM capaian;`. Mengapa kombinasi fungsi **`NULLIF`** dan **`COALESCE`** tersebut wajib digunakan secara berurutan?",
+    "options": [
+      "NULLIF mengganti angka nol dengan nilai rata-rata seluruh KPP, sedangkan COALESCE membatalkan transaksi jika ada nilai NULL",
+      "COALESCE otomatis menangkap galat division by zero secara langsung tanpa perlu mengubah penyebut nol menjadi NULL lebih dulu",
+      "NULLIF menghapus baris KPP yang memiliki target nol dari hasil keluaran kueri, sedangkan COALESCE mengurutkan rasio tertinggi",
+      "Kedua fungsi tersebut bersifat identik sehingga penulisan terbalik NULLIF(COALESCE(target, 0), 1) menghasilkan nilai yang sama",
+      "NULLIF mengubah target bernilai 0 menjadi NULL agar terhindar dari galat division by zero, lalu COALESCE mengonversi NULL ke 0"
+    ],
+    "answer": 4,
+    "explanation": "Fungsi **`NULLIF(a, b)`** mengembalikan `NULL` jika `a = b`, selain itu mengembalikan `a`. Maka `NULLIF(target, 0)` mencegah galat fatal ***division by zero*** karena pembagian oleh `NULL` di SQL menghasilkan `NULL`. Selanjutnya, **`COALESCE(ekspresi, 0)`** mengganti hasil `NULL` (baik karena `target = 0` maupun `target IS NULL`) menjadi nilai *fallback* `0` yang rapi untuk pelaporan. *(Catatan: pada analisis statistik rata-rata, pastikan membedakan apakah fallback 0 atau NULL yang paling tepat secara makna.)*",
+    "ref": "SQL Standar — COALESCE dan NULLIF (Pencegahan Division by Zero)"
+  },
+  {
+    "id": "SIT-171",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Tabel `unit_kerja(id_unit, nama_unit, parent_id)` menyimpan struktur hierarki organisasi dengan kedalaman tidak tetap (Kantor Pusat → Kanwil → KPP → Seksi). Untuk menarik **seluruh sub-unit turunan** di bawah satu Kanwil beserta tingkat kedalamannya dalam **satu kueri SQL portabel**, pendekatan dan pengaman utama yang wajib diterapkan adalah...",
+    "options": [
+      "Recursive CTE (WITH RECURSIVE) berisi anchor member dan recursive member dengan batas kedalaman agar terhindar infinite loop",
+      "Self-join tetap sebanyak dua tingkat saja karena kedalaman struktur organisasi pemerintah tidak pernah melampaui dua lapisan",
+      "Menyimpan seluruh pohon hierarki ke satu kolom string panjang lalu memecahnya memakai klausa LIKE di sisi peramban web",
+      "Menonaktifkan primary key pada id_unit agar baris anak dapat merujuk induk mana pun secara bebas tanpa indeks foreign key",
+      "Membuat kueri UNION ALL terpisah secara manual untuk setiap ID KPP yang terdaftar langsung di dalam kode tampilan laporan"
+    ],
+    "answer": 0,
+    "explanation": "**`WITH RECURSIVE`** (Recursive CTE) dirancang khusus menelusuri struktur pohon/graf dengan kedalaman dinamis dalam satu kueri SQL: terdiri dari ***anchor member*** (titik awal, mis. `id_unit = Kanwil`) digabung **`UNION ALL`** dengan ***recursive member*** yang melakukan *join* balik ke CTE itu sendiri. Pengaman penting bila data berpotensi siklik adalah menambahkan **pembatas kedalaman (`level < N`)** atau melacak *path array* (`id` yang sudah dikunjungi) guna mencegah *infinite loop*.",
+    "ref": "SQL Lanjutan — Recursive CTE (WITH RECURSIVE) untuk Data Hierarki"
+  },
+  {
+    "id": "SIT-172",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Dasbor pimpinan mengeksekusi agregasi kompleks atas **200 juta baris** `faktur_pajak` setiap kali dibuka sehingga memicu latensi 15 detik, padahal kebijakan bisnis hanya menuntut pembaruan ringkasan **setiap 1 jam**. Tim membandingkan **Standard View** dan **Materialized View**. Perbedaan mendasar serta *trade-off* paling akurat di antara keduanya adalah...",
+    "options": [
+      "Standard View menyimpan salinan fisik tabel sehingga lebih boros ruang disk, sedangkan Materialized View hanya menyimpan teks SQL",
+      "Materialized View menyimpan hasil kueri secara fisik untuk pembacaan cepat namun datanya bisa stale hingga siklus refresh",
+      "Standard View otomatis membuat indeks B-Tree di memori RAM sehingga waktu eksekusi kueri agregasi selalu konstan 10 milidetik",
+      "Materialized View tidak boleh memakai jadwal refresh maupun indeks tambahan karena seluruh baris wajib dihitung ulang tiap baca",
+      "Keduanya memberikan kesegaran data real-time mutlak dan performa identik saat membaca ratusan juta baris tabel transaksi"
+    ],
+    "answer": 1,
+    "explanation": "**Standard View** bersifat virtual (hanya menyimpan definisi kueri): data selalu **segar (*real-time*)**, tetapi kueri agregasi berat tetap dijalankan ulang tiap kali diakses. **Materialized View** **menyimpan hasil kueri secara fisik** di disk (dan dapat diindeks) sehingga sangat mempercepat pembacaan dasbor, dengan *trade-off* tambahan ruang penyimpanan, beban proses **`REFRESH`** periodik, serta potensi data agak usang (*stale*) di antara jadwal pembaruan.",
+    "ref": "Basis Data Relasional — View vs Materialized View"
+  },
+  {
+    "id": "SIT-173",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Audit forensik menuntut **jejak audit (*audit trail*)** yang mencatat setiap perubahan kolom `status_ketetapan`, nilai lama dan baru, termasuk bila perubahan dilakukan langsung oleh DBA melalui klien SQL di luar aplikasi. Di sisi lain, tim juga perlu mengetahui `id_pegawai_aplikasi` dan *endpoint* asal permintaan. Kombinasi arsitektur **Database Trigger** dan **Application-level Logging** yang paling tepat adalah...",
+    "options": [
+      "Andalkan application-level logging semata karena seluruh perubahan langsung di basis data pasti tetap melewati kode controller web",
+      "Gunakan trigger di semua tabel untuk memanggil API eksternal HTTP secara sinkron demi mencatat alamat IP peramban pengguna",
+      "Padukan trigger/CDC DB untuk menjamin integritas perubahan data (termasuk bypass) dengan app logging bagi konteks pengguna/request",
+      "Simpan seluruh log audit pada satu berkas teks lokal yang boleh disunting pengguna aplikasi agar kapasitas basis data lebih lega",
+      "Hapus fungsi trigger sepenuhnya tanpa pengganti karena mekanisme audit basis data tidak pernah mencatat nilai lama dan baru"
+    ],
+    "answer": 2,
+    "explanation": "**Database Trigger** (atau CDC/native DB audit) berjalan di lapisan basis data sehingga **kebal terhadap *bypass* aplikasi** (menangkap perubahan manual DBA/skrip SQL dengan nilai `OLD` dan `NEW`), tetapi memiliki keterbatasan konteks aplikasi (sering hanya melihat *service account* tunggal) dan dapat memengaruhi performa tulis bila berisi logika berat. **Application-level Logging** kaya konteks bisnis (`user_id`, *correlation ID*, IP klien, alasan aksi) namun tidak melihat kueri langsung ke DB. Memadukan keduanya memberi jejak audit utuh.",
+    "ref": "Keamanan & Audit Basis Data — Trigger vs Application-Level Logging"
+  },
+  {
+    "id": "SIT-174",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Sebuah tabel jadwal bimbingan `kelas(id_wp, materi, pengajar)` mencatat aturan bisnis: setiap `pengajar` hanya mengajar satu `materi`, namun satu `materi` dapat diajarkan oleh banyak `pengajar`; satu WP dapat mengikuti banyak `materi` (`PK = (id_wp, materi)`). Terdapat ketergantungan fungsional **`pengajar → materi`**. Mengapa tabel ini **lolos 3NF tetapi melanggar BCNF**?",
+    "options": [
+      "Karena tabel memiliki kolom kunci utama gabungan sehingga otomatis melanggar bentuk normal pertama (1NF) dan kedua (2NF)",
+      "Karena setiap determinan pada tabel telah menjadi superkey, tetapi masih mengandung atribut bernilai ganda pada baris peserta",
+      "Karena atribut non-kunci bergantung penuh pada pengajar sehingga menciptakan ketergantungan transitif di luar definisi BCNF",
+      "Karena materi merupakan bagian dari candidate key (prime attribute) sehingga lolos 3NF, tetapi pengajar bukan superkey (gagal BCNF)",
+      "Karena aturan BCNF hanya mewajibkan tidak adanya nilai NULL pada kolom kunci utama tanpa memeriksa ketergantungan fungsional"
+    ],
+    "answer": 3,
+    "explanation": "Pada ketergantungan fungsional `X → Y`, **3NF** mengizinkan `X` bukan *superkey* **bila `Y` merupakan *prime attribute*** (bagian dari *candidate key*). Di sini `PK = (id_wp, materi)` dan pada `pengajar → materi`, atribut `materi` adalah *prime attribute* sehingga tabel **lolos 3NF**. Namun **BCNF (*Boyce-Codd Normal Form*)** menuntut syarat lebih ketat: **untuk setiap FD non-trivial `X → Y`, `X` wajib berupa *superkey***. Karena `pengajar` bukan *superkey*, tabel **melanggar BCNF** dan perlu didekomposisi menjadi `(pengajar, materi)` dan `(id_wp, pengajar)`.",
+    "ref": "Desain Basis Data — Boyce-Codd Normal Form (BCNF) vs 3NF"
+  },
+  {
+    "id": "SIT-175",
+    "category": "SKB_IT",
+    "topic": "Manajemen Data & Basis Data",
+    "difficulty": "hots",
+    "question": "Dalam tata kelola **Satu Data Indonesia (Perpres No. 39 Tahun 2019)**, sebuah kementerian hendak memublikasikan data statistik sektoral penerimaan ke portal nasional. Terdapat empat peran kelembagaan yang tidak boleh saling tumpang tindih: **Pembina Data**, **Walidata**, **Produsen Data**, dan **Koordinator Forum SDI**. Pemetaan tugas pokok keempat peran tersebut secara berurutan adalah...",
+    "options": [
+      "Produsen menetapkan standar data nasional, Pembina menginput data mentah harian, Walidata merumuskan Perpres, dan Forum SDI menyimpan server",
+      "Walidata menerbitkan standar statistik nasional, Pembina memeriksa metadata unit internal, Produsen mengoordinasikan rapat antar-K/L",
+      "Forum SDI membuat kuesioner survei lapangan, Produsen memeriksa kepatuhan standar data, dan Pembina mengelola jaringan server portal",
+      "Pembina Data mengunggah data transaksi harian, Produsen memeriksa kesesuaian interoperabilitas, dan Walidata menjadi koordinator nasional",
+      "Pembina menetapkan standar/kode referensi, Walidata memeriksa & menyebarluaskan, Produsen menghasilkan data, dan Bappenas mengoordinasi Forum"
+    ],
+    "answer": 4,
+    "explanation": "Sesuai **Perpres No. 39 Tahun 2019**: (1) **Pembina Data** (mis. BPS untuk statistik, BIG untuk geospasial, Kemenkeu untuk keuangan negara) menetapkan standar data, struktur metadata baku, serta kode referensi; (2) **Walidata** (unit pengelola data instansi, mis. Pusdatin) mengumpulkan, **memeriksa kesesuaian prinsip SDI**, mengelola, dan menyebarluaskan data; (3) **Produsen Data** (unit kerja penghasil data) memproduksi data sesuai standar; dan (4) **Koordinator Forum SDI tingkat pusat** adalah **Menteri PPN/Kepala Bappenas**.",
+    "ref": "Perpres No. 39 Tahun 2019 — Peran Kelembagaan Satu Data Indonesia"
   }
 ]

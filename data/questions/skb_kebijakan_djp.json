@@ -2378,5 +2378,600 @@
     "answer": 4,
     "explanation": "Sesuai Perpres No. 158 Tahun 2024: DJSEF (pengganti BKF) merumuskan strategi makrofiskal & KEM-PPKF; DJA menyelenggarakan penganggaran & RKA-K/L; DJP menghimpun pajak; DJPb mengelola kas/perbendaharaan (KPPN, SP2D, LKPP); DJPK mengelola TKD/HKPD; sedangkan DJPPR mengelola pembiayaan utang/SBN dan risiko fiskal.",
     "ref": "Perpres No. 158 Tahun 2024 — Peran Eselon I Kemenkeu dalam APBN"
+  },
+  {
+    "id": "SKB-141",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Evaluasi implementasi kebijakan integrasi data perpajakan nasional menunjukkan bahwa standar teknis dan anggaran sistem telah memadai, tetapi tingkat adopsi di lapangan rendah karena perbedaan persepsi pegawai terhadap manfaat regulasi serta tingginya keragaman teknis objek usaha yang diawasi. Jika seorang Penelaah Teknis Kebijakan memadukan kerangka **Van Meter–Van Horn** dan **Mazmanian–Sabatier**, diagnosis paling tepat atas hambatan tersebut adalah...",
+    "options": [
+      "Rendahnya disposisi pelaksana menurut Van Meter–Van Horn serta tingginya keragaman atau rendahnya tractability masalah menurut Mazmanian–Sabatier",
+      "Lemahnya legitimasi hukum parlemen menurut Van Meter–Van Horn serta ketiadaan sanksi pidana perpajakan dalam kerangka Mazmanian–Sabatier",
+      "Kegagalan komunikasi vertikal pemerintah pusat menurut Van Meter–Van Horn serta tidak berlakunya dukungan anggaran menurut Mazmanian–Sabatier",
+      "Ketiadaan struktur birokrasi vertikal menurut Van Meter–Van Horn serta terlalu seragamnya karakteristik target sasaran pada kerangka Mazmanian–Sabatier",
+      "Lemahnya kondisi ekonomi makro nasional menurut Van Meter–Van Horn serta berlebihannya partisipasi publik menurut Mazmanian–Sabatier"
+    ],
+    "answer": 0,
+    "explanation": "Model Van Meter–Van Horn mengidentifikasi enam variabel implementasi, termasuk disposisi (sikap, pemahaman, dan penerimaan) pelaksana kebijakan terhadap arah regulasi. Sementara itu, kerangka Mazmanian–Sabatier membagi variabel ke dalam tiga kelompok utama: mudah/tidaknya masalah dikendalikan (tractability of the problem, termasuk keberagaman perilaku kelompok sasaran), kemampuan kebijakan menstrukturkan implementasi, serta variabel di luar kebijakan. Perbedaan persepsi pegawai menunjuk pada disposisi pelaksana, sedangkan keragaman teknis objek usaha mencerminkan rendahnya tractability.",
+    "ref": "Teori Implementasi Kebijakan — Model Van Meter–Van Horn & Mazmanian–Sabatier"
+  },
+  {
+    "id": "SKB-142",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Di Tempat Pelayanan Terpadu (TPT) KPP pada puncak pelaporan SPT Tahunan, antrean melonjak jauh melampaui kapasitas harian. Tanpa mengubah peraturan tertulis, petugas layanan mulai memprioritaskan Wajib Pajak dengan kasus sederhana agar target harian cepat terpenuhi, sementara kasus kompleks dijadwalkan ulang berminggu-minggu kemudian. Dalam teori **Street-Level Bureaucracy (Michael Lipsky)**, fenomena ini paling tepat dianalisis sebagai...",
+    "options": [
+      "Bentuk pelanggaran hukum administrasi publik yang selalu bersumber dari rendahnya integritas moral pegawai dan lemahnya pengawasan inspektorat internal",
+      "Praktik diskresi dan mekanisme koping berupa creaming serta rationing akibat tekanan beban kerja tinggi dan terbatasnya kapasitas layanan di garda depan",
+      "Bukti keberhasilan penuh implementasi otonomi lokal karena petugas garis depan mampu menggantikan fungsi perumusan kebijakan strategis oleh kantor pusat",
+      "Gejala kegagalan komunikasi lintas kementerian yang hanya bisa diatasi dengan menambah jumlah regulasi teknis tanpa mengubah beban kerja serta kapasitas layanan",
+      "Konsekuensi alamiah sistem pemerintahan sentralistik yang sepenuhnya menghilangkan kewenangan manajerial kepala kantor dalam menetapkan alokasi waktu layanan"
+    ],
+    "answer": 1,
+    "explanation": "Michael Lipsky menjelaskan bahwa birokrat garda depan (street-level bureaucrats) bekerja di bawah tekanan beban kerja tinggi, keterbatasan sumber daya, dan tuntutan layanan yang ambigu sehingga menjalankan diskresi melalui coping mechanisms seperti creaming (memilih kasus yang lebih mudah diselesaikan), rationing (membatasi akses/menunda kasus), dan routinizing. Karena tindakan mereka menjadi wajah nyata kebijakan bagi warga, pembenahan perlu menyasar desain kapasitas layanan dan pedoman prioritas yang adil, bukan sekadar menambah aturan tertulis.",
+    "ref": "Ilmu Kebijakan Publik — Street-Level Bureaucracy (Michael Lipsky)"
+  },
+  {
+    "id": "SKB-143",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Pemerintah memberlakukan kebijakan subsidi dan lisensi impor terbatas untuk mengatasi tingginya harga bahan baku akibat pencemaran lingkungan oleh segelintir produsen dominan. Namun, dua tahun kemudian muncul kelangkaan pasokan karena produsen besar melobi pembatasan kuota pesaing baru serta munculnya biaya birokrasi pengawasan yang melampaui manfaat lingkungan. Pasangan konsep ekonomi publik yang paling tepat menggambarkan masalah awal dan kegagalan lanjutan tersebut adalah...",
+    "options": [
+      "Masalah awal berupa asimetri informasi pada konsumen kecil; kegagalan lanjutan berupa kegagalan distribusi barang privat oleh mekanisme pasar kompetitif sempurna",
+      "Masalah awal berupa monopoli alami infrastruktur jaringan; kegagalan lanjutan berupa defisit anggaran rutin yang timbul karena penurunan tarif pajak korporasi",
+      "Masalah awal berupa eksternalitas negatif produksi; kegagalan lanjutan berupa government failure akibat regulatory capture dan perilaku rent-seeking pelaku usaha",
+      "Masalah awal berupa sifat barang publik murni yang non-rival; kegagalan lanjutan berupa masalah free-rider karena tidak adanya kewajiban membayar retribusi daerah",
+      "Masalah awal berupa ketidakstabilan siklus bisnis makro; kegagalan lanjutan berupa crowding-out effect akibat penerbitan surat utang negara dengan kupon tinggi"
+    ],
+    "answer": 2,
+    "explanation": "Pencemaran lingkungan merupakan contoh klasik eksternalitas negatif produksi (kegagalan pasar) karena biaya sosial tidak tercermin pada harga pasar. Ketika intervensi pemerintah justru menghasilkan pembatasan kompetisi melalui lobi kuota dan biaya pengawasan lebih besar dari manfaatnya, terjadilah kegagalan pemerintah (government failure) dalam bentuk regulatory capture dan rent-seeking. Oleh sebab itu, analis kebijakan harus membandingkan biaya kegagalan pasar dengan risiko kegagalan pemerintah sebelum memilih instrumen intervensi.",
+    "ref": "Ekonomi Sektor Publik — Kegagalan Pasar vs Government Failure"
+  },
+  {
+    "id": "SKB-144",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Untuk menurunkan emisi industri padat energi tanpa memicu penutupan pabrik secara mendadak, tim analis kebijakan membandingkan empat opsi: (1) penetapan baku mutu emisi maksimum wajib disertai sanksi denda; (2) pengenaan pungutan per ton emisi yang disertai insentif fiskal mesin hijau; (3) label kinerja lingkungan pabrik untuk transparansi publik; dan (4) pembangunan instalasi pengolah limbah terpadu milik negara. Jika diklasifikasikan berdasarkan tipologi instrumen kebijakan publik, pasangan yang tepat secara berurutan adalah...",
+    "options": [
+      "Informasi dan persuasi; regulasi perintah-dan-kontrol; penyediaan langsung oleh negara; serta instrumen ekonomi berbasis insentif pasar yang terukur",
+      "Penyediaan langsung oleh negara; informasi dan persuasi; instrumen ekonomi berbasis insentif pasar; serta regulasi perintah-dan-kontrol yang bersifat wajib",
+      "Regulasi perintah-dan-kontrol; penyediaan langsung oleh negara; informasi dan persuasi; serta instrumen ekonomi berbasis mekanisme pasar yang fleksibel",
+      "Regulasi perintah-dan-kontrol; instrumen ekonomi berbasis pasar; informasi dan persuasi; serta penyediaan langsung barang atau fasilitas oleh pemerintah",
+      "Instrumen ekonomi berbasis pasar; regulasi perintah-dan-kontrol; penyediaan langsung oleh negara; serta instrumen informasi dan persuasi berbasis sukarela"
+    ],
+    "answer": 3,
+    "explanation": "Tipologi instrumen kebijakan publik membedakan empat pendekatan utama: (1) regulasi/command-and-control (standar wajib + sanksi), (2) instrumen ekonomi/fiskal (pajak emisi, subsidi, atau insentif untuk mengubah harga relatif), (3) informasi/persuasi (pelabelan, edukasi, keterbukaan data untuk memengaruhi perilaku secara sukarela), dan (4) penyediaan langsung (pemerintah membangun/mengoperasikan sendiri fasilitas atau layanan). Dalam praktik modern, bauran instrumen (policy mix) sering lebih efektif daripada satu instrumen tunggal.",
+    "ref": "Analisis Kebijakan Publik — Klasifikasi Instrumen Kebijakan (Howlett & Ramesh)"
+  },
+  {
+    "id": "SKB-145",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Program restitusi pajak dipercepat terbukti menaikkan likuiditas usaha besar secara drastis dengan biaya administrasi sangat rendah dan melampaui target kecepatan layanan. Namun, survei UMKM menunjukkan sebagian besar usaha mikro tidak mampu memenuhi syarat dokumentasi digital sehingga manfaat program hampir seluruhnya terkonsentrasi pada segmen atas. Berdasarkan enam kriteria rekomendasi kebijakan **William Dunn**, evaluasi paling presisi atas kondisi tersebut adalah...",
+    "options": [
+      "Skor kecukupan sangat rendah dan efektivitas gagal total, meskipun responsivitas terhadap kelompok usaha besar serta efisiensi anggaran telah melampaui batas wajar",
+      "Skor ketepatan secara normatif sudah tercapai sempurna karena penghematan biaya administrasi membuktikan kebijakan memenuhi asas proporsionalitas fiskal",
+      "Skor efisiensi dan perataan sama-sama sangat tinggi, namun program dinyatakan gagal pada dimensi responsivitas karena tidak mengutamakan korporasi besar",
+      "Skor perataan tercapai optimal akibat peningkatan likuiditas agregat, tetapi kecukupan anggaran pemerintah gagal dipenuhi akibat biaya kepatuhan yang kecil",
+      "Skor efektivitas dan efisiensi tergolong tinggi, tetapi bermasalah pada kriteria perataan (equity) serta memerlukan peninjauan ulang ketepatan (appropriateness)"
+    ],
+    "answer": 4,
+    "explanation": "Enam kriteria rekomendasi kebijakan William Dunn mencakup efektivitas (apakah hasil tercapai), efisiensi (rasio hasil terhadap usaha/biaya), kecukupan (seberapa jauh hasil menyelesaikan masalah), perataan/equity (apakah biaya dan manfaat terdistribusi adil antarkelompok), responsivitas (apakah memuaskan kebutuhan/nilai kelompok sasaran), dan ketepatan/appropriateness (apakah tujuan kebijakan memang layak dan bernilai secara substansial). Konsentrasi manfaat pada usaha besar dengan menyingkirkan usaha mikro menandai lemahnya perataan serta perlunya meninjau kembali ketepatan desain kebijakan.",
+    "ref": "Analisis Kebijakan Publik — 6 Kriteria Rekomendasi William Dunn"
+  },
+  {
+    "id": "SKB-146",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Direktorat Perumusan Kebijakan Perpajakan ingin memperoleh konsensus objektif dari 20 pakar ekonomi, hukum pajak, dan teknologi mengenai risiko kebocoran pajak aset kripto lima tahun ke depan. Kekhawatiran utamanya adalah adanya beberapa tokoh senior yang sangat vokal sehingga berpotensi mendominasi diskusi dan menekan pendapat peserta lain. Desain metode konsultasi yang paling tepat dibandingkan **Focus Group Discussion (FGD)** adalah...",
+    "options": [
+      "Metode Delphi karena menggunakan kuesioner berulang secara anonim dengan umpan balik statistik terkontrol sehingga meminimalkan bias dominasi dan groupthink",
+      "Metode FGD tatap muka terbuka karena tekanan sosial antarpakar senior justru mempercepat terjadinya kesepakatan bulat tanpa perlu proses iterasi tertulis",
+      "Metode FGD panel tertutup karena mampu menjamin kerahasiaan penuh identitas peserta sekaligus menghilangkan kebutuhan fasilitator untuk menyusun ringkasan analisis",
+      "Metode Delphi satu putaran tanpa umpan balik karena penyusunan konsensus strategis paling valid diperoleh hanya dari rata-rata opini awal seluruh responden",
+      "Metode FGD daring tanpa moderator karena kebebasan perdebatan terbuka menjamin bobot suara pakar junior selalu setara dengan tokoh senior paling berpengaruh"
+    ],
+    "answer": 0,
+    "explanation": "Metode Delphi dirancang khusus untuk menghimpun penilaian pakar secara anonim, iteratif (beberapa putaran), dan disertai umpan balik terkontrol sehingga mencegah efek dominasi figur senior, bandwagon effect, atau groupthink. Sebaliknya, FGD lebih cocok untuk menggali persepsi mendalam, bahasa publik, dan interaksi dinamika kelompok ketika keterbukaan dialog langsung memang dibutuhkan, bukan ketika risiko dominasi opini menjadi ancaman utama.",
+    "ref": "Metodologi Perumusan Kebijakan — Metode Delphi vs Focus Group Discussion"
+  },
+  {
+    "id": "SKB-147",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Kementerian Keuangan mengevaluasi dampak program pendampingan pembukuan sukarela terhadap kepatuhan setor pajak UMKM. Karena randomisasi (**RCT**) tidak dimungkinkan secara etis dan administratif, analis memasangkan setiap UMKM peserta dengan UMKM non-peserta yang memiliki kesamaan omzet, lokasi, sektor, dan umur usaha menggunakan **Propensity Score Matching (PSM)**. Keterbatasan metodologis utama yang wajib diungkapkan dalam laporan kebijakan adalah...",
+    "options": [
+      "Metode PSM hanya dapat digunakan apabila jumlah sampel peserta jauh lebih besar daripada kelompok pembanding sehingga selalu gagal diterapkan pada survei nasional",
+      "Metode PSM hanya menyeimbangkan karakteristik yang teramati (observable) sehingga tetap rentan terhadap hidden bias dari faktor tak teramati seperti motivasi usaha",
+      "Metode PSM secara otomatis menghilangkan seluruh kesalahan pengukuran dan bias pemilihan karena proses pencocokan skor probabilitas identik dengan randomisasi penuh",
+      "Metode PSM melarang penggunaan data panel historis sehingga estimasi dampak kepatuhan tidak pernah dapat dibandingkan dengan capaian periode sebelum program",
+      "Metode PSM secara matematis selalu menghasilkan estimasi dampak yang lebih rendah dibandingkan RCT pada setiap jenis intervensi pelayanan publik maupun perpajakan"
+    ],
+    "answer": 1,
+    "explanation": "Perbedaan mendasar antara RCT dan PSM terletak pada kontrol terhadap confounding factors. Randomisasi dalam RCT secara ekspektasi menyeimbangkan baik variabel teramati (observable) maupun tidak teramati (unobservable). PSM hanya mengandalkan asumsi conditional independence (selection on observables) dengan mencocokkan kovariat yang tercatat di data; faktor tak teramati seperti motivasi internal atau literasi keuangan pemilik UMKM tetap dapat menimbulkan hidden bias jika tidak dilengkapi uji sensitivitas atau metode kuasi-eksperimental lain.",
+    "ref": "Evaluasi Dampak Kebijakan — Propensity Score Matching (PSM) vs RCT"
+  },
+  {
+    "id": "SKB-148",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Dua jam setelah pembaruan besar portal layanan pajak daring, terjadi gangguan teknis yang memicu keluhan massal serta beredarnya narasi hoaks bahwa seluruh data identitas Wajib Pajak telah bocor. Hingga pukul 10.00, tim keamanan siber belum menemukan indikasi kebocoran data tetapi masih menyelesaikan audit menyeluruh. Strategi **komunikasi krisis dan risiko kebijakan** yang paling tepat dilakukan instansi adalah...",
+    "options": [
+      "Menahan seluruh pernyataan resmi sampai audit forensik rampung berminggu-minggu kemudian agar tidak pernah terjadi revisi informasi di hadapan media massa",
+      "Menyatakan secara definitif bahwa sistem seratus persen aman dan menuding keluhan pengguna sebagai serangan terorganisasi guna meredam kepanikan publik segera",
+      "Segera merilis pernyataan satu pintu yang transparan mengenai gangguan layanan, status fakta terkini versus proses audit, langkah mitigasi, dan jadwal pembaruan",
+      "Meminta setiap kantor pelayanan membuat klarifikasi teknis masing-masing di media sosial agar pesan respons krisis terasa lebih dekat dan bervariasi secara lokal",
+      "Menonaktifkan sementara seluruh kanal pengaduan dan komentar resmi instansi supaya peredaran spekulasi publik tidak memperoleh ruang interaksi lebih luas lagi"
+    ],
+    "answer": 2,
+    "explanation": "Prinsip utama komunikasi krisis dan risiko sektor publik (seperti kerangka Crisis and Emergency Risk Communication) menekankan kecepatan, kejujuran terhadap apa yang diketahui vs masih diverifikasi, empati kepada terdampak, kejelasan tindakan mitigasi, serta konsistensi melalui satu pintu informasi (single source of truth). Mengklaim kepastian palsu atau membungkam informasi justru merusak kredibilitas jangka panjang dan memperkuat hoaks.",
+    "ref": "Komunikasi Kebijakan Publik — Manajemen Komunikasi Krisis & Risiko"
+  },
+  {
+    "id": "SKB-149",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Dalam perundingan implementasi integrasi pelaporan transaksi elektronik antara otoritas pajak dan asosiasi platform niaga daring, asosiasi menolak tenggat tiga bulan karena alasan kesiapan biaya TI, sementara otoritas membutuhkan kejelasan data tepat waktu untuk mencegah kebocoran pajak. Menurut pendekatan **Interest-Based Bargaining** (Fisher & Ury), langkah negosiasi paling konstruktif yang harus ditempuh analis pemerintah adalah...",
+    "options": [
+      "Mengajukan ancaman sanksi pencabutan izin usaha di awal rapat agar pihak asosiasi segera menerima tenggat tiga bulan tanpa perubahan teknis maupun pentahapan",
+      "Menetapkan kompromi membagi tenggat secara mekanis menjadi empat setengah bulan bagi seluruh pelaku usaha tanpa menggali kendala arsitektur data masing-masing",
+      "Menyimpan seluruh alasan kebijakan fiskal pemerintah sebagai rahasia internal agar asosiasi tidak dapat menghitung posisi tawar terkuat dalam forum konsultasi",
+      "Menggeser diskusi dari posisi kaku ke kepentingan bersama, merumuskan opsi bertahap berbasis risiko, serta menyiapkan BATNA regulatif apabila kesepakatan buntu",
+      "Menyerahkan sepenuhnya penetapan jadwal dan standar teknis pelaporan kepada asosiasi industri agar pemerintah terhindar dari gesekan politik jangka pendek"
+    ],
+    "answer": 3,
+    "explanation": "Negosiasi berbasis kepentingan (Interest-Based / Principled Bargaining) memisahkan manusia dari masalah, berfokus pada kepentingan (misalnya keamanan sistem & kepastian biaya bagi industri, serta integritas basis pajak bagi pemerintah) alih-alih posisi kaku, menciptakan opsi yang saling menguntungkan (seperti implementasi bertahap/pilot project), menggunakan kriteria objektif, serta memastikan tim memiliki BATNA (Best Alternative to a Negotiated Agreement) yang jelas jika perundingan tidak mencapai titik temu.",
+    "ref": "Advokasi & Negosiasi Kebijakan — Interest-Based Bargaining & BATNA"
+  },
+  {
+    "id": "SKB-150",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Sebuah direktorat telah memublikasikan laporan tahunan penerimaan negara dan realisasi belanja dalam bentuk pindaian PDF setebal 400 halaman tanpa ringkasan visual maupun definisi indikator. Meskipun dokumen tersebut bebas diakses publik, peneliti, jurnalis, dan warga tetap kesulitan memanfaatkannya untuk mengawal kebijakan. Dari perspektif **kebijakan terbuka (open policy) dan literasi data publik**, perbaikan paling substansial adalah...",
+    "options": [
+      "Menambah jumlah halaman lampiran statistik mentah dalam format gambar beresolusi tinggi agar setiap tabel tercetak tidak mudah diubah oleh pihak luar mana pun",
+      "Membatasi akses unduhan data mentah hanya bagi lembaga riset perguruan tinggi negeri guna menghindari salah tafsir angka APBN oleh pembaca awam di media sosial",
+      "Menghapus rincian anggaran teknis dari situs web publik dan menggantinya dengan poster slogan pencapaian kinerja agar informasi menjadi jauh lebih ringkas dibaca",
+      "Menerbitkan dokumen cetak eksklusif bagi pejabat legislatif dan mitra internasional sehingga diskusi kebijakan fiskal tetap terjaga pada kalangan paling kompeten",
+      "Menyediakan dataset terstruktur berformat terbuka (machine-readable) lengkap dengan metadata, kamus indikator, serta visualisasi kontekstual ramah pembaca umum"
+    ],
+    "answer": 4,
+    "explanation": "Keterbukaan kebijakan tidak berhenti pada sekadar menayangkan file dokumen (passive disclosure), melainkan menuntut prinsip open data yang machine-readable (seperti CSV/JSON/API), disertai metadata dan definisi indikator yang konsisten, serta dikontekstualisasikan melalui ringkasan visual dan narasi jernih guna meningkatkan literasi data publik dan akuntabilitas partisipatif.",
+    "ref": "Diseminasi & Keterbukaan Informasi — Open Policy & Literasi Data Publik"
+  },
+  {
+    "id": "SKB-151",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Seorang kepala unit menerbitkan Keputusan Tata Usaha Negara (KTUN) pemberian izin tanpa memiliki dasar kewenangan atribusi, delegasi, maupun mandat yang sah, serta melewati tahapan verifikasi wajib. Berdasarkan **UU No. 30 Tahun 2014 tentang Administrasi Pemerintahan** (Pasal 52, Pasal 56, Pasal 64, dan Pasal 66), analisis hukum yang paling tepat mengenai syarat sah dan koreksi keputusan tersebut adalah...",
+    "options": [
+      "Cacat wewenang dan prosedur sehingga dapat dicabut atau dibatalkan melalui keputusan baru berlandaskan AUPB, serta diumumkan di media bila menyangkut kepentingan umum",
+      "Keputusan tetap berlaku sah sepenuhnya sepanjang tujuan kebijakannya bermanfaat bagi penerimaan negara, karena hanya cacat substansi yang dapat dijadikan alasan pembatalan KTUN",
+      "Keputusan hanya dapat dikoreksi oleh putusan pengadilan pidana yang berkekuatan hukum tetap, sehingga pejabat penerbit dan atasannya dilarang mencabut atau membatalkan secara mandiri",
+      "Pembatalan internal oleh atasan pejabat penerbit dilakukan paling lama 60 hari kerja sejak ditemukan cacat, tanpa kewajiban menerbitkan keputusan baru maupun memperhatikan AUPB",
+      "Syarat sah keputusan pemerintahan cukup mencakup kesesuaian objek dengan substansi hukum positif, karena prosedur administratif dan kewenangan bersifat anjuran internal belaka"
+    ],
+    "answer": 0,
+    "explanation": "Menurut Pasal 52 UU 30/2014, syarat sahnya Keputusan meliputi ditetapkan pejabat berwenang, dibuat sesuai prosedur, dan substansi sesuai objek Keputusan, berlandaskan peraturan perundang-undangan dan AUPB. Jika cacat wewenang/prosedur/substansi, Pasal 64 (pencabutan) dan Pasal 66 (pembatalan) mengatur penerbitan Keputusan baru dengan mencantumkan dasar hukum dan memperhatikan AUPB—oleh pejabat penerbit/atasan paling lama 5 hari kerja sejak ditemukan alasan, atau 21 hari kerja atas perintah/putusan pengadilan—serta Pasal 66 ayat (6) mewajibkan pengumuman media massa bila pembatalan menyangkut kepentingan umum.",
+    "ref": "UU No. 30 Tahun 2014 Pasal 52, 56, 64 & 66 — Syarat Sah, Pencabutan & Pembatalan KTUN"
+  },
+  {
+    "id": "SKB-152",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Sebuah badan usaha merasa dirugikan oleh keputusan administratif suatu instansi (di luar sengketa pajak khusus yang memiliki upaya keberatan tersendiri) dan ingin langsung menggugat ke Pengadilan Tata Usaha Negara (PTUN) keesokan harinya tanpa menyurati pejabat penerbit maupun atasannya. Berdasarkan **Pasal 75–78 UU No. 30 Tahun 2014** jo. Perma terkait, prinsip prosedural yang benar adalah...",
+    "options": [
+      "Warga berhak langsung mengajukan gugatan PTUN kapan saja karena upaya administratif bersifat sukarela dan tidak pernah menjadi syarat pendahuluan pemeriksaan peradilan",
+      "Warga wajib menempuh upaya administratif terlebih dahulu berupa keberatan kepada pejabat penerbit dan/atau banding administratif kepada atasan sebelum PTUN berwenang mengadili",
+      "Keberatan diajukan langsung kepada Komisi Ombudsman dalam waktu 60 hari kerja, sedangkan banding administratif hanya tersedia khusus bagi sengketa kepegawaian pejabat eselon tinggi",
+      "Apabila keberatan tidak ditanggapi dalam waktu 10 hari kerja, permohonan warga dianggap otomatis ditolak secara mutlak sehingga hak mengajukan banding atau gugatan ikut gugur",
+      "Banding administratif hanya dapat diajukan apabila pejabat penerbit telah memberikan persetujuan tertulis bahwa keputusannya memang mengandung kesalahan prosedural yang berat"
+    ],
+    "answer": 1,
+    "explanation": "Berdasarkan Pasal 75–78 UU 30/2014, upaya administratif meliputi Keberatan (diajukan tertulis kepada badan/pejabat penerbit paling lama 21 hari kerja sejak diumumkan, diselesaikan paling lama 10 hari kerja) dan Banding Administratif (diajukan kepada atasan pejabat dalam 10 hari kerja jika keberatan tidak diselesaikan/ditolak). Jika upaya administratif belum ditempuh (kecuali ditentukan lain oleh peraturan khusus), PTUN belum berwenang menerima gugatan.",
+    "ref": "UU No. 30 Tahun 2014 Pasal 75–78 — Upaya Administratif (Keberatan & Banding)"
+  },
+  {
+    "id": "SKB-153",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Pejabat Pengelola Informasi dan Dokumentasi (PPID) menerima tiga permohonan informasi: (1) rincian rencana kerja dan laporan keuangan tahunan instansi; (2) peringatan darurat gangguan sistem layanan akibat ancaman siber aktif yang berpotensi memengaruhi masyarakat luas; dan (3) nota analisis kerentanan server internal yang apabila dibuka berisiko memudahkan peretasan. Klasifikasi **UU No. 14 Tahun 2008 tentang KIP** serta prosedur tepat bagi kategori ketiga adalah...",
+    "options": [
+      "Informasi setiap saat; informasi berkala; serta informasi dikecualikan yang dapat ditolak secara lisan oleh kepala subbagian tanpa perlu uji konsekuensi tertulis",
+      "Informasi setiap saat; informasi rahasia jabatan; serta informasi berkala yang diumumkan kembali setelah masa anggaran tahun berjalan dinyatakan berakhir resmi",
+      "Informasi berkala; informasi serta-merta; serta informasi dikecualikan yang penetapannya wajib didahului uji konsekuensi tertulis secara saksama oleh PPID terkait",
+      "Informasi serta-merta; informasi setiap saat; serta informasi dikecualikan yang otomatis berubah menjadi informasi terbuka setelah melewati jangka waktu tiga bulan",
+      "Informasi berkala; informasi dikecualikan sementara; serta informasi setiap saat yang hanya diberikan kepada pemohon berstatus warga negara Indonesia dewasa"
+    ],
+    "answer": 2,
+    "explanation": "UU 14/2008 (KIP) mengelompokkan informasi publik menjadi: (1) wajib disediakan dan diumumkan secara berkala (seperti laporan keuangan/kinerja tahunan); (2) wajib diumumkan serta-merta (informasi yang dapat mengancam hajat hidup orang banyak dan ketertiban umum); (3) wajib tersedia setiap saat; dan (4) informasi yang dikecualikan (ketat & terbatas, wajib melalui uji konsekuensi tertulis oleh PPID untuk menimbang bahaya pembukaan dibanding kepentingan publik).",
+    "ref": "UU No. 14 Tahun 2008 tentang KIP — 4 Klasifikasi Informasi & Uji Konsekuensi PPID"
+  },
+  {
+    "id": "SKB-154",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Dalam evaluasi kualitas layanan di sebuah KPP, ditemukan bahwa dokumen Standar Pelayanan sudah mencantumkan persyaratan, prosedur, jangka waktu, biaya, produk layanan, dan mekanisme pengaduan di ruang tunggu, tetapi tidak memuat dasar hukum, kompetensi pelaksana, jaminan keamanan layanan, serta evaluasi kinerja pelaksana. Menurut **UU No. 25 Tahun 2009** (14 komponen Standar Pelayanan) dan **PermenPANRB No. 14 Tahun 2017** tentang SKM, kesimpulan paling akurat adalah...",
+    "options": [
+      "Standar pelayanan telah lengkap seratus persen karena enam komponen penyampaian layanan (service delivery) otomatis menggugurkan seluruh komponen internal pengelolaan",
+      "Komponen yang belum tersedia tergolong dalam kelompok service delivery eksternal sehingga wajib ditempelkan seluruhnya pada brosur promosi layanan kepada masyarakat",
+      "Survei Kepuasan Masyarakat (SKM) hanya mengukur kepuasan pegawai internal dan tidak perlu dikaitkan dengan sembilan unsur pelayanan maupun rencana tindak lanjut perbaikan",
+      "Komponen yang sudah tersedia adalah kelompok service delivery (6 komponen), sedangkan yang belum tercantum adalah bagian manufacturing (8 komponen) yang wajib dilengkapi",
+      "Penyelenggara layanan publik dibebaskan dari penyusunan SKM berkala sepanjang tingkat keluhan tertulis pada kotak pengaduan fisik berada di bawah batas sepuluh persen"
+    ],
+    "answer": 3,
+    "explanation": "UU 25/2009 menetapkan 14 komponen Standar Pelayanan yang terbagi menjadi 6 komponen service delivery (terkait langsung dengan pengguna: persyaratan, sistem/mekanisme/prosedur, jangka waktu, biaya/tarif, produk pelayanan, dan penanganan pengaduan) serta 8 komponen manufacturing (pengelolaan internal: dasar hukum, sarana/prasarana, kompetensi pelaksana, pengawasan internal, jumlah pelaksana, jaminan pelayanan, jaminan keamanan/keselamatan, dan evaluasi kinerja pelaksana). Selain itu, PermenPANRB 14/2017 mewajibkan pengukuran SKM minimal setahun sekali atas 9 unsur pelayanan.",
+    "ref": "UU No. 25 Tahun 2009 & PermenPANRB No. 14 Tahun 2017 — 14 Komponen Standar Pelayanan & SKM"
+  },
+  {
+    "id": "SKB-155",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Sebuah unit kerja mengimplementasikan aplikasi **SRIKANDI** sesuai **Peraturan ANRI No. 5 Tahun 2021** dan kebijakan SPBE. Pimpinan unit mengusulkan agar surat edaran bernilai strategis tetap ditandatangani dengan gambar tempel tanda tangan hasil pindai (PNG) agar tampak rapi, serta tidak diberi kode klasifikasi keamanan supaya dapat diakses seluruh akun pegawai. Dari sisi tata naskah dinas elektronik dan keabsahan hukum dokumen, rekomendasi korektif paling tepat adalah...",
+    "options": [
+      "Menyetujui gambar tanda tangan tempel untuk seluruh jenis naskah dinas strategis karena nilai pembuktiannya setara dengan sertifikat elektronik resmi dari penyelenggara",
+      "Menghapus penomoran otomatis SRIKANDI agar staf tata usaha tetap dapat menyisipkan nomor mundur secara fleksibel tanpa meninggalkan jejak audit waktu pembuatan surat",
+      "Menetapkan seluruh naskah dinas elektronik sebagai arsip berstatus terbuka penuh karena pemindaian digital otomatis menghapus risiko kebocoran rahasia jabatan instansi",
+      "Menggunakan kombinasi paraf manual pada dokumen cetak yang difoto ulang lalu diunggah ke SRIKANDI sebagai bentuk autentikasi ganda tanpa sertifikat elektronik BSrE",
+      "Wajib menerapkan Tanda Tangan Elektronik (TTE) tersertifikasi BSrE untuk menjamin autentikasi dan integritas, disertai penomoran serta klasifikasi keamanan sesuai aturan"
+    ],
+    "answer": 4,
+    "explanation": "Tanda tangan hasil pindai/tempel tidak memenuhi syarat autentikasi, keutuhan, dan nir-sangkal (non-repudiation) dokumen elektronik. Dalam ekosistem SRIKANDI (Sistem Informasi Kearsipan Dinamis Terintegrasi) sesuai PerANRI 5/2021 dan regulasi TTE pemerintah, naskah dinas elektronik harus menggunakan TTE tersertifikasi (BSrE BSSN), penomoran otomatis berbasis kode klasifikasi arsip, serta penandaan klasifikasi keamanan dan akses untuk mencegah akses tidak sah.",
+    "ref": "Peraturan ANRI No. 5 Tahun 2021 — Implementasi SRIKANDI & Autentikasi TTE BSrE"
+  },
+  {
+    "id": "SKB-156",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Unit kearsipan memetakan empat berkas dinamis berdasarkan **UU No. 43 Tahun 2009** tentang Kearsipan dan Sistem Klasifikasi Keamanan dan Akses Arsip Dinamis (SKKAAD): (1) dokumen strategi keamanan pertahanan/intelijen vital yang kebocorannya membahayakan keselamatan negara; (2) berkas rahasia pajak individu yang berdampak hukum/kerugian berat bila bocor; (3) notulensi rapat internal yang hanya relevan bagi unit pengelola sebelum finalisasi; serta (4) brosur sosialisasi publik. Urutan tingkat klasifikasi keamanan yang tepat adalah...",
+    "options": [
+      "Sangat Rahasia, Rahasia, Terbatas, dan Biasa — dengan pengaturan hak akses berjenjang berdasarkan jabatan, kewenangan hukum, serta kebutuhan kerja instansi yang sah",
+      "Rahasia Negara, Rahasia Terbatas, Internal Khusus, dan Umum — yang seluruhnya wajib dibuka otomatis setelah berusia satu tahun sejak tanggal penciptaan arsip",
+      "Sangat Rahasia, Terbatas, Rahasia, dan Biasa — dengan ketentuan bahwa arsip berstatus Terbatas hanya boleh dibaca oleh pimpinan tertinggi kementerian atau lembaga",
+      "Rahasia, Sangat Rahasia, Biasa, dan Terbatas — karena dokumen yang hanya relevan bagi internal unit kerja memiliki tingkat sensitivitas di bawah brosur sosialisasi",
+      "Sangat Rahasia, Rahasia, Biasa, dan Terbatas — di mana arsip berkas pajak individu dikecualikan dari kewajiban penetapan jadwal retensi dan pengamanan fisik"
+    ],
+    "answer": 0,
+    "explanation": "Berdasarkan ketentuan kearsipan turunan UU 43/2009 (SKKAAD), empat tingkat klasifikasi keamanan arsip dinamis secara berurutan dari yang tertinggi adalah: (1) Sangat Rahasia (membahayakan kedaulatan/keutuhan/keselamatan negara), (2) Rahasia (berdampak kerugian serius/pelanggaran hukum seperti rahasia pajak/pribadi), (3) Terbatas (dibatasi untuk kalangan internal sesuai tugas), dan (4) Biasa (terbuka bagi umum). Hak akses diatur ketat sesuai kewenangan.",
+    "ref": "UU No. 43 Tahun 2009 — Sistem Klasifikasi Keamanan & Akses Arsip Dinamis (SKKAAD)"
+  },
+  {
+    "id": "SKB-157",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Seorang pejabat pimpinan tinggi mengusulkan agar seluruh anggaran pengembangan kompetensi ASN dialihkan hanya ke pelatihan seremonial tatap muka bagi pegawai senior, sedangkan pegawai muda berkinerja tinggi tidak memperoleh akses belajar karena dianggap belum cukup masa kerja. Jika dievaluasi menggunakan **UU No. 20 Tahun 2023 tentang ASN**, kebijakan tersebut paling tepat dinilai karena...",
+    "options": [
+      "Sesuai dengan prinsip senioritas murni karena pegawai yang paling lama menjabat secara otomatis selalu memiliki prioritas tunggal dalam pengembangan karier instansi",
+      "Bertentangan dengan kewajiban pengembangan kompetensi berkelanjutan dan manajemen talenta berbasis sistem merit yang menautkan pembelajaran dengan kinerja",
+      "Dibenarkan secara hukum sepanjang pelatihan seremonial tersebut dilaksanakan di luar jam kantor dan dilaporkan dalam daftar hadir tahunan ke pengelola kepegawaian",
+      "Melanggar larangan mutlak penyelenggaraan pelatihan tatap muka karena undang-undang ASN terbaru mewajibkan seluruh pembelajaran berlangsung secara mandiri tanpa mentor",
+      "Tidak berdampak terhadap penerapan sistem merit karena manajemen talenta nasional hanya berlaku bagi pegawai pemerintah dengan perjanjian kerja (PPPK) jabatan teknis"
+    ],
+    "answer": 1,
+    "explanation": "UU No. 20 Tahun 2023 tentang ASN (khususnya Pasal 49 dan kerangka manajemen talenta/sistem merit) menegaskan bahwa setiap ASN wajib melakukan pengembangan kompetensi secara berkelanjutan sesuai kebutuhan organisasi dan rencana pengembangan individu melalui pembelajaran terintegrasi (corporate university, mentoring, penugasan, pelatihan). Mengunci akses hanya pada senioritas tanpa basis kinerja dan potensi bertentangan dengan manajemen talenta dan sistem merit.",
+    "ref": "UU No. 20 Tahun 2023 tentang ASN — Pengembangan Kompetensi & Manajemen Talenta"
+  },
+  {
+    "id": "SKB-158",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Dalam proses legislasi paket reformasi fiskal nasional, seorang Penelaah Teknis Kebijakan diminta menyusun peta alur resmi pembentukan Undang-Undang sejak pengusulan daftar prioritas hingga berlaku mengikat secara umum. Berdasarkan **UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022**, urutan lima tahapan pembentukan Undang-Undang yang tepat beserta perbedaan krusial antara dua tahap terakhir adalah...",
+    "options": [
+      "Penyusunan → Perencanaan → Pembahasan → Pengundangan → Pengesahan; pengesahan dilakukan di Lembaran Negara oleh menteri hukum sebelum ditandatangani oleh Presiden",
+      "Perencanaan → Pembahasan → Penyusunan → Pengesahan → Pengundangan; pembahasan tingkat pertama dapat menggantikan kebutuhan naskah akademik serta harmonisasi RUU",
+      "Perencanaan (Prolegnas) → Penyusunan → Pembahasan → Pengesahan → Pengundangan; pengesahan dilakukan Presiden sedangkan pengundangan memuatnya dalam Lembaran Negara",
+      "Perencanaan → Penyusunan → Pengesahan → Pembahasan → Pengundangan; pengesahan oleh DPR bersifat final tanpa memerlukan penempatan dalam Lembaran Negara Republik Indonesia",
+      "Penyusunan → Pembahasan → Perencanaan → Pengesahan → Pengundangan; pengundangan dilakukan sebelum persetujuan bersama DPR dan Presiden guna mempercepat masa sosialisasi"
+    ],
+    "answer": 2,
+    "explanation": "Lima tahapan resmi pembentukan peraturan perundang-undangan (khususnya UU) menurut UU 12/2011 jo. UU 13/2022 adalah: (1) Perencanaan (melalui Prolegnas jangka menengah/prioritas tahunan), (2) Penyusunan (Naskah Akademik, draf RUU, harmonisasi), (3) Pembahasan (tingkat I dan II bersama DPR & Presiden), (4) Pengesahan (penandatanganan oleh Presiden), dan (5) Pengundangan (penempatan resmi dalam Lembaran Negara RI agar mempunyai kekuatan mengikat umum).",
+    "ref": "UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022 — 5 Tahapan Pembentukan UU"
+  },
+  {
+    "id": "SKB-159",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Pejabat Pembuat Komitmen (PPK) di suatu kantor vertikal menangani empat paket pengadaan barang/jasa lainnya: (1) pengadaan ATK senilai Rp150 juta; (2) perbaikan mendesak gangguan server keamanan yang hanya dapat ditangani satu penyedia berhak cipta resmi; (3) pembelian komputer spesifikasi standar yang tayang di Katalog Elektronik; serta (4) pengadaan perangkat jaringan senilai Rp1,5 miliar dengan spesifikasi baku bagi pelaku usaha yang terkualifikasi di SIKaP. Berdasarkan **Perpres No. 16/2018 jo. Perpres No. 12/2021**, pasangan metode pemilihan paling tepat secara berurutan adalah...",
+    "options": [
+      "Tender Terbuka; Pengadaan Langsung; Penunjukan Langsung; serta E-Purchasing berbasis negosiasi harga satuan tanpa membandingkan ketersediaan di katalog nasional",
+      "Pengadaan Langsung; Tender Cepat; E-Purchasing; serta Penunjukan Langsung kepada penyedia terdaftar yang telah memiliki riwayat kontrak serupa tiga tahun terakhir",
+      "E-Purchasing; Penunjukan Langsung; Pengadaan Langsung; serta Tender Terbuka dua tahap karena seluruh belanja di atas Rp1 miliar dilarang memakai sistem Tender Cepat",
+      "Pengadaan Langsung; Penunjukan Langsung; E-Purchasing; serta Tender Cepat bagi peserta terkualifikasi SIKaP yang hanya bersaing pada penawaran harga akhir",
+      "Penunjukan Langsung; Pengadaan Langsung; Tender Cepat; serta E-Purchasing karena barang teknologi informasi di atas Rp200 juta wajib selalu dikecualikan dari tender"
+    ],
+    "answer": 3,
+    "explanation": "Sesuai Perpres 16/2018 jo. Perpres 12/2021 (Pasal 38): Pengadaan Langsung berlaku untuk barang/pekerjaan konstruksi/jasa lainnya paling banyak Rp200 juta; Penunjukan Langsung berlaku untuk keadaan tertentu (misalnya pekerjaan yang hanya dapat disediakan oleh 1 pelaku usaha berkemampuan/pemegang hak khusus atau keadaan darurat); E-Purchasing wajib diprioritaskan untuk barang/jasa yang sudah tercantum dalam Katalog Elektronik; dan Tender Cepat digunakan bila spesifikasi/volume sudah baku serta pelaku usaha terkualifikasi dalam SIKaP.",
+    "ref": "Perpres No. 16/2018 jo. Perpres No. 12/2021 Pasal 38 — Metode Pemilihan Pengadaan"
+  },
+  {
+    "id": "SKB-160",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Seorang analis fiskal menyusun jadwal kerja penyusunan APBN Tahun Anggaran T+1 untuk pimpinan Kemenkeu agar seluruh tahapan konstitusional sesuai **UU No. 17 Tahun 2003** terpenuhi tepat waktu. Urutan tenggat penyampaian dokumen Kerangka Ekonomi Makro dan Pokok-Pokok Kebijakan Fiskal (KEM-PPKF), pengajuan RUU APBN beserta Nota Keuangan, serta batas akhir pengambilan keputusan pengesahan DPR yang paling tepat adalah...",
+    "options": [
+      "KEM-PPKF disampaikan paling lambat bulan Januari; RUU APBN diajukan pada bulan Juni; serta pengesahan DPR paling lambat dua minggu sebelum tahun anggaran baru",
+      "KEM-PPKF disampaikan paling lambat bulan Maret; RUU APBN diajukan pada bulan Juli; serta pengesahan DPR paling lambat satu bulan sebelum tahun anggaran dimulai",
+      "KEM-PPKF disampaikan paling lambat bulan Juni; RUU APBN diajukan pada bulan Oktober; serta pengesahan DPR dilakukan paling lambat akhir Desember tahun berjalan",
+      "KEM-PPKF disampaikan bersama Nota Keuangan pada bulan Agustus; RUU APBN diajukan bulan September; serta persetujuan DPR paling lambat tiga bulan sebelum tahun baru",
+      "KEM-PPKF disampaikan paling lambat pertengahan Mei; RUU APBN beserta Nota Keuangan bulan Agustus; serta keputusan DPR maksimal dua bulan sebelum tahun anggaran"
+    ],
+    "answer": 4,
+    "explanation": "Berdasarkan Pasal 13–15 UU No. 17 Tahun 2003 tentang Keuangan Negara: pemerintah pusat menyampaikan pokok-pokok kebijakan fiskal dan kerangka ekonomi makro (KEM-PPKF) kepada DPR selambat-lambatnya pertengahan bulan Mei tahun sebelumnya; RUU APBN disertai Nota Keuangan dan dokumen pendukung diajukan pada bulan Agustus; dan pengambilan keputusan DPR atas RUU APBN dilakukan selambat-lambatnya 2 (dua) bulan sebelum tahun anggaran yang bersangkutan dilaksanakan (akhir Oktober).",
+    "ref": "UU No. 17 Tahun 2003 Pasal 13–15 — Siklus & Jadwal Konstitusional APBN"
+  },
+  {
+    "id": "SKB-161",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Sebuah satuan kerja KPP menghadapi tiga transaksi belanja dalam satu bulan: (1) pelunasan kontrak pemeliharaan gedung senilai Rp450 juta kepada penyedia resmi; (2) pembelian rutin kebutuhan konsumsi rapat dan materai harian bernilai kecil yang tidak efisien dibayar langsung per transaksi; serta (3) kebutuhan mendesak pengadaan operasional sosialisasi lokal yang melampaui sisa uang muka kerja berjalan dan harus segera diselesaikan dalam waktu tiga minggu. Berdasarkan **UU No. 1 Tahun 2004** dan tata cara pembayaran APBN, pasangan mekanisme pembayaran yang tepat adalah...",
+    "options": [
+      "Pembayaran Langsung (LS) ke rekening penyedia untuk kontrak besar; Uang Persediaan (UP/GUP) untuk belanja rutin kecil; serta Tambahan Uang Persediaan (TUP) bagi kebutuhan mendesak",
+      "Uang Persediaan (UP) untuk melunasi kontrak Rp450 juta; Tambahan Uang Persediaan (TUP) bagi kebutuhan rutin harian; serta Pembayaran Langsung (LS) untuk mengganti saldo kas kecil bendahara",
+      "Ganti Uang Persediaan (GUP) untuk kontrak penyedia utama; Pembayaran Langsung (LS) untuk belanja konsumsi rapat di bawah satu juta; serta Uang Persediaan (UP) khusus untuk pengeluaran mendesak",
+      "Pembayaran Langsung (LS) melalui rekening pribadi kepala kantor agar cepat cair; Uang Persediaan (UP) tanpa batas waktu pertanggungjawaban; serta penundaan pembayaran ke tahun anggaran berikutnya",
+      "Tambahan Uang Persediaan (TUP) bagi kontrak konstruksi tahun jamak; Ganti Uang Persediaan (GUP) tanpa bukti transaksi; serta Pembayaran Langsung (LS) hanya khusus bagi belanja gaji pegawai pusat"
+    ],
+    "answer": 0,
+    "explanation": "Dalam UU No. 1 Tahun 2004 dan aturan perbendaharaan, pembayaran atas beban APBN diutamakan melalui mekanisme Langsung (LS) dari kas negara ke rekening penyedia/penerima hak untuk transaksi bernilai besar atau berkontrak. Uang Persediaan (UP) dikelola Bendahara Pengeluaran sebagai uang muka kerja membiayai kegiatan operasional sehari-hari yang tidak dapat dilakukan lewat LS, diisi kembali lewat GUP. Tambahan Uang Persediaan (TUP) diajukan untuk kebutuhan mendesak yang melebihi sisa UP dan wajib dipertanggungjawabkan dalam batas waktu ketentuan (umumnya 1 bulan).",
+    "ref": "UU No. 1 Tahun 2004 — Mekanisme Pembayaran LS, UP, GUP & TUP"
+  },
+  {
+    "id": "SKB-162",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Sebuah kementerian berencana menyewakan sebagian lahan gedung kantor pusat yang sedang tidak digunakan (idle) kepada pihak ketiga selama tiga tahun untuk menambah PNBP, lalu merencanakan pemindahtanganan kendaraan dinas yang sudah rusak berat. Berdasarkan **UU No. 1 Tahun 2004** dan **PP No. 27/2014 jo. PP No. 28/2020** tentang Pengelolaan BMN, pembagian kewenangan tepat antara **Pengelola Barang** dan **Pengguna Barang** adalah...",
+    "options": [
+      "Menteri teknis selaku Pengelola Barang berhak menyewakan dan menjual langsung seluruh aset tanah tanpa perlu persetujuan Kementerian Keuangan maupun pencatatan neraca negara",
+      "Menteri atau Pimpinan K/L selaku Pengguna Barang mengelola fisik dan mengusulkan; Menteri Keuangan melalui DJKN selaku Pengelola Barang menyetujui secara strategis sesuai aturan",
+      "DJKN selaku Pengguna Barang melakukan pemeliharaan harian gedung kantor kementerian lain, sementara satuan kerja kementerian bertugas menetapkan standar nilai sewa aset nasional",
+      "Pengelola Barang hanya bertugas mengaudit laporan fisik barang rusak berat setelah dijual, sedangkan kewenangan penyewaan lahan sepenuhnya dilimpahkan kepada bendahara pengeluaran satker",
+      "Kementerian teknis dan DJKN sama-sama wajib menyerahkan persetujuan langsung penyewaan jangka pendek tiga tahun kepada DPR RI sebelum kontrak pemanfaatan dapat ditandatangani"
+    ],
+    "answer": 1,
+    "explanation": "Sesuai UU 1/2004 dan PP 27/2014 jo. PP 28/2020, Menteri Keuangan adalah Pengelola Barang Milik Negara (dijalankan operasional oleh DJKN) yang berwenang menetapkan kebijakan, menetapkan status penggunaan, serta menyetujui pemanfaatan (sewa/KSP/dll.), pemindahtanganan, dan penghapusan BMN sesuai batasan nilai. Menteri/Pimpinan Lembaga adalah Pengguna Barang yang mengelola, menatausahakan, memelihara, mengamankan, dan mengajukan permohonan pengelolaan BMN di lingkungan K/L-nya.",
+    "ref": "UU No. 1/2004 & PP No. 27/2014 jo. PP No. 28/2020 — Pengelola vs Pengguna BMN"
+  },
+  {
+    "id": "SKB-163",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Sebuah pemerintah provinsi dan pemerintah kabupaten sedang menyinkronkan struktur APBD berdasarkan **UU No. 1 Tahun 2022 tentang HKPD**. Di sisi pendapatan, keduanya menerapkan mekanisme baru **Opsen PKB/BBNKB** dan **Opsen MBLB** tanpa menambah beban tarif total wajib pajak; di sisi belanja, keduanya menyesuaikan batasan wajib alokasi belanja pegawai dan infrastruktur pelayanan publik. Pernyataan yang paling tepat menggambarkan kedua ketentuan tersebut adalah...",
+    "options": [
+      "Opsen PKB dan BBNKB menjadi hak provinsi sementara Opsen MBLB menjadi hak kabupaten/kota; belanja pegawai dibatasi maksimal 40% dan infrastruktur pelayanan publik minimal 30% APBD",
+      "Seluruh jenis opsen dipungut terpisah oleh kantor pajak pusat untuk dibagi rata; batas belanja pegawai daerah ditetapkan maksimal 20% dan infrastruktur pelayanan publik minimal 50% APBD",
+      "Opsen PKB dan BBNKB menjadi hak kabupaten/kota (66%) sementara Opsen MBLB menjadi hak provinsi (25%); belanja pegawai dibatasi maksimal 30% dan infrastruktur publik minimal 40% APBD",
+      "Opsen hanya berlaku untuk pajak daerah tingkat desa dan kelurahan; batas belanja pegawai maksimal 30% diterapkan tanpa masa transisi serta tidak mengenal pengecualian tunjangan guru",
+      "Opsen PKB menggantikan pajak kendaraan pusat dengan tarif tambahan 50% dari harga jual kendaraan; batas minimal 40% dihitung dari total belanja pegawai ditambah dana transfer desa"
+    ],
+    "answer": 2,
+    "explanation": "Dalam UU No. 1 Tahun 2022 (HKPD), Opsen PKB dan Opsen BBNKB (66% dari pajak terutang) merupakan hak kabupaten/kota yang dipungut bersamaan dengan PKB/BBNKB provinsi, sedangkan Opsen MBLB (25% dari pajak terutang) merupakan hak provinsi atas pajak MBLB kabupaten/kota. Pada sisi kualitas belanja APBD, belanja pegawai dibatasi maksimal 30% (di luar tunjangan guru yang bersumber dari TKD sesuai ketentuan) dan belanja infrastruktur pelayanan publik minimal 40% dari total belanja APBD di luar bagi hasil/transfer ke daerah/desa.",
+    "ref": "UU No. 1 Tahun 2022 (HKPD) — Opsen Pajak Daerah & Batas Wajib Belanja APBD"
+  },
+  {
+    "id": "SKB-164",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Pasca terbitnya **Perpres No. 158 Tahun 2024** tentang Kementerian Keuangan, dibentuk unit Eselon I baru bernama **Direktorat Jenderal Stabilitas dan Pengembangan Sektor Keuangan (DJSPSK)**. Dalam arsitektur tata kelola sistem keuangan nasional bersama Bank Indonesia, OJK, dan LPS, peran strategis paling akurat DJSPSK dan keterkaitannya dengan **KSSK** adalah...",
+    "options": [
+      "Mengambil alih seluruh fungsi pengawasan kehati-hatian bank umum dari OJK serta kewenangan menetapkan suku bunga acuan kebijakan moneter dari Dewan Gubernur Bank Indonesia",
+      "Mengelola operasional pemungutan pajak sektor perbankan nasional sekaligus menggantikan fungsi Direktorat Jenderal Pajak dalam melakukan pemeriksaan transaksi lembaga keuangan",
+      "Bertindak sebagai penjamin tunggal simpanan nasabah bank bermasalah untuk menggantikan peran LPS serta mengelola penerbitan Surat Berharga Negara di pasar modal domestik",
+      "Merumuskan dan melaksanakan kebijakan sektor serta profesi keuangan, memfasilitasi Sekretariat KSSK, serta Dirjen SPSK menjabat ex-officio sebagai Sekretaris KSSK",
+      "Mengalihkan seluruh kewenangan penyelenggaraan anggaran belanja kementerian/lembaga dari DJPb kepada Sekretariat KSSK apabila terjadi fluktuasi nilai tukar harian rupiah"
+    ],
+    "answer": 3,
+    "explanation": "Berdasarkan Perpres No. 158 Tahun 2024 (Pasal 45) dan penyesuaian organisasi Kemenkeu, DJSPSK bertugas menyelenggarakan perumusan dan pelaksanaan kebijakan di bidang sektor keuangan, profesi keuangan, dan kerja sama internasional sektor keuangan. DJSPSK juga memfasilitasi Sekretariat Komite Stabilitas Sistem Keuangan (KSSK) yang dialihkan dari Sekretariat Jenderal, di mana Dirjen SPSK menjabat secara ex-officio sebagai Sekretaris KSSK guna mendukung sinergi Menkeu, BI, OJK, dan LPS.",
+    "ref": "Perpres No. 158 Tahun 2024 Pasal 45 — Peran DJSPSK & Sinergi KSSK"
+  },
+  {
+    "id": "SKB-165",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Ketika pertumbuhan ekonomi melambat tajam disertai peningkatan pengangguran, seorang ekonom menyarankan pemangkasan belanja infrastruktur produktif dan kenaikan tarif pajak konsumsi secara drastis semata demi langsung menyeimbangkan defisit APBN tahun berjalan. Dari sudut pandang teori **kebijakan fiskal counter-cyclical vs pro-cyclical** serta **fiscal multiplier**, kelemahan utama rekomendasi tersebut adalah...",
+    "options": [
+      "Kebijakan tersebut bersifat counter-cyclical agresif karena memperbesar rasio defisit ketika perekonomian memasuki fase ekspansi panas yang disertai inflasi permintaan tinggi",
+      "Pemangkasan belanja infrastruktur selalu menghasilkan fiscal multiplier bernilai nol sehingga perubahan pengeluaran pemerintah tidak pernah memengaruhi produk domestik bruto",
+      "Kenaikan tarif pajak konsumsi saat resesi merupakan langkah paling optimal untuk mempercepat perputaran konsumsi rumah tangga serta menaikkan kapasitas investasi swasta",
+      "Defisit APBN pada masa perlambatan wajib selalu bernilai negatif nol persen menurut kaidah ekonomi Keynesian agar stabilitas nilai tukar tidak mengalami tekanan spekulatif",
+      "Langkah itu bersifat pro-cyclical yang justru memperdalam kontraksi ekonomi karena menekan permintaan agregat melalui penurunan belanja bermultiplier lebih tinggi dari pajak"
+    ],
+    "answer": 4,
+    "explanation": "Menurunkan belanja produktif dan menaikkan pajak di tengah perlambatan ekonomi merupakan kebijakan fiskal pro-cyclical yang memperburuk siklus resesi karena menekan permintaan agregat. Sebaliknya, kebijakan counter-cyclical menstimulasi ekonomi saat lesu dan menahan defisit saat ekspansi kuat. Dalam teori fiscal multiplier (termasuk balanced-budget multiplier pada kapasitas menganggur), belanja langsung barang/jasa dan infrastruktur umumnya memiliki efek pengganda lebih besar daripada perubahan pajak karena pajak sebagian diserap oleh tabungan.",
+    "ref": "Kebijakan Fiskal Makro — Counter-Cyclical vs Pro-Cyclical & Fiscal Multiplier"
+  },
+  {
+    "id": "SKB-166",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Sebuah kementerian mengusulkan kenaikan drastis tarif layanan penerbitan izin dasar yang sebelumnya terjangkau semata-mata guna mengejar lonjakan target setoran kas, sekaligus mengabaikan pencatatan penerimaan denda administratif dari putusan pengawasan ke dalam **PNBP**. Berdasarkan **UU No. 9 Tahun 2018 tentang PNBP**, evaluasi paling tepat atas usulan dan praktik tersebut adalah...",
+    "options": [
+      "Denda administratif termasuk objek Hak Negara Lainnya dalam PNBP, dan penetapan tarif layanan wajib mempertimbangkan asas keadilan serta kemampuan bayar masyarakat",
+      "Seluruh penerimaan denda administratif otomatis dikecualikan dari objek PNBP dan hanya dicatat sebagai pendapatan hibah khusus pada rekening operasional unit pengawas terkait",
+      "Enam kelompok objek PNBP hanya mencakup pemanfaatan SDA, pelayanan umum, dan pengelolaan BUMN tanpa memasukkan pengelolaan BMN, pengelolaan dana, maupun denda putusan hukum",
+      "Kementerian berhak menaikkan tarif layanan izin dasar setinggi mungkin tanpa mempertimbangkan daya beli atau beban dunia usaha asalkan rasio PNBP terhadap PDB meningkat tajam",
+      "Pendapatan yang bersumber dari layanan perizinan instansi pusat boleh langsung dibelanjakan tanpa mekanisme penyetoran kas negara maupun persetujuan anggaran pada APBN"
+    ],
+    "answer": 0,
+    "explanation": "UU No. 9 Tahun 2018 menetapkan enam kelompok objek PNBP: (1) pemanfaatan SDA, (2) pelayanan, (3) pengelolaan Kekayaan Negara Dipisahkan (KND), (4) pengelolaan BMN, (5) pengelolaan dana, dan (6) hak negara lainnya (termasuk denda administratif/putusan pengadilan). Dalam penetapan tarif layanan, pemerintah tidak boleh semata mengejar optimalisasi penerimaan, melainkan wajib mempertimbangkan dampak sosial ekonomi, biaya penyelenggaraan, keadilan, dan kemampuan bayar masyarakat.",
+    "ref": "UU No. 9 Tahun 2018 — Objek & Prinsip Pengelolaan PNBP"
+  },
+  {
+    "id": "SKB-167",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Pada saat pelaksanaan proyek digitalisasi pelayanan, pimpinan unit kerja menyerahkan seluruh identifikasi risiko operasional dan perancangan SOP pengendalian harian kepada **Inspektorat Jenderal (APIP)** agar pejabat operasional tidak repot melakukan pemantauan mandiri. Berdasarkan **PP No. 60 Tahun 2008 tentang SPIP** (lima unsur pengendalian intern) dan prinsip independensi APIP, kekeliruan tata kelola tersebut terletak pada...",
+    "options": [
+      "Penilaian risiko bukan merupakan unsur resmi dalam SPIP menurut PP 60/2008 karena pengendalian intern pemerintah hanya memuat aktivitas audit keuangan pascakejadian",
+      "Lima unsur SPIP merupakan tanggung jawab penuh manajemen lini pertama; APIP berperan memberi assurance dan consulting secara independen tanpa mengambil alih fungsi eksekusi",
+      "Inspektorat Jenderal dilarang memberikan layanan konsultasi atau pendampingan tata kelola sejak tahap perencanaan karena seluruh fungsi APIP harus dilakukan sesudah pemeriksaan BPK",
+      "Tanggung jawab pemantauan pengendalian intern dan komunikasi risiko sepenuhnya berada pada Badan Pemeriksa Keuangan (BPK) sebagai lembaga pemeriksa eksternal independen",
+      "Unit kerja cukup menetapkan dokumen lingkungan pengendalian satu kali pada awal tahun tanpa perlu memperbarui identifikasi risiko maupun kegiatan pengendalian saat proses berubah"
+    ],
+    "answer": 1,
+    "explanation": "PP No. 60 Tahun 2008 menetapkan lima unsur SPIP: (1) lingkungan pengendalian, (2) penilaian risiko, (3) kegiatan pengendalian, (4) informasi dan komunikasi, serta (5) pemantauan pengendalian intern. Kelimanya adalah tanggung jawab pimpinan instansi/manajemen operasional. APIP (seperti Inspektorat Jenderal Kemenkeu) menjalankan fungsi pengawasan intern melalui assurance (audit, reviu, evaluasi, pemantauan) dan consulting (pendampingan/sosialisasi) tanpa mengambil alih keputusan manajemen agar independensi tetap terjaga.",
+    "ref": "PP No. 60 Tahun 2008 — 5 Unsur SPIP & Peran APIP Kemenkeu"
+  },
+  {
+    "id": "SKB-168",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Sebuah perusahaan menerbitkan tiga dokumen transaksi dalam bentuk elektronik: (1) surat perjanjian kerja sama jasa konsultasi yang ditandatangani kedua pihak; (2) bukti kuitansi penerimaan uang tepat sebesar **Rp5.000.000,00**; dan (3) bukti kuitansi pelunasan tagihan sebesar **Rp6.500.000,00** yang dibuat hari ini namun baru akan diserahkan kepada pelanggan tiga hari kemudian. Berdasarkan **UU No. 10 Tahun 2020 tentang Bea Meterai**, perlakuan bea meterai dan saat terutang yang tepat adalah...",
+    "options": [
+      "Ketiga dokumen terutang e-Meterai masing-masing Rp10.000, dan seluruhnya langsung terutang tepat pada saat berkas digital selesai diketik di sistem internal perusahaan",
+      "Dokumen pertama terutang Rp20.000 karena melibatkan dua pihak; dokumen kedua terutang Rp10.000 karena tepat Rp5 juta; dan dokumen ketiga terutang saat dicetak ke kertas fisik",
+      "Dokumen pertama terutang Rp10.000 saat ditandatangani para pihak; dokumen kedua tidak terutang karena tidak melebihi Rp5 juta; dan dokumen ketiga terutang Rp10.000 saat diserahkan",
+      "Hanya dokumen ketiga yang terutang Rp10.000 karena seluruh surat perjanjian elektronik di bawah nilai Rp100 juta memperoleh pembebasan penuh bea meterai sesuai undang-undang",
+      "Dokumen kedua dan ketiga masing-masing terutang tarif progresif 0,5% dari nominal transaksi, sedangkan dokumen pertama dibebaskan sepanjang tidak digunakan di persidangan umum"
+    ],
+    "answer": 2,
+    "explanation": "Sesuai UU No. 10 Tahun 2020: Bea Meterai mengenakan tarif tunggal tetap Rp10.000 (baik meterai tempel maupun e-Meterai). Surat perjanjian perdata (beserta rangkapnya) terutang saat ditandatangani. Dokumen yang menyatakan penerimaan uang atau pelunasan utang hanya menjadi objek apabila bernilai lebih dari Rp5.000.000 (sehingga tepat Rp5.000.000 tidak terutang), dan saat terutangnya adalah ketika dokumen tersebut diserahkan kepada pihak yang berhak.",
+    "ref": "UU No. 10 Tahun 2020 — Tarif Tunggal, Objek >Rp5 Juta & Saat Terutang Bea Meterai"
+  },
+  {
+    "id": "SKB-169",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Seorang analis DJP menghitung PBB terutang tahun 2025 atas fasilitas **jaringan pipa bawah laut (sektor Lainnya)** yang dikelola pemerintah pusat dengan NJOP **Rp800.000.000** (di bawah Rp1 miliar) dan membandingkannya dengan objek **sektor Perkebunan** ber-NJOP **Rp2.012.000.000**, dengan asumsi NJOPTKP P3L sebesar **Rp12.000.000**. Jika mengacu pada ketentuan **UU PBB (sektor P3L)** dan perbedaannya dengan PBB-P2 daerah, perhitungan dan kewenangan pemungutan yang paling tepat adalah...",
+    "options": [
+      "Keduanya dipungut Pemda kabupaten/kota melalui Perda; persentase NJKP keduanya sama-sama 20% dikalikan tarif tunggal nasional sebesar 0,5% atas NJOP sebelum pengurangan NJOPTKP",
+      "Sektor Lainnya memakai NJKP 40% dan Perkebunan memakai NJKP 20%; PBB terutang masing-masing adalah Rp1.576.000 dan Rp2.000.000 yang seluruhnya disetorkan ke kas daerah provinsi",
+      "Keduanya dikelola DJP tanpa pengurangan NJOPTKP; tarif efektif Perkebunan otomatis 0,5% penuh dari seluruh NJOP sedangkan jaringan pipa bawah laut dibebaskan dari pengenaan PBB",
+      "Keduanya dikelola DJP; Sektor Lainnya (NJOP <Rp1 M) memakai NJKP 20% sehingga PBB = Rp788.000, sedangkan Perkebunan memakai NJKP 40% sehingga PBB = Rp4.000.000",
+      "Sektor Perkebunan dikelola DJP dengan tarif 0,3% dan NJKP 40%, sementara jaringan pipa bawah laut otomatis beralih menjadi objek PBB-P2 di bawah kewenangan dinas pendapatan daerah"
+    ],
+    "answer": 3,
+    "explanation": "PBB sektor P3L (Perkebunan, Perhutanan, Pertambangan, Lainnya) dikelola DJP dengan rumus 0,5% × NJKP × (NJOP − NJOPTKP), di mana NJOPTKP = Rp12.000.000. Untuk Perkebunan/Perhutanan/Pertambangan, NJKP = 40% (sehingga 0,5% × 40% × (2.012.000.000 − 12.000.000) = 0,2% × 2.000.000.000 = Rp4.000.000). Untuk sektor Lainnya dengan NJOP < Rp1 miliar, NJKP = 20% (sehingga 0,5% × 20% × (800.000.000 − 12.000.000) = 0,1% × 788.000.000 = Rp788.000). Sebaliknya, PBB-P2 dikelola pemerintah kabupaten/kota.",
+    "ref": "UU PBB & PP No. 25/2002 — Penghitungan PBB Sektor P3L (DJP) vs PBB-P2 (Pemda)"
+  },
+  {
+    "id": "SKB-170",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Pada akhir tahun buku, sebuah perusahaan mencatat empat pengeluaran: (1) makan siang bersama di kantor yang disediakan bagi seluruh pegawai; (2) bingkisan hari raya keagamaan untuk pegawai senilai Rp1.000.000 per orang; (3) sanksi administrasi denda keterlambatan pembayaran pajak sebesar Rp50.000.000; serta (4) fasilitas olahraga golf bagi jajaran direksi senilai Rp25.000.000 per orang. Menurut **UU PPh Pasal 6, Pasal 9** serta **PMK No. 66 Tahun 2023**, perlakuan fiskal paling tepat adalah...",
+    "options": [
+      "Keempat biaya tersebut seluruhnya boleh dikurangkan perusahaan (deductible) dalam rekonsiliasi fiskal, dan seluruhnya otomatis bebas dari pengenaan PPh bagi setiap pegawai penerima",
+      "Hanya sanksi denda pajak yang dapat dibebankan sebagai biaya fiskal perusahaan, sementara seluruh natura makan siang serta bingkisan keagamaan wajib dikoreksi fiskal positif penuh",
+      "Fasilitas golf direksi dibebaskan penuh dari PPh bagi penerima sebagai bagian dari kesejahteraan pegawai, sedangkan makan siang seluruh pegawai wajib dipotong PPh 21 sebesar tarif progresif",
+      "Makan siang kantor dan bingkisan hari raya wajib dikenakan PPh 21 tanpa batas pengecualian nilai, sedangkan biaya fasilitas golf diklasifikasikan sebagai beban wajib 3M yang non-objek",
+      "Makan siang seluruh pegawai dan bingkisan hari raya merupakan deductible expense serta dikecualikan dari PPh penerima; sanksi pajak non-deductible; dan fasilitas golf jadi objek PPh direksi"
+    ],
+    "answer": 4,
+    "explanation": "Sesuai UU PPh Pasal 6 & 9 jo. UU HPP dan PMK 66/2023: biaya natura/kenikmatan terkait 3M dapat dibebankan (deductible) bagi pemberi kerja; bagi penerima, makan/minum di tempat kerja bagi seluruh pegawai serta bingkisan hari raya keagamaan (tanpa batas nilai) dikecualikan dari objek PPh. Sebaliknya, fasilitas olahraga golf/pacuan kuda/dll. tidak termasuk pengecualian sehingga menjadi objek PPh bagi direksi. Adapun sanksi administrasi perpajakan (denda/bunga/kenaikan) berdasarkan Pasal 9 ayat (1) huruf k bersifat non-deductible.",
+    "ref": "UU PPh Pasal 4(3), 6 & 9 jo. PMK No. 66 Tahun 2023 — Deductible, Non-Deductible & Natura"
+  },
+  {
+    "id": "SKB-171",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Pada Tahun Pajak 2025, **PT Nusantara Global** (WP Badan dalam negeri, tarif PPh Badan 22%) mencatat penghasilan neto dalam negeri **Rp6 miliar**, penghasilan neto dari **Negara X Rp3 miliar** (dipotong pajak di Negara X **Rp900 juta** / 30%), serta penghasilan neto dari **Negara Y Rp1 miliar** (dipotong pajak di Negara Y **Rp150 juta** / 15%). Dengan metode *ordinary credit* per negara sesuai **UU PPh Pasal 24**, total Kredit Pajak Luar Negeri (KPLN) maksimum yang dapat dikreditkan di Indonesia adalah...",
+    "options": [
+      "Rp810 juta, karena batas maksimum Negara X adalah Rp660 juta (dipilih dari Rp900 juta) dan Negara Y adalah Rp150 juta (dipilih dari batas Rp220 juta) tanpa saling kompensasi",
+      "Rp880 juta, karena total pajak luar negeri Rp1,05 miliar dibandingkan langsung dengan batas gabungan (Rp4 miliar / Rp10 miliar) dikalikan PPh terutang Rp2,2 miliar secara agregat",
+      "Rp1.050 juta, karena seluruh pajak penghasilan yang telah nyata dipotong otoritas pajak Negara X dan Negara Y dapat dikreditkan penuh agar tidak terjadi pajak berganda internasional",
+      "Rp900 juta, karena kelebihan pajak di Negara X sebesar Rp240 juta boleh dialihkan untuk menutup selisih kekurangan kredit yang masih tersisa pada penghasilan dari Negara Y",
+      "Rp750 juta, karena batas maksimum pengkreditan pajak luar negeri selalu ditetapkan rata sebesar 15% dari total penghasilan luar negeri tanpa memperhatikan tarif PPh Badan nasional"
+    ],
+    "answer": 0,
+    "explanation": "Total Penghasilan Kena Pajak = Rp6 M + Rp3 M + Rp1 M = Rp10 miliar; PPh Badan terutang = 22% × Rp10 M = Rp2,2 miliar. UU PPh Pasal 24 menerapkan ordinary credit dengan batas per negara (per-country limitation): (1) Negara X: batas = (3/10) × Rp2,2 M = Rp660 juta, bandingkan pajak dipotong Rp900 juta → boleh dikreditkan Rp660 juta (kelebihan Rp240 juta hangus/tidak dapat digeser ke Negara Y); (2) Negara Y: batas = (1/10) × Rp2,2 M = Rp220 juta, bandingkan pajak dipotong Rp150 juta → boleh dikreditkan Rp150 juta. Total KPLN = Rp660 juta + Rp150 juta = Rp810 juta.",
+    "ref": "UU PPh Pasal 24 — Penghitungan Kredit Pajak Luar Negeri (Ordinary Credit Per Negara)"
+  },
+  {
+    "id": "SKB-172",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Seorang Wajib Pajak menerima Surat Ketetapan Pajak Kurang Bayar (SKPKB) bernilai besar setelah proses pemeriksaan selesai. Wajib Pajak tidak sempat mengajukan keberatan dalam batas waktu tiga bulan, namun ditemukan bukti kuat bahwa tim pemeriksa **tidak pernah menyampaikan Surat Pemberitahuan Hasil Pemeriksaan (SPHP)** maupun mengundang WP dalam **Pembahasan Akhir Hasil Pemeriksaan (PAHP)**. Upaya administratif hukum yang tepat berdasarkan **UU KUP Pasal 36 ayat (1)** adalah...",
+    "options": [
+      "Mengajukan permohonan banding langsung kepada Pengadilan Pajak karena cacat prosedural pemeriksaan secara otomatis mengabaikan syarat formal pengajuan keberatan ke DJP",
+      "Mengajukan permohonan pembatalan SKP hasil pemeriksaan berdasarkan Pasal 36 ayat (1) kepada Direktur Jenderal Pajak karena dilaksanakan tanpa penyampaian SPHP maupun PAHP",
+      "Mengajukan permohonan pengurangan atau penghapusan sanksi saja karena kekhilafan melalui Pasal 36 ayat (1), sementara pokok ketetapan pemeriksaan tetap mengikat",
+      "Menunda pembayaran tanpa surat permohonan resmi karena ketiadaan dokumen SPHP secara otomatis menjadikan SKPKB batal demi hukum tanpa memerlukan keputusan tertulis Dirjen Pajak",
+      "Meminta penerbitan Surat Tagihan Pajak (STP) pengganti kepada KPP setempat agar sengketa ketetapan pokok dapat diselesaikan melalui mekanisme pemindahbukuan deposit pajak"
+    ],
+    "answer": 1,
+    "explanation": "Pasal 36 ayat (1) UU KUP memberikan kewenangan jabatan maupun atas permohonan WP kepada Dirjen Pajak untuk: mengurangkan atau menghapuskan sanksi administrasi karena kekhilafan atau bukan kesalahan WP; mengurangkan atau membatalkan SKP yang tidak benar; mengurangkan atau membatalkan STP yang tidak benar; serta membatalkan hasil pemeriksaan atau SKP dari hasil pemeriksaan yang dilaksanakan tanpa penyampaian SPHP maupun pembahasan akhir hasil pemeriksaan (PAHP) dengan Wajib Pajak.",
+    "ref": "UU KUP Pasal 36 ayat (1) — Pengurangan/Penghapusan Sanksi & Pembatalan SKP"
+  },
+  {
+    "id": "SKB-173",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "PT Agro Mandiri (PKP) melakukan penyerahan campuran dalam satu tahun buku: sebagian produk berupa barang olahan **terutang PPN** (yang Pajak Masukannya dapat dikreditkan) dan sebagian lagi berupa hasil pertanian tertentu yang **dibebaskan dari PPN**. Perusahaan membeli mesin produksi bersama yang dipakai untuk kedua lini tersebut. Berdasarkan ketentuan **UU PPN** dan **PMK No. 81 Tahun 2024**, perlakuan pengkreditan serta penyesuaian akhir tahun Pajak Masukan mesin tersebut adalah...",
+    "options": [
+      "Seluruh Pajak Masukan atas mesin bersama boleh dikreditkan seratus persen setiap bulan tanpa perlu menghitung kembali proporsi penyerahan aktual setelah akhir tahun buku berakhir",
+      "Seluruh Pajak Masukan mesin produksi bersama otomatis hangus tidak dapat dikreditkan sama sekali sepanjang perusahaan mencatat minimal satu kali penyerahan dibebaskan dalam setahun",
+      "Pajak Masukan dikreditkan proporsional berdasarkan rasio penyerahan terutang terhadap total penyerahan, lalu dihitung kembali di SPT Masa PPN sesuai masa manfaat mesin (4 tahun)",
+      "Penghitungan kembali Pajak Masukan atas perolehan mesin produksi dilakukan setiap sepuluh tahun sekali karena seluruh aktiva tetap pabrik disamakan masa manfaatnya dengan bangunan",
+      "Selisih kurang dari hasil penghitungan kembali Pajak Masukan dicatat sebagai penghasilan lain-lain dalam SPT Tahunan PPh Badan tanpa mengubah pelaporan SPT Masa PPN terkait"
+    ],
+    "answer": 2,
+    "explanation": "Bagi PKP yang melakukan penyerahan terutang (PM dapat dikreditkan) dan tidak terutang/dibebaskan (PM tidak dapat dikreditkan), Pajak Masukan atas perolehan bersama yang tidak dapat dipisahkan secara pasti dikreditkan menggunakan pedoman proporsional (estimasi awal lalu penghitungan kembali sesuai realisasi tahunan dalam SPT Masa PPN). Masa manfaat penghitungan kembali ditetapkan: 10 tahun untuk tanah/bangunan, 4 tahun untuk BKP selain tanah/bangunan atau JKP bermasa manfaat >1 tahun, dan 1 tahun untuk yang bermasa manfaat ≤1 tahun.",
+    "ref": "UU PPN & PMK No. 81 Tahun 2024 — Pengkreditan & Penghitungan Kembali Pajak Masukan"
+  },
+  {
+    "id": "SKB-174",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Pada pertengahan Tahun Pajak 2025, PT Karya Digital melakukan dua transaksi lintas negara: **(1) impor mesin cetak industri (BKP non-mewah)** dengan Nilai Impor **Rp600.000.000**; dan **(2) pemanfaatan Jasa Kena Pajak (JKP) perangkat lunak dari luar daerah pabean** dengan nilai penggantian **Rp120.000.000**. Berdasarkan **PMK No. 131 Tahun 2024**, besaran PPN terutang atas kedua transaksi tersebut masing-masing adalah...",
+    "options": [
+      "Rp72.000.000 untuk impor mesin dan Rp14.400.000 untuk pemanfaatan JKP luar negeri karena PMK 131/2024 hanya memberikan DPP Nilai Lain 11/12 bagi penyerahan barang lokal",
+      "Rp66.000.000 untuk impor mesin dan Rp14.400.000 untuk pemanfaatan JKP luar negeri karena seluruh jasa luar daerah pabean dikategorikan setara barang mewah bertarif penuh 12%",
+      "Rp72.000.000 untuk impor mesin dan Rp13.200.000 untuk pemanfaatan JKP luar negeri karena seluruh barang impor non-mewah tetap dikenai tarif penuh tanpa formula nilai lain",
+      "Rp66.000.000 untuk impor mesin dan Rp13.200.000 untuk pemanfaatan JKP luar negeri, memakai tarif 12% atas DPP Nilai Lain 11/12 dari masing-masing nilai transaksi",
+      "Rp60.000.000 untuk impor mesin dan Rp12.000.000 untuk pemanfaatan JKP luar negeri sesuai penyesuaian tarif efektif sementara sebesar 10% guna melindungi industri manufaktur"
+    ],
+    "answer": 3,
+    "explanation": "Sesuai PMK No. 131 Tahun 2024, atas impor BKP selain barang mewah serta pemanfaatan JKP/BKP tidak berwujud dari luar daerah pabean berlaku DPP Nilai Lain sebesar 11/12 dari nilai impor atau penggantian dikalikan tarif PPN 12% (secara matematis efektif 11%): (1) impor mesin = 12% × (11/12 × Rp600 juta) = 12% × Rp550 juta = Rp66.000.000; (2) JKP luar daerah pabean = 12% × (11/12 × Rp120 juta) = 12% × Rp110 juta = Rp13.200.000. DPP 100% × 12% hanya berlaku untuk BKP tergolong mewah (objek PPnBM).",
+    "ref": "PMK No. 131 Tahun 2024 — Impor BKP Non-Mewah & Pemanfaatan JKP Luar Daerah Pabean"
+  },
+  {
+    "id": "SKB-175",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Seorang analis kebijakan menyusun panduan operasional **Coretax** berbasis **PMK No. 81 Tahun 2024** mengenai tiga inovasi pembayaran pajak: **Dynamic Billing**, **Deposit Pajak**, dan **Pemindahbukuan (Pbk) Elektronik**. Manakah pernyataan paling akurat mengenai keterkaitan fungsi dan ketentuan terbaru ketiga fitur tersebut?",
+    "options": [
+      "Pbk elektronik tetap berlaku bebas untuk memindahkan seluruh jenis salah setor antar-NPWP berbeda pihak tanpa batas sebagaimana diatur dalam peraturan lama sebelum era Coretax",
+      "Dynamic billing mengharuskan Wajib Pajak menerbitkan kode billing terpisah untuk setiap jenis pajak masa tanpa integrasi dengan nilai kurang bayar yang muncul pada draf SPT elektronik",
+      "Saldo Deposit Pajak baru diakui sebagai tanggal pelunasan pada saat permohonan Pbk disetujui KPP, sehingga keterlambatan proses verifikasi tetap membebani Wajib Pajak sanksi bunga",
+      "Deposit Pajak hanya boleh digunakan untuk melunasi kekurangan bayar PPh Tahunan Orang Pribadi dan dilarang dipakai untuk pembayaran kewajiban PPN maupun pemotongan PPh Masa",
+      "Dynamic billing terintegrasi otomatis dengan tagihan SPT; Deposit Pajak mengakui tanggal penyetoran awal; serta Pbk elektronik difokuskan pada empat kondisi Pasal 109"
+    ],
+    "answer": 4,
+    "explanation": "Dalam era Coretax (PMK No. 81 Tahun 2024): (1) Dynamic billing memungkinkan kode billing terbentuk otomatis dan terintegrasi langsung dengan kewajiban SPT/tagihan (bahkan menggabungkan multi-kewajiban dalam satu pembayaran); (2) Deposit Pajak (KAP 411618) menampung pembayaran di muka yang belum merujuk kewajiban spesifik, dan tanggal pembayaran diakui sesuai tanggal penyetoran deposit saat diaplikasikan sehingga memitigasi risiko sanksi bunga keterlambatan; serta (3) Pbk elektronik (Pasal 109) disederhanakan menjadi 4 kondisi utama (penggunaan deposit pajak, PPh PHTB belum diteliti formal, setoran di muka bea meterai mesin teraan digital, dan kelebihan bayar/nominal di atas pajak terutang).",
+    "ref": "PMK No. 81 Tahun 2024 — Coretax: Dynamic Billing, Deposit Pajak & Pbk Elektronik"
   }
 ]

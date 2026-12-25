@@ -614,6 +614,18 @@ function renderTryoutHub(container) {
         <button class="btn btn-gold" data-preset="skb_60">Mulai SKB Terpadu (60)</button>
       </div>
 
+      <div class="preset-card">
+        <span class="badge badge-twk" style="width:fit-content;">Latihan Cepat · SKB</span>
+        <h3>Try Out SKB Mini (Sprint)</h3>
+        <p class="small muted">Pemanasan harian 30 menit khusus JP4291044: 15 soal Teknis IT + 15 soal Kebijakan, Fiskal &amp; DJP Coretax.</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>30</b><small>Soal</small></div>
+          <div class="spec-box"><b>30</b><small>Menit</small></div>
+          <div class="spec-box"><b>100</b><small>Skor %</small></div>
+        </div>
+        <button class="btn btn-primary" data-preset="skb_mini">Mulai SKB Mini</button>
+      </div>
+
       <div class="preset-card featured">
         <span class="badge badge-skb" style="width:fit-content;">Standar CAT BKN</span>
         <h3>Try Out SKB Full (100 Soal)</h3>
@@ -629,7 +641,7 @@ function renderTryoutHub(container) {
       <div class="preset-card">
         <span class="badge badge-skb" style="width:fit-content;">Spesialis IT</span>
         <h3>Try Out SKB IT &amp; Sistem Informasi</h3>
-        <p class="small muted">Seluruh 100 soal: COBIT/ITIL, SPBE/SPLP, SQL Isolation/Composite/Partitioning, Saga/Outbox, K8s, SSRF/DPIA &amp; UU PDP.</p>
+        <p class="small muted">100 soal acak dari bank B/5457 Pranata Komputer: SPBE &amp; BTIIK, Risiko SPBE, Jaringan/CIDR/VLAN, UML/RPL/WCAG, SQL, Cyber/PDP &amp; Statistika.</p>
         <div class="preset-specs">
           <div class="spec-box"><b>100</b><small>Soal</small></div>
           <div class="spec-box"><b>90</b><small>Menit</small></div>
@@ -641,7 +653,7 @@ function renderTryoutHub(container) {
       <div class="preset-card">
         <span class="badge badge-tkp" style="width:fit-content;">Spesialis DJP</span>
         <h3>Try Out SKB Kebijakan &amp; Perpajakan</h3>
-        <p class="small muted">Seluruh 100 soal: MCDA, DiD, Nudge, Omnibus, Tax Buoyancy, SBN/PIPK, Coretax, EoIR/CbCR, Pajak Karbon &amp; PPN JLN.</p>
+        <p class="small muted">100 soal acak dari bank B/5457 Analis Kebijakan &amp; Kemenkeu: RIA, Advokasi, ANRI 5/2021, Kearsipan, Perpres 158/2024, PMK 131/2024 &amp; Coretax.</p>
         <div class="preset-specs">
           <div class="spec-box"><b>100</b><small>Soal</small></div>
           <div class="spec-box"><b>90</b><small>Menit</small></div>
@@ -715,6 +727,10 @@ function startPreset(presetKey, { strict = false } = {}) {
     questions = shuffle([...pickByCategory('SKB_IT', 30), ...pickByCategory('SKB_KEBIJAKAN', 30)]);
     title = 'Try Out SKB Terpadu — JP4291044 DJP (60 Soal)';
     durationSec = 60 * 60;
+  } else if (presetKey === 'skb_mini') {
+    questions = shuffle([...pickByCategory('SKB_IT', 15), ...pickByCategory('SKB_KEBIJAKAN', 15)]);
+    title = 'Try Out SKB Mini (Sprint 30 mnt)';
+    durationSec = 30 * 60;
   } else if (presetKey === 'skb_100') {
     questions = shuffle([...pickByCategory('SKB_IT', 50), ...pickByCategory('SKB_KEBIJAKAN', 50)]);
     title = 'Try Out SKB Full — Standar CAT BKN (100 Soal)';
@@ -1553,7 +1569,7 @@ function openReportModal(attempt) {
     card.querySelector('#repCloseBtn2').onclick = closeModal;
     card.querySelector('#repRetryBtn').onclick = () => {
       closeModal();
-      const presets = ['skd_full', 'skd_mini', 'skb_60', 'skb_100', 'skb_it', 'skb_keb', 'skd_hots'];
+      const presets = ['skd_full', 'skd_mini', 'skb_mini', 'skb_60', 'skb_100', 'skb_it', 'skb_keb', 'skd_hots'];
       if (presets.includes(attempt.type)) startPreset(attempt.type, { strict: Boolean(state.strictMode) });
       else navigate('drill');
     };
