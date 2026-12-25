@@ -122,18 +122,18 @@
     "id": "SKB-008",
     "category": "SKB_KEBIJAKAN",
     "topic": "Analisis Kebijakan Publik",
-    "difficulty": "dasar",
-    "question": "Metode analisis strategis yang memetakan faktor internal (Kekuatan & Kelemahan) dan faktor eksternal (Peluang & Ancaman) dalam merumuskan opsi kebijakan disebut...",
+    "difficulty": "hots",
+    "question": "Dalam menyusun peta jalan kepatuhan pajak digital, tim mengidentifikasi faktor internal **Strengths** (integrasi data NIK–NPWP nasional) dan **Weaknesses** (literasi pajak UMKM daerah masih rendah), serta faktor eksternal **Opportunities** (adopsi pembayaran QRIS meluas) dan **Threats** (maraknya penipuan *phishing* mengatasnamakan DJP). Dalam **Matriks TOWS**, perumusan strategi **ST (Strengths–Threats)** dan **WO (Weaknesses–Opportunities)** yang tepat adalah...",
     "options": [
-      "Cost-Benefit Analysis",
-      "SWOT Analysis",
-      "Delphi Technique",
-      "PESTEL Analysis",
-      "Pareto Analysis"
+      "Strategi ST mengabaikan integrasi data internal selama tidak ada sengketa; strategi WO menutup seluruh kanal edukasi daring untuk menekan biaya",
+      "Strategi ST memakai kanal resmi terintegrasi NIK–NPWP untuk menangkal phishing; strategi WO memanfaatkan QRIS untuk edukasi pelaporan UMKM",
+      "Strategi ST menggabungkan kelemahan internal dengan ancaman eksternal untuk menunda reformasi; strategi WO memfokuskan sanksi pidana sejak awal",
+      "Strategi ST hanya menilai tren ekonomi makro internasional tanpa faktor organisasi; strategi WO menghapus seluruh program literasi pajak daerah",
+      "Strategi ST dan WO hanya berlaku bagi perusahaan swasta berorientasi laba sehingga tidak relevan dipakai pada perumusan kebijakan publik"
     ],
     "answer": 1,
-    "explanation": "SWOT: Strengths & Weaknesses (internal organisasi), Opportunities & Threats (eksternal lingkungan strategis).",
-    "ref": "Perencanaan Strategis Kebijakan"
+    "explanation": "Matriks TOWS mengembangkan analisis SWOT ke strategi operasional: ST memaksimalkan Kekuatan internal untuk meredam Ancaman eksternal (autentikasi/notifikasi resmi terintegrasi guna menekan phishing), sedangkan WO memanfaatkan Peluang eksternal untuk mengatasi Kelemahan internal (memakai ekosistem pembayaran QRIS yang sudah populer sebagai sarana penyederhanaan pencatatan & edukasi UMKM).",
+    "ref": "Analisis Strategis Kebijakan — Matriks SWOT/TOWS"
   },
   {
     "id": "SKB-009",
@@ -258,18 +258,18 @@
     "id": "SKB-016",
     "category": "SKB_KEBIJAKAN",
     "topic": "Regulasi Administrasi & ASN",
-    "difficulty": "dasar",
-    "question": "Berdasarkan PP No. 94 Tahun 2021 tentang Disiplin PNS, tingkatan hukuman disiplin PNS dibagi menjadi tiga kategori, yaitu...",
+    "difficulty": "menengah",
+    "question": "Berdasarkan **PP No. 94 Tahun 2021 tentang Disiplin PNS**, seorang pegawai dijatuhi sanksi **pemotongan tunjangan kinerja sebesar 25% selama 9 bulan** akibat pelanggaran kewajiban kerja tanpa dampak berat terhadap negara, sementara rekannya dijatuhi **pernyataan tidak puas secara tertulis**. Penggolongan tingkat hukuman disiplin keduanya secara berurutan adalah...",
     "options": [
-      "Ringan, Sedang, dan Berat",
-      "Pertama, Kedua, dan Ketiga",
-      "Lisan, Tertulis, dan Pidana",
-      "Teguran, Mutasi, dan Pensiun",
-      "Administratif, Perdata, dan Konstitusional"
+      "Hukuman disiplin tingkat Sedang untuk pemotongan tukin 25% selama 9 bulan, dan tingkat Ringan untuk pernyataan tidak puas secara tertulis",
+      "Hukuman disiplin tingkat Berat untuk pemotongan tukin 25% selama 9 bulan, dan tingkat Sedang untuk pernyataan tidak puas secara tertulis",
+      "Keduanya termasuk hukuman disiplin tingkat Ringan karena belum berujung pada pembebasan dari jabatan maupun pemberhentian sebagai PNS",
+      "Hukuman disiplin tingkat Ringan untuk pemotongan tukin 25%, karena sanksi Sedang hanya berupa penurunan jabatan setingkat lebih rendah",
+      "Hukuman disiplin tingkat Sedang untuk pernyataan tidak puas tertulis, karena sanksi Ringan hanya terbatas pada teguran lisan tanpa berkas"
     ],
     "answer": 0,
-    "explanation": "PP 94/2021 membagi hukuman disiplin menjadi: Ringan (teguran lisan, tertulis, pernyataan tidak puas tertulis), Sedang (pemotongan tukin 25% selama 6/9/12 bulan), dan Berat (penurunan jabatan, pembebasan dari jabatan, pemberhentian dengan hormat tidak atas permintaan sendiri).",
-    "ref": "PP No. 94 Tahun 2021 Pasal 8"
+    "explanation": "Pasal 8 PP No. 94 Tahun 2021 membagi hukuman disiplin: (1) Ringan = teguran lisan, teguran tertulis, atau pernyataan tidak puas secara tertulis; (2) Sedang = pemotongan tukin 25% selama 6, 9, atau 12 bulan; (3) Berat = penurunan jabatan setingkat lebih rendah selama 12 bulan, pembebasan dari jabatan menjadi pelaksana, atau pemberhentian dengan hormat tidak atas permintaan sendiri.",
+    "ref": "PP No. 94 Tahun 2021 Pasal 8 — Tingkat Hukuman Disiplin PNS"
   },
   {
     "id": "SKB-017",
@@ -326,18 +326,18 @@
     "id": "SKB-020",
     "category": "SKB_KEBIJAKAN",
     "topic": "Keuangan Negara & Fiskal",
-    "difficulty": "dasar",
-    "question": "Tahun anggaran negara Indonesia menurut UU No. 17 Tahun 2003 meliputi masa satu tahun, dimulai dari...",
+    "difficulty": "menengah",
+    "question": "Sebuah satuan kerja memungut Penerimaan Negara Bukan Pajak (PNBP) sebesar Rp10 miliar dan langsung memotong Rp2 miliar darinya untuk membayar biaya operasional, lalu hanya mencatat **Rp8 miliar** ke dokumen APBN. Berdasarkan **UU No. 17 Tahun 2003 tentang Keuangan Negara**, praktik pengurangan langsung (*netting*) tersebut melanggar asas pengelolaan anggaran mana dan bagaimana rentang tahun anggaran resminya?",
     "options": [
-      "1 April sampai dengan 31 Maret",
-      "1 Januari sampai dengan 31 Desember",
-      "1 Juli sampai dengan 30 Juni",
-      "1 Oktober sampai dengan 30 September",
-      "1 Maret sampai dengan 28 Februari"
+      "Melanggar asas desentralisasi fiskal dengan tahun anggaran yang berjalan mengikuti jadwal sidang tahunan mulai 1 April hingga 31 Maret",
+      "Melanggar asas universalitas (prinsip bruto) karena pendapatan dan belanja wajib dicatat utuh; tahun anggaran 1 Jan–31 Des",
+      "Melanggar asas kerahasiaan anggaran negara yang melarang publikasi rincian PNBP; tahun anggaran ditetapkan bebas oleh tiap kementerian",
+      "Tidak melanggar asas apa pun selama sisa bersih Rp8 miliar disetor sebelum penutupan semester pertama atau pada akhir triwulan ketiga",
+      "Melanggar asas fleksibilitas kas BLU dengan rentang tahun anggaran resmi yang berjalan sejak 1 Juli sampai dengan 30 Juni tahun berikutnya"
     ],
     "answer": 1,
-    "explanation": "Pasal 4 UU No. 17/2003 menetapkan tahun anggaran meliputi masa 1 tahun mulai dari tanggal 1 Januari sampai dengan tanggal 31 Desember.",
-    "ref": "UU No. 17 Tahun 2003 Pasal 4"
+    "explanation": "Asas universalitas (prinsip bruto) dalam UU No. 17 Tahun 2003 mengharuskan setiap transaksi keuangan ditampilkan secara utuh (bruto) dalam dokumen anggaran tanpa pengurangan langsung (netting) antara penerimaan dan pengeluaran terkait. Selain itu, Pasal 4 UU No. 17/2003 menetapkan tahun anggaran Indonesia berlangsung 1 Januari sampai dengan 31 Desember.",
+    "ref": "UU No. 17 Tahun 2003 Pasal 3–4 — Asas Anggaran & Tahun Anggaran"
   },
   {
     "id": "SKB-021",
@@ -462,18 +462,18 @@
     "id": "SKB-028",
     "category": "SKB_KEBIJAKAN",
     "topic": "Perpajakan & DJP (Coretax)",
-    "difficulty": "dasar",
-    "question": "Dua fungsi utama pajak bagi negara adalah fungsi *budgetair* dan fungsi *regulerend*. Yang dimaksud dengan fungsi **regulerend** adalah...",
+    "difficulty": "menengah",
+    "question": "Pemerintah mengevaluasi dua kebijakan perpajakan: (1) penetapan tarif PPN untuk menopang pembiayaan belanja pendidikan dan kesehatan dalam APBN, serta (2) pemberian insentif pembebasan pajak sementara dan tarif tinggi **PPnBM** untuk mengerem konsumsi barang mewah beremisi tinggi sekaligus mendorong kendaraan listrik. Analisis penerapan fungsi **budgetair** dan **regulerend** pajak yang paling tepat adalah...",
     "options": [
-      "Pajak sebagai pungutan jasa langsung (cost recovery) yang besarnya berbanding lurus dengan manfaat layanan khusus yang diterima pembayar",
-      "Pajak sebagai sumber utama pengisi kas negara guna membiayai seluruh belanja pembangunan serta layanan publik pada APBN",
-      "Pajak sebagai dana perimbangan khusus yang dikumpulkan semata-mata untuk dialihkan kembali kepada pemerintah daerah penghasil komoditas",
-      "Pajak sebagai instrumen kebijakan moneter untuk mengendalikan suku bunga acuan perbankan serta jumlah uang beredar di perekonomian",
-      "Pajak sebagai instrumen kebijakan untuk mengatur atau mengarahkan perilaku ekonomi dan sosial (misal insentif hijau atau tarif PPnBM)"
+      "Keduanya semata-mata menjalankan fungsi budgetair karena setiap kebijakan pajak selalu ditargetkan menaikkan penerimaan kas seketika",
+      "Pemberian insentif hijau melanggar prinsip dasar perpajakan karena fungsi regulerend hanya boleh digunakan untuk menaikkan denda sanksi",
+      "Fungsi regulerend hanya berlaku bagi Pajak Daerah, sementara Pajak Pusat yang dikelola DJP dibatasi secara eksklusif pada fungsi budgetair",
+      "PPnBM tinggi berorientasi penuh pada fungsi budgetair meskipun memicu penurunan impor barang mewah hingga mendekati nol rupiah setahun",
+      "Kebijakan (1) menonjolkan fungsi budgetair (sumber kas negara), sedangkan (2) menonjolkan fungsi regulerend (mengatur perilaku ekonomi)"
     ],
     "answer": 4,
-    "explanation": "Fungsi budgetair = sumber penerimaan kas negara. Fungsi regulerend (mengatur) = instrumen kebijakan untuk mendorong/mengendalikan aktivitas ekonomi atau sosial tertentu.",
-    "ref": "Ilmu Perpajakan Dasar"
+    "explanation": "Fungsi budgetair memposisikan pajak sebagai sumber penerimaan utama untuk membiayai pengeluaran negara dalam APBN. Fungsi regulerend memanfaatkan instrumen pajak (tarif tinggi atau insentif pembebasan) sebagai alat kebijakan untuk mengarahkan, mendorong, atau membatasi aktivitas ekonomi dan sosial tertentu (seperti transisi energi bersih).",
+    "ref": "Ilmu Perpajakan & Kebijakan Fiskal — Budgetair vs Regulerend"
   },
   {
     "id": "SKB-029",
@@ -2208,5 +2208,175 @@
     "answer": 4,
     "explanation": "PMK No. 81 Tahun 2024 mengintegrasikan tiga kemudahan utama Coretax: (1) penunjukan Kuasa WP terlegitimasi digital di mana kuasa menandatangani dokumen elektronik memakai Sertifikat Elektronik/Kode Otorisasi sendiri (menjaga akuntabilitas tanpa berbagi kredensial), (2) konsolidasi berbagai pemotongan/pemungutan PPh ke dalam satu SPT Masa Unifikasi, dan (3) saldo Deposit Pajak (KAP 411618) yang dapat langsung dipindahbukukan untuk melunasi kurang bayar tanpa menerbitkan kode billing berulang tiap kewajiban.",
     "ref": "PMK No. 81 Tahun 2024 — Coretax: Kuasa Elektronik, SPT Masa Unifikasi & Deposit Pajak"
+  },
+  {
+    "id": "SKB-131",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Seorang pelamar mendaftar pada formasi **Penelaah Teknis Kebijakan** di instansi pusat. Menurut **KepmenPANRB No. 11 Tahun 2024** tentang Nomenklatur Jabatan Pelaksana dan **PermenPANRB No. 18 Tahun 2026 Pasal 30** tentang Pengadaan Pegawai ASN, klasifikasi jabatan pelaksana serta mekanisme penyusunan materi soal SKB-nya yang benar adalah...",
+    "options": [
+      "Tergolong klasifikasi Klerek (dukungan teknis penyiapan bahan), dan materi SKB disusun instansi teknis atau memakai soal JF serumpun",
+      "Tergolong Jabatan Pimpinan Tinggi Pratama, sehingga materi SKB wajib disusun oleh panitia seleksi terbuka daerah bersama DPRD provinsi",
+      "Tergolong klasifikasi Operator peralatan berat, sehingga seluruh materi SKB CAT wajib berbentuk uji praktik lapangan tanpa soal regulasi",
+      "Tergolong Jabatan Fungsional Ahli Madya, sehingga materi SKB ditetapkan seragam secara nasional tanpa penyesuaian unit kerja teknis",
+      "Tidak termasuk daftar ASN menurut PermenPANRB 18/2026 sehingga seleksi bidangnya dibebaskan sepenuhnya dari kewajiban sistem CAT BKN"
+    ],
+    "answer": 0,
+    "explanation": "KepmenPANRB No. 11 Tahun 2024 menempatkan Penelaah Teknis Kebijakan sebagai Jabatan Pelaksana klasifikasi Klerek (pendidikan min. S-1/D-4) dengan tugas melaksanakan dukungan teknis penyiapan bahan di lingkungan instansi pemerintah. Sesuai Pasal 30 PermenPANRB No. 18 Tahun 2026, materi SKB Jabatan Pelaksana disusun oleh instansi teknis atau dapat menggunakan soal yang sesuai/serumpun dengan Jabatan Fungsional terkait.",
+    "ref": "KepmenPANRB No. 11/2024 & PermenPANRB No. 18/2026 Pasal 30"
+  },
+  {
+    "id": "SKB-132",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Pemerintah menerbitkan **Perpres No. 158 Tahun 2024** tentang Kementerian Keuangan yang mencabut Perpres No. 57 Tahun 2020. Salah satu perubahan kelembagaan Eselon I paling mendasar terkait perumusan kebijakan fiskal dan pengelolaan teknologi informasi di Kementerian Keuangan adalah...",
+    "options": [
+      "Pembubaran Direktorat Jenderal Pajak menjadi unit setingkat eselon II serta peleburan DJPb langsung ke dalam lingkungan Bank Indonesia",
+      "Transformasi BKF menjadi Ditjen Strategi Ekonomi dan Fiskal (DJSEF), serta pembentukan DJSPSK dan Badan TI & Intelijen Keuangan (BTIIK)",
+      "Penggabungan seluruh unit Eselon I Kemenkeu ke dalam satu kementerian koordinator tanpa lagi memiliki Sekretariat Jenderal dan Itjen",
+      "Pemisahan Ditjen Bea dan Cukai ke Kementerian Perdagangan sambil menaikkan status Badan Kebijakan Fiskal menjadi kementerian terpisah",
+      "Penghapusan seluruh posisi Staf Ahli Menteri Keuangan serta pengalihan tugas perumusan strategi fiskal sepenuhnya kepada pemerintah daerah"
+    ],
+    "answer": 1,
+    "explanation": "Perpres No. 158 Tahun 2024 mengubah susunan Eselon I Kemenkeu secara signifikan: Badan Kebijakan Fiskal (BKF) bertransformasi menjadi Direktorat Jenderal Strategi Ekonomi dan Fiskal (DJSEF) agar memiliki kewenangan eksekusi kebijakan lebih kuat, serta dibentuk unit baru yaitu Ditjen Stabilitas dan Pengembangan Sektor Keuangan (DJSPSK) dan Badan Teknologi, Informasi, dan Intelijen Keuangan (BTIIK).",
+    "ref": "Perpres No. 158 Tahun 2024 Pasal 7 — Organisasi Kemenkeu"
+  },
+  {
+    "id": "SKB-133",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Pada **Tahun Pajak 2026** (berdasarkan **PMK No. 131 Tahun 2024**), terjadi dua transaksi penyerahan BKP di dalam daerah pabean yang masing-masing memiliki harga jual **Rp120.000.000** (belum termasuk PPN): **(1)** penjualan perangkat server kantor (BKP non-mewah), dan **(2)** penjualan barang mewah yang merupakan objek PPnBM. Besaran PPN terutang yang benar atas kedua transaksi tersebut masing-masing adalah...",
+    "options": [
+      "Rp12.000.000 untuk perangkat server kantor (efektif 10%) dan Rp13.200.000 untuk barang mewah objek PPnBM (menggunakan DPP 11/12)",
+      "Rp14.400.000 untuk perangkat server kantor (12% penuh) dan Rp14.400.000 untuk barang mewah karena tidak ada DPP nilai lain sejak 2025",
+      "Rp13.200.000 untuk perangkat server kantor (12% × 11/12 × Rp120 jt) dan Rp14.400.000 untuk barang mewah (12% penuh × Rp120 jt)",
+      "Rp13.200.000 untuk kedua transaksi tersebut karena tarif efektif 11% berlaku permanen termasuk atas seluruh barang kena PPnBM",
+      "Rp14.400.000 untuk perangkat server kantor dan Rp13.200.000 untuk barang mewah guna mendorong pertumbuhan industri barang mewah"
+    ],
+    "answer": 2,
+    "explanation": "Sesuai PMK No. 131 Tahun 2024 (berlaku 2025–2026): (1) BKP/JKP non-mewah dikenai tarif 12% atas DPP Nilai Lain sebesar 11/12 harga jual → 12% × (11/12 × Rp120 juta) = 12% × Rp110 juta = Rp13.200.000 (tarif efektif 11%). (2) Mulai 1 Februari 2025, barang mewah objek PPnBM dikenai tarif 12% penuh langsung dari harga jual → 12% × Rp120 juta = Rp14.400.000.",
+    "ref": "PMK No. 131 Tahun 2024 — PPN 12% & DPP Nilai Lain 11/12"
+  },
+  {
+    "id": "SKB-134",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Perpajakan & DJP (Coretax)",
+    "difficulty": "hots",
+    "question": "Seorang analis kebijakan perpajakan menyiapkan sosialisasi teknis penerapan **PMK No. 131 Tahun 2024** dan penerbitan Faktur Pajak pada era **Coretax (PMK No. 81 Tahun 2024)**. Pernyataan yang tepat mengenai ketentuan **masa transisi Januari 2025** untuk barang mewah serta **kode transaksi Faktur Pajak** bagi penyerahan BKP non-mewah kepada pembeli non-pemungut adalah...",
+    "options": [
+      "Barang mewah langsung dikenai 12% penuh sejak 1 Januari 2025, dan penyerahan non-mewah wajib memakai kode transaksi 08 (dibebaskan)",
+      "Seluruh transaksi sepanjang 2025–2026 memakai kode transaksi 07 (tidak dipungut) agar tidak menimbulkan pencatatan Pajak Keluaran",
+      "Pajak Masukan atas pembelian BKP non-mewah dengan DPP Nilai Lain 11/12 dilarang dikreditkan oleh PKP pembeli karena memakai tarif efektif",
+      "Periode 1–31 Januari 2025 barang mewah masih memakai DPP 11/12 lalu penuh 12% per 1 Feb 2025; non-mewah memakai kode Faktur 04",
+      "Masa transisi barang mewah berlaku selama 12 bulan penuh hingga 31 Desember 2025 dan Faktur Pajak wajib dibuat memakai kode 09"
+    ],
+    "answer": 3,
+    "explanation": "PMK No. 131 Tahun 2024 memberikan masa transisi khusus 1–31 Januari 2025 bagi barang mewah objek PPnBM (masih memakai DPP Nilai Lain 11/12), lalu mulai 1 Februari 2025 dan seterusnya dikenai 12% penuh. Dalam administrasi Faktur Pajak Coretax, penyerahan BKP/JKP non-mewah yang menggunakan DPP Nilai Lain 11/12 menggunakan kode transaksi 04 (sementara penyerahan barang mewah ke pembeli biasa memakai kode 01).",
+    "ref": "PMK No. 131/2024 & PMK No. 81/2024 — Transisi & Kode Faktur Coretax"
+  },
+  {
+    "id": "SKB-135",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Dalam pilar **Publikasi Saran Kebijakan** (Analis Kebijakan), sebuah tim telah menyelesaikan kajian evaluasi kepatuhan pajak sektor digital setebal 80 halaman. Agar rekomendasi tepat sasaran bagi **tiga audiens berbeda** — (1) pejabat eselon I yang hanya memiliki 5 menit, (2) komunitas peneliti kebijakan, dan (3) pelaku UMKM — strategi pemilihan format publikasi beserta etika diseminasinya yang paling akurat adalah...",
+    "options": [
+      "Mengirimkan berkas mentah 80 halaman beserta NPWP sampel wajib pajak kepada seluruh audiens agar analisis terlihat transparan penuh",
+      "Membagikan satu infografis singkat sebagai satu-satunya bukti ilmiah bagi jurnal kebijakan serta menahan keterbatasan metodologi kajian",
+      "Menyampaikan rekomendasi yang mendukung target politis tertentu semata dengan menyembunyikan data temuan yang berlawanan di lapangan",
+      "Mengunggah seluruh draf nota dinas internal berstatus rahasia jabatan ke media sosial pribadi untuk mempercepat umpan balik masyarakat",
+      "Policy brief ringkas bagi pimpinan, policy paper ilmiah bagi peneliti, dan infografis populer bagi UMKM tanpa data rahasia"
+    ],
+    "answer": 4,
+    "explanation": "Publikasi saran kebijakan menuntut penyesuaian format dengan audiens (audience tailoring): policy brief (2–4 halaman) untuk pengambil keputusan cepat, policy paper/naskah akademik untuk komunitas riset, dan infografis/opini populer untuk masyarakat/UMKM — dengan tetap menjunjung objektivitas bukti, transparansi keterbatasan, serta larangan membocorkan rahasia jabatan/data wajib pajak.",
+    "ref": "Analis Kebijakan (B/5457) — Pilar 6: Publikasi Saran Kebijakan"
+  },
+  {
+    "id": "SKB-136",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Upaya penerapan pelaporan data transaksi *real-time* bagi platform ekonomi digital menghadapi penolakan dari asosiasi pedagang karena khawatir beban kepatuhan. Menggunakan prinsip **Advocacy Coalition Framework (ACF)** dan **Pemetaan Stakeholder (Power–Interest)**, langkah advokasi dan konsultasi kebijakan yang paling efektif bagi tim perumus adalah...",
+    "options": [
+      "Membangun koalisi berbasis bukti dengan aktor ber-power tinggi, memfasilitasi konsultasi konstruktif, dan transisi bertahap",
+      "Menutup akses dialog dengan seluruh asosiasi yang mengkritisi aturan agar draf peraturan dapat ditetapkan diam-diam tanpa perdebatan",
+      "Mengikuti seluruh tuntutan penolakan tanpa analisis dampak fiskal maupun alternatif kompromi demi menghindari kritik di ruang publik",
+      "Memfokuskan anggaran konsultasi hanya pada aktor berkekuatan rendah dan tidak terdampak karena lebih mudah menyetujui rancangan aturan",
+      "Melakukan kampanye serangan personal terhadap pengurus asosiasi pedagang agar dukungan publik berpindah secara emosional kepada pemerintah"
+    ],
+    "answer": 0,
+    "explanation": "Advokasi kebijakan yang matang dalam ACF dan matriks Power–Interest menekankan pemetaan keyakinan/kepentingan tiap aktor, pembangunan koalisi lintas pemangku kepentingan berlandaskan bukti empiris, konsultasi kebijakan bermakna (manage closely bagi aktor High Power–High Interest), serta opsi transisi bertahap agar implementasi efektif dan berlegitimasi.",
+    "ref": "Analis Kebijakan (B/5457) — Pilar 8: Stakeholder & Advokasi Kebijakan"
+  },
+  {
+    "id": "SKB-137",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Analisis Kebijakan Publik",
+    "difficulty": "hots",
+    "question": "Saat merancang reformasi perpajakan di tengah keterbatasan data dan waktu, perumus membandingkan model **Rasional-Komprehensif**, **Inkremental (Lindblom)**, dan **Mixed Scanning (Amitai Etzioni)**, sekaligus mengadopsi paradigma **Sound Governance** (bukan sekadar *Good Governance* generik). Ciri keunggulan tepat dari **Mixed Scanning** serta dimensi pembeda **Sound Governance** adalah...",
+    "options": [
+      "Mixed Scanning menolak seluruh arah kebijakan jangka panjang; Sound Governance menyalin mentah model asing tanpa kearifan lokal sedikit pun",
+      "Mixed Scanning memadukan keputusan strategis fundamental dengan penyesuaian inkremental; Sound Governance mencakup dimensi lokal dan global",
+      "Mixed Scanning mensyaratkan kepastian data 100% atas setiap opsi di semesta; Sound Governance hanya berfokus pada efisiensi biaya swasta",
+      "Model Inkremental mewajibkan perombakan total sistem hukum tiap tahun; Good Governance selalu mengabaikan partisipasi masyarakat sipil",
+      "Model Rasional-Komprehensif mengabaikan evaluasi biaya-manfaat seluruh alternatif karena bergantung pada intuisi dan kebiasaan birokrasi"
+    ],
+    "answer": 1,
+    "explanation": "Mixed Scanning (Etzioni) menggabungkan pandangan luas/fundamental (layaknya pendekatan rasional) untuk menetapkan arah besar dengan penyesuaian bertahap (inkremental) pada rincian operasional saat data terbatas. Sementara Sound Governance (Farazmand) memperluas Good Governance dengan menekankan kualitas menyeluruh, inovasi, kapasitas kelembagaan, nilai lokal, serta dinamika internasional.",
+    "ref": "Analis Kebijakan (B/5457) — Model Kebijakan & Sound Governance"
+  },
+  {
+    "id": "SKB-138",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Sesuai **Peraturan ANRI No. 5 Tahun 2021** tentang Pedoman Umum Tata Naskah Dinas, seorang Penelaah Teknis Kebijakan perlu menyiapkan tiga dokumen berbeda: (1) pemberitahuan jadwal rapat **antar unit internal**, (2) permohonan data resmi kepada **asosiasi eksternal**, dan (3) **analisis pertimbangan teknis** mengenai opsi kebijakan untuk pimpinan. Pengelompokan dan jenis naskah dinas yang tepat secara berurutan adalah...",
+    "options": [
+      "Surat Edaran untuk rapat internal, Nota Dinas untuk pihak eksternal, serta Pengumuman untuk analisis pertimbangan kebijakan strategis",
+      "Instruksi Pimpinan untuk rapat internal, Telaahan Staf untuk permohonan data eksternal, serta Surat Kuasa untuk analisis kebijakan",
+      "Nota Dinas (Korespondensi Internal), Surat Dinas (Korespondensi Eksternal), dan Telaahan Staf (Naskah Dinas Khusus)",
+      "Surat Perintah untuk pemberitahuan internal, Memo Publik untuk eksternal, serta Keputusan Menteri untuk saran teknis staf pelaksana",
+      "Berita Acara untuk undangan rapat internal, Notula untuk surat keluar resmi, serta Disposisi untuk kajian dampak regulasi tahunan"
+    ],
+    "answer": 2,
+    "explanation": "Peraturan ANRI No. 5 Tahun 2021 membagi naskah dinas menjadi 3 kelompok: Arahan (pengaturan/penetapan/penugasan), Korespondensi, dan Khusus. Nota Dinas termasuk Korespondensi Internal antarpejabat dalam instansi; Surat Dinas termasuk Korespondensi Eksternal keluar instansi; sedangkan Telaahan Staf merupakan Naskah Dinas Khusus berisi analisis, pertimbangan, kesimpulan, dan saran bagi pimpinan.",
+    "ref": "Peraturan ANRI No. 5 Tahun 2021 — Tata Naskah Dinas"
+  },
+  {
+    "id": "SKB-139",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Regulasi Administrasi & ASN",
+    "difficulty": "hots",
+    "question": "Dalam tata kelola dokumen pemeriksaan pajak berdasarkan **UU No. 43 Tahun 2009 tentang Kearsipan**, unit kerja menyimpan berkas yang masih sering dirujuk harian, berkas yang jarang dipakai namun belum habis masa simpannya, serta dokumen hukum asli yang sangat menentukan kelangsungan organisasi. Instrumen penentu jangka simpan dan tiga tindakan penyusutan arsip yang sesuai undang-undang adalah...",
+    "options": [
+      "Pegawai bebas memusnahkan seluruh berkas berusia di atas dua tahun secara mandiri tanpa daftar arsip maupun persetujuan pimpinan",
+      "Arsip vital wajib langsung diserahkan ke instansi pihak ketiga tanpa pengamanan, sedangkan arsip aktif tidak boleh dicatat pada daftar arsip",
+      "Penyusutan arsip hanya berarti pemindaian menjadi PDF lalu langsung membakar seluruh arsip statis bernilai kesejarahan tanpa berita acara",
+      "Jangka simpan diatur Jadwal Retensi Arsip (JRA); penyusutan mencakup pemindahan inaktif, pemusnahan sah, dan serah arsip statis",
+      "Seluruh arsip inaktif dan statis disimpan selamanya di meja kerja unit pengolah tanpa perlu dibedakan dengan arsip aktif maupun vital"
+    ],
+    "answer": 3,
+    "explanation": "UU No. 43 Tahun 2009 membedakan Arsip Dinamis menjadi Aktif, Inaktif, dan Vital. Jangka waktu penyimpanan dan nasib akhir arsip ditetapkan dalam Jadwal Retensi Arsip (JRA). Tiga kegiatan penyusutan arsip resmi adalah: (1) pemindahan arsip inaktif dari unit pengolah ke unit kearsipan, (2) pemusnahan arsip tak bernilai guna sesuai prosedur hukum, dan (3) penyerahan arsip statis bernilai kesejarahan ke lembaga kearsipan (ANRI).",
+    "ref": "UU No. 43 Tahun 2009 — Pengelolaan Arsip Dinamis, JRA & Penyusutan"
+  },
+  {
+    "id": "SKB-140",
+    "category": "SKB_KEBIJAKAN",
+    "topic": "Keuangan Negara & Fiskal",
+    "difficulty": "hots",
+    "question": "Dalam siklus APBN Kementerian Keuangan pasca-**Perpres No. 158 Tahun 2024**, seorang analis diminta memetakan unit Eselon I yang bertanggung jawab atas: (1) perumusan **strategi makrofiskal & KEM-PPKF**, (2) **penyusunan pagu anggaran & RKA-K/L**, (3) **pelaksanaan kas negara & penerbitan SP2D**, serta (4) **pembiayaan SBN & pengelolaan risiko fiskal**. Pasangan unit Eselon I yang tepat secara berurutan adalah...",
+    "options": [
+      "DJPb untuk KEM-PPKF, DJP untuk RKA-K/L, DJBC untuk penerbitan SP2D KPPN, serta Inspektorat Jenderal untuk penerbitan SBN ritel",
+      "DJA untuk strategi makrofiskal, DJKN untuk RKA-K/L, DJPPR untuk kas operasional SP2D, serta BTIIK untuk manajemen portofolio utang",
+      "DJPK untuk perumusan makrofiskal pusat, DJP untuk alokasi belanja modal K/L, DJSPSK untuk SP2D, serta BPPK untuk penerbitan SUN",
+      "DJP untuk KEM-PPKF tahunan, DJPb untuk pagu RKA-K/L, DJA untuk pencairan SP2D melalui KPPN, serta DJBC untuk risiko utang luar negeri",
+      "DJSEF untuk strategi makrofiskal/KEM-PPKF, DJA untuk penganggaran/RKA-K/L, DJPb untuk kas/SP2D, dan DJPPR untuk pembiayaan SBN"
+    ],
+    "answer": 4,
+    "explanation": "Sesuai Perpres No. 158 Tahun 2024: DJSEF (pengganti BKF) merumuskan strategi makrofiskal & KEM-PPKF; DJA menyelenggarakan penganggaran & RKA-K/L; DJP menghimpun pajak; DJPb mengelola kas/perbendaharaan (KPPN, SP2D, LKPP); DJPK mengelola TKD/HKPD; sedangkan DJPPR mengelola pembiayaan utang/SBN dan risiko fiskal.",
+    "ref": "Perpres No. 158 Tahun 2024 — Peran Eselon I Kemenkeu dalam APBN"
   }
 ]

@@ -62,7 +62,11 @@
       "UU PDP No. 27/2022: Notifikasi kebocoran data tertulis maks 3 × 24 jam. Data Spesifik: kesehatan, biometrik, genetika, anak, kejahatan, keuangan pribadi. Wajib tunjuk PPDP/DPO untuk layanan publik berskala besar (Pasal 53).",
       "API & Distributed Resilience: Idempotency Key (cegah bayar ganda), Message Queue + Rate Limiting + Circuit Breaker (lonjakan SPT Maret), OAuth 2.0 (otorisasi) & OIDC (autentikasi), Blue-Green Deployment.",
       "Keamanan Lanjutan: Broken Access Control/IDOR (validasi ownership di backend), PKI/Digital Signature (authenticity, integrity, non-repudiation), Anonimisasi (ireversibel) vs Pseudonimisasi, SIEM & Aturan Backup 3-2-1.",
-      "Statistika Kebijakan & AI Governance: Mean vs Median (distribusi skewed), Simpson's Paradox, Type I/II error, IQR vs Z-score outlier, ISO/IEC 42001:2023 (AIMS), SLO/Error Budget, KMS Envelope Encryption, DLP, & DPIA Ps. 34 UU PDP."
+      "Statistika Kebijakan & AI Governance: Mean vs Median (distribusi skewed), Simpson's Paradox, Type I/II error, IQR vs Z-score outlier, ISO/IEC 42001:2023 (AIMS), SLO/Error Budget, KMS Envelope Encryption, DLP, & DPIA Ps. 34 UU PDP.",
+      "Manajemen Risiko SPBE (PermenPANRB 5/2020): Struktur KMR (Komite), UKR (Kepatuhan), & UPR (Pemilik Risiko); 6 tahap (Komunikasi & Konsultasi, Penetapan Konteks, Penilaian [Identifikasi–Analisis–Evaluasi], Penanganan, Pemantauan & Reviu, Pencatatan & Pelaporan); 16 kategori risiko SPBE.",
+      "Peran BTIIK (Perpres 158/2024): Badan Teknologi, Informasi, dan Intelijen Keuangan menyelaraskan Arsitektur SPBE, infrastruktur, keamanan siber, dan integrasi intelijen data lintas unit Eselon I Kemenkeu.",
+      "Jaringan Dasar (Pilar 5 B/5457): Model OSI 7 Layer (L2 Switch/VLAN, L3 Router/IP, L4 TCP/UDP, L7 HTTP), CIDR /24→4×/26 (64 IP / 62 usable, 255.255.255.192), VLAN 802.1Q/DMZ/NAT/Stateful Firewall, TCP 3-way handshake, & port standar (443/22/53/123/161).",
+      "Rekayasa Perangkat Lunak, Multimedia & HCI (Pilar 6 B/5457): UML (Use Case, Activity, Sequence, Class), Black-Box (EP & BVA) vs White-Box (Branch/Cyclomatic), SRS/NFR & RTM, SVG vektor vs raster PNG lossless/JPEG lossy, RGB vs CMYK, 10 Usability Heuristics Nielsen, & WCAG 2.1 AA (kontras ≥4,5:1)."
     ]
   },
   {
@@ -82,7 +86,11 @@
       "Batas SPT Tahunan: 31 Maret (Orang Pribadi) & 30 April (Badan). Rahasia jabatan wajib pajak diatur Pasal 34 UU KUP.",
       "Istilah Fiskal & Pajak Lanjutan: Tax Gap (potensi vs realisasi), Tax Expenditure (insentif pajak), Sengketa (Keberatan → Banding → PK MA), PPh 21 TER (PP 58/2023), Arm's Length Principle (transfer pricing), BEPS Pillar Two (pajak minimum global 15%).",
       "PBJ & Kinerja ASN: E-Katalog/E-Purchasing (Perpres 16/2018 jo. 12/2021, cegah vendor lock-in), SMART KPI/IKU, SAKIP/LKj (Perpres 29/2014), SKP BerAKHLAK (PermenPANRB 6/2022), Regulatory Sandbox & Cost-Effectiveness Analysis (CEA).",
-      "PermenPANRB No. 18 Tahun 2026 (Pengadaan PNS): Peserta SKB maks 3× kebutuhan formasi, ikatan wajib kerja min 5 tahun (Ps. 55), sanksi mundur setelah NIP 2 tahun anggaran, sanksi kecurangan seleksi 3 tahun.",
+      "PermenPANRB No. 18 Tahun 2026 (Pengadaan PNS): Peserta SKB maks 3× kebutuhan formasi, ikatan wajib kerja min 5 tahun (Ps. 55), sanksi mundur setelah NIP 2 tahun anggaran, sanksi kecurangan seleksi 3 tahun, serta Ps. 30 materi SKB Jabatan Pelaksana disusun instansi teknis/JF serumpun (KepmenPANRB 11/2024: Penelaah Teknis Kebijakan = Klerek).",
+      "Perpres No. 158 Tahun 2024 (Struktur Kemenkeu): Mencabut Perpres 57/2020; BKF bertransformasi menjadi Ditjen Strategi Ekonomi dan Fiskal (DJSEF), serta membentuk Ditjen Stabilitas dan Pengembangan Sektor Keuangan (DJSPSK) dan Badan Teknologi, Informasi, dan Intelijen Keuangan (BTIIK).",
+      "PMK No. 131 Tahun 2024 (PPN 2025–2026): BKP/JKP non-mewah memakai tarif 12% × DPP Nilai Lain 11/12 (tarif efektif 11%, Faktur kode 04); barang mewah objek PPnBM berlaku penuh 12% × Harga Jual mulai 1 Feb 2025 (masa transisi 1–31 Jan 2025 masih 11/12).",
+      "8 Pilar Analis Kebijakan (B/5457) & Model Kebijakan: Publikasi Saran Kebijakan (policy paper vs brief vs opini/infografis), Advokasi & Koalisi (ACF & Power-Interest), Model Rasional/Inkremental/Mixed Scanning (Etzioni), serta Good Governance vs Sound Governance.",
+      "Tata Naskah Dinas (Peraturan ANRI 5/2021) & Kearsipan (UU 43/2009): 3 kelompok naskah (Arahan, Korespondensi, Khusus — Nota Dinas internal, Surat Dinas eksternal, Telaahan Staf khusus); Arsip Dinamis (Aktif, Inaktif, Vital), JRA, dan penyusutan arsip (pemindahan, pemusnahan, penyerahan ke ANRI).",
       "Teknis DJP Lanjutan: PP 55/2022 (UMKM 0,5% & omzet Rp500 jt bebas OP), PKP Rp4,8 M, PPN Dibebaskan vs Tidak Dipungut, Nota Retur, Pembetulan SPT Ps. 8 KUP, SP2DK pengawasan, & penagihan aktif UU PPSP."
     ]
   },

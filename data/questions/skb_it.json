@@ -207,18 +207,18 @@
     "id": "SIT-013",
     "category": "SKB_IT",
     "topic": "Manajemen Data & Basis Data",
-    "difficulty": "dasar",
-    "question": "Dalam alur integrasi Data Warehouse, singkatan ETL merujuk pada proses...",
+    "difficulty": "menengah",
+    "question": "Tim data perpajakan ingin mengintegrasikan data faktur elektronik dari berbagai KPP ke **Data Warehouse** analitik, namun wajib melakukan pembersihan format NPWP dan deduplikasi sebelum data disimpan pada skema bintang produksi. Sementara itu, tim lain memanfaatkan Cloud Data Warehouse berdaya komputasi elastis untuk langsung menampung log mentah lalu mentransformasikannya memakai SQL di dalam gudang data. Perbedaan arsitektur **ETL** dan **ELT** yang paling tepat adalah...",
     "options": [
-      "Execute, Trace, Log",
-      "Export, Tabulate, Link",
-      "Encrypt, Transfer, Lock",
-      "Evaluate, Test, Launch",
-      "Extract, Transform, Load"
+      "ETL selalu berjalan secara real-time per milidetik tanpa area staging, sedangkan ELT hanya dijalankan secara manual satu kali setiap akhir tahun buku",
+      "ETL menyimpan data mentah tanpa transformasi sama sekali ke tabel fakta produksi, sedangkan ELT menghapus seluruh jejak data sumber sebelum dimuat",
+      "ELT tidak memerlukan kapasitas komputasi di sisi gudang data tujuan, sedangkan ETL mengharuskan seluruh proses transformasi dilakukan oleh browser pengguna",
+      "ETL dan ELT hanya dapat diterapkan pada basis data dokumen NoSQL tak terstruktur, sehingga keduanya tidak relevan bagi sistem pelaporan perpajakan relasional",
+      "ETL mentransformasikan data di area staging sebelum dimuat ke gudang data, sedangkan ELT memuat data mentah dulu lalu mentransformasi di dalam gudang data"
     ],
     "answer": 4,
-    "explanation": "ETL = Extract (ambil data dari berbagai sumber), Transform (bersihkan, standarkan, agregasikan), dan Load (muat ke Data Warehouse/target analitik).",
-    "ref": "Data Engineering — ETL Pipeline"
+    "explanation": "Pada ETL (Extract–Transform–Load), data diekstrak, dibersihkan/ditransformasi di server staging terpisah, baru dimuat ke Data Warehouse sehingga ideal bila regulasi menuntut data bersih dan tervalidasi sebelum masuk produksi. Pada ELT (Extract–Load–Transform), data mentah langsung dimuat ke Data Warehouse/Lakehouse cloud lalu ditransformasi memanfaatkan daya komputasi paralel tujuan.",
+    "ref": "Pranata Komputer (B/5457) — Pengelolaan Data: ETL vs ELT"
   },
   {
     "id": "SIT-014",
@@ -309,18 +309,18 @@
     "id": "SIT-019",
     "category": "SKB_IT",
     "topic": "Arsitektur & Pengembangan Sistem",
-    "difficulty": "dasar",
-    "question": "Pada arsitektur REST API, metode HTTP yang secara semantik tepat digunakan untuk MENGAMBIL data tanpa mengubah keadaan server (safe & idempotent) adalah...",
+    "difficulty": "menengah",
+    "question": "Dalam integrasi REST API layanan interoperabilitas SPBE, pengembang wajib membedakan metode HTTP yang bersifat **safe** (tidak mengubah status sumber daya) dan **idempotent** (pemanggilan berulang menghasilkan status akhir yang sama) guna mencegah duplikasi transaksi ketika jaringan timeout. Pasangan sifat metode HTTP yang tepat adalah...",
     "options": [
-      "POST",
-      "GET",
-      "PATCH",
-      "CONNECT",
-      "DELETE"
+      "POST bersifat safe dan idempotent, sedangkan GET hanya bersifat idempotent tanpa aman terhadap perubahan data di sisi server",
+      "GET bersifat safe dan idempotent; PUT dan DELETE bersifat idempotent namun tidak safe; POST umumnya tidak safe dan tidak idempotent",
+      "PUT bersifat safe sehingga dapat di-cache oleh proxy publik, sedangkan DELETE otomatis dianggap safe karena tidak mengirim body JSON",
+      "PATCH selalu dijamin safe pada seluruh arsitektur REST, sedangkan GET dan HEAD tidak boleh dipanggil lebih dari satu kali per sesi",
+      "POST dan PUT memiliki semantik identik di seluruh gateway API sehingga klien bebas mengulang POST tanpa risiko data ganda"
     ],
     "answer": 1,
-    "explanation": "GET bersifat safe dan idempotent (hanya membaca data). POST membuat sumber daya baru (non-idempotent). PUT mengganti keseluruhan data (idempotent). PATCH memodifikasi sebagian. DELETE menghapus (idempotent).",
-    "ref": "HTTP & RESTful API Design"
+    "explanation": "Menurut RFC 9110: GET/HEAD bersifat safe sekaligus idempotent (hanya membaca). PUT (mengganti penuh sumber daya) dan DELETE (menghapus) bersifat idempotent tetapi tidak safe karena mengubah state server. POST (membuat sumber daya baru/memicu proses) umumnya tidak safe maupun tidak idempotent sehingga retry otomatis rawan duplikasi.",
+    "ref": "RFC 9110 & Pranata Komputer (B/5457) — REST API Semantics"
   },
   {
     "id": "SIT-020",
@@ -1279,17 +1279,17 @@
     "category": "SKB_IT",
     "topic": "Tata Kelola TI & SPBE",
     "difficulty": "hots",
-    "question": "Migrasi lift-and-shift aplikasi pelaporan ke cloud publik dengan instans on-demand 24/7 justru menaikkan biaya operasional tahunan sebesar 40% dibanding pusat data lama, padahal lonjakan trafik ekstrem hanya terjadi pada bulan Maret. Pendekatan tata kelola FinOps yang paling tepat untuk mengoptimalkan TCO adalah...",
+    "question": "Dalam penerapan **Manajemen Risiko SPBE** berdasarkan **PermenPANRB No. 5 Tahun 2020** di sebuah kementerian, pimpinan perlu menetapkan pembagian peran struktur pelaksana (secara *ex-officio*) antara **Komite Manajemen Risiko (KMR)**, **Unit Kepatuhan Risiko (UKR)**, dan **Unit Pemilik Risiko (UPR)**. Pembagian tanggung jawab yang sesuai pedoman resmi adalah...",
     "options": [
-      "Menerapkan right-sizing, autoscaling elastis untuk puncak musiman, Reserved/Savings commitment bagi beban stabil (atau hibrida on-prem), serta tagging alokasi biaya per unit layanan",
-      "Membeli kapasitas instans on-demand sebesar beban puncak bulan Maret sepanjang dua belas bulan agar tim operasional tidak perlu mengonfigurasi kebijakan autoscaling maupun pemantauan biaya",
-      "Menghapus seluruh label (tagging) sumber daya per unit kerja dan menggabungkannya dalam satu tagihan agregat agar pencatatan anggaran belanja TI kementerian lebih sederhana",
-      "Memindahkan seluruh basis data transaksional inti berbeban stabil tinggi ke serverless jangka pendek sambil membiarkan server pengembangan berjalan tanpa jadwal penghentian otomatis",
-      "Membekukan seluruh metrik pemanfaatan CPU dan memori agar tim rekayasa hanya mengevaluasi biaya tahunan setelah kontrak komitmen kapasitas cloud tiga tahun berakhir"
+      "KMR menetapkan kebijakan dan selera risiko; UKR memantau kepatuhan pelaksanaan; UPR menjalankan identifikasi, analisis, dan penanganan risiko unit",
+      "UPR menetapkan selera risiko kementerian secara sepihak; KMR mengkode ulang aplikasi layanan; UKR bertindak sebagai vendor penyedia pusat data",
+      "UKR melaksanakan seluruh penanganan teknis risiko jaringan di tiap unit kerja, sedangkan UPR cukup menyusun laporan audit eksternal tahunan ke BPK",
+      "KMR hanya bertanggung jawab atas risiko bencana alam fisik gedung, sementara risiko keamanan siber dan aplikasi sepenuhnya dikecualikan dari SPBE",
+      "Seluruh struktur cukup digabung ke dalam satu pejabat pengadaan barang/jasa agar proses penetapan risiko tidak memerlukan koordinasi lintas unit"
     ],
     "answer": 0,
-    "explanation": "FinOps menekankan visibilitas dan akuntabilitas biaya (tagging/showback), right-sizing kapasitas sesuai utilisasi aktual, serta mencocokkan model pembelian dengan pola beban: komitmen jangka panjang/on-prem untuk baseline stabil dan autoscaling elastis untuk lonjakan musiman.",
-    "ref": "FinOps Framework & Cloud TCO Governance"
+    "explanation": "PermenPANRB No. 5 Tahun 2020 menetapkan tiga unsur struktur Manajemen Risiko SPBE (ex-officio): (1) Komite Manajemen Risiko (KMR) menetapkan kebijakan, arahan, dan selera risiko instansi; (2) Unit Kepatuhan Risiko (UKR) mengoordinasikan, memantau, dan memastikan kepatuhan penerapan; (3) Unit Pemilik Risiko (UPR) pada tiap unit kerja bertanggung jawab mengidentifikasi, menganalisis, menangani, dan memantau risiko atas sasaran SPBE-nya.",
+    "ref": "PermenPANRB No. 5 Tahun 2020 — Struktur Manajemen Risiko SPBE"
   },
   {
     "id": "SIT-077",
@@ -1415,51 +1415,51 @@
     "category": "SKB_IT",
     "topic": "Arsitektur & Pengembangan Sistem",
     "difficulty": "hots",
-    "question": "Alur microservices pencairan restitusi pajak melibatkan 4 tahap lintas layanan otonom: (1) Verifikasi SPT, (2) Cek Piutang, (3) Penerbitan SPMKP, dan (4) Instruksi Transfer Bank. Bila tahap ke-3 gagal karena pagu belum mencukupi, perubahan pada tahap 1–2 harus dibatalkan dengan jejak audit terpusat tanpa mengunci basis data lintas layanan menggunakan 2PC. Pola transaksi terdistribusi yang paling tepat adalah...",
+    "question": "Tim pengembang merancang modul pengajuan keberatan pajak daring menggunakan **UML (Unified Modeling Language)**. Arsitek meminta dua diagram spesifik: (1) diagram yang menggambarkan interaksi **aktor** (Wajib Pajak, Penelaah, Sistem Coretax) dengan fungsi layanan tingkat tinggi, dan (2) diagram yang merinci **urutan pesan antar objek berdasarkan garis waktu** (*lifeline*) ketika sistem memvalidasi berkas hingga menerbitkan tanda terima. Pasangan diagram UML yang tepat adalah...",
     "options": [
-      "Pola Two-Phase Commit (2PC) global lewat satu koneksi ODBC bersama yang mengunci seluruh tabel keempat microservices hingga transfer bank benar-benar selesai",
-      "Pola Saga Choreography tanpa pencatatan status sehingga tiap layanan menebak pembatalan sendiri via broadcast UDP",
-      "Pola Eventual Delete yang membiarkan perubahan pada tahap 1–2 tetap aktif permanen dan mengandalkan pemeriksaan manual auditor internal pada akhir tahun anggaran",
-      "Pola Saga Orchestration dengan koordinator pusat yang mengelola state machine, memantau kegagalan, dan memicu compensating transactions",
-      "Shared Mutable Database tempat keempat layanan menulis langsung ke satu tabel memakai stored procedure sinkron"
+      "Class Diagram untuk memetakan alur waktu panggilan API, serta Deployment Diagram untuk menggambarkan hak akses setiap aktor bisnis",
+      "Component Diagram untuk menggambarkan struktur tabel fisik basis data, serta Package Diagram untuk melacak urutan eksekusi validasi form",
+      "Object Diagram untuk menetapkan jadwal sprint pengembangan, serta State Machine Diagram untuk menggantikan spesifikasi kebutuhan fungsional",
+      "Use Case Diagram untuk interaksi aktor–sistem layanan, serta Sequence Diagram untuk urutan pesan antar objek secara kronologis",
+      "Activity Diagram untuk menggambar relasi kardinalitas kelas perangkat lunak, serta Use Case Diagram untuk menguji performa latensi jaringan"
     ],
     "answer": 3,
-    "explanation": "Saga menjaga konsistensi lintas layanan tanpa distributed lock 2PC melalui transaksi lokal berurutan dan compensating transactions saat gagal. Varian Orchestration unggul untuk alur bisnis kompleks seperti restitusi karena kendali status, error handling, dan auditabilitas terpusat.",
-    "ref": "Microservices Patterns — Saga Orchestration"
+    "explanation": "Dalam UML: Use Case Diagram memetakan siapa aktornya dan fungsi apa yang dapat dijalankan sistem (batas ruang lingkup layanan); Sequence Diagram menunjukkan interaksi serta urutan kronologis pesan antar objek sepanjang lifeline. Sementara Class Diagram memodelkan struktur kelas & relasi statis, dan Activity Diagram memodelkan alur kerja/logika proses.",
+    "ref": "Pranata Komputer (B/5457) — Sistem Informasi: Pemodelan UML"
   },
   {
     "id": "SIT-085",
     "category": "SKB_IT",
     "topic": "Arsitektur & Pengembangan Sistem",
     "difficulty": "hots",
-    "question": "Sebuah layanan pembayaran pajak menyimpan status \"LUNAS\" ke basis data lokal lalu mengirim pesan event `PaymentConfirmed` ke message broker. Saat terjadi gangguan jaringan sesaat setelah transaksi basis data berhasil di-commit, pengiriman pesan gagal sehingga sistem penerbitan bukti penerimaan tidak pernah tahu pajak sudah dibayar (*dual-write failure*). Solusi arsitektur paling andal untuk menghilangkan celah inkonsistensi tersebut adalah...",
+    "question": "Sebuah modul hitung PPh Pasal 17 membagi lapisan tarif PKP Orang Pribadi tepat pada batas **Rp60 juta, Rp250 juta, Rp500 juta, dan Rp5 miliar**. Agar bug kesalahan operator `<` vs `<=` tertangkap tanpa membaca kode sumber, tim QA menguji nilai **Rp59.999.999, Rp60.000.000, dan Rp60.000.001** beserta satu perwakilan di tengah tiap kelas lapisan. Sementara pengembang menguji setiap percabangan `if/else` langsung pada source code. Pasangan teknik pengujian tersebut adalah...",
     "options": [
-      "Membalik urutan kode agar pesan dikirim ke message broker lebih dahulu sebelum transaksi INSERT ke basis data",
-      "Menjalankan dual-write paralel pada dua thread terpisah sambil memangkas batas timeout jaringan jadi 10 milidetik",
-      "Mengandalkan penangkapan blok try-catch lokal di memori pod yang otomatis membatalkan commit basis data apabila broker mengirim respons kesalahan jaringan",
-      "Menghapus message broker dan menggantinya dengan polling penuh `SELECT *` setiap detik oleh seluruh layanan hilir terhadap tabel produksi berbeban tinggi",
-      "Transactional Outbox: simpan perubahan bisnis serta event ke tabel `outbox` dalam satu transaksi ACID lokal, lalu relay/CDC kirim ke broker"
+      "White-Box Regression Testing untuk uji nilai batas PKP, serta Smoke Testing untuk memverifikasi cakupan cabang logika di dalam source code",
+      "Performance Stress Testing untuk nilai tepat Rp60 juta, serta User Acceptance Testing untuk menghitung kompleksitas siklomatik kode program",
+      "Black-Box Fuzz Testing acak tanpa kelas ekuivalensi, serta Acceptance Testing otomatis untuk menggantikan pengujian unit dan integrasi",
+      "Exploratory Usability Testing untuk menguji akurasi operator pembanding tarif, serta Load Testing untuk mendeteksi cabang kode mati",
+      "Black-Box (Boundary Value Analysis & Equivalence Partitioning) untuk uji batas tarif, serta White-Box (Branch Coverage) untuk uji kode sumber"
     ],
     "answer": 4,
-    "explanation": "Transactional Outbox memastikan atomicity antara perubahan data dan publikasi event karena keduanya ditulis pada satu transaksi DB lokal yang sama. Proses relay atau CDC kemudian menerbitkan event secara at-least-once sehingga konsumen wajib bersifat idempoten.",
-    "ref": "Distributed Systems — Transactional Outbox Pattern"
+    "explanation": "Pengujian Black-Box tidak melihat kode internal: Equivalence Partitioning memilih sampel perwakilan tiap partisi/lapisan, sedangkan Boundary Value Analysis (BVA) secara khusus membidik nilai tepi (tepat di bawah, tepat pada, dan tepat di atas batas seperti Rp60 juta). Pengujian White-Box melihat struktur internal kode, misalnya Branch Coverage dan Cyclomatic Complexity untuk memastikan seluruh percabangan logika teruji.",
+    "ref": "Pranata Komputer (B/5457) — Pengujian Perangkat Lunak (Black-Box & White-Box)"
   },
   {
     "id": "SIT-086",
     "category": "SKB_IT",
     "topic": "Arsitektur & Pengembangan Sistem",
     "difficulty": "hots",
-    "question": "Buku besar kredit pajak membutuhkan jejak audit historis tak terbantahkan atas setiap koreksi maupun pembetulan, kemampuan merekonstruksi saldo per tanggal tertentu di masa lalu (*point-in-time*), sekaligus melayani kueri dasbor agregat berskala tinggi tanpa membebani jalur tulis. Kombinasi pola arsitektur yang paling sesuai beserta konsekuensi utamanya adalah...",
+    "question": "Dalam penyusunan **SRS (Software Requirements Specification)** untuk aplikasi pelayanan publik nasional, analis sistem membedakan dua pernyataan: (1) \"Sistem mampu memvalidasi NPWP dan menerbitkan bukti lapor SPT dalam format PDF\", dan (2) \"Sistem harus merespons 95% kueri di bawah 500 ms dengan ketersediaan 99,9% serta mematuhi aksesibilitas WCAG 2.1 AA\". Untuk memastikan keduanya tidak terlewat hingga tahap pengujian UAT, instrumen tata kelola yang tepat adalah...",
     "options": [
-      "CQRS dan Event Sourcing (append-only event log plus proyeksi baca terpisah), dengan konsekuensi eventual consistency serta evolusi skema event",
-      "CRUD relasional tunggal yang menimpa kolom saldo akhir tiap pembetulan agar disk hemat sekaligus menyimpan jejak kronologis",
-      "Event Sourcing tanpa pemisahan model baca yang memaksa dasbor nasional memindai jutaan event mentah secara sinkron",
-      "CQRS yang menggunakan dua basis data identik dengan sinkronisasi dual-write manual dari peramban pengguna agar konsistensi kuat instan tetap tercapai tanpa antrean event",
-      "Penyimpanan seluruh koreksi kredit pajak di cookie sesi peramban tanpa replikasi log persisten di sisi server"
+      "Pernyataan (1) adalah Functional Requirement dan (2) Non-Functional Requirement; keterkaitan keduanya dilacak memakai Requirements Traceability Matrix",
+      "Pernyataan (1) dan (2) sama-sama diklasifikasikan sebagai Non-Functional Requirement yang cukup ditulis dalam kontrak pengadaan tanpa uji UAT",
+      "Pernyataan (1) adalah arsitektur perangkat keras fisik, sedangkan (2) cukup ditangani setelah aplikasi beroperasi penuh di lingkungan produksi",
+      "Pernyataan (2) tergolong Functional Requirement karena menyebut angka persentase, sehingga tidak relevan diuji dalam skenario pengujian sistem",
+      "Keterlacakan kebutuhan hanya diperlukan pada metodologi Waterfall tradisional dan harus dilarang pada tim yang menerapkan pengembangan Agile"
     ],
     "answer": 0,
-    "explanation": "Event Sourcing menyimpan seluruh perubahan sebagai event append-only sehingga auditabilitas dan rekonstruksi kondisi historis alami terjamin; CQRS memisahkan model baca teroptimasi dari model tulis. Trade-off utamanya meliputi eventual consistency, kompleksitas proyeksi, dan event versioning.",
-    "ref": "Enterprise Architecture — CQRS & Event Sourcing"
+    "explanation": "Functional Requirement (FR) mendefinisikan perilaku/fitur bisnis apa yang dikerjakan sistem (validasi NPWP, terbit bukti lapor), sedangkan Non-Functional Requirement (NFR) menetapkan atribut kualitas bagaimana sistem berjalan (latensi, ketersediaan, keamanan, aksesibilitas). Requirements Traceability Matrix (RTM) menautkan setiap FR/NFR ke desain, implementasi, dan test case agar tidak ada kebutuhan yang hilang.",
+    "ref": "Pranata Komputer (B/5457) — Rekayasa Kebutuhan & RTM"
   },
   {
     "id": "SIT-087",
@@ -1517,17 +1517,17 @@
     "category": "SKB_IT",
     "topic": "Infrastruktur & Cloud Computing",
     "difficulty": "hots",
-    "question": "Pada klaster Kubernetes, tim menyetel `livenessProbe` aplikasi agar ikut memeriksa koneksi ke basis data eksternal bersama. Saat basis data mengalami lonjakan latensi selama 20 detik, seluruh pod aplikasi justru di-restart serentak dan memperparah pemadaman (*cascading restart storm*). Perbaikan konfigurasi probe yang paling tepat adalah...",
+    "question": "Seorang administrator jaringan KPP mendiagnosis tiga gangguan terpisah menggunakan **Model OSI 7 Layer**: (1) PC pegawai dapat ping alamat IP server tetapi gagal mengakses `https://portal.internal` karena sertifikat TLS kedaluwarsa dan nama host gagal terurai; (2) koneksi ke server cabang gagal karena tabel *routing* kehilangan rute menuju subnet tujuan; (3) PC pada segmen berbeda tidak dapat berkomunikasi akibat kesalahan *tagging* VLAN di port switch. Urutan lapisan OSI yang tepat untuk ketiga gangguan tersebut adalah...",
     "options": [
-      "Menghapus seluruh probe termasuk readinessProbe agar trafik tetap dikirim merata bahkan ke pod yang macet",
-      "Mempercepat interval periodSeconds pada livenessProbe menjadi satu detik agar klaster dapat mendeteksi kelambatan basis data dan me-restart pod lebih agresif ketika terjadi latensi",
-      "Memindahkan cek koneksi DB eksternal ke startupProbe dengan batas waktu penghentian nol detik saat bootstrap",
-      "Mengubah aksi kegagalan livenessProbe agar juga ikut me-restart layanan basis data eksternal utama secara otomatis setiap kali satu pod web gagal merespons pemeriksaan kesehatan",
-      "Jaga livenessProbe hanya untuk proses internal pod, startup untuk inisialisasi lambat, dan readiness guna memutus trafik saat dependensi belum siap"
+      "Layer 1 (Physical) untuk TLS/HTTPS, Layer 2 (Data Link) untuk tabel routing IP, dan Layer 4 (Transport) untuk kesalahan VLAN port switch",
+      "Layer 3 (Network) untuk TLS/HTTPS, Layer 7 (Application) untuk kehilangan rute subnet, dan Layer 1 (Physical) untuk kesalahan tagging VLAN",
+      "Layer 4 (Transport) untuk DNS dan TLS, Layer 5 (Session) untuk tabel routing router, dan Layer 3 (Network) untuk frame Ethernet di switch",
+      "Layer 2 (Data Link) untuk sertifikat TLS, Layer 6 (Presentation) untuk routing subnet IP, dan Layer 7 (Application) untuk tagging port switch",
+      "Layer 6/7 (Presentation/Application) untuk TLS/DNS/HTTPS, Layer 3 (Network) untuk routing IP, dan Layer 2 (Data Link) untuk VLAN switch"
     ],
     "answer": 4,
-    "explanation": "Kegagalan `livenessProbe` memicu restart pod oleh kubelet; menjadikannya bergantung pada DB bersama menciptakan badai restart saat DB tersendat. Gunakan `readinessProbe` agar pod sementara dikeluarkan dari endpoint Service tanpa di-restart, dan `livenessProbe` murni untuk mendeteksi deadlock/hang internal pod.",
-    "ref": "Kubernetes — Liveness, Readiness & Startup Probes"
+    "explanation": "Pemetaan Model OSI: enkripsi/format TLS berada di Layer 6 (Presentation) serta DNS/HTTPS di Layer 7 (Application); pengalamatan IP dan keputusan routing antar subnet berada di Layer 3 (Network); sedangkan Ethernet frame, MAC address, ARP, dan tagging VLAN (802.1Q) di switch berada di Layer 2 (Data Link).",
+    "ref": "Pranata Komputer (B/5457) — Infrastruktur TI: Model OSI 7 Layer"
   },
   {
     "id": "SIT-091",
@@ -1568,34 +1568,34 @@
     "category": "SKB_IT",
     "topic": "Infrastruktur & Cloud Computing",
     "difficulty": "hots",
-    "question": "Tim rekayasa harus memecah satu kolom alamat teks menjadi struktur kolom baru pada tabel transaksi aktif selama *rolling deployment*, saat instans aplikasi versi lama (v1) dan versi baru (v2) masih berjalan berdampingan tanpa downtime. Pola migrasi skema basis data mana yang menjaga kompatibilitas penuh kedua versi?",
+    "question": "Sebuah KPP memperoleh alokasi blok jaringan IPv4 **`10.20.30.0/24`** (256 alamat IP) dan harus membaginya menjadi **4 subnet berukuran sama** untuk ruang layanan, pengawasan, pemeriksaan, dan server lokal. Setiap subnet diperkirakan menampung hingga **55 host aktif**. Prefix **CIDR**, *subnet mask*, serta jumlah *usable host* per subnet yang paling efisien tanpa pemborosan maupun kekurangan alamat adalah...",
     "options": [
-      "Menjalankan `ALTER TABLE DROP COLUMN` pada kolom lama secara instan tepat sebelum deployment v2 dimulai agar tidak ada redundansi penyimpanan selama proses rilis berlangsung",
-      "Mengunci seluruh tabel transaksi secara eksklusif selama beberapa jam di luar jendela pemeliharaan untuk mengganti nama kolom lama sekaligus memaksa v1 segera gagal beroperasi",
-      "Expand-Contract: tambah kolom baru nullable dengan dual-write dan backfill, alihkan seluruh pembacaan, lalu hapus kolom lama setelah v1 pensiun",
-      "Mengganti nama kolom lama sekaligus tanpa memperbarui v1 karena ORM dianggap otomatis memetakan kolom baru",
-      "Mengekspor seluruh baris ke CSV, membuat ulang tabel dari nol, lalu menaikkan trafik kembali ke klaster"
+      "Prefix /25 dengan subnet mask 255.255.255.128, menghasilkan 4 subnet berukuran sama dan masing-masing menampung 62 host usable",
+      "Prefix /27 dengan subnet mask 255.255.255.224, menghasilkan 4 subnet berukuran sama dan masing-masing menampung 60 host usable",
+      "Prefix /26 dengan subnet mask 255.255.255.192, menghasilkan 4 subnet dengan 62 alamat host usable per subnet (64 IP total)",
+      "Prefix /28 dengan subnet mask 255.255.255.240, menghasilkan 4 subnet berukuran sama dan masing-masing menampung 62 host usable",
+      "Prefix /24 tetap dipakai bersama tanpa subnetting karena seluruh host dalam empat ruang berbeda tidak mungkin dipisahkan secara logis"
     ],
     "answer": 2,
-    "explanation": "Pola Expand-Contract (parallel change) mencegah breaking schema change selama rolling/zero-downtime deployment: skema lama dan baru hidup berdampingan (expand + dual-write + backfill) hingga semua instans v1 pensiun, baru kolom lama dihapus pada tahap contract.",
-    "ref": "Database Reliability — Expand-Contract Zero-Downtime Migration"
+    "explanation": "Untuk membagi /24 (256 IP) menjadi 4 subnet sama besar diperlukan pinjaman 2 bit host (2² = 4) → prefix /26 (24 + 2). Subnet mask /26 adalah 255.255.255.192 (11000000 pada oktet terakhir). Tiap subnet berisi 2⁶ = 64 IP total; dikurangi 2 alamat (network & broadcast) tersisa 62 host usable — cukup untuk 55 host. Blok subnetnya: .0/26, .64/26, .128/26, .192/26.",
+    "ref": "Pranata Komputer (B/5457) — Infrastruktur TI: Subnetting IPv4 CIDR"
   },
   {
     "id": "SIT-094",
     "category": "SKB_IT",
-    "topic": "Infrastruktur & Cloud Computing",
+    "topic": "Tata Kelola TI & SPBE",
     "difficulty": "hots",
-    "question": "Meskipun dokumen arsitektur mengklaim sistem tahan terhadap kegagalan satu Availability Zone (AZ), kemampuan *failover* tersebut belum pernah diuji nyata karena kekhawatiran risiko operasional. Prinsip pelaksanaan **Chaos Engineering** dan **Game Day DR Drill** yang paling bertanggung jawab adalah...",
+    "question": "Sesuai **PermenPANRB No. 5 Tahun 2020** tentang Pedoman Manajemen Risiko SPBE, instansi yang baru menginventarisasi daftar aset aplikasi dan menetapkan kategori serta selera risiko berada pada tahap **Penetapan Konteks**. Setelah daftar risiko potensial diidentifikasi, dianalisis nilai kemungkinan serta dampaknya, lalu ditentukan prioritas penanganannya, urutan **6 tahapan proses Manajemen Risiko SPBE** yang baku adalah...",
     "options": [
-      "Mematikan seluruh server pusat data utama tanpa pemberitahuan maupun rencana pembatalan darurat di puncak hari pelaporan SPT agar ketangguhan alami tim benar-benar terlihat",
-      "Membatasi pengujian hanya pada pembacaan dokumen diagram arsitektur di ruang rapat setiap akhir tahun tanpa pernah menyuntikkan simulasi kegagalan pada lingkungan uji nyata",
-      "Menyuntikkan gangguan secara acak di luar pengawasan metrik observabilitas tanpa menetapkan hipotesis kondisi normal sehingga tim cukup menunggu munculnya keluhan dari pengguna akhir",
-      "Rumuskan hipotesis steady-state berbasis metrik, batasi blast radius, siapkan tombol abort cepat, dan uji failover bertahap mulai non-produksi hingga Game Day terjadwal",
-      "Menggantikan seluruh pemantauan Distributed Tracing dan metrik SLO dengan pengujian unit lokal karena simulasi gangguan infrastruktur tidak relevan bagi arsitektur cloud multi-AZ"
+      "Pengadaan Aset → Pengembangan Kode → Uji Penetrasi → Peluncuran Produksi → Audit Eksternal → Penutupan Proyek Layanan Digital",
+      "Penanganan Risiko → Penilaian Risiko → Penetapan Konteks → Komunikasi & Konsultasi → Pencatatan → Evaluasi Kematangan SPBE",
+      "Identifikasi Ancaman → Transfer Asuransi → Pengarsipan Insiden → Komunikasi Publik → Penetapan Selera Risiko → Penghapusan Sistem",
+      "Komunikasi & Konsultasi → Penetapan Konteks → Penilaian Risiko → Penanganan Risiko → Pemantauan & Reviu → Pencatatan & Pelaporan",
+      "Pemantauan Harian → Penetapan Anggaran → Pengadaan Vendor → Penilaian Risiko → Penghindaran Risiko → Penghapusan Register Risiko"
     ],
     "answer": 3,
-    "explanation": "Chaos Engineering bersifat ilmiah dan terkontrol: definisikan steady-state, ajukan hipotesis ketahanan, batasi blast radius, sediakan tombol abort otomatis, dan lakukan peningkatan bertahap (staging → Game Day terjadwal) untuk memverifikasi perilaku failover nyata.",
-    "ref": "Site Reliability Engineering — Chaos Engineering & Game Day"
+    "explanation": "Enam proses berkesinambungan Manajemen Risiko SPBE dalam PermenPANRB No. 5 Tahun 2020 adalah: (1) Komunikasi dan Konsultasi, (2) Penetapan Konteks, (3) Penilaian Risiko (meliputi Identifikasi, Analisis, dan Evaluasi Risiko), (4) Penanganan Risiko, (5) Pemantauan dan Reviu, serta (6) Pencatatan dan Pelaporan (menggunakan 16 kategori risiko SPBE baku).",
+    "ref": "PermenPANRB No. 5 Tahun 2020 — Proses & 16 Kategori Risiko SPBE"
   },
   {
     "id": "SIT-095",
@@ -2010,17 +2010,17 @@
     "category": "SKB_IT",
     "topic": "Arsitektur & Pengembangan Sistem",
     "difficulty": "hots",
-    "question": "Pada arsitektur event-driven rekonsiliasi penerimaan pajak, sebuah pesan anomali (*poison pill*) dengan format kode mata uang korup terus gagal diproses dan memicu retry tak terbatas sehingga menyumbat antrean ratusan ribu transaksi valid di belakangnya. Pola penanganan **Dead-Letter Queue (DLQ)** yang paling tepat untuk menjaga throughput sekaligus memastikan nol kehilangan data adalah...",
+    "question": "Unit edukasi DJP memproduksi tiga aset multimedia sekaligus: (1) **logo instansi & ikon UI** yang wajib tetap tajam di layar ponsel hingga baliho 4K; (2) **tangkapan layar formulir Coretax** berisi teks tipis yang tidak boleh pecah akibat artefak kompresi; dan (3) **brosur cetak** untuk dicetak di percetakan offset. Pilihan format, sifat kompresi, dan model warna yang paling tepat secara berurutan adalah...",
     "options": [
-      "Isolasi pesan ke DLQ usai batas retry terlampaui, kirim alert dan metadata galat, perbaiki payload, lalu lakukan replay idempoten",
-      "Hapus pesan gagal pada percobaan pertama tanpa log agar antrean utama selalu tampak kosong dan waktu pemrosesan terlihat optimal",
-      "Nonaktifkan batas maksimum retry sehingga worker memproses pesan rusak selamanya sambil menunda seluruh transaksi valid di belakangnya",
-      "Hentikan seluruh klaster broker tiap satu pesan gagal divalidasi lalu minta bank persepsi mengirim ulang seluruh transaksi harian dari awal",
-      "Abaikan kesalahan validasi skema mata uang dan ganti nilai transaksi rusak menjadi nol rupiah otomatis agar konsumen langsung melanjutkan pesan berikut"
+      "Vektor SVG untuk logo/ikon, PNG lossless untuk tangkapan layar teks tajam, serta model warna CMYK untuk materi cetak offset",
+      "Raster JPEG lossy untuk logo agar tajam saat diperbesar, GIF 256 warna untuk brosur cetak, dan RGB untuk seluruh mesin cetak offset",
+      "Bitmap BMP tanpa kompresi untuk seluruh halaman web mobile, SVG untuk foto wajah beresolusi tinggi, dan CMYK untuk layar LED",
+      "Format audio MP3 untuk infografis statis, PNG lossy untuk foto lanskap berukuran besar, dan model warna RGB khusus mesin offset",
+      "Vektor EPS untuk foto dokumenter, JPEG kualitas rendah untuk teks antarmuka kecil, serta warna Grayscale untuk seluruh media publik"
     ],
     "answer": 0,
-    "explanation": "DLQ mengisolasi pesan gagal permanen (poison pill) setelah retry terbatas sehingga tidak memblokir trafik sehat (head-of-line blocking). Pesan tidak dibuang: ia disimpan beserta stack trace/metadata, memicu alert operasional, diperbaiki/direkonsiliasi, dan di-replay secara idempoten.",
-    "ref": "Event-Driven Architecture — Dead-Letter Queue (DLQ) & Poison Pill"
+    "explanation": "Grafis vektor (SVG) berbasis persamaan matematis sehingga tak pecah saat diperbesar (ideal untuk logo/ikon). PNG menggunakan kompresi lossless sehingga cocok bagi tangkapan layar/teks tajam tanpa artefak blok. Untuk layar digital digunakan model warna aditif RGB, sedangkan percetakan offset menggunakan model subtraktif CMYK (Cyan, Magenta, Yellow, Key/Black).",
+    "ref": "Pranata Komputer (B/5457) — Sistem Informasi & Multimedia"
   },
   {
     "id": "SIT-120",
@@ -2044,34 +2044,34 @@
     "category": "SKB_IT",
     "topic": "Arsitektur & Pengembangan Sistem",
     "difficulty": "hots",
-    "question": "Permintaan pengajuan faktur melewati empat microservices melalui HTTP REST dan kemudian masuk ke message queue sebelum disimpan ke basis data. Saat latensi p99 melonjak dari 400 ms ke 6 detik, tim kesulitan menyambungkan log antar layanan sehingga tidak tahu layanan mana yang menjadi sumber kelambatan. Solusi instrumentasi **OpenTelemetry distributed tracing** yang tepat adalah...",
+    "question": "Saat mengevaluasi portal pelaporan pajak daring bagi masyarakat luas (termasuk lansia dan penyandang disabilitas), tim menemukan teks abu-abu muda di atas latar putih dengan rasio kontras **2,1:1**, formulir yang hanya bisa diklik memakai mouse, serta pesan error berbunyi **\"ERR-42\"**. Kombinasi perbaikan yang paling sesuai prinsip **Usability Heuristics (Jakob Nielsen)** dan standar aksesibilitas **WCAG 2.1 Level AA** adalah...",
     "options": [
-      "Membuat ID transaksi acak baru di setiap layanan tanpa meneruskannya melalui header HTTP maupun metadata pesan sehingga garis jejak terpisah sendiri",
-      "Mengirim seluruh log mentah dari keempat layanan ke satu berkas teks lokal tanpa waktu presisi maupun pemisahan span induk dan anak asinkron",
-      "Menyalin alamat IP pengguna akhir ke kolom teks bebas basis data sebagai penanda merunut lonjakan latensi pemrosesan di dalam antrean broker",
-      "Teruskan W3C Trace Context (`traceparent`: `trace_id`/`span_id`) lintas HTTP dan header pesan broker agar span menyatu dalam satu trace",
-      "Menonaktifkan pencatatan trace pada komunikasi message queue karena OpenTelemetry hanya mendukung protokol HTTP/1.1 sinkron di lingkungan monolit"
+      "Menurunkan ukuran font menjadi 10 px agar halaman hemat ruang, lalu mengganti seluruh label input teks menggunakan ikon tanpa keterangan",
+      "Menghapus navigasi tombol Tab supaya pengguna fokus pada layar, serta memaksa warna merah-hijau saja sebagai pembeda status validasi",
+      "Mengganti seluruh teks petunjuk menjadi gambar JPEG tanpa alt-text, dan menyembunyikan pesan kesalahan sampai sesi login berakhir",
+      "Meningkatkan kontras teks normal minimal 4,5:1, memastikan navigasi penuh lewat keyboard, dan menampilkan pesan error jelas plus solusi",
+      "Menonaktifkan fitur zoom browser hingga 100% tetap, lalu memperpendek seluruh instruksi formulir menjadi kode kesalahan heksadesimal"
     ],
     "answer": 3,
-    "explanation": "Distributed tracing membutuhkan context propagation: standar W3C Trace Context meneruskan header `traceparent` (`trace_id` konsisten end-to-end + `parent_id`/`span_id`) melalui panggilan HTTP/gRPC maupun header pesan antrean (Kafka/RabbitMQ) sehingga hubungan parent-child dan kontribusi latensi tiap hop terlihat akurat.",
-    "ref": "Observability — OpenTelemetry & W3C Trace Context Propagation"
+    "explanation": "WCAG 2.1 Level AA mewajibkan rasio kontras teks normal minimal 4,5:1 (3:1 untuk teks besar), operabilitas penuh melalui keyboard, serta alternatif teks (alt-text) untuk elemen non-teks. Prinsip ke-9 Usability Heuristics Nielsen (Help users recognize, diagnose, and recover from errors) menuntut pesan error berbahasa manusia yang jelas disertai langkah perbaikan.",
+    "ref": "Pranata Komputer (B/5457) — HCI, Usability & WCAG 2.1 AA"
   },
   {
     "id": "SIT-122",
     "category": "SKB_IT",
-    "topic": "Arsitektur & Pengembangan Sistem",
+    "topic": "Infrastruktur & Cloud Computing",
     "difficulty": "hots",
-    "question": "Pekerjaan batch malam hari memproses 500.000 baris data pemotongan pajak untuk diteruskan ke layanan pembukuan. Saat baris ke-320.000 gagal karena gangguan jaringan sementara, job otomatis mengulang seluruh 500.000 baris sekaligus tanpa penundaan sehingga memicu duplikasi jurnal pada baris awal dan banjir trafik (*thundering herd*). Desain **idempotent batch retry** yang paling kokoh adalah...",
+    "question": "Seorang analis infrastruktur memeriksa lalu lintas pada firewall gerbang layanan perpajakan. Pengiriman dokumen SPT elektronik menuntut koneksi andal berurutan (*reliable delivery*) melalui **HTTPS**, sedangkan sinkronisasi jam server dan resolusi domain cepat mengutamakan *overhead* rendah. Kombinasi protokol transport, urutan **TCP 3-Way Handshake**, serta nomor port standar yang benar adalah...",
     "options": [
-      "Memproses seluruh baris ulang tanpa kunci unik sambil menonaktifkan constraint unik tabel jurnal agar sistem tidak menampilkan galat saat data ganda masuk",
-      "Sertakan idempotency key per baris, simpan checkpoint progres, isolasi item gagal, serta terapkan exponential backoff dengan jitter",
-      "Melakukan retry serentak seluruh worker pada interval konstan tepat satu milidetik hingga jaringan pulih tanpa batas percobaan maupun penyimpanan progres",
-      "Membagi batch jadi dua lalu menghapus seluruh jurnal yang sudah berhasil ditulis sebelum baris ke-320.000 setiap terjadi gangguan jaringan singkat",
-      "Mengandalkan alamat IP server pengirim sebagai penanda keunikan batch sehingga pengiriman ulang dari node pekerja yang sama otomatis diabaikan server"
+      "UDP untuk HTTPS port 80 dengan urutan ACK → SYN → FIN, serta TCP khusus resolusi DNS port 22 untuk kebutuhan transfer cepat",
+      "TCP untuk HTTPS (port 443) dan SSH (port 22) dengan jabat tangan SYN → SYN-ACK → ACK; UDP lazim untuk DNS (53) dan NTP (123)",
+      "TCP tidak memiliki mekanisme penomoran ulang paket, sedangkan UDP selalu menjalankan jabat tangan tiga arah pada port 443",
+      "HTTPS berjalan bawaan pada port 23 tanpa enkripsi, SSH memakai port 161, dan sinkronisasi waktu NTP selalu memakai TCP port 25",
+      "Seluruh layanan kritikal seperti DNS, NTP, SNMP, dan HTTPS wajib dijalankan melalui protokol ICMP agar firewall lebih sederhana"
     ],
     "answer": 1,
-    "explanation": "Batch retry aman memadukan: (1) idempotency key unik & deterministik per record agar pemrosesan ulang tidak menduplikasi jurnal, (2) checkpointing/offset agar tak mengulang dari awal tanpa perlu, (3) pemisahan partial failure, dan (4) exponential backoff + random jitter guna menghindari thundering herd.",
-    "ref": "Distributed Systems — Idempotent Batch Processing & Backoff Jitter"
+    "explanation": "TCP bersifat connection-oriented dan reliable dengan 3-way handshake (SYN → SYN-ACK → ACK), digunakan untuk HTTPS (port 443) dan SSH (port 22). UDP bersifat connectionless ber-overhead rendah sehingga lazim digunakan untuk kueri DNS (port 53), sinkronisasi waktu NTP (port 123), serta pemantauan SNMP (port 161).",
+    "ref": "Pranata Komputer (B/5457) — Infrastruktur TI: TCP/UDP & Port Standar"
   },
   {
     "id": "SIT-123",
@@ -2095,17 +2095,17 @@
     "category": "SKB_IT",
     "topic": "Infrastruktur & Cloud Computing",
     "difficulty": "hots",
-    "question": "Pada lingkungan cloud yang dikelola memakai **Infrastructure-as-Code (Terraform)**, seorang engineer secara darurat membuka aturan firewall port `5432` langsung lewat konsol web produksi (*click-ops*) dan lupa memperbarui repositori Git. Bagaimana tata kelola **IaC drift detection** dan rekonsiliasi paling aman agar kondisi nyata kembali selaras dengan kode sumber tanpa memicu gangguan tak terduga?",
+    "question": "Untuk mengamankan arsitektur jaringan di pusat data pajak, tim infrastruktur harus memisahkan (a) server web portal publik yang menerima trafik internet, (b) server basis data NPWP internal yang tidak boleh diakses langsung dari luar, dan (c) segmen workstation pegawai. Penerapan **DMZ**, **VLAN (IEEE 802.1Q)**, dan **Stateful Firewall** yang paling tepat adalah...",
     "options": [
-      "Hapus state Terraform tiap minggu dan biarkan tim mengubah aturan jaringan langsung lewat konsol web agar tanggap insiden singkat",
-      "Jalankan perintah apply otomatis tanpa tinjauan plan maupun pull request tiap kali terdeteksi perbedaan konfigurasi di produksi",
-      "Jalankan drift detection terjadwal (`plan` read-only) dengan alert; investigasi lalu perbarui IaC via PR bila sah atau rekonsiliasi terkontrol lewat CI/CD",
-      "Salin konfigurasi jaringan ke dokumen PDF arsip lalu matikan pipeline Terraform agar tidak menimpa aturan port hasil editan konsol",
-      "Kunci seluruh akun pengembang dari repositori Git sambil berikan akses superuser konsol web agar pembaruan firewall cepat selesai"
+      "Menempatkan server basis data dan workstation pegawai di satu segmen publik langsung agar meminimalkan jumlah aturan NAT dan firewall",
+      "Membuka akses TCP 5432/3306 langsung dari internet ke basis data internal namun menyembunyikan alamat IP menggunakan VLAN tanpa routing",
+      "Menempatkan web server di DMZ, mengisolasi DB dan workstation pada VLAN berbeda, serta membatasi trafik lintas zona via stateful firewall",
+      "Menggunakan hub lapisan fisik sebagai pengganti switch terkelola agar seluruh frame siaran antar server publik dan privat menyatu lancar",
+      "Mengganti seluruh kebijakan segmentasi dengan aturan permit-any pada firewall karena enkripsi HTTPS otomatis mengamankan seluruh jaringan LAN"
     ],
     "answer": 2,
-    "explanation": "Perubahan out-of-band memicu configuration drift antara state nyata dan kode deklaratif. Praktik terbaiknya adalah scheduled drift detection (read-only plan + alert), menilai apakah perubahan darurat itu valid (codify kembali lewat PR) atau tidak sah (rollback terkontrol via pipeline), bukan menimpa buta tanpa tinjauan.",
-    "ref": "DevOps & Cloud Governance — IaC Drift Detection & Remediation"
+    "explanation": "Arsitektur jaringan berkeamanan tinggi menempatkan layanan menghadap publik (web/reverse proxy) di DMZ (Demilitarized Zone), lalu memisahkan workstation pegawai dan server basis data sensitif pada VLAN (IEEE 802.1Q) tersendiri. Stateful firewall memantau status koneksi serta hanya mengizinkan port/aplikasi spesifik dari DMZ ke lapisan aplikasi/basis data internal.",
+    "ref": "Pranata Komputer (B/5457) — Infrastruktur TI: VLAN, DMZ & Firewall"
   },
   {
     "id": "SIT-125",
@@ -2127,19 +2127,19 @@
   {
     "id": "SIT-126",
     "category": "SKB_IT",
-    "topic": "Infrastruktur & Cloud Computing",
+    "topic": "Tata Kelola TI & SPBE",
     "difficulty": "hots",
-    "question": "Tim **FinOps** meninjau utilisasi klaster komputasi cloud berkapasitas tetap yang telah mengikat kontrak **Reserved Instances** 1 tahun, dan menemukan utilisasi CPU rata-rata hanya **14%** pada node 16 vCPU sementara jadwal server analitik internal tetap menyala 24/7 termasuk akhir pekan. Langkah optimasi FinOps paling tepat berdasarkan pemisahan dimensi **usage optimization** vs **rate optimization** adalah...",
+    "question": "Berdasarkan **Perpres No. 158 Tahun 2024** tentang Kementerian Keuangan, pemerintah membentuk unit Eselon I baru bernama **Badan Teknologi, Informasi, dan Intelijen Keuangan (BTIIK)**. Dalam kerangka **Arsitektur SPBE (Perpres No. 95/2018 jo. Perpres No. 132/2022)** dan integrasi data lintas unit Eselon I (seperti DJP, DJBC, DJA, dan DJPb), peran strategis tata kelola TI yang selaras dengan pembentukan badan tersebut adalah...",
     "options": [
-      "Beli tambahan komitmen Reserved Instances tiga tahun pada node 16 vCPU yang sama tanpa evaluasi utilisasi agar diskon tampak makin tinggi",
-      "Dahulukan optimasi usage (right-sizing dan penjadwalan mati luar jam kerja), lalu selaraskan rate lewat Savings Plans atau RI fleksibel",
-      "Hapus pemantauan CPU dan pindahkan seluruh instans stabil ke on-demand tanpa jadwal mati agar perhitungan tagihan bulanan makin sederhana",
-      "Matikan autoscaling elastis pada beban puncak lalu pindahkan beban kerja pengembangan aktif ke dalam instans produksi berkomitmen penuh",
-      "Gabungkan seluruh cost tagging ke satu pusat biaya umum agar rasio utilisasi rendah tidak memunculkan anomali pada dasbor kuartalan"
+      "Mengambil alih fungsi pemungutan pajak dan penetapan SKPKB langsung dari KPP Pratama serta memutus seluruh interoperabilitas API nasional",
+      "Menyelaraskan arsitektur TI, keamanan siber, infrastruktur bersama, dan tata kelola intelijen data lintas Eselon I agar tidak membentuk silo",
+      "Mengizinkan setiap unit Eselon I membangun pusat data privat terpisah dengan standar format identitas dan metadata yang berbeda satu sama lain",
+      "Mengganti kewenangan Menteri Keuangan dalam pengesahan APBN serta menghilangkan kewajiban penerapan standar Satu Data Indonesia di Kemenkeu",
+      "Memusatkan pengadaan laptop pegawai semata tanpa keterlibatan dalam perumusan kebijakan keamanan informasi maupun arsitektur aplikasi terpadu"
     ],
     "answer": 1,
-    "explanation": "Prinsip FinOps: optimalkan pemakaian (usage: right-sizing, mematikan sumber daya idle/non-prod luar jam kerja) sebelum mengunci tarif (rate: Reserved Instances/Savings Plans). Mengikat komitmen jangka panjang di atas sumber daya yang oversized justru mengunci pemborosan.",
-    "ref": "FinOps Foundation — Usage Optimization vs Rate Optimization"
+    "explanation": "Perpres No. 158 Tahun 2024 membentuk Badan Teknologi, Informasi, dan Intelijen Keuangan (BTIIK) untuk memperkuat tata kelola TI terpadu, infrastruktur, keamanan siber, serta pemanfaatan data dan intelijen keuangan lintas unit Eselon I Kemenkeu — sejalan dengan mandat Arsitektur SPBE Nasional untuk menghilangkan silo aplikasi/data.",
+    "ref": "Perpres No. 158 Tahun 2024 & Perpres No. 132/2022 — BTIIK & SPBE"
   },
   {
     "id": "SIT-127",
