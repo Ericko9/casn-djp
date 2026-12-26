@@ -628,6 +628,7 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
 .nav-stat small { font-size: 0.66rem; color: var(--text-muted); font-weight: 600; }
 .nav-stat.answered b { color: var(--green); }
 .nav-stat.doubt b { color: var(--amber); }
+.nav-stat.review b { color: var(--red); }
 
 .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .num-btn {
@@ -643,7 +644,59 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
 }
 .num-btn.answered { background: var(--green); border-color: var(--green); color: #fff; }
 .num-btn.doubt { background: #eab308; border-color: #ca8a04; color: #0f2238; }
+.num-btn.review { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
 .num-btn.active { box-shadow: 0 0 0 3px var(--blue); }
+
+.study-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #bbf7d0;
+  white-space: nowrap;
+}
+.study-accordion {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+}
+.study-accordion summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  list-style: none;
+}
+.study-accordion summary::-webkit-details-marker { display: none; }
+.study-materi-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 14px;
+}
+.study-topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 17px 18px;
+  box-shadow: var(--shadow);
+  transition: transform 0.14s, border-color 0.14s;
+}
+.study-topic-card:hover { transform: translateY(-1px); border-color: var(--navy-2); }
 
 .legend-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.72rem; color: var(--text-muted); }
 .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }

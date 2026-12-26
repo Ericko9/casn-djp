@@ -2,6 +2,7 @@ import { api } from './api.js';
 import { generateTiuQuestions } from './generators.js';
 import { renderLineChart, renderMasteryBars, renderKraepelinCurve } from './charts.js';
 import { mountPsikotesView, launchPsikotesExam } from './psikotes.js';
+import { renderStudyHub, launchStudySession } from './study.js';
 
 const CAT_LABELS = {
   TWK: 'TWK',
@@ -21,6 +22,7 @@ const KEYS = ['A', 'B', 'C', 'D', 'E'];
 
 const VIEW_HEADERS = {
   dashboard: ['Dashboard Persiapan', 'Kementerian Keuangan — Direktorat Jenderal Pajak (PENG-1/PANREK/2026)'],
+  learn: ['Mode Belajar SKD & SKB', 'Pelajari materi & bank soal per sub-topik tanpa timer, tandai penguasaan, dan uji cepat'],
   tryout: ['Simulasi CAT BKN', 'Format ujian realistis dengan timer, ragu-ragu, dan navigasi nomor soal'],
   drill: ['Latihan Fokus', 'Perdalam sub-topik lemah, ulangi soal salah, atau pelajari soal ditandai'],
   psikotes: ['Lab Psikotes', 'Komponen 30% SKB (menggugurkan): Kraepelin/Pauli & Tes Kecermatan'],
@@ -61,6 +63,7 @@ const state = {
     instant: true
   },
   strictMode: false,
+  studyState: { track: 'skd', category: 'ALL', filter: 'unmastered' },
   historyFilter: 'all',
   bankFilter: { search: '', category: 'ALL', source: 'ALL', difficulty: 'ALL' },
   materiFilter: 'ALL'
@@ -317,6 +320,7 @@ function navigate(view) {
 
   const container = document.getElementById('viewContainer');
   if (view === 'dashboard') renderDashboard(container);
+  else if (view === 'learn') renderLearnView(container);
   else if (view === 'tryout') renderTryoutHub(container);
   else if (view === 'drill') renderDrillHub(container);
   else if (view === 'psikotes') {
@@ -481,6 +485,8 @@ function renderDashboard(container) {
         </div>
         ${weakTopics.length ? renderMasteryBars(weakTopics) : `<p class="muted small">Selesaikan 1 simulasi mini atau latihan fokus untuk memunculkan rekomendasi topik lemah otomatis.</p>`}
         <div class="flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-sm btn-primary" id="dashLearnSkd">Mode Belajar SKD →</button>
+          <button class="btn btn-sm btn-primary" id="dashLearnSkb">Mode Belajar SKB →</button>
           <button class="btn btn-sm btn-secondary" id="dashGoDrill">Latihan Fokus →</button>
           ${bmCount ? `<button class="btn btn-sm btn-secondary" id="dashOpenBm">Buka ${bmCount} Bookmark</button>` : ''}
           <button class="btn btn-sm btn-secondary" id="dashGoPsi">Latih Kraepelin →</button>
@@ -535,6 +541,16 @@ function renderDashboard(container) {
 
   container.querySelector('#heroStartSkd').addEventListener('click', () => startPreset('skd_full'));
   container.querySelector('#heroStartSkb').addEventListener('click', () => startPreset('skb_60'));
+  container.querySelector('#dashLearnSkd').addEventListener('click', () => {
+    state.studyState.track = 'skd';
+    state.studyState.category = 'ALL';
+    navigate('learn');
+  });
+  container.querySelector('#dashLearnSkb').addEventListener('click', () => {
+    state.studyState.track = 'skb';
+    state.studyState.category = 'ALL';
+    navigate('learn');
+  });
   container.querySelector('#dashGoDrill').addEventListener('click', () => navigate('drill'));
   container.querySelector('#dashGoPsi').addEventListener('click', () => navigate('psikotes'));
   container.querySelector('#dashAllHistory').addEventListener('click', () => navigate('history'));
@@ -551,6 +567,104 @@ function renderDashboard(container) {
       const att = attempts.find((x) => x.id === b.dataset.openAtt);
       if (att) openReportModal(att);
     });
+  });
+}
+
+// ===== 1B. MODE BELAJAR SKD & SKB =====
+async function persistStudyStatus(questionId, mode) {
+  const masteredSet = new Set(state.progress.masteredIds || []);
+  const wrongSet = new Set(state.progress.wrongIds || []);
+  if (mode === 'mastered') {
+    masteredSet.add(questionId);
+    wrongSet.delete(questionId);
+  } else if (mode === 'review') {
+    wrongSet.add(questionId);
+    masteredSet.delete(questionId);
+  } else {
+    masteredSet.delete(questionId);
+    wrongSet.delete(questionId);
+  }
+  const studyDays = Array.isArray(state.progress.studyDays) ? [...state.progress.studyDays] : [];
+  const today = new Date().toLocaleDateString('en-CA');
+  if (!studyDays.includes(today)) {
+    studyDays.push(today);
+    studyDays.sort();
+  }
+  state.progress.masteredIds = [...masteredSet];
+  state.progress.wrongIds = [...wrongSet];
+  state.progress.studyDays = studyDays;
+  updateChrome();
+  try {
+    await api.saveProgress({
+      masteredIds: state.progress.masteredIds,
+      wrongIds: state.progress.wrongIds,
+      studyDays: state.progress.studyDays
+    });
+  } catch (err) {
+    toast(`Gagal menyimpan progres belajar: ${err.message}`);
+  }
+}
+
+function renderLearnView(container) {
+  renderStudyHub(container, {
+    questions: state.questions,
+    materi: state.materi,
+    progress: state.progress,
+    studyState: state.studyState,
+    catLabels: CAT_LABELS,
+    catBadge: CAT_BADGE,
+    esc,
+    onStateChange: (patch) => {
+      state.studyState = { ...state.studyState, ...patch };
+      renderLearnView(container);
+    },
+    onStartStudy: ({ title, questions }) => {
+      if (!questions.length) return toast('Tidak ada soal pada filter ini.');
+      if (typeof state.cleanupView === 'function') {
+        state.cleanupView();
+        state.cleanupView = null;
+      }
+      state.cleanupView = launchStudySession({
+        title,
+        questions,
+        overlay: document.getElementById('examOverlay'),
+        progress: state.progress,
+        formationKode: state.meta?.formation?.kode || 'JP4291044',
+        catLabels: CAT_LABELS,
+        catBadge: CAT_BADGE,
+        esc,
+        renderStem,
+        renderInline,
+        openModal,
+        closeModal,
+        onSetStatus: persistStudyStatus,
+        onToggleBookmark: async (qid) => {
+          try {
+            const res = await api.toggleBookmark(qid);
+            state.progress.bookmarks = res.bookmarks;
+            toast(res.bookmarked ? 'Soal ditambahkan ke Bookmark' : 'Bookmark dihapus');
+          } catch (err) {
+            toast(err.message);
+          }
+        },
+        onClose: () => {
+          state.cleanupView = null;
+          renderLearnView(container);
+        }
+      });
+    },
+    onQuickDrill: (category, topic) => {
+      const pool = shuffle(state.questions.filter((q) => q.category === category && q.topic === topic)).slice(0, 10);
+      if (!pool.length) return toast('Tidak ada soal untuk sub-topik ini.');
+      launchExam({
+        type: 'drill_pool',
+        title: `Uji Cepat · ${CAT_LABELS[category] || category} — ${topic}`,
+        questions: pool,
+        durationSec: Math.max(300, pool.length * 60),
+        instant: true,
+        strict: Boolean(state.strictMode)
+      });
+    }
   });
 }
 
