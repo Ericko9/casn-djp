@@ -235,6 +235,28 @@ export const api = {
 
   getMateri: () => request('/api/materi'),
 
+  getPejuangAsnMeta: () => request('/api/pejuang-asn/meta'),
+  getPejuangAsnMateri: () => request('/api/pejuang-asn/materi'),
+  getPejuangAsnQuestions(category = 'TWK', topic = '') {
+    const qs = new URLSearchParams({ category });
+    if (topic) qs.set('topic', topic);
+    return request(`/api/pejuang-asn/questions?${qs.toString()}`);
+  },
+  async getAllPejuangAsnQuestions() {
+    const [twk, tiu, tkp] = await Promise.all([
+      request('/api/pejuang-asn/questions?category=TWK'),
+      request('/api/pejuang-asn/questions?category=TIU'),
+      request('/api/pejuang-asn/questions?category=TKP')
+    ]);
+    return {
+      questions: [
+        ...(Array.isArray(twk?.questions) ? twk.questions : []),
+        ...(Array.isArray(tiu?.questions) ? tiu.questions : []),
+        ...(Array.isArray(tkp?.questions) ? tkp.questions : [])
+      ]
+    };
+  },
+
   async getProgress() {
     if (browserOnlyMode) return readLocalProgress();
     try {

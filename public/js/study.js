@@ -285,9 +285,10 @@ export function launchStudySession({
   onClose
 }) {
   const safeQuestions = questions.map((q) => {
+    if (q.fixedOptions) return q;
     if (!Array.isArray(q.options) || q.options.length !== 5) return q;
     const combined = `${q.options.join(' ')} ${q.explanation || ''}`;
-    if (/\b(opsi [a-e]|pilihan [a-e]|a dan b|b dan c|semua jawaban|keduanya benar|di atas benar|tidak ada jawaban|p > q|q > p|p = q|kotak [1-4]|kalimat \([1-5]\))\b/i.test(combined)) {
+    if (/\b(opsi [a-e]|pilihan [a-e]|a dan b|b dan c|semua jawaban|keduanya benar|di atas benar|tidak ada jawaban|p > q|q > p|p = q|kotak [1-4]|kalimat \([1-5]\)|pernyataan \(1\) saja cukup)\b|\b[a-e]\s*\(\s*skor|\(\s*[a-e]\s*\)\s+[^\n]{0,160}?\bpoin\s+[1-5]\b|(?:^|\n)\s*[a-e]\.\s+|\bjawaban(?:\s+(?:tepat|benar|akhir))?\s*[:=]\s*[a-e]\b/i.test(combined)) {
       return q;
     }
     const indices = shuffle([0, 1, 2, 3, 4]);

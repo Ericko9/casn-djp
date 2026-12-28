@@ -1,0 +1,110 @@
+{
+  "name": "Pejuang ASN — SKD CPNS 2026",
+  "source": "Paket Materi + Soal + Pembahasan SKD CPNS by PejuangAsn & Rangkuman Materi Lengkap TIU TWK TKP",
+  "regulation": "KepmenPANRB No. 674 Tahun 2026",
+  "totalQuestions": 1675,
+  "counts": {
+    "TWK": 635,
+    "TIU": 773,
+    "TKP": 267
+  },
+  "topics": {
+    "TWK": [
+      {
+        "topic": "Bahasa Indonesia",
+        "count": 120
+      },
+      {
+        "topic": "Bela Negara",
+        "count": 120
+      },
+      {
+        "topic": "Empat Konsensus Kebangsaan",
+        "count": 120
+      },
+      {
+        "topic": "Integritas",
+        "count": 120
+      },
+      {
+        "topic": "Nasionalisme",
+        "count": 120
+      },
+      {
+        "topic": "Rekap FR Kedinasan 2026",
+        "count": 35
+      }
+    ],
+    "TIU": [
+      {
+        "topic": "Deret Angka (Bentuk Tabel)",
+        "count": 120
+      },
+      {
+        "topic": "Hitung Cepat — Kesetaraan Bilangan",
+        "count": 18
+      },
+      {
+        "topic": "Kecukupan Data",
+        "count": 110
+      },
+      {
+        "topic": "Optimasi Biaya",
+        "count": 110
+      },
+      {
+        "topic": "Penalaran Analitis & Tabel",
+        "count": 110
+      },
+      {
+        "topic": "Penalaran Induktif (Argumen)",
+        "count": 85
+      },
+      {
+        "topic": "Perbandingan Kuantitatif",
+        "count": 110
+      },
+      {
+        "topic": "Silogisme",
+        "count": 110
+      }
+    ],
+    "TKP": [
+      {
+        "topic": "Anti Radikalisme",
+        "count": 60
+      },
+      {
+        "topic": "Jejaring Kerja",
+        "count": 60
+      },
+      {
+        "topic": "Pelayanan Publik",
+        "count": 70
+      },
+      {
+        "topic": "Profesionalisme",
+        "count": 22
+      },
+      {
+        "topic": "Sosial Budaya",
+        "count": 26
+      },
+      {
+        "topic": "Teknologi Informasi & Komunikasi",
+        "count": 29
+      }
+    ]
+  },
+  "materiCount": 21,
+  "fileSizesKB": {
+    "TWK": 1083.2,
+    "TIU": 1514.3,
+    "TKP": 573.9
+  },
+  "skippedNotes": [
+    "TIU/FIGURAL (4 PDF): soal bergantung pada gambar raster tersemat — gunakan Generator Figural Matriks 3×3 SVG pada Latihan Fokus.",
+    "TIU/HITUNG CEPAT paket 3–11 & 1: ekspresi pecahan tertanam sebagai gambar raster (bukan teks) sehingga hanya paket 2 (teks murni) yang diimpor.",
+    "TWK/Rekap FR Kedinasan: file '35 Soal Rekap FR .pdf' merupakan duplikat tanpa kunci dari '35 Jawaban Rekap FR.pdf'."
+  ]
+}

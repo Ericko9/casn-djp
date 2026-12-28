@@ -3,6 +3,7 @@ import { generateTiuQuestions } from './generators.js';
 import { renderLineChart, renderMasteryBars, renderKraepelinCurve } from './charts.js';
 import { mountPsikotesView, launchPsikotesExam } from './psikotes.js';
 import { renderStudyHub, launchStudySession } from './study.js';
+import { renderPejuangAsnHub, pickStratifiedPejuang } from './pejuang_asn.js';
 
 const CAT_LABELS = {
   TWK: 'TWK',
@@ -24,6 +25,7 @@ const VIEW_HEADERS = {
   dashboard: ['Dashboard Persiapan', 'Kementerian Keuangan — Direktorat Jenderal Pajak (PENG-1/PANREK/2026)'],
   learn: ['Mode Belajar SKD & SKB', 'Pelajari materi & bank soal per sub-topik tanpa timer, tandai penguasaan, dan uji cepat'],
   tryout: ['Simulasi CAT BKN', 'Format ujian realistis dengan timer, ragu-ragu, dan navigasi nomor soal'],
+  pejuang: ['Tes & Materi Pejuang ASN', 'Bank soal terverifikasi + Rangkuman Lengkap TWK, TIU & TKP (KepmenPANRB 674/2026)'],
   drill: ['Latihan Fokus', 'Perdalam sub-topik lemah, ulangi soal salah, atau pelajari soal ditandai'],
   psikotes: ['Lab Psikotes', 'Komponen 30% SKB (menggugurkan): Kraepelin/Pauli & Tes Kecermatan'],
   tkk: ['Kesiapan TKK', 'Komponen 20% SKB (menggugurkan): Tes Kesehatan & Kebugaran'],
@@ -64,6 +66,23 @@ const state = {
   },
   strictMode: false,
   studyState: { track: 'skd', category: 'ALL', filter: 'unmastered' },
+  pejuang: {
+    loaded: false,
+    loading: false,
+    meta: null,
+    questions: [],
+    materi: [],
+    tab: 'tryout',
+    studyCat: 'ALL',
+    studyFilter: 'unmastered',
+    materiFilter: 'ALL',
+    materiSearch: '',
+    drillCat: 'ALL',
+    drillTopic: 'ALL',
+    drillMode: 'pool',
+    drillCount: 15,
+    drillInstant: true
+  },
   historyFilter: 'all',
   bankFilter: { search: '', category: 'ALL', source: 'ALL', difficulty: 'ALL' },
   materiFilter: 'ALL'
@@ -187,10 +206,22 @@ function computeTopicMastery() {
     .sort((a, b) => a.pct - b.pct);
 }
 
+function isSkdFullType(t) {
+  return t === 'skd_full' || t === 'skd_hots' || t === 'pejuang_skd_full';
+}
+
+function isSkdMiniType(t) {
+  return t === 'skd_mini' || t === 'pejuang_skd_mini';
+}
+
+function isSkdType(t) {
+  return isSkdFullType(t) || isSkdMiniType(t);
+}
+
 function getLatestSkdScore() {
-  const skd = (state.progress.attempts || []).find((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots');
+  const skd = (state.progress.attempts || []).find((a) => isSkdType(a.type));
   if (!skd) return null;
-  if (skd.type === 'skd_full' || skd.type === 'skd_hots') return skd.summary.totalScore;
+  if (isSkdFullType(skd.type)) return skd.summary.totalScore;
   // Normalize mini to 550 scale for estimator
   return Math.round((skd.summary.totalScore / Math.max(1, skd.summary.maxScore)) * 550);
 }
@@ -322,6 +353,7 @@ function navigate(view) {
   if (view === 'dashboard') renderDashboard(container);
   else if (view === 'learn') renderLearnView(container);
   else if (view === 'tryout') renderTryoutHub(container);
+  else if (view === 'pejuang') renderPejuangView(container);
   else if (view === 'drill') renderDrillHub(container);
   else if (view === 'psikotes') {
     state.cleanupView = mountPsikotesView(container, {
@@ -360,9 +392,9 @@ function renderDashboard(container) {
   const f = state.meta.formation;
   const attempts = state.progress.attempts || [];
   const psiLogs = state.progress.psikotesLogs || [];
-  const skdAttempts = attempts.filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots');
+  const skdAttempts = attempts.filter((a) => isSkdType(a.type));
   const skbAttempts = attempts.filter((a) => String(a.type).startsWith('skb_'));
-  const drillAttempts = attempts.filter((a) => String(a.type).startsWith('drill_'));
+  const drillAttempts = attempts.filter((a) => String(a.type).startsWith('drill_') || (String(a.type).startsWith('pejuang_') && !isSkdType(a.type)));
   const latestSkd = getLatestSkdScore();
   const latestSkb = getLatestSkbPct();
   const doneChecks = TKK_CHECKLIST_ITEMS.filter((i) => state.progress.tkk?.checklist?.[i.id]).length;
@@ -487,6 +519,7 @@ function renderDashboard(container) {
         <div class="flex flex-wrap gap-2 mt-3">
           <button class="btn btn-sm btn-primary" id="dashLearnSkd">Mode Belajar SKD →</button>
           <button class="btn btn-sm btn-primary" id="dashLearnSkb">Mode Belajar SKB →</button>
+          <button class="btn btn-sm btn-gold" id="dashGoPejuang">Tes Pejuang ASN →</button>
           <button class="btn btn-sm btn-secondary" id="dashGoDrill">Latihan Fokus →</button>
           ${bmCount ? `<button class="btn btn-sm btn-secondary" id="dashOpenBm">Buka ${bmCount} Bookmark</button>` : ''}
           <button class="btn btn-sm btn-secondary" id="dashGoPsi">Latih Kraepelin →</button>
@@ -551,6 +584,7 @@ function renderDashboard(container) {
     state.studyState.category = 'ALL';
     navigate('learn');
   });
+  container.querySelector('#dashGoPejuang')?.addEventListener('click', () => navigate('pejuang'));
   container.querySelector('#dashGoDrill').addEventListener('click', () => navigate('drill'));
   container.querySelector('#dashGoPsi').addEventListener('click', () => navigate('psikotes'));
   container.querySelector('#dashAllHistory').addEventListener('click', () => navigate('history'));
@@ -787,6 +821,21 @@ function renderTryoutHub(container) {
         </div>
         <button class="btn btn-danger" data-preset="skd_hots">Mulai SKD HOTS Ekstrem</button>
       </div>
+
+      <div class="preset-card featured" style="border-color:var(--blue);">
+        <span class="badge badge-tiu" style="width:fit-content;">Bank Tambahan · 1.675 Soal</span>
+        <h3>Try Out SKD Pejuang ASN</h3>
+        <p class="small muted">Paket soal &amp; pembahasan Pejuang ASN (Rekap FR Kedinasan 2026, Deret Tabel SVG, Optimasi Biaya, Kecukupan Data &amp; 21 modul rangkuman).</p>
+        <div class="preset-specs">
+          <div class="spec-box"><b>110</b><small>Soal</small></div>
+          <div class="spec-box"><b>100</b><small>Menit</small></div>
+          <div class="spec-box"><b>550</b><small>Skor Maks</small></div>
+        </div>
+        <div class="flex-center gap-2" style="width:100%;">
+          <button class="btn btn-primary" style="flex:1;" id="tryoutStartPaBtn">Mulai SKD Pejuang ASN</button>
+          <button class="btn btn-secondary" id="tryoutOpenPaHubBtn">Buka Hub</button>
+        </div>
+      </div>
     </div>
 
     <div class="card mt-3">
@@ -815,6 +864,178 @@ function renderTryoutHub(container) {
       startPreset(btn.dataset.preset, { strict });
     });
   });
+
+  container.querySelector('#tryoutStartPaBtn')?.addEventListener('click', () => startPejuangPreset('pejuang_skd_full', { strict: Boolean(state.strictMode) }));
+  container.querySelector('#tryoutOpenPaHubBtn')?.addEventListener('click', () => navigate('pejuang'));
+}
+
+// ===== 2B. PEJUANG ASN HUB =====
+async function ensurePejuangData() {
+  if (state.pejuang.loaded) return true;
+  if (state.pejuang.loading) return false;
+  state.pejuang.loading = true;
+  try {
+    const [meta, mRes, qRes] = await Promise.all([
+      api.getPejuangAsnMeta(),
+      api.getPejuangAsnMateri(),
+      api.getAllPejuangAsnQuestions()
+    ]);
+    state.pejuang.meta = meta || {};
+    state.pejuang.materi = Array.isArray(mRes?.modules) ? mRes.modules : [];
+    state.pejuang.questions = Array.isArray(qRes?.questions) ? qRes.questions : [];
+    state.pejuang.loaded = true;
+    return true;
+  } catch (err) {
+    toast(`Gagal memuat paket Pejuang ASN: ${err.message}`);
+    return false;
+  } finally {
+    state.pejuang.loading = false;
+  }
+}
+
+async function startPejuangPreset(presetKey, { strict = false } = {}) {
+  const ok = await ensurePejuangData();
+  if (!ok || !state.pejuang.questions.length) {
+    toast('Bank soal Pejuang ASN belum tersedia.');
+    return;
+  }
+  const pool = state.pejuang.questions;
+  let questions = [];
+  let title = '';
+  let durationSec = 0;
+
+  if (presetKey === 'pejuang_skd_full') {
+    const twk = pickStratifiedPejuang(pool, 'TWK', 30);
+    const tiu = pickStratifiedPejuang(pool, 'TIU', 35);
+    const tkp = pickStratifiedPejuang(pool, 'TKP', 45);
+    questions = [...twk, ...tiu, ...tkp];
+    title = 'Try Out SKD Pejuang ASN (Penuh 110 Soal)';
+    durationSec = 100 * 60;
+  } else if (presetKey === 'pejuang_skd_mini') {
+    const twk = pickStratifiedPejuang(pool, 'TWK', 9);
+    const tiu = pickStratifiedPejuang(pool, 'TIU', 10);
+    const tkp = pickStratifiedPejuang(pool, 'TKP', 14);
+    questions = [...twk, ...tiu, ...tkp];
+    title = 'Try Out SKD Pejuang ASN Mini (Sprint 30 mnt)';
+    durationSec = 30 * 60;
+  } else if (presetKey === 'pejuang_twk') {
+    questions = pickStratifiedPejuang(pool, 'TWK', 30);
+    title = 'Try Out Fokus TWK — Pejuang ASN (30 Soal)';
+    durationSec = 30 * 60;
+  } else if (presetKey === 'pejuang_tiu') {
+    questions = pickStratifiedPejuang(pool, 'TIU', 35);
+    title = 'Try Out Fokus TIU — Pejuang ASN (35 Soal)';
+    durationSec = 35 * 60;
+  } else if (presetKey === 'pejuang_tkp') {
+    questions = pickStratifiedPejuang(pool, 'TKP', 45);
+    title = 'Try Out Fokus TKP — Pejuang ASN (45 Soal)';
+    durationSec = 35 * 60;
+  }
+
+  if (!questions.length) return toast('Soal untuk preset ini tidak ditemukan.');
+  launchExam({ type: presetKey, title, questions, durationSec, instant: false, strict });
+}
+
+async function renderPejuangView(container) {
+  if (!state.pejuang.loaded) {
+    container.innerHTML = `
+      <div class="card">
+        <h3 class="card-title">Memuat Paket Pejuang ASN…</h3>
+        <p class="small muted mt-1">Menyiapkan bank soal terverifikasi TWK, TIU, TKP &amp; 21 modul rangkuman materi.</p>
+      </div>`;
+    const ok = await ensurePejuangData();
+    if (state.activeView !== 'pejuang') return;
+    if (!ok) {
+      container.innerHTML = `
+        <div class="card">
+          <h3 class="card-title" style="color:var(--red);">Gagal memuat data Pejuang ASN</h3>
+          <p class="small muted mt-1">Pastikan server berjalan dan file <code>data/pejuang_asn/*.json</code> tersedia.</p>
+        </div>`;
+      return;
+    }
+  }
+
+  const cleanup = renderPejuangAsnHub(container, {
+    pejuangState: state.pejuang,
+    progress: state.progress,
+    strictMode: Boolean(state.strictMode),
+    catLabels: CAT_LABELS,
+    catBadge: CAT_BADGE,
+    esc,
+    onJalurChange: async (jalur) => {
+      state.progress.profile.jalur = jalur;
+      try { await api.saveProgress({ profile: state.progress.profile }); } catch { /* ignore */ }
+    },
+    onStrictChange: (val) => {
+      state.strictMode = val;
+    },
+    onStateChange: (patch) => {
+      state.pejuang = { ...state.pejuang, ...patch };
+      renderPejuangView(container);
+    },
+    onStartPreset: (key) => startPejuangPreset(key, { strict: Boolean(state.strictMode) }),
+    onStartDrill: ({ title, questions, instant }) => {
+      launchExam({
+        type: 'pejuang_drill',
+        title,
+        questions,
+        durationSec: Math.max(300, questions.length * 60),
+        instant,
+        strict: Boolean(state.strictMode)
+      });
+    },
+    onStartStudy: ({ title, questions }) => {
+      if (!questions.length) return toast('Tidak ada soal pada filter ini.');
+      if (typeof state.cleanupView === 'function') {
+        state.cleanupView();
+        state.cleanupView = null;
+      }
+      state.cleanupView = launchStudySession({
+        title,
+        questions,
+        overlay: document.getElementById('examOverlay'),
+        progress: state.progress,
+        formationKode: 'PEJUANG-ASN',
+        catLabels: CAT_LABELS,
+        catBadge: CAT_BADGE,
+        esc,
+        renderStem,
+        renderInline,
+        openModal,
+        closeModal,
+        onSetStatus: persistStudyStatus,
+        onToggleBookmark: async (qid) => {
+          try {
+            const res = await api.toggleBookmark(qid);
+            state.progress.bookmarks = res.bookmarks;
+            toast(res.bookmarked ? 'Soal ditambahkan ke Bookmark' : 'Bookmark dihapus');
+          } catch (err) {
+            toast(err.message);
+          }
+        },
+        onClose: () => {
+          state.cleanupView = null;
+          renderPejuangView(container);
+        }
+      });
+    },
+    onQuickDrill: (category, topic, questions) => {
+      if (!questions.length) return toast('Tidak ada soal pada sub-topik ini.');
+      launchExam({
+        type: 'pejuang_drill',
+        title: `Uji Cepat PA · ${CAT_LABELS[category] || category} — ${topic}`,
+        questions,
+        durationSec: Math.max(300, questions.length * 60),
+        instant: true,
+        strict: Boolean(state.strictMode)
+      });
+    },
+    onOpenGenerator: () => {
+      state.drillConfig.mode = 'gen_tiu';
+      navigate('drill');
+    }
+  });
+  if (typeof cleanup === 'function') state.cleanupView = cleanup;
 }
 
 function startPreset(presetKey, { strict = false } = {}) {
@@ -880,6 +1101,8 @@ function renderDrillHub(container) {
   const cfg = state.drillConfig;
   const wrongIds = new Set(state.progress.wrongIds || []);
   const bmIds = new Set(state.progress.bookmarks || []);
+  const wrongMainCount = state.questions.filter((q) => wrongIds.has(q.id)).length;
+  const bmMainCount = state.questions.filter((q) => bmIds.has(q.id)).length;
 
   const topicsForCat = (cat) => {
     const src = cat === 'ALL' ? state.questions : state.questions.filter((q) => q.category === cat);
@@ -904,8 +1127,8 @@ function renderDrillHub(container) {
   container.innerHTML = `
     <div class="tabs">
       <button class="tab-btn ${cfg.mode === 'pool' ? 'active' : ''}" data-dmode="pool">Pilih Topik &amp; Kategori</button>
-      <button class="tab-btn ${cfg.mode === 'wrong' ? 'active' : ''}" data-dmode="wrong">Ulangi Soal Salah (${wrongIds.size})</button>
-      <button class="tab-btn ${cfg.mode === 'bookmark' ? 'active' : ''}" data-dmode="bookmark">Soal Ditandai (${bmIds.size})</button>
+      <button class="tab-btn ${cfg.mode === 'wrong' ? 'active' : ''}" data-dmode="wrong">Ulangi Soal Salah (${wrongMainCount})</button>
+      <button class="tab-btn ${cfg.mode === 'bookmark' ? 'active' : ''}" data-dmode="bookmark">Soal Ditandai (${bmMainCount})</button>
       <button class="tab-btn ${cfg.mode === 'gen_tiu' ? 'active' : ''}" data-dmode="gen_tiu">Generator TIU Tak Terbatas (Math + SVG)</button>
     </div>
 
@@ -1021,10 +1244,11 @@ function renderDrillHub(container) {
 }
 
 function shuffleQuestionOptions(q) {
+  if (q.fixedOptions) return q;
   if (!Array.isArray(q.options) || q.options.length !== 5) return q;
   // Don't shuffle if options or explanation depend on fixed A-E letter references
   const combined = `${q.options.join(' ')} ${q.explanation || ''}`;
-  if (/\b(opsi [a-e]|pilihan [a-e]|a dan b|b dan c|semua jawaban|keduanya benar|di atas benar|tidak ada jawaban|p > q|q > p|p = q|kotak [1-4]|kalimat \([1-5]\))\b/i.test(combined)) {
+  if (/\b(opsi [a-e]|pilihan [a-e]|a dan b|b dan c|semua jawaban|keduanya benar|di atas benar|tidak ada jawaban|p > q|q > p|p = q|kotak [1-4]|kalimat \([1-5]\)|pernyataan \(1\) saja cukup)\b|\b[a-e]\s*\(\s*skor|\(\s*[a-e]\s*\)\s+[^\n]{0,160}?\bpoin\s+[1-5]\b|(?:^|\n)\s*[a-e]\.\s+|\bjawaban(?:\s+(?:tepat|benar|akhir))?\s*[:=]\s*[a-e]\b/i.test(combined)) {
     return q;
   }
   const indices = shuffle([0, 1, 2, 3, 4]);
@@ -1429,7 +1653,7 @@ async function finishExam() {
   const ex = state.exam;
   if (!ex) return;
   const elapsedSec = Math.max(1, ex.totalSec - ex.leftSec);
-  const isSkd = ex.type === 'skd_full' || ex.type === 'skd_mini' || ex.type === 'skd_hots';
+  const isSkd = isSkdType(ex.type);
   const isSkb = String(ex.type).startsWith('skb_');
 
   const catScores = { TWK: 0, TIU: 0, TKP: 0, SKB_IT: 0, SKB_KEBIJAKAN: 0 };
@@ -1484,11 +1708,11 @@ async function finishExam() {
   const pct = maxScore ? Math.round((totalScore / maxScore) * 100) : 0;
   let pass = null;
   let passDetail = '';
-  if (ex.type === 'skd_full' || ex.type === 'skd_hots') {
+  if (isSkdFullType(ex.type)) {
     const ev = evaluateSkdPass({ twk: catScores.TWK, tiu: catScores.TIU, tkp: catScores.TKP }, state.progress.profile?.jalur || 'umum');
     pass = ev.pass;
     passDetail = ev.detail;
-  } else if (ex.type === 'skd_mini') {
+  } else if (isSkdMiniType(ex.type)) {
     const scaled = {
       twk: Math.round((catScores.TWK / Math.max(1, catMax.TWK)) * 150),
       tiu: Math.round((catScores.TIU / Math.max(1, catMax.TIU)) * 175),
@@ -1546,7 +1770,7 @@ async function finishExam() {
 // ===== 5. POST-EXAM REPORT & REVIEW MODAL =====
 function openReportModal(attempt) {
   const s = attempt.summary;
-  const isSkd = attempt.type === 'skd_full' || attempt.type === 'skd_mini' || attempt.type === 'skd_hots';
+  const isSkd = isSkdType(attempt.type);
   const isSkb = String(attempt.type).startsWith('skb_');
   const isTkpOnly = !isSkd && !isSkb && (s.catMax?.TKP || 0) > 0 && s.catMax.TKP === s.maxScore;
   const answeredTotal = (attempt.questionOutcomes || []).filter((o) => o.chosen !== null).length;
@@ -1684,7 +1908,10 @@ function openReportModal(attempt) {
     card.querySelector('#repRetryBtn').onclick = () => {
       closeModal();
       const presets = ['skd_full', 'skd_mini', 'skb_mini', 'skb_60', 'skb_100', 'skb_it', 'skb_keb', 'skd_hots'];
+      const paPresets = ['pejuang_skd_full', 'pejuang_skd_mini', 'pejuang_twk', 'pejuang_tiu', 'pejuang_tkp'];
       if (presets.includes(attempt.type)) startPreset(attempt.type, { strict: Boolean(state.strictMode) });
+      else if (paPresets.includes(attempt.type)) startPejuangPreset(attempt.type, { strict: Boolean(state.strictMode) });
+      else if (String(attempt.type).startsWith('pejuang_')) navigate('pejuang');
       else navigate('drill');
     };
     card.querySelectorAll('[data-rf]').forEach((b) => {
@@ -2120,9 +2347,9 @@ function renderHistoryView(container) {
   const targetSkb = state.progress.profile?.targetSkb ?? 80;
   const hf = state.historyFilter || 'all';
 
-  const skdPts = [...attempts].filter((a) => a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots').slice(0, 12).reverse().map((a, i) => ({
+  const skdPts = [...attempts].filter((a) => isSkdType(a.type)).slice(0, 12).reverse().map((a, i) => ({
     label: `#${i + 1}`,
-    value: (a.type === 'skd_full' || a.type === 'skd_hots') ? a.summary.totalScore : Math.round((a.summary.totalScore / Math.max(1, a.summary.maxScore)) * 550)
+    value: isSkdFullType(a.type) ? a.summary.totalScore : Math.round((a.summary.totalScore / Math.max(1, a.summary.maxScore)) * 550)
   }));
   const skbPts = [...attempts].filter((a) => String(a.type).startsWith('skb_')).slice(0, 12).reverse().map((a, i) => ({
     label: `#${i + 1}`,
@@ -2132,7 +2359,7 @@ function renderHistoryView(container) {
 
   const unified = [
     ...attempts.map((a) => {
-      const kind = (a.type === 'skd_full' || a.type === 'skd_mini' || a.type === 'skd_hots')
+      const kind = isSkdType(a.type)
         ? 'skd'
         : String(a.type).startsWith('skb_') ? 'skb' : 'drill';
       return {
@@ -2165,7 +2392,11 @@ function renderHistoryView(container) {
     })
   ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-  const filtered = hf === 'all' ? unified : unified.filter((u) => u.kind === hf);
+  const filtered = hf === 'all'
+    ? unified
+    : hf === 'pejuang'
+      ? unified.filter((u) => !u.isPsi && String(u.raw?.type || '').startsWith('pejuang_'))
+      : unified.filter((u) => u.kind === hf);
 
   container.innerHTML = `
     <div class="grid-2">
@@ -2197,6 +2428,7 @@ function renderHistoryView(container) {
         ${[
           ['all', `Semua (${unified.length})`],
           ['skd', `SKD (${unified.filter((u) => u.kind === 'skd').length})`],
+          ['pejuang', `Pejuang ASN (${unified.filter((u) => !u.isPsi && String(u.raw?.type || '').startsWith('pejuang_')).length})`],
           ['skb', `SKB (${unified.filter((u) => u.kind === 'skb').length})`],
           ['drill', `Latihan (${unified.filter((u) => u.kind === 'drill').length})`],
           ['psikotes', `Psikotes (${unified.filter((u) => u.kind === 'psikotes').length})`]

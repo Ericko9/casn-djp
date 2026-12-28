@@ -14,6 +14,7 @@ const QUESTIONS_DIR = path.join(DATA_DIR, 'questions');
 const PROGRESS_FILE = path.join(DATA_DIR, 'progress.json');
 const CUSTOM_Q_FILE = path.join(DATA_DIR, 'custom_questions.json');
 const MATERI_FILE = path.join(DATA_DIR, 'materi.json');
+const PEJUANG_DIR = path.join(DATA_DIR, 'pejuang_asn');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -134,6 +135,18 @@ function loadAllQuestions() {
   }
   const custom = readJson(CUSTOM_Q_FILE, []).map((q) => ({ ...q, source: 'kustom' }));
   return [...builtIn, ...custom];
+}
+
+function loadPejuangQuestions(category = 'ALL') {
+  const fileMap = { TWK: 'twk.json', TIU: 'tiu.json', TKP: 'tkp.json' };
+  const upper = String(category || 'ALL').toUpperCase().trim();
+  const keys = upper === 'ALL' ? ['TWK', 'TIU', 'TKP'] : (fileMap[upper] ? [upper] : []);
+  const out = [];
+  for (const k of keys) {
+    const items = readJson(path.join(PEJUANG_DIR, fileMap[k]), []);
+    for (const q of items) out.push(q);
+  }
+  return out;
 }
 
 function sendJson(res, statusCode, payload) {
@@ -287,6 +300,24 @@ export default async function requestHandler(req, res) {
 
     if (pathname === '/api/materi' && method === 'GET') {
       return sendJson(res, 200, { modules: readJson(MATERI_FILE, []) });
+    }
+
+    if (pathname === '/api/pejuang-asn/meta' && method === 'GET') {
+      return sendJson(res, 200, readJson(path.join(PEJUANG_DIR, 'meta.json'), {}));
+    }
+
+    if (pathname === '/api/pejuang-asn/materi' && method === 'GET') {
+      return sendJson(res, 200, { modules: readJson(path.join(PEJUANG_DIR, 'materi.json'), []) });
+    }
+
+    if (pathname === '/api/pejuang-asn/questions' && method === 'GET') {
+      const category = urlObj.searchParams.get('category') || 'ALL';
+      const topic = urlObj.searchParams.get('topic') || '';
+      let questions = loadPejuangQuestions(category);
+      if (topic && topic !== 'ALL') {
+        questions = questions.filter((q) => q.topic === topic);
+      }
+      return sendJson(res, 200, { questions });
     }
 
     if (IS_VERCEL && pathname.startsWith('/api/')) {

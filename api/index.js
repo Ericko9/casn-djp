@@ -4,6 +4,7 @@ import path from 'node:path';
 const DATA_DIR = path.join(process.cwd(), 'data');
 const QUESTIONS_DIR = path.join(DATA_DIR, 'questions');
 const MATERI_FILE = path.join(DATA_DIR, 'materi.json');
+const PEJUANG_DIR = path.join(DATA_DIR, 'pejuang_asn');
 
 const FORMATION_META = {
   kode: 'JP4291044',
@@ -41,6 +42,9 @@ const FORMATION_META = {
 
 let cachedQuestions = null;
 let cachedMateri = null;
+let cachedPejuangMeta = null;
+let cachedPejuangMateri = null;
+const cachedPejuangByCat = {};
 
 function readJsonSafe(filePath, fallback) {
   try {
@@ -66,6 +70,32 @@ function getMateri() {
   if (cachedMateri) return cachedMateri;
   cachedMateri = readJsonSafe(MATERI_FILE, []);
   return cachedMateri;
+}
+
+function getPejuangMeta() {
+  if (cachedPejuangMeta) return cachedPejuangMeta;
+  cachedPejuangMeta = readJsonSafe(path.join(PEJUANG_DIR, 'meta.json'), {});
+  return cachedPejuangMeta;
+}
+
+function getPejuangMateri() {
+  if (cachedPejuangMateri) return cachedPejuangMateri;
+  cachedPejuangMateri = readJsonSafe(path.join(PEJUANG_DIR, 'materi.json'), []);
+  return cachedPejuangMateri;
+}
+
+function getPejuangQuestions(category = 'ALL') {
+  const fileMap = { TWK: 'twk.json', TIU: 'tiu.json', TKP: 'tkp.json' };
+  const upper = String(category || 'ALL').toUpperCase().trim();
+  const keys = upper === 'ALL' ? ['TWK', 'TIU', 'TKP'] : (fileMap[upper] ? [upper] : []);
+  const out = [];
+  for (const k of keys) {
+    if (!cachedPejuangByCat[k]) {
+      cachedPejuangByCat[k] = readJsonSafe(path.join(PEJUANG_DIR, fileMap[k]), []);
+    }
+    for (const q of cachedPejuangByCat[k]) out.push(q);
+  }
+  return out;
 }
 
 export default function handler(req, res) {
@@ -105,6 +135,24 @@ export default function handler(req, res) {
 
   if (pathname === '/api/materi' && method === 'GET') {
     return res.status(200).json({ modules: getMateri() });
+  }
+
+  if (pathname === '/api/pejuang-asn/meta' && method === 'GET') {
+    return res.status(200).json(getPejuangMeta());
+  }
+
+  if (pathname === '/api/pejuang-asn/materi' && method === 'GET') {
+    return res.status(200).json({ modules: getPejuangMateri() });
+  }
+
+  if (pathname === '/api/pejuang-asn/questions' && method === 'GET') {
+    const category = urlObj.searchParams.get('category') || 'ALL';
+    const topic = urlObj.searchParams.get('topic') || '';
+    let questions = getPejuangQuestions(category);
+    if (topic && topic !== 'ALL') {
+      questions = questions.filter((q) => q.topic === topic);
+    }
+    return res.status(200).json({ questions });
   }
 
   return res.status(501).json({
