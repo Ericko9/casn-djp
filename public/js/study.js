@@ -278,6 +278,7 @@ export function launchStudySession({
   esc,
   renderStem,
   renderInline,
+  renderExplain,
   openModal,
   closeModal,
   onSetStatus,
@@ -513,7 +514,7 @@ export function launchStudySession({
           ` : `
             <div class="explain-box">
               <strong>Pembahasan ${q.category === 'TKP' ? '(Skor 5 = Paling Optimal)' : `· Kunci: ${KEYS[q.answer]}`}</strong>
-              <div class="explain-body">${renderInline(q.explanation)}</div>
+              <div class="explain-body">${(renderExplain || renderInline)(q.explanation)}</div>
               ${q.ref ? `<div class="xs muted mt-1">Referensi: ${esc(q.ref)}</div>` : ''}
             </div>
           `}

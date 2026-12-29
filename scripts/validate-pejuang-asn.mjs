@@ -10,9 +10,18 @@ const mainDir = path.join(rootDir, 'data', 'questions');
 
 const MAX_BYTES = 2.5 * 1024 * 1024;
 const PUA_RE = /[\uE000-\uF8FF]/;
+const MATH_ITALIC_RE = /[\u{1D400}-\u{1D7FF}]/u;
 const HEADER_LEAK_RE = /(BY\s*:\s*Pejuang|Halaman\s+\d+(?:\s+dari\s+\d+)?)/i;
 const BROKEN_MATH_RE = /([×÷]\s*adalah|dari\s+adalah|hasil\s+dari\s*\.{2,}|mendekati\s+dari\s*\.\.\.)/i;
 const OPT_PREFIX_RE = /^[A-Ea-e][.)]\s+/;
+const MULTI_SPACE_RE = / {2,}|\t/;
+const TRIPLE_NL_RE = /\n{3,}/;
+const SPACE_BEFORE_PUNCT_RE = /\s+[?!]|(?:Jawaban|Pembahasan|Penjelasan|Diketahui|Premis\s*\d|Pernyataan\s*\(\d\))\s+:/i;
+const DOUBLE_PERIOD_RE = /\.\s+\.|[A-E]\.\s*\./;
+const REDUPL_BREAK_RE = /\b([A-Za-z]{2,})-\s+\1\b/i;
+const LEAKED_DERET_HDR_RE = /(?:Suku\s+ke-\s+Nilai|Urutan\s+ke-\s+Angka|Suku\s+ke-\s+Bilangan)/i;
+const FLATTENED_TABLE_RE = /(?:Kelompok\s+Tani\s+Tani\s+\w+|Sub\s+Bagian\s+Anggaran\s+Realisasi|Jenis\s+Pesanan\s+Harga\s+per\s+Kotak|Jenis\s+Paket\s+Diskon\s+Biaya|Metode\s+Pembayaran\s+Diskon\s+Biaya)/i;
+const DERET_SVG_PROSE_RE = /(?:adalah|tersebut|pada|berapakah)/i;
 
 function isSafeSvg(svg) {
   if (typeof svg !== 'string') return false;
@@ -97,6 +106,18 @@ for (const cat of ['TWK', 'TIU', 'TKP']) {
       console.error(`❌ Dirty/broken stem: ${label} -> ${stem.slice(0, 80)}`);
       errors++;
     }
+    if (MULTI_SPACE_RE.test(stem) || TRIPLE_NL_RE.test(stem) || MATH_ITALIC_RE.test(stem) || SPACE_BEFORE_PUNCT_RE.test(stem) || DOUBLE_PERIOD_RE.test(stem) || REDUPL_BREAK_RE.test(stem)) {
+      console.error(`❌ Readability issue in stem: ${label} -> ${JSON.stringify(stem.slice(0, 120))}`);
+      errors++;
+    }
+    if (q.topic === 'Deret Angka (Bentuk Tabel)' && LEAKED_DERET_HDR_RE.test(stem)) {
+      console.error(`❌ Leaked Deret header in stem: ${label} -> ${stem}`);
+      errors++;
+    }
+    if (FLATTENED_TABLE_RE.test(stem)) {
+      console.error(`❌ Flattened table in stem: ${label} -> ${stem.slice(0, 120)}`);
+      errors++;
+    }
 
     let sig = normStem(stem);
     if (q.svg !== undefined) {
@@ -104,6 +125,10 @@ for (const cat of ['TWK', 'TIU', 'TKP']) {
         console.error(`❌ Unsafe/malformed SVG: ${label}`);
         errors++;
       } else {
+        if (q.topic === 'Deret Angka (Bentuk Tabel)' && DERET_SVG_PROSE_RE.test(q.svg)) {
+          console.error(`❌ Prose leaked into Deret SVG: ${label}`);
+          errors++;
+        }
         svgCount++;
         sig += '|' + crypto.createHash('sha1').update(q.svg).digest('hex').slice(0, 12);
       }
@@ -119,8 +144,8 @@ for (const cat of ['TWK', 'TIU', 'TKP']) {
       errors++;
     } else {
       for (const o of q.options) {
-        if (OPT_PREFIX_RE.test(o) || PUA_RE.test(o)) {
-          console.error(`❌ Dirty option prefix/PUA: ${label} -> ${o.slice(0, 60)}`);
+        if (OPT_PREFIX_RE.test(o) || PUA_RE.test(o) || MULTI_SPACE_RE.test(o) || MATH_ITALIC_RE.test(o) || DOUBLE_PERIOD_RE.test(o) || REDUPL_BREAK_RE.test(o)) {
+          console.error(`❌ Dirty option formatting: ${label} -> ${JSON.stringify(o.slice(0, 80))}`);
           errors++;
         }
       }
@@ -148,6 +173,10 @@ for (const cat of ['TWK', 'TIU', 'TKP']) {
     const exp = String(q.explanation || '').trim();
     if (exp.length < 15 || PUA_RE.test(exp)) {
       console.error(`❌ Missing/dirty explanation: ${label}`);
+      errors++;
+    }
+    if (MULTI_SPACE_RE.test(exp) || TRIPLE_NL_RE.test(exp) || MATH_ITALIC_RE.test(exp) || SPACE_BEFORE_PUNCT_RE.test(exp) || DOUBLE_PERIOD_RE.test(exp) || REDUPL_BREAK_RE.test(exp)) {
+      console.error(`❌ Readability issue in explanation: ${label} -> ${JSON.stringify(exp.slice(0, 140))}`);
       errors++;
     }
 

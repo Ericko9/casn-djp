@@ -97,14 +97,36 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
+function renderRichBlock(text) {
+  const raw = String(text ?? '');
+  if (!raw) return '';
+  // Split around fenced code blocks first so preformatted code is never wrapped in <p>
+  const parts = [];
+  const codeRe = /```(\w+)?\n([\s\S]*?)```/g;
+  let last = 0;
+  let m;
+  while ((m = codeRe.exec(raw)) !== null) {
+    if (m.index > last) {
+      parts.push({ type: 'text', val: raw.slice(last, m.index) });
+    }
+    parts.push({ type: 'code', val: m[2].trim() });
+    last = m.index + m[0].length;
+  }
+  if (last < raw.length) parts.push({ type: 'text', val: raw.slice(last) });
+
+  return parts.map((p) => {
+    if (p.type === 'code') return `<pre><code>${esc(p.val)}</code></pre>`;
+    return p.val
+      .split(/\n{2,}/)
+      .map((para) => para.trim())
+      .filter(Boolean)
+      .map((para) => `<p class="rich-p">${renderInline(para)}</p>`)
+      .join('');
+  }).join('');
+}
+
 function renderStem(text) {
-  const safe = esc(text);
-  // Render fenced code blocks, inline code, bold, and italic safely
-  return safe
-    .replace(/```(\w+)?\n([\s\S]*?)```/g, (_, _lang, code) => `<pre><code>${code.trim()}</code></pre>`)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  return renderRichBlock(text);
 }
 
 function renderInline(text) {
@@ -669,6 +691,7 @@ function renderLearnView(container) {
         esc,
         renderStem,
         renderInline,
+        renderExplain: renderRichBlock,
         openModal,
         closeModal,
         onSetStatus: persistStudyStatus,
@@ -1001,6 +1024,7 @@ async function renderPejuangView(container) {
         esc,
         renderStem,
         renderInline,
+        renderExplain: renderRichBlock,
         openModal,
         closeModal,
         onSetStatus: persistStudyStatus,
@@ -1533,7 +1557,7 @@ function renderExam({ resetScroll = false } = {}) {
 
         ${reveal ? `<div class="explain-box">
           <strong>Pembahasan ${q.category === 'TKP' ? `(Skor Anda: ${q.scores[chosen]}/5)` : (chosen === q.answer ? '· Jawaban Benar!' : `· Kunci: ${KEYS[q.answer]}`)}</strong>
-          <div class="explain-body">${renderInline(q.explanation)}</div>
+          <div class="explain-body">${renderRichBlock(q.explanation)}</div>
           ${q.ref ? `<div class="xs muted mt-1">Referensi: ${esc(q.ref)}</div>` : ''}
         </div>` : ''}
 
@@ -1874,7 +1898,7 @@ function openReportModal(attempt) {
               </div>
               <span class="badge ${badgeCls}">${badgeTxt}</span>
             </div>
-            <div class="small" style="white-space:pre-wrap;margin-bottom:10px;">${renderStem(o.question)}</div>
+            <div class="small" style="margin-bottom:10px;">${renderStem(o.question)}</div>
             ${o.svg ? `<div class="q-svg" style="padding:10px;">${o.svg}</div>` : ''}
             <div style="display:flex;flex-direction:column;gap:5px;">
               ${o.options.map((opt, oi) => {
@@ -1890,7 +1914,7 @@ function openReportModal(attempt) {
               }).join('')}
             </div>
             <div class="explain-box mt-2" style="font-size:0.84rem;">
-              <strong>Pembahasan</strong><div class="explain-body">${renderInline(o.explanation)}</div>
+              <strong>Pembahasan</strong><div class="explain-body">${renderRichBlock(o.explanation)}</div>
               ${o.ref ? `<div class="xs muted mt-1">Ref: ${esc(o.ref)}</div>` : ''}
             </div>
           </div>`;
@@ -2180,7 +2204,7 @@ function renderBankView(container) {
             <div class="flex-center flex-wrap"><span class="badge ${CAT_BADGE[q.category] || ''}">${CAT_LABELS[q.category]}</span><span class="badge">${esc(q.topic)}</span></div>
             <button class="icon-btn" id="mClose">✕</button>
           </div>
-          <div class="small" style="white-space:pre-wrap;margin-bottom:12px;">${renderStem(q.question)}</div>
+          <div class="small" style="margin-bottom:12px;">${renderStem(q.question)}</div>
           ${q.svg ? `<div class="q-svg">${q.svg}</div>` : ''}
           <div style="display:flex;flex-direction:column;gap:6px;">
             ${q.options.map((opt, i) => `<div class="small" style="padding:7px 10px;border-radius:8px;background:${(q.category === 'TKP' ? q.scores[i] === 5 : i === q.answer) ? 'var(--green-bg)' : 'var(--surface-alt)'};border:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
@@ -2188,7 +2212,7 @@ function renderBankView(container) {
               ${q.category === 'TKP' ? `<strong class="mono xs" style="white-space:nowrap;flex-shrink:0;padding-top:1px;">${q.scores[i]} pt</strong>` : (i === q.answer ? '<strong class="xs" style="color:var(--green);white-space:nowrap;flex-shrink:0;padding-top:1px;">Kunci</strong>' : '')}
             </div>`).join('')}
           </div>
-          <div class="explain-box mt-2"><strong>Pembahasan</strong><div class="explain-body">${renderInline(q.explanation)}</div><div class="xs muted mt-1">${esc(q.ref || '')}</div></div>
+          <div class="explain-box mt-2"><strong>Pembahasan</strong><div class="explain-body">${renderRichBlock(q.explanation)}</div><div class="xs muted mt-1">${esc(q.ref || '')}</div></div>
         `);
         document.getElementById('mClose').onclick = closeModal;
       });

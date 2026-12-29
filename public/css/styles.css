@@ -501,10 +501,11 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
 .q-num { font-family: var(--mono); font-weight: 800; font-size: 1.05rem; color: var(--navy); }
 [data-theme="dark"] .q-num { color: #93c5fd; }
 .q-stem {
-  font-size: 1.02rem;
+  font-size: 1.01rem;
   line-height: 1.72;
+  letter-spacing: 0.005em;
   margin: 18px 0;
-  white-space: pre-wrap;
+  white-space: normal;
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
@@ -581,7 +582,11 @@ label.field-label { display: block; font-size: 0.78rem; font-weight: 700; color:
   line-height: 1.6;
 }
 .explain-box > strong:first-child { display: block; margin-bottom: 4px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--amber); }
-.explain-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.explain-body { white-space: normal; overflow-wrap: anywhere; }
+.rich-p { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rich-p:last-child { margin-bottom: 0; }
+.explain-body .rich-p { margin: 0 0 8px; }
+.explain-body .rich-p:last-child { margin-bottom: 0; }
 .exam-pause-card {
   grid-column: 1 / -1;
   align-self: center;

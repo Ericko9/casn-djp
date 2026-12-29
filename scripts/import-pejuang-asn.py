@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter, defaultdict
@@ -245,17 +246,18 @@ def render_svg_table(rows, header_rows=0, highlight_cells=None, title=None):
     col_w = []
     for c in range(ncols):
         max_len = max(len(str(norm_rows[r][c])) for r in range(nrows))
-        w = max(56, min(180, max_len * 9 + 26))
+        w = max(52 if ncols >= 5 else 58, min(195, max_len * 8.5 + 24))
         col_w.append(w)
-    row_h = 38
+    row_h = 36
     pad_x = 8
     pad_y = 26 if title else 8
     total_w = sum(col_w) + pad_x * 2
     total_h = nrows * row_h + pad_y + 8
+    max_css_w = min(total_w, 580 if ncols >= 4 else 460)
 
     parts = [
-        f'<svg viewBox="0 0 {total_w} {total_h}" xmlns="http://www.w3.org/2000/svg" '
-        f'style="max-width:{min(total_w, 460)}px;width:100%;height:auto;font-family:\'Plus Jakarta Sans\',sans-serif;">'
+        f'<svg viewBox="0 0 {total_w:.0f} {total_h:.0f}" xmlns="http://www.w3.org/2000/svg" '
+        f'style="max-width:{max_css_w:.0f}px;width:100%;height:auto;font-family:\'Plus Jakarta Sans\',sans-serif;">'
     ]
     if title:
         parts.append(
@@ -749,7 +751,7 @@ def parse_tkp_pdf(zf, rel_path, topic):
 
 
 def parse_kecukupan_data_pdf(zf, rel_path, ref_label):
-    """Parse Kecukupan Data (layout mode, handles optional inline table -> SVG)."""
+    """Parse Kecukupan Data (layout mode, converts ALL inline tables -> SVG)."""
     full = PREFIX + rel_path
     raw = pdf_text(zf, full, layout=True)
     cleaned = strip_boilerplate_lines(raw)
@@ -769,7 +771,6 @@ def parse_kecukupan_data_pdf(zf, rel_path, ref_label):
     for k, v in extra_keys.items():
         table_keys.setdefault(k, v)
 
-    # Numbering in 1- KECUKUPAN DATA restarts or continues 1..N across packets
     q_blocks = split_numbered_blocks(q_sec)
     items = []
     for num, blk in q_blocks:
@@ -782,24 +783,49 @@ def parse_kecukupan_data_pdf(zf, rel_path, ref_label):
         exp = ans_info[1] if ans_info else ""
         if ans is None or not (0 <= ans <= 4) or len(exp) < 20:
             continue
-        # Detect inline table (lines with 2+ spaces separating header/columns before "(1)")
+
+        # Detect ANY contiguous multi-column table block inside raw layout stem (before options A./a.)
+        opt_m = re.search(r"(?m)^[ \t]*[Aa][.)][ \t]+", blk)
+        raw_stem = blk[: opt_m.start()].strip() if opt_m else blk.strip()
+        raw_lines = raw_stem.splitlines()
         svg = None
-        if "tabel berikut" in stem.lower():
-            raw_stem = blk[: blk.find("A.") if "A." in blk else blk.find("a.")].strip()
-            t_rows = []
-            keep_lines = []
-            for ln in raw_stem.splitlines():
-                cols = [c.strip() for c in re.split(r"\s{3,}", ln.strip()) if c.strip()]
-                if len(cols) >= 2 and not re.match(r"^\(\d\)", ln.strip()) and not ln.strip().endswith("?"):
-                    t_rows.append(cols)
-                else:
-                    if ln.strip():
-                        keep_lines.append(ln.strip())
-            if len(t_rows) >= 2:
-                svg = render_svg_table(t_rows, header_rows=1)
-                stem = unwrap_paragraph("\n".join(keep_lines))
+        best_span = None
+        cur_rows = []
+        cur_start = None
+        for li, ln in enumerate(raw_lines):
+            st = ln.strip()
+            if not st:
+                if len(cur_rows) >= 2 and (best_span is None or len(cur_rows) > len(best_span[2])):
+                    best_span = (cur_start, li, cur_rows)
+                cur_rows, cur_start = [], None
+                continue
+            is_prose = (
+                bool(re.match(r"^(?:\(\d\)|Pernyataan|Pertanyaan|Berapakah|Apakah|Manakah|Tentukan|Jika\b)", st, re.I))
+                or st.endswith(("?", "."))
+            )
+            cols = [c.strip() for c in re.split(r"\s{2,}", st) if c.strip()]
+            if not is_prose and 2 <= len(cols) <= 5:
+                if cur_start is None:
+                    cur_start = li
+                cur_rows.append(cols)
             else:
-                continue  # skip broken table question
+                if len(cur_rows) >= 2 and (best_span is None or len(cur_rows) > len(best_span[2])):
+                    best_span = (cur_start, li, cur_rows)
+                cur_rows, cur_start = [], None
+        if len(cur_rows) >= 2 and (best_span is None or len(cur_rows) > len(best_span[2])):
+            best_span = (cur_start, len(raw_lines), cur_rows)
+
+        if best_span:
+            s_i, e_i, t_rows = best_span
+            # Normalize header/column counts: only build SVG if rows share compatible column counts (2..5)
+            max_c = max(len(r) for r in t_rows)
+            if 2 <= max_c <= 5 and sum(1 for r in t_rows if len(r) >= 2) >= 2:
+                svg = render_svg_table(t_rows, header_rows=1)
+                kept = raw_lines[:s_i] + raw_lines[e_i:]
+                stem = unwrap_paragraph("\n".join(kept))
+        elif "tabel berikut" in stem.lower():
+            continue  # skip broken table question with missing rows
+
         if not is_clean_text(stem) or not is_clean_text(exp):
             continue
         item = {
@@ -810,6 +836,92 @@ def parse_kecukupan_data_pdf(zf, rel_path, ref_label):
             "options": opts,
             "answer": ans,
             "fixedOptions": True,
+            "explanation": exp,
+            "ref": ref_label,
+            "source": "pejuang_asn",
+        }
+        if svg:
+            item["svg"] = svg
+        items.append(item)
+    return items
+
+
+def parse_analisis_tabel_pdf(zf, rel_path, ref_label):
+    """Parse TIU/ANALISIS DAN TABEL PDFs in -layout mode, turning multi-column tables into SVG."""
+    full = PREFIX + rel_path
+    raw = pdf_text(zf, full, layout=True)
+    cleaned = strip_boilerplate_lines(raw)
+
+    min_pos = int(len(cleaned) * 0.15)
+    split_m = re.search(r"(?im)^\s*(?:PEMBAHASAN(?:\s*:)?|KUNCI\s+JAWABAN(?:\s*&\s*PEMBAHASAN)?)\s*$", cleaned[min_pos:])
+    if not split_m:
+        return []
+    split_pos = min_pos + split_m.start()
+    q_sec = cleaned[:split_pos]
+    p_sec = cleaned[split_pos:]
+
+    q_blocks = split_numbered_blocks(q_sec)
+    p_map, table_keys = parse_pembahasan_map(p_sec)
+    items = []
+    for num, blk in q_blocks:
+        parsed = parse_stem_and_options(blk)
+        if not parsed:
+            continue
+        stem, opts = parsed
+        ans_info = p_map.get(num)
+        ans = ans_info[0] if ans_info else table_keys.get(num)
+        exp = ans_info[1] if ans_info else ""
+        if ans is None or not (0 <= ans <= 4) or len(exp) < 15:
+            continue
+
+        # Detect contiguous multi-column table inside raw layout stem
+        opt_m = re.search(r"(?m)^[ \t]*[Aa][.)][ \t]+", blk)
+        raw_stem = blk[: opt_m.start()].strip() if opt_m else blk.strip()
+        raw_lines = raw_stem.splitlines()
+        svg = None
+        best_span = None
+        cur_rows, cur_start = [], None
+        for li, ln in enumerate(raw_lines):
+            st = ln.strip()
+            if not st:
+                if len(cur_rows) >= 3 and (best_span is None or len(cur_rows) > len(best_span[2])):
+                    best_span = (cur_start, li, cur_rows)
+                cur_rows, cur_start = [], None
+                continue
+            cols = [c.strip() for c in re.split(r"\s{2,}", st) if c.strip()]
+            is_prose = bool(re.match(r"^(?:[•·▪◦\-]|Pertanyaannya|Dinas\b|Tabel di atas|Berdasarkan\b|Manakah\b|Jika\b|Pada\b)", st, re.I)) or st.endswith(("?", "!"))
+            if not is_prose and 2 <= len(cols) <= 8:
+                if cur_start is None:
+                    cur_start = li
+                cur_rows.append(cols)
+            else:
+                if len(cur_rows) >= 3 and (best_span is None or len(cur_rows) > len(best_span[2])):
+                    best_span = (cur_start, li, cur_rows)
+                cur_rows, cur_start = [], None
+        if len(cur_rows) >= 3 and (best_span is None or len(cur_rows) > len(best_span[2])):
+            best_span = (cur_start, len(raw_lines), cur_rows)
+
+        if best_span:
+            s_i, e_i, t_rows = best_span
+            col_counts = [len(r) for r in t_rows]
+            # Keep only tables where columns are consistent (max-min <= 1)
+            if max(col_counts) - min(col_counts) <= 1 and max(col_counts) >= 2:
+                svg = render_svg_table(t_rows, header_rows=1)
+                kept = raw_lines[:s_i] + raw_lines[e_i:]
+                stem = unwrap_paragraph("\n".join(kept))
+
+        if has_dangling_math(stem) or has_missing_visual_ref(stem, bool(svg)):
+            continue
+        if not is_clean_text(stem) or not is_clean_text(exp):
+            continue
+        item = {
+            "category": "TIU",
+            "topic": "Penalaran Analitis & Tabel",
+            "difficulty": infer_difficulty("TIU", "Penalaran Analitis & Tabel", stem),
+            "question": stem,
+            "options": opts,
+            "answer": ans,
+            "fixedOptions": detect_fixed_options("Penalaran Analitis & Tabel", opts, exp),
             "explanation": exp,
             "ref": ref_label,
             "source": "pejuang_asn",
@@ -1014,21 +1126,33 @@ def parse_optimasi_biaya(zf):
             continue
         # Extract inline 3-col table from Optimasi Biaya stem -> crisp SVG table + clean stem
         svg = None
+        # Pattern 1: Capacity / Price tables ("Paket A 15 meja Rp295.000")
         row_matches = re.findall(
             r"((?:Paket|Tenda|Ruangan|Armada|Bus|Perahu|Truk|Mobil|Kamar|Kotak|Box|Tipe|Jenis|Set|Meja|Kendaraan|Paket Sewa|Gudang|Kelas|Kapal|Lokal|Unit|Booth|Kios|Gerbong|Karton|Keranjang|Karung|Drum|Tangki|Kaleng|Dus|Botol|Rombongan)\s+[A-Z0-9]+)\s+(\d[\d.]*\s+[a-zA-Z]+(?:\s+[a-zA-Z]+)?)\s+(Rp[\d.]+)",
             stem,
         )
+        headers = ["Opsi", "Kapasitas / Isi", "Biaya"]
+        if len(row_matches) < 2:
+            # Pattern 2: Discount / Fee tables ("Paket Basic 25% Rp10.000", "Transfer Bank 10% Gratis", "QRIS 18% Rp55.000")
+            disc_matches = re.findall(
+                r"((?:Paket\s+[A-Za-z]+|Cetak\s+[A-Za-z]+|Layanan\s+[A-Za-z]+|Transfer\s+Bank|Dompet\s+Digital|E-Wallet|Kartu\s+(?:Kredit|Debit)|Virtual\s+Account|QRIS|Tunai|Paylater|Cicilan|Reguler|Ekspres|Kilat|Hemat|Standar|Premium|Basic|Eksklusif|VIP|Silver|Gold|Platinum))\s+(\d+(?:,\d+)?%)\s+(Rp[\d.]+|Gratis)",
+                stem,
+            )
+            if len(disc_matches) >= 2:
+                row_matches = disc_matches
+                headers = ["Opsi / Metode", "Diskon", "Biaya Admin / Tambahan"]
         if len(row_matches) >= 2:
-            # Strip the raw flattened table header + rows from stem text for clean display
-            svg = render_svg_table([["Opsi", "Kapasitas / Isi", "Biaya"]] + [list(r) for r in row_matches], header_rows=1)
-            # Cleanly break out the table block between first sentence ending '.' and 'Pernyataan:' / 'Syarat:' / 'Ketentuan:'
-            first_dot = stem.find("berikut.")
-            if first_dot == -1:
-                first_dot = stem.find("berikut:")
-            tail_m = re.search(r"\b(Pernyataan|Ketentuan|Syarat|Berapa|Pilih|Manakah|Kombinasi|Susunan)\b", stem[max(0, first_dot):], re.I)
-            if first_dot != -1 and tail_m:
-                tail_pos = max(0, first_dot) + tail_m.start()
-                stem = (stem[: first_dot + 8].strip() + "\n" + stem[tail_pos:].strip())
+            svg = render_svg_table([headers] + [list(r) for r in row_matches], header_rows=1)
+            # Strip raw flattened table header + rows between lead-in sentence and question/rules block
+            lead_m = re.search(r"(?:berikut\.|berikut:|ketentuannya\.)", stem, re.I)
+            tail_m = re.search(r"\b(Pernyataan|Ketentuan|Syarat|Berapa|Pilih|Manakah|Kombinasi|Susunan|Seorang\s+(?:pelanggan|pembeli|konsumen|peserta|panitia)|Jika\s+harga|Apabila)\b", stem[lead_m.end():] if lead_m else stem, re.I)
+            if lead_m and tail_m:
+                tail_pos = lead_m.end() + tail_m.start()
+                stem = stem[: lead_m.end()].strip() + "\n\n" + stem[tail_pos:].strip()
+            else:
+                # Remove matched header words & rows directly
+                for r in row_matches:
+                    stem = stem.replace(" ".join(r), "")
         # Preserve bullet points on separate lines in Optimasi Biaya
         stem = re.sub(r"\s*•\s*", "\n• ", stem)
         stem = re.sub(r"\n{3,}", "\n\n", stem).strip()
@@ -1203,8 +1327,8 @@ def parse_deret_tabel_book_1(zf):
             is_hdr_row = (
                 not has_num_row
                 and not is_sentence
-                and len(tokens) <= 4
-                and bool(re.match(r"^(Suku\s+ke-|Urutan\s+ke-|Nilai|Bilangan|Angka|Kolom|[PQRXYZUV])$", txt, re.I))
+                and len(tokens) <= 6
+                and bool(re.match(r"^(?:Suku\s+ke-|Urutan\s+ke-|Nilai\b|Bilangan\b|Angka\b|Kolom\b|[PQRXYZUV]\b)", txt, re.I))
             )
             if is_num_row:
                 started_table = True
@@ -1639,6 +1763,220 @@ def dedupe_and_cap(items, category):
     return result
 
 
+REDUPL_PAIRS = (
+    ("bersama", "sama"), ("bantu", "membantu"), ("dibuat", "buat"), ("berhati", "hati"),
+    ("terus", "menerus"), ("sehari", "hari"), ("bahu", "membahu"), ("bolak", "balik"),
+    ("gotong", "royong"), ("laki", "laki"), ("tiap", "tiap"), ("masing", "masing"),
+    ("rata", "rata"), ("sama", "sama"), ("orang", "orang"), ("hal", "hal"),
+    ("kalimat", "kalimat"), ("kata", "kata"), ("tahun", "tahun"), ("bagian", "bagian"),
+    ("jenis", "jenis"), ("langkah", "langkah"), ("salah", "salah"), ("lain", "lain"),
+    ("benar", "benar"), ("baik", "baik"), ("sebaik", "baiknya"), ("sekecil", "kecilnya"),
+    ("sebesar", "besarnya"), ("sejauh", "jauhnya"), ("berbeda", "beda"), ("bermacam", "macam"),
+    ("berulang", "ulang"), ("terburu", "buru"), ("tiba", "tiba"), ("perlahan", "lahan"),
+)
+_REDUPL_RE = re.compile(
+    r"\b(" + "|".join(f"{a}-\\s+{b}" for a, b in REDUPL_PAIRS) + r")\b",
+    re.I,
+)
+_LINE_START_PROTECT = re.compile(
+    r"^(?:[•·▪◦\-–]|\(\d+\)|\d+[.)]|[A-Ea-e][.)]|o\s+[A-E]|[PQR]\s*=|Premis\b|Kesimpulan\b|Simpulan\b|Pembahasan\b|Penjelasan\b|Analisis\b|Bobot\b|Langkah\b|Baris\b|Pola\b|Rumus\b|Diketahui\b|Jawaban\b|Pertanyaan\b|Pernyataan\b|Cara\s+cepat|Digabung\b|Kedua\s+pernyataan|Cek\s+setiap|Hitung\b|Cari\b|Catatan\b|Indikator\b|Argumen\b|Jenis\s+soal)",
+    re.I,
+)
+
+
+def _normalize_math_unicode(s):
+    out = []
+    for ch in s:
+        cp = ord(ch)
+        if 0x1D400 <= cp <= 0x1D7FF:
+            out.append(unicodedata.normalize("NFKC", ch))
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def _fix_lost_superscripts(s):
+    # 31 = 3; 32 = 9; 33 = 27 pattern
+    def _pow_match(m):
+        base, exp, rhs = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if exp in (1, 2, 3, 4) and base ** exp == rhs:
+            sup = {1: "¹", 2: "²", 3: "³", 4: "⁴"}[exp]
+            return f"{base}{sup} = {rhs}"
+        return m.group(0)
+    s = re.sub(r"\b([2-9])([1-4])\s*=\s*(\d{1,4})\b", _pow_match, s)
+    # 12 = 1 pattern specifically for square lists like "12 = 1, 22 = 4, 32 = 9"
+    s = re.sub(r"\b12\s*=\s*1\b", "1² = 1", s)
+    # Variable square: Y2 = 25, X2 = 16
+    s = re.sub(r"\b([XYZxyz])2(?=\s*=)", r"\1²", s)
+    return s
+
+
+def polish_common(text):
+    if not text:
+        return ""
+    s = _normalize_math_unicode(str(text))
+    s = clean_pua(s).replace("\t", " ")
+    # Collapse consecutive horizontal spaces on every line & strip
+    lines = [re.sub(r" {2,}", " ", ln).strip() for ln in s.split("\n")]
+    # Join accidental mid-sentence PDF newlines
+    joined = []
+    for ln in lines:
+        if not ln:
+            if joined and joined[-1] != "":
+                joined.append("")
+            continue
+        if (
+            joined
+            and joined[-1] != ""
+            and (
+                re.search(r"[−+×÷(]$", joined[-1])
+                or (
+                    not _LINE_START_PROTECT.match(ln)
+                    and re.search(r"[a-z0-9,]$", joined[-1])
+                    and re.match(r"^[a-z0-9]", ln)
+                )
+            )
+            and not re.match(r"^[PQR]\s*=", joined[-1])
+            and not joined[-1].endswith(":")
+        ):
+            joined[-1] = joined[-1] + " " + ln
+        else:
+            joined.append(ln)
+    s = "\n".join(joined)
+    # Fix exact word reduplication broken by line wrap (e.g., "sama- sama" -> "sama-sama")
+    s = re.sub(r"\b([A-Za-z]{2,})-\s+(\1)\b", r"\1-\2", s, flags=re.I)
+    s = _REDUPL_RE.sub(lambda m: re.sub(r"-\s+", "-", m.group(0)), s)
+    # Fix unit slashes & punctuation spacing
+    s = re.sub(r"\b(km|m|cm|kg|g|Rp|jam|hari|liter)/\s+", r"\1/", s)
+    s = re.sub(r" {0,}\s+([?!,;:])", r"\1", s)
+    # Restore clean space after "a : b" ratio only if numeric/single-letter? Keep words tight!
+    s = re.sub(r"\(\s+", "(", s)
+    s = re.sub(r"\s+\)", ")", s)
+    # Fix broken double periods ("C. .", "tidak cukup. .")
+    s = re.sub(r"([A-E])\.\s*\.", r"\1.", s)
+    s = re.sub(r"\.\s+\.", ".", s)
+    # Normalize messy ellipses ("…… ?", ".....")
+    s = re.sub(r"…{2,}\s*\??", "...", s)
+    s = re.sub(r"\.{4,}", "...", s)
+    # Fix period glued right before opening paren ("tepat.(Mengorbankan")
+    s = re.sub(r"([.!?])\(", r"\1 (", s)
+    # Fix unambiguous lost superscripts
+    s = _fix_lost_superscripts(s)
+    # Final collapse of horizontal spaces per line
+    s = "\n".join(re.sub(r" {2,}", " ", ln).strip() for ln in s.split("\n"))
+    s = re.sub(r"\n{3,}", "\n\n", s).strip()
+    return s
+
+
+def polish_question(text, category, topic):
+    s = polish_common(text)
+    # Clean inline bullets
+    s = re.sub(r"(?<!\n)\s*•\s*", "\n• ", s)
+    # Clean numbered list items like "1) Kalimat..."
+    s = re.sub(r"(?<!\n)\s+(\d\)\s+)", r"\n\1", s)
+    # Break after reading/table lead-in instructions
+    s = re.sub(
+        r"^(Bacalah\s+(?:teks|kutipan|paragraf|wacana|kalimat|pernyataan)[^!\n:]*[!:][ \t]*)(?=\S)",
+        r"\1\n\n",
+        s,
+        flags=re.I,
+    )
+    s = re.sub(
+        r"^((?:Perhatikan|Cermati|Amati)\s+(?:tabel|teks|kutipan|paragraf|kalimat|pernyataan|data|aturan|informasi)[^!\n:.]*[!:.][ \t]*)(?=\S)",
+        r"\1\n\n",
+        s,
+        flags=re.I,
+    )
+    # Format Perbandingan Kuantitatif P = / Q = / R = cleanly
+    if topic == "Perbandingan Kuantitatif" or re.search(r"\bP\s*=\s*.+\bQ\s*=", s):
+        s = re.sub(r"(?i)(Diketahui:)\s*", r"\1\n", s)
+        s = re.sub(r"(?<!\n)\s+([PQR]\s*=)", r"\n\1", s)
+        s = re.sub(r"(?<!\n)\s+(Hubungan\s+[PQR])", r"\n\n\1", s)
+    # Format Kecukupan Data Pernyataan (1)/(2) and Pertanyaan cleanly
+    if topic == "Kecukupan Data":
+        s = re.sub(r"(?<!\n)\s+(Pertanyaan:)", r"\n\n\1", s)
+        s = re.sub(r"(?<!\n)\s+(Pernyataan\s*\(1\)\s*:?)", r"\n\n\1", s)
+        s = re.sub(r"(?<!\n)\s+(Pernyataan\s*\(2\)\s*:?)", r"\n\1", s)
+        s = re.sub(r"(?<!\n)\s+(\(1\)\s+)", r"\n\n\1", s)
+        s = re.sub(r"(?<!\n)\s+(\(2\)\s+)", r"\n\1", s)
+    # Format Optimasi Biaya "Pernyataan:/Ketentuan:/Syarat:" block
+    if topic == "Optimasi Biaya":
+        s = re.sub(r"(?<!\n)\s+((?:Pernyataan|Ketentuan|Syarat)\s*:)", r"\n\n\1", s)
+        s = re.sub(r"(?<!\n)\s+((?:Pilihan|Kombinasi|Susunan)\s+yang\s+(?:tepat|paling))", r"\n\n\1", s)
+    # Separate final question/task sentence from preceding passage/scenario (>= 110 chars)
+    q_triggers = (
+        r"(?:Pertanyaannya(?:\s+adalah)?|Pertanyaan:|Berdasarkan\s+(?:teks|paragraf|kutipan|kasus|narasi|data|tabel|informasi|ilustrasi)|"
+        r"Tindakan\s+(?:Anda|yang)|Sikap\s+(?:Anda|yang|bela\s+negara|integritas)|Langkah\s+(?:Anda|yang)|Peran\s+Anda|"
+        r"Manakah\s+(?:pernyataan|kalimat|informasi|pilihan|opsi|kesimpulan|simpulan)|"
+        r"Kesimpulan\s+yang|Simpulan\s+yang|Urutan\s+(?:yang|kegiatan|dari)|"
+        r"Nilai\s+suku\s+ke-|Bilangan\s+pada\s+suku\s+ke-|Angka\s+pada\s+urutan\s+ke-|Nilai\s+[A-Z]\s+adalah|"
+        r"Ide\s+pokok|Gagasan\s+utama|Kalimat\s+utama|Kalimat\s+yang\s+(?:paling|tidak|sesuai|efektif)|"
+        r"Pernyataan\s+yang\s+(?:paling\s+)?tepat|Dari\s+(?:perspektif|narasi|kutipan|teks|ilustrasi)|"
+        r"Alasan\s+yang\s+paling|Penilaian\s+yang\s+paling|Berapakah\s+|Siapakah\s+|Apakah\s+)"
+    )
+    def _split_q(m):
+        if m.start(2) < 95:
+            return m.group(0)
+        return m.group(1) + "\n\n" + m.group(2)
+    s = re.sub(r"([.!?\"])\s+(" + q_triggers + r")", _split_q, s)
+    # Clean trailing spaces & duplicate blank lines
+    s = "\n".join(re.sub(r" {2,}", " ", ln).strip() for ln in s.split("\n"))
+    s = re.sub(r"\n{3,}", "\n\n", s).strip()
+    return s
+
+
+def polish_option(text):
+    s = polish_common(text)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"\.\s*\.$", ".", s)
+    return s
+
+
+def polish_explanation(text, category):
+    s = polish_common(text)
+    # Put major section headings on their own paragraph
+    headings = (
+        r"(?:Penjelasan|Pembahasan|Bobot\s+Nilai|Analisis\s+Opsi|Analisis\s+Pernyataan|"
+        r"Diketahui|Pola|Rumus|Cara\s+cepat|Kesimpulan|Kedua\s+pernyataan\s+digabungkan|"
+        r"Digabung\s*\(1\)\s*dan\s*\(2\)|Cek\s+setiap\s+pilihan|Indikator)"
+    )
+    s = re.sub(r"(?<!\n)\s+(" + headings + r"\s*:)", r"\n\n\1", s)
+    # Separate inline "Jawaban: X. ..." from immediate prose start ONLY when next word is Capitalized sentence start
+    s = re.sub(
+        r"^((?:Jawaban(?:\s+(?:Tepat|Benar|Akhir))?:\s*[A-E](?:\.[^\n.!?]{0,120}[.!?]|\b[^\n]{0,100})))\s+(?=(?:Hitung|Bilangan|Setiap|Urutkan|Langkah|Premis|Kalimat|Dari|Untuk|Karena|Pola|Rumus|Cek|Soal|Menilai|Menguji)\b)",
+        r"\1\n\n",
+        s,
+    )
+    # Structured step / row / premise / statement labels on new lines
+    s = re.sub(r"(?<!\n)\s+(Langkah\s+\d+[,:])", r"\n\n\1", s)
+    s = re.sub(r"(?<!\n)\s+(Baris\s+\d+\s*:)", r"\n\1", s)
+    s = re.sub(r"(?<!\n)\s+(Premis\s+\d+\s*:)", r"\n\1", s)
+    s = re.sub(r"(?<!\n)\s+(Pernyataan\s*\([12]\)\s*:)", r"\n\n\1", s)
+    # Convert sub-bullet markers "o " -> "• " on new lines
+    s = re.sub(r"(?m)^o\s+(?=[A-Z0-9])", "• ", s)
+    s = re.sub(r"(?<!\n)\s+o\s+(?=(?:[A-E]\s*\(|Paragraf|Kalimat|Dari|Pernyataan|Pilihan|Teks|Opsi))", "\n• ", s)
+    s = re.sub(r"(?<!\n)\s+•\s+", "\n• ", s)
+    # Break TKP option score lines cleanly
+    if category == "TKP":
+        s = re.sub(r"(?<!\n)\s+([A-E]\s*\(\s*Skor\s*[:=]?\s*[1-5]\s*\)\s*:?)", r"\n\1", s, flags=re.I)
+        s = re.sub(r"(?<!\n)\s+(\([A-E]\)\s+)", r"\n\1", s)
+        s = re.sub(r"(?<!\n)\s+([a-eA-E]\.\s+)(?=[^\n]{15,}(?:Skor|Poin))", r"\n\1", s)
+    else:
+        # Break lettered option analysis lines cleanly (only after section header)
+        for marker in ("Penjelasan:", "Pembahasan:", "Cek setiap pilihan:", "Analisis Opsi:"):
+            pos = s.find(marker)
+            if pos != -1:
+                head = s[: pos + len(marker)]
+                tail = s[pos + len(marker) :]
+                tail = re.sub(r"(?<!\n)\s+([a-eA-E]\.\s+)(?=[A-Z“\"])", r"\n\1", tail)
+                s = head + tail
+                break
+    # Clean final line spaces and blank lines
+    s = "\n".join(re.sub(r" {2,}", " ", ln).strip() for ln in s.split("\n"))
+    s = re.sub(r"\n{3,}", "\n\n", s).strip()
+    return s
+
+
 def assign_ids(items, category):
     out = []
     for idx, it in enumerate(items, start=1):
@@ -1647,18 +1985,18 @@ def assign_ids(items, category):
             "category": category,
             "topic": it["topic"],
             "difficulty": it["difficulty"],
-            "question": it["question"],
+            "question": polish_question(it["question"], category, it["topic"]),
         }
         if it.get("svg"):
             ordered["svg"] = it["svg"]
-        ordered["options"] = it["options"]
+        ordered["options"] = [polish_option(o) for o in it["options"]]
         if category == "TKP":
             ordered["scores"] = it["scores"]
         else:
             ordered["answer"] = it["answer"]
         if it.get("fixedOptions"):
             ordered["fixedOptions"] = True
-        ordered["explanation"] = it["explanation"]
+        ordered["explanation"] = polish_explanation(it["explanation"], category)
         ordered["ref"] = it["ref"]
         ordered["source"] = "pejuang_asn"
         out.append(ordered)
@@ -1742,7 +2080,7 @@ def main():
             rel = fn[len(PREFIX) :]
             base = os.path.basename(fn)
             if rel.startswith("TIU/ANALISIS DAN TABEL/"):
-                tiu_raw.extend(parse_standard_pdf(zf, rel, "TIU", "Penalaran Analitis & Tabel", f"Pejuang ASN · TIU — Analitis & Tabel ({base.replace('.pdf','')})"))
+                tiu_raw.extend(parse_analisis_tabel_pdf(zf, rel, f"Pejuang ASN · TIU — Analitis & Tabel ({base.replace('.pdf','')})"))
             elif rel.startswith("TIU/SILOGISME/"):
                 tiu_raw.extend(parse_standard_pdf(zf, rel, "TIU", "Silogisme", f"Pejuang ASN · TIU — Silogisme ({base.replace('.pdf','')})"))
             elif rel.startswith("TIU/PERBANDINGAN KUANTITATIF/"):
