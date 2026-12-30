@@ -1,7 +1,106 @@
 const LS_PROGRESS_KEY = 'cat_prep_djp_progress_v1';
 const LS_CUSTOM_Q_KEY = 'cat_prep_djp_custom_q_v1';
+const CACHE_PREFIX = 'cat-prep-bank-';
+const SS_META_KEY = 'cat_prep_meta_cache_v1';
+const META_TTL_MS = 5 * 60 * 1000;
 
 let browserOnlyMode = false;
+let activeDataVersion = 'v1';
+
+function canUseCacheApi() {
+  return typeof window !== 'undefined' && typeof window.caches !== 'undefined';
+}
+
+function getCacheName(ver = activeDataVersion) {
+  return `${CACHE_PREFIX}${ver || 'v1'}`;
+}
+
+async function cacheGetJson(url) {
+  if (!canUseCacheApi()) return null;
+  try {
+    const cache = await caches.open(getCacheName());
+    const match = await cache.match(url);
+    if (!match) return null;
+    return await match.json();
+  } catch {
+    return null;
+  }
+}
+
+async function cachePutJson(url, data) {
+  if (!canUseCacheApi()) return;
+  try {
+    const cache = await caches.open(getCacheName());
+    const res = new Response(JSON.stringify(data), {
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    });
+    await cache.put(url, res);
+  } catch {
+    // ignore cache quota/privacy errors
+  }
+}
+
+async function cacheDeleteUrl(url) {
+  if (!canUseCacheApi()) return;
+  try {
+    const cache = await caches.open(getCacheName());
+    await cache.delete(url);
+  } catch {
+    // ignore
+  }
+}
+
+async function pruneOldCaches(currentVersion) {
+  if (!canUseCacheApi()) return;
+  try {
+    const keep = getCacheName(currentVersion);
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter((k) => k.startsWith(CACHE_PREFIX) && k !== keep)
+        .map((k) => caches.delete(k))
+    );
+  } catch {
+    // ignore
+  }
+}
+
+function readMetaSessionCache() {
+  try {
+    const raw = sessionStorage.getItem(SS_META_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.data || !parsed.savedAt) return null;
+    if (Date.now() - Number(parsed.savedAt) > META_TTL_MS) return null;
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
+function writeMetaSessionCache(data) {
+  try {
+    sessionStorage.setItem(SS_META_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+  } catch {
+    // ignore
+  }
+}
+
+function clearMetaSessionCache() {
+  try {
+    sessionStorage.removeItem(SS_META_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+async function cachedRequest(url) {
+  const cached = await cacheGetJson(url);
+  if (cached !== null) return cached;
+  const data = await request(url);
+  cachePutJson(url, data);
+  return data;
+}
 
 function defaultProgress() {
   return {
@@ -158,23 +257,42 @@ function localGetCustomQuestions() {
   return Array.isArray(items) ? items.map((q) => ({ ...q, source: 'kustom' })) : [];
 }
 
+function applyBrowserMetaOverlay(data) {
+  if (data?.dataVersion) {
+    activeDataVersion = data.dataVersion;
+  }
+  if (data?.storageMode === 'browser') {
+    browserOnlyMode = true;
+    const custom = localGetCustomQuestions();
+    if (custom.length) {
+      const counts = { ...(data.counts || {}) };
+      for (const q of custom) counts[q.category] = (counts[q.category] || 0) + 1;
+      return { ...data, counts, totalQuestions: (data.totalQuestions || 0) + custom.length };
+    }
+  }
+  return data;
+}
+
 export const api = {
-  async getMeta() {
-    const data = await request('/api/meta');
-    if (data?.storageMode === 'browser') {
-      browserOnlyMode = true;
-      const custom = localGetCustomQuestions();
-      if (custom.length) {
-        const counts = { ...(data.counts || {}) };
-        for (const q of custom) counts[q.category] = (counts[q.category] || 0) + 1;
-        return { ...data, counts, totalQuestions: (data.totalQuestions || 0) + custom.length };
+  async getMeta({ force = false } = {}) {
+    if (!force) {
+      const hit = readMetaSessionCache();
+      if (hit) {
+        return applyBrowserMetaOverlay(hit);
       }
     }
-    return data;
+    const data = await request('/api/meta');
+    if (data?.dataVersion) {
+      activeDataVersion = data.dataVersion;
+      pruneOldCaches(activeDataVersion);
+    }
+    writeMetaSessionCache(data);
+    return applyBrowserMetaOverlay(data);
   },
 
   async getQuestions(category = 'ALL') {
-    const res = await request(`/api/questions?category=${encodeURIComponent(category)}`);
+    const url = `/api/questions?category=${encodeURIComponent(category)}`;
+    const res = await cachedRequest(url);
     const base = Array.isArray(res?.questions) ? res.questions : [];
     if (!browserOnlyMode) return { questions: base };
     let custom = localGetCustomQuestions();
@@ -186,8 +304,14 @@ export const api = {
 
   addCustomQuestion(payload) {
     return withLocalFallback(
-      () => request('/api/questions/custom', { method: 'POST', body: JSON.stringify(payload) }),
+      async () => {
+        const res = await request('/api/questions/custom', { method: 'POST', body: JSON.stringify(payload) });
+        clearMetaSessionCache();
+        await cacheDeleteUrl('/api/questions?category=ALL');
+        return res;
+      },
       () => {
+        clearMetaSessionCache();
         const custom = localGetCustomQuestions();
         const norm = normalizeCustomQuestion(payload);
         const idx = custom.findIndex((c) => c.id === norm.id);
@@ -201,8 +325,14 @@ export const api = {
 
   importCustomQuestions(items) {
     return withLocalFallback(
-      () => request('/api/questions/custom', { method: 'POST', body: JSON.stringify({ items }) }),
+      async () => {
+        const res = await request('/api/questions/custom', { method: 'POST', body: JSON.stringify({ items }) });
+        clearMetaSessionCache();
+        await cacheDeleteUrl('/api/questions?category=ALL');
+        return res;
+      },
       () => {
+        clearMetaSessionCache();
         const custom = localGetCustomQuestions();
         const added = [];
         for (const item of items || []) {
@@ -220,8 +350,14 @@ export const api = {
 
   deleteCustomQuestion(id) {
     return withLocalFallback(
-      () => request(`/api/questions/custom/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+      async () => {
+        const res = await request(`/api/questions/custom/${encodeURIComponent(id)}`, { method: 'DELETE' });
+        clearMetaSessionCache();
+        await cacheDeleteUrl('/api/questions?category=ALL');
+        return res;
+      },
       () => {
+        clearMetaSessionCache();
         const custom = localGetCustomQuestions();
         const filtered = custom.filter((c) => c.id !== id);
         if (filtered.length === custom.length) {
@@ -233,20 +369,20 @@ export const api = {
     );
   },
 
-  getMateri: () => request('/api/materi'),
+  getMateri: () => cachedRequest('/api/materi'),
 
-  getPejuangAsnMeta: () => request('/api/pejuang-asn/meta'),
-  getPejuangAsnMateri: () => request('/api/pejuang-asn/materi'),
+  getPejuangAsnMeta: () => cachedRequest('/api/pejuang-asn/meta'),
+  getPejuangAsnMateri: () => cachedRequest('/api/pejuang-asn/materi'),
   getPejuangAsnQuestions(category = 'TWK', topic = '') {
     const qs = new URLSearchParams({ category });
     if (topic) qs.set('topic', topic);
-    return request(`/api/pejuang-asn/questions?${qs.toString()}`);
+    return cachedRequest(`/api/pejuang-asn/questions?${qs.toString()}`);
   },
   async getAllPejuangAsnQuestions() {
     const [twk, tiu, tkp] = await Promise.all([
-      request('/api/pejuang-asn/questions?category=TWK'),
-      request('/api/pejuang-asn/questions?category=TIU'),
-      request('/api/pejuang-asn/questions?category=TKP')
+      cachedRequest('/api/pejuang-asn/questions?category=TWK'),
+      cachedRequest('/api/pejuang-asn/questions?category=TIU'),
+      cachedRequest('/api/pejuang-asn/questions?category=TKP')
     ]);
     return {
       questions: [
@@ -255,6 +391,17 @@ export const api = {
         ...(Array.isArray(tkp?.questions) ? tkp.questions : [])
       ]
     };
+  },
+
+  async clearLocalDataCache() {
+    clearMetaSessionCache();
+    if (!canUseCacheApi()) return;
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX)).map((k) => caches.delete(k)));
+    } catch {
+      // ignore
+    }
   },
 
   async getProgress() {

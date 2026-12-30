@@ -48,13 +48,16 @@ export function launchPsikotesExam({
   openModal,
   closeModal,
   onComplete,
-  onCancel
+  onCancel,
+  resume = null,
+  onSaveSession,
+  onClearSession
 }) {
   const isKraepelin = kind === 'kraepelin';
-  const totalCols = Number(config.cols || 8);
-  const secPerCol = Number(config.secPerCol || 20);
-  const duration = isKraepelin ? totalCols * secPerCol : Number(config.duration || 60);
-  const mode = config.mode || 'symbols';
+  const totalCols = Number(resume?.totalCols ?? config.cols ?? 8);
+  const secPerCol = Number(resume?.secPerCol ?? config.secPerCol ?? 20);
+  const duration = Number(resume?.duration ?? (isKraepelin ? totalCols * secPerCol : Number(config.duration || 60)));
+  const mode = resume?.mode || config.mode || 'symbols';
 
   const sets = {
     symbols: [['◆', '▲', '●', '★', '■'], ['⊕', '⊗', '◇', '▽', '⬟'], ['♣', '♠', '♥', '♦', '✦']],
@@ -64,23 +67,55 @@ export function launchPsikotesExam({
   const keys = ['A', 'B', 'C', 'D', 'E'];
 
   const COL_BREAK_SEC = 2;
-  let colIdx = 0;
-  let colTimeLeft = secPerCol;
-  let colBreakLeft = 0;
-  let totalLeftSec = duration;
-  let paused = false;
+  let colIdx = Number(resume?.colIdx ?? 0);
+  let colTimeLeft = Number(resume?.colTimeLeft ?? secPerCol);
+  let colBreakLeft = Number(resume?.colBreakLeft ?? 0);
+  let totalLeftSec = Number(resume?.totalLeftSec ?? duration);
+  let paused = resume ? Boolean(resume.paused) : false;
   let finished = false;
   let timerId = null;
 
-  let topNum = 1 + Math.floor(Math.random() * 9);
-  let botNum = 1 + Math.floor(Math.random() * 9);
-  let correct = 0;
-  let wrong = 0;
-  const colStats = Array.from({ length: totalCols }, () => ({ correct: 0, wrong: 0 }));
+  let topNum = Number(resume?.topNum ?? (1 + Math.floor(Math.random() * 9)));
+  let botNum = Number(resume?.botNum ?? (1 + Math.floor(Math.random() * 9)));
+  let correct = Number(resume?.correct ?? 0);
+  let wrong = Number(resume?.wrong ?? 0);
+  const colStats = Array.isArray(resume?.colStats) && resume.colStats.length === totalCols
+    ? resume.colStats.map((s) => ({ correct: Number(s?.correct || 0), wrong: Number(s?.wrong || 0) }))
+    : Array.from({ length: totalCols }, () => ({ correct: 0, wrong: 0 }));
 
-  let pool = sets[mode]?.[Math.floor(Math.random() * (sets[mode]?.length || 1))] || sets.symbols[0];
-  let missingIdx = 0;
-  let promptSyms = [];
+  let pool = Array.isArray(resume?.pool) && resume.pool.length === 5
+    ? [...resume.pool]
+    : (sets[mode]?.[Math.floor(Math.random() * (sets[mode]?.length || 1))] || sets.symbols[0]);
+  let missingIdx = Number(resume?.missingIdx ?? 0);
+  let promptSyms = Array.isArray(resume?.promptSyms) && resume.promptSyms.length === 4 ? [...resume.promptSyms] : [];
+
+  function persist() {
+    if (finished || typeof onSaveSession !== 'function') return;
+    onSaveSession({
+      kind: 'psikotes',
+      psikotesKind: kind,
+      title: isKraepelin ? 'Tes Pauli / Kraepelin' : `Tes Kecermatan (${mode})`,
+      config: { cols: totalCols, secPerCol, duration, mode },
+      strict: Boolean(strict),
+      totalCols,
+      secPerCol,
+      duration,
+      mode,
+      colIdx,
+      colTimeLeft,
+      colBreakLeft,
+      totalLeftSec,
+      paused,
+      topNum,
+      botNum,
+      correct,
+      wrong,
+      colStats,
+      pool,
+      missingIdx,
+      promptSyms
+    });
+  }
 
   function nextKecermatanRound() {
     if ((correct + wrong) % 12 === 0 && (correct + wrong) > 0) {
@@ -91,7 +126,24 @@ export function launchPsikotesExam({
     promptSyms = shuffle(pool.filter((_, i) => i !== missingIdx));
   }
 
-  if (!isKraepelin) nextKecermatanRound();
+  if (!isKraepelin && !promptSyms.length) nextKecermatanRound();
+
+  function onVisibility() {
+    if (finished) return;
+    if (document.hidden) {
+      if (!strict && !paused) {
+        paused = true;
+        persist();
+        paint();
+      } else {
+        persist();
+      }
+    }
+  }
+
+  function onPageHide() {
+    if (!finished) persist();
+  }
 
   function cleanup() {
     if (timerId) {
@@ -99,6 +151,8 @@ export function launchPsikotesExam({
       timerId = null;
     }
     window.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('pagehide', onPageHide);
     overlay.classList.add('hidden');
     document.body.style.overflow = '';
   }
@@ -163,6 +217,7 @@ export function launchPsikotesExam({
     document.getElementById('mQuit').onclick = () => {
       closeModal();
       finished = true;
+      if (typeof onClearSession === 'function') onClearSession();
       cleanup();
       if (onCancel) onCancel();
     };
@@ -193,6 +248,7 @@ export function launchPsikotesExam({
   function finish() {
     if (finished) return;
     finished = true;
+    if (typeof onClearSession === 'function') onClearSession();
     cleanup();
     const totalAns = correct + wrong;
     const accuracy = totalAns ? Math.round((correct / totalAns) * 100) : 0;
@@ -342,10 +398,12 @@ export function launchPsikotesExam({
 
     overlay.querySelector('#resumeExamBtn')?.addEventListener('click', () => {
       paused = false;
+      persist();
       paint();
     });
     overlay.querySelector('#pauseBtn')?.addEventListener('click', () => {
       paused = !paused;
+      persist();
       paint();
     });
     overlay.querySelector('#exitExamBtn')?.addEventListener('click', confirmExit);
@@ -361,6 +419,9 @@ export function launchPsikotesExam({
   overlay.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   window.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', onPageHide);
+  persist();
   paint();
 
   timerId = setInterval(() => {
@@ -381,6 +442,7 @@ export function launchPsikotesExam({
           botNum = 1 + Math.floor(Math.random() * 9);
           colBreakLeft = COL_BREAK_SEC;
           playColumnCue();
+          persist();
           paint();
           return;
         }
@@ -391,6 +453,7 @@ export function launchPsikotesExam({
       finish();
       return;
     }
+    if (totalLeftSec % 5 === 0) persist();
     paint();
   }, 1000);
 

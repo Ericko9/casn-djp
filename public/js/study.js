@@ -283,35 +283,69 @@ export function launchStudySession({
   closeModal,
   onSetStatus,
   onToggleBookmark,
-  onClose
+  onClose,
+  resume = null,
+  onSaveSession,
+  onClearSession
 }) {
-  const safeQuestions = questions.map((q) => {
-    if (q.fixedOptions) return q;
-    if (!Array.isArray(q.options) || q.options.length !== 5) return q;
-    const combined = `${q.options.join(' ')} ${q.explanation || ''}`;
-    if (/\b(opsi [a-e]|pilihan [a-e]|a dan b|b dan c|semua jawaban|keduanya benar|di atas benar|tidak ada jawaban|p > q|q > p|p = q|kotak [1-4]|kalimat \([1-5]\)|pernyataan \(1\) saja cukup)\b|\b[a-e]\s*\(\s*skor|\(\s*[a-e]\s*\)\s+[^\n]{0,160}?\bpoin\s+[1-5]\b|(?:^|\n)\s*[a-e]\.\s+|\bjawaban(?:\s+(?:tepat|benar|akhir))?\s*[:=]\s*[a-e]\b/i.test(combined)) {
-      return q;
-    }
-    const indices = shuffle([0, 1, 2, 3, 4]);
-    const options = indices.map((i) => q.options[i]);
-    if (q.category === 'TKP' && Array.isArray(q.scores)) {
-      return { ...q, options, scores: indices.map((i) => q.scores[i]) };
-    }
-    return { ...q, options, answer: indices.indexOf(q.answer) };
-  });
+  const safeQuestions = resume && Array.isArray(resume.questions) && resume.questions.length
+    ? resume.questions
+    : questions.map((q) => {
+        if (q.fixedOptions) return q;
+        if (!Array.isArray(q.options) || q.options.length !== 5) return q;
+        const combined = `${q.options.join(' ')} ${q.explanation || ''}`;
+        if (/\b(opsi [a-e]|pilihan [a-e]|a dan b|b dan c|semua jawaban|keduanya benar|di atas benar|tidak ada jawaban|p > q|q > p|p = q|kotak [1-4]|kalimat \([1-5]\)|pernyataan \(1\) saja cukup)\b|\b[a-e]\s*\(\s*skor|\(\s*[a-e]\s*\)\s+[^\n]{0,160}?\bpoin\s+[1-5]\b|(?:^|\n)\s*[a-e]\.\s+|\bjawaban(?:\s+(?:tepat|benar|akhir))?\s*[:=]\s*[a-e]\b/i.test(combined)) {
+          return q;
+        }
+        const indices = shuffle([0, 1, 2, 3, 4]);
+        const options = indices.map((i) => q.options[i]);
+        if (q.category === 'TKP' && Array.isArray(q.scores)) {
+          return { ...q, options, scores: indices.map((i) => q.scores[i]) };
+        }
+        return { ...q, options, answer: indices.indexOf(q.answer) };
+      });
 
-  let idx = 0;
-  let autoReveal = false;
+  let idx = Number.isInteger(resume?.idx) ? Math.max(0, Math.min(safeQuestions.length - 1, resume.idx)) : 0;
+  let autoReveal = Boolean(resume?.autoReveal);
   let active = true;
-  const selections = new Array(safeQuestions.length).fill(null);
-  const revealedSet = new Set();
-  const seenSet = new Set([0]);
-  const sessionMastered = new Set();
-  const sessionReview = new Set();
+  const selections = Array.isArray(resume?.selections) && resume.selections.length === safeQuestions.length
+    ? [...resume.selections]
+    : new Array(safeQuestions.length).fill(null);
+  const revealedSet = new Set(Array.isArray(resume?.revealed) ? resume.revealed : []);
+  const seenSet = new Set(Array.isArray(resume?.seen) && resume.seen.length ? resume.seen : [idx]);
+  const sessionMastered = new Set(Array.isArray(resume?.sessionMastered) ? resume.sessionMastered : []);
+  const sessionReview = new Set(Array.isArray(resume?.sessionReview) ? resume.sessionReview : []);
+
+  function persist() {
+    if (!active || typeof onSaveSession !== 'function') return;
+    onSaveSession({
+      kind: 'study',
+      title,
+      formationKode,
+      questions: safeQuestions,
+      idx,
+      autoReveal,
+      selections,
+      revealed: [...revealedSet],
+      seen: [...seenSet],
+      sessionMastered: [...sessionMastered],
+      sessionReview: [...sessionReview]
+    });
+  }
+
+  function onVisibility() {
+    if (active && document.hidden) persist();
+  }
+
+  function onPageHide() {
+    if (active) persist();
+  }
 
   function cleanup() {
     active = false;
     window.removeEventListener('keydown', onKey);
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('pagehide', onPageHide);
     overlay.classList.add('hidden');
     document.body.style.overflow = '';
   }
@@ -332,12 +366,14 @@ export function launchStudySession({
     if (!active) return;
     selections[idx] = optIdx;
     revealedSet.add(idx);
+    persist();
     render();
   }
 
   function revealCurrent() {
     if (!active) return;
     revealedSet.add(idx);
+    persist();
     render();
   }
 
@@ -345,6 +381,7 @@ export function launchStudySession({
     if (!active || nextIdx < 0 || nextIdx >= safeQuestions.length) return;
     idx = nextIdx;
     seenSet.add(idx);
+    persist();
     render({ resetScroll: true });
   }
 
@@ -359,6 +396,7 @@ export function launchStudySession({
     } else {
       sessionMastered.delete(q.id);
     }
+    persist();
     render();
   }
 
@@ -373,6 +411,7 @@ export function launchStudySession({
     } else {
       sessionReview.delete(q.id);
     }
+    persist();
     render();
   }
 
@@ -384,6 +423,7 @@ export function launchStudySession({
   }
 
   function finishSession() {
+    if (typeof onClearSession === 'function') onClearSession();
     cleanup();
     const total = safeQuestions.length;
     const masteredTotal = safeQuestions.filter((q) => isMastered(q.id)).length;
@@ -582,6 +622,7 @@ export function launchStudySession({
     overlay.querySelector('#stBmBtn')?.addEventListener('click', toggleBookmark);
     overlay.querySelector('#flashToggleBtn')?.addEventListener('click', () => {
       autoReveal = !autoReveal;
+      persist();
       render();
     });
     overlay.querySelector('#exitStudyBtn')?.addEventListener('click', finishSession);
@@ -590,6 +631,9 @@ export function launchStudySession({
   overlay.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   window.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', onPageHide);
+  persist();
   render({ resetScroll: true });
 
   return cleanup;

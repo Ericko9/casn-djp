@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const QUESTIONS_DIR = path.join(DATA_DIR, 'questions');
@@ -45,6 +46,56 @@ let cachedMateri = null;
 let cachedPejuangMeta = null;
 let cachedPejuangMateri = null;
 const cachedPejuangByCat = {};
+const cachedResponses = new Map();
+
+const STATIC_VERSION_FILES = [
+  'questions/twk.json',
+  'questions/tiu.json',
+  'questions/tkp.json',
+  'questions/skb_it.json',
+  'questions/skb_kebijakan_djp.json',
+  'materi.json',
+  'pejuang_asn/twk.json',
+  'pejuang_asn/tiu.json',
+  'pejuang_asn/tkp.json',
+  'pejuang_asn/materi.json',
+  'pejuang_asn/meta.json'
+];
+
+function computeDataVersion() {
+  const hash = crypto.createHash('sha1');
+  for (const rel of STATIC_VERSION_FILES) {
+    try {
+      hash.update(rel);
+      hash.update(fs.readFileSync(path.join(DATA_DIR, rel)));
+    } catch {
+      // ignore missing file
+    }
+  }
+  return `v-${hash.digest('hex').slice(0, 12)}`;
+}
+
+const DATA_VERSION = computeDataVersion();
+
+function sendCachedJson(req, res, key, payload, cacheControl) {
+  let entry = cachedResponses.get(key);
+  if (!entry) {
+    const body = JSON.stringify(payload);
+    const etag = `W/"${DATA_VERSION}-${crypto.createHash('sha1').update(body).digest('hex').slice(0, 10)}"`;
+    entry = { payload, etag };
+    cachedResponses.set(key, entry);
+  }
+  res.setHeader('Cache-Control', cacheControl);
+  res.setHeader('ETag', entry.etag);
+  res.setHeader('Vary', 'Accept-Encoding');
+  const inm = req.headers?.['if-none-match'];
+  if (inm && inm === entry.etag) {
+    res.status(304);
+    if (typeof res.end === 'function') return res.end();
+    return res.json(null);
+  }
+  return res.status(200).json(entry.payload);
+}
 
 function readJsonSafe(filePath, fallback) {
   try {
@@ -104,10 +155,10 @@ export default function handler(req, res) {
   const method = req.method || 'GET';
 
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
 
   if (pathname === '/api/health' && method === 'GET') {
-    return res.status(200).json({ ok: true, mode: 'vercel-serverless', time: new Date().toISOString() });
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ ok: true, mode: 'vercel-serverless', dataVersion: DATA_VERSION, time: new Date().toISOString() });
   }
 
   if (pathname === '/api/meta' && method === 'GET') {
@@ -116,45 +167,85 @@ export default function handler(req, res) {
       acc[q.category] = (acc[q.category] || 0) + 1;
       return acc;
     }, {});
-    return res.status(200).json({
-      formation: FORMATION_META,
-      counts,
-      totalQuestions: questions.length,
-      storageMode: 'browser'
-    });
+    return sendCachedJson(
+      req,
+      res,
+      'meta',
+      {
+        formation: FORMATION_META,
+        counts,
+        totalQuestions: questions.length,
+        dataVersion: DATA_VERSION,
+        storageMode: 'browser'
+      },
+      'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+    );
   }
 
   if (pathname === '/api/questions' && method === 'GET') {
-    const category = urlObj.searchParams.get('category');
+    const category = urlObj.searchParams.get('category') || 'ALL';
+    const key = `questions:${category}`;
     let questions = getQuestions();
     if (category && category !== 'ALL') {
       questions = questions.filter((q) => q.category === category);
     }
-    return res.status(200).json({ questions });
+    return sendCachedJson(
+      req,
+      res,
+      key,
+      { questions },
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400'
+    );
   }
 
   if (pathname === '/api/materi' && method === 'GET') {
-    return res.status(200).json({ modules: getMateri() });
+    return sendCachedJson(
+      req,
+      res,
+      'materi',
+      { modules: getMateri() },
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400'
+    );
   }
 
   if (pathname === '/api/pejuang-asn/meta' && method === 'GET') {
-    return res.status(200).json(getPejuangMeta());
+    return sendCachedJson(
+      req,
+      res,
+      'pa:meta',
+      { ...getPejuangMeta(), dataVersion: DATA_VERSION },
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400'
+    );
   }
 
   if (pathname === '/api/pejuang-asn/materi' && method === 'GET') {
-    return res.status(200).json({ modules: getPejuangMateri() });
+    return sendCachedJson(
+      req,
+      res,
+      'pa:materi',
+      { modules: getPejuangMateri() },
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400'
+    );
   }
 
   if (pathname === '/api/pejuang-asn/questions' && method === 'GET') {
     const category = urlObj.searchParams.get('category') || 'ALL';
     const topic = urlObj.searchParams.get('topic') || '';
+    const key = `pa:q:${category}:${topic}`;
     let questions = getPejuangQuestions(category);
     if (topic && topic !== 'ALL') {
       questions = questions.filter((q) => q.topic === topic);
     }
-    return res.status(200).json({ questions });
+    return sendCachedJson(
+      req,
+      res,
+      key,
+      { questions },
+      'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400'
+    );
   }
 
+  res.setHeader('Cache-Control', 'no-store');
   return res.status(501).json({
     error: 'Mode serverless (Vercel): progres dan soal kustom disimpan otomatis di browser (localStorage).',
     useLocalStorage: true

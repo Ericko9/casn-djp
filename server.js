@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -15,6 +16,61 @@ const PROGRESS_FILE = path.join(DATA_DIR, 'progress.json');
 const CUSTOM_Q_FILE = path.join(DATA_DIR, 'custom_questions.json');
 const MATERI_FILE = path.join(DATA_DIR, 'materi.json');
 const PEJUANG_DIR = path.join(DATA_DIR, 'pejuang_asn');
+
+const STATIC_VERSION_FILES = [
+  'questions/twk.json',
+  'questions/tiu.json',
+  'questions/tkp.json',
+  'questions/skb_it.json',
+  'questions/skb_kebijakan_djp.json',
+  'materi.json',
+  'pejuang_asn/twk.json',
+  'pejuang_asn/tiu.json',
+  'pejuang_asn/tkp.json',
+  'pejuang_asn/materi.json',
+  'pejuang_asn/meta.json'
+];
+
+function computeBaseDataVersion() {
+  const hash = crypto.createHash('sha1');
+  for (const rel of STATIC_VERSION_FILES) {
+    try {
+      hash.update(rel);
+      hash.update(fs.readFileSync(path.join(DATA_DIR, rel)));
+    } catch {
+      // ignore missing file
+    }
+  }
+  return `v-${hash.digest('hex').slice(0, 12)}`;
+}
+
+const BASE_DATA_VERSION = computeBaseDataVersion();
+
+function getDataVersion() {
+  try {
+    const mtime = Math.floor(fs.statSync(CUSTOM_Q_FILE).mtimeMs);
+    return `${BASE_DATA_VERSION}-${mtime}`;
+  } catch {
+    return BASE_DATA_VERSION;
+  }
+}
+
+function sendCachedJson(req, res, payload, versionTag, cacheControl = 'public, max-age=3600') {
+  const body = JSON.stringify(payload);
+  const etag = `W/"${versionTag}-${crypto.createHash('sha1').update(body).digest('hex').slice(0, 10)}"`;
+  if (req.headers?.['if-none-match'] === etag) {
+    res.writeHead(304, { ETag: etag, 'Cache-Control': cacheControl });
+    res.end();
+    return;
+  }
+  res.writeHead(200, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': cacheControl,
+    ETag: etag,
+    Vary: 'Accept-Encoding'
+  });
+  res.end(body);
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -281,12 +337,20 @@ export default async function requestHandler(req, res) {
         acc[q.category] = (acc[q.category] || 0) + 1;
         return acc;
       }, {});
-      return sendJson(res, 200, {
-        formation: FORMATION_META,
-        counts,
-        totalQuestions: questions.length,
-        ...(IS_VERCEL ? { storageMode: 'browser' } : {})
-      });
+      const dataVersion = getDataVersion();
+      return sendCachedJson(
+        req,
+        res,
+        {
+          formation: FORMATION_META,
+          counts,
+          totalQuestions: questions.length,
+          dataVersion,
+          ...(IS_VERCEL ? { storageMode: 'browser' } : {})
+        },
+        dataVersion,
+        IS_VERCEL ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' : 'no-store'
+      );
     }
 
     if (pathname === '/api/questions' && method === 'GET') {
@@ -299,15 +363,20 @@ export default async function requestHandler(req, res) {
     }
 
     if (pathname === '/api/materi' && method === 'GET') {
-      return sendJson(res, 200, { modules: readJson(MATERI_FILE, []) });
+      return sendCachedJson(req, res, { modules: readJson(MATERI_FILE, []) }, BASE_DATA_VERSION);
     }
 
     if (pathname === '/api/pejuang-asn/meta' && method === 'GET') {
-      return sendJson(res, 200, readJson(path.join(PEJUANG_DIR, 'meta.json'), {}));
+      return sendCachedJson(
+        req,
+        res,
+        { ...readJson(path.join(PEJUANG_DIR, 'meta.json'), {}), dataVersion: BASE_DATA_VERSION },
+        BASE_DATA_VERSION
+      );
     }
 
     if (pathname === '/api/pejuang-asn/materi' && method === 'GET') {
-      return sendJson(res, 200, { modules: readJson(path.join(PEJUANG_DIR, 'materi.json'), []) });
+      return sendCachedJson(req, res, { modules: readJson(path.join(PEJUANG_DIR, 'materi.json'), []) }, BASE_DATA_VERSION);
     }
 
     if (pathname === '/api/pejuang-asn/questions' && method === 'GET') {
@@ -317,7 +386,7 @@ export default async function requestHandler(req, res) {
       if (topic && topic !== 'ALL') {
         questions = questions.filter((q) => q.topic === topic);
       }
-      return sendJson(res, 200, { questions });
+      return sendCachedJson(req, res, { questions }, BASE_DATA_VERSION);
     }
 
     if (IS_VERCEL && pathname.startsWith('/api/')) {

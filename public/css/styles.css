@@ -914,6 +914,29 @@ table.data-table tr:hover td { background: var(--surface-alt); }
 .pa-hero {
   background: linear-gradient(125deg, #0f2942 0%, #1d4e89 58%, #2b6cb0 100%);
 }
+.resume-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--amber-bg);
+  border: 1.5px solid var(--amber-border);
+  border-left: 5px solid var(--gold);
+  box-shadow: var(--shadow);
+}
+.resume-banner-info {
+  flex: 1;
+  min-width: 220px;
+}
+.resume-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .pa-chip-row {
   display: flex;
   flex-wrap: wrap;
@@ -1003,6 +1026,9 @@ table.data-table tr:hover td { background: var(--surface-alt); }
   .hero-actions { flex-direction: row; flex-wrap: wrap; width: 100%; }
   .hero-actions .btn { flex: 1 1 auto; }
   .pa-progress-col { width: 100%; text-align: left !important; }
+  .resume-banner { padding: 14px 13px; }
+  .resume-banner-actions { width: 100%; }
+  .resume-banner-actions .btn { flex: 1 1 auto; }
   .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .grid-4 { gap: 10px; }
   .kpi-card { padding: 12px 13px; min-width: 0; }

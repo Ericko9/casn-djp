@@ -4,6 +4,7 @@ import { renderLineChart, renderMasteryBars, renderKraepelinCurve } from './char
 import { mountPsikotesView, launchPsikotesExam } from './psikotes.js';
 import { renderStudyHub, launchStudySession } from './study.js';
 import { renderPejuangAsnHub, pickStratifiedPejuang } from './pejuang_asn.js';
+import { saveActiveSession, loadActiveSession, clearActiveSession, formatSavedAgo } from './session.js';
 
 const CAT_LABELS = {
   TWK: 'TWK',
@@ -291,6 +292,7 @@ async function init() {
     applyTheme(progress.profile?.theme || 'light');
     updateChrome();
     navigate('dashboard');
+    checkAndRestoreActiveSession();
   } catch (err) {
     document.getElementById('viewContainer').innerHTML = `
       <div class="card">
@@ -429,8 +431,39 @@ function renderDashboard(container) {
   const calcSkbCat = latestSkb ?? 72;
   const calcPsi = 78;
   const calcTkk = 80;
+  const savedSession = loadActiveSession();
+  const resumeBannerHtml = savedSession ? (() => {
+    let detailTxt = '';
+    if (savedSession.kind === 'exam') {
+      const total = savedSession.questions?.length || 0;
+      const ans = Array.isArray(savedSession.answers) ? savedSession.answers.filter((a) => a !== null).length : 0;
+      detailTxt = `Dijawab ${ans}/${total} soal · Sisa waktu ${formatClock(savedSession.leftSec || 0)}${savedSession.strict ? ' · Mode Ketat' : ''}`;
+    } else if (savedSession.kind === 'study') {
+      const total = savedSession.questions?.length || 0;
+      detailTxt = `Mode Belajar · Soal ${(savedSession.idx || 0) + 1}/${total}`;
+    } else if (savedSession.kind === 'psikotes') {
+      detailTxt = `Psikotes · Sisa waktu ${formatClock(savedSession.totalLeftSec || 0)}`;
+    }
+    return `
+      <section class="resume-banner mb-2" id="resumeBanner">
+        <div class="resume-banner-info">
+          <div class="flex-center flex-wrap gap-2 mb-1">
+            <span class="badge badge-warn">SESI TERTUNDA</span>
+            <span class="xs muted">Disimpan ${esc(formatSavedAgo(savedSession.savedAt))}</span>
+          </div>
+          <strong style="font-size:0.98rem;">${esc(savedSession.title || 'Sesi Latihan')}</strong>
+          <div class="small muted mt-1">${esc(detailTxt)}</div>
+        </div>
+        <div class="resume-banner-actions">
+          <button class="btn btn-gold" id="resumeBannerGoBtn">Lanjutkan Sesi</button>
+          <button class="btn btn-danger btn-sm" id="resumeBannerDelBtn">Hapus Sesi</button>
+        </div>
+      </section>
+    `;
+  })() : '';
 
   container.innerHTML = `
+    ${resumeBannerHtml}
     <section class="hero-banner">
       <div>
         <div class="hero-kicker">Target Resmi · Kode ${esc(f.kode)}</div>
@@ -594,6 +627,28 @@ function renderDashboard(container) {
   ['#calcSkd', '#calcSkbCat', '#calcPsi', '#calcTkk'].forEach((sel) => container.querySelector(sel).addEventListener('input', updateCalc));
   updateCalc();
 
+  container.querySelector('#resumeBannerGoBtn')?.addEventListener('click', () => {
+    const saved = loadActiveSession();
+    if (saved) restoreActiveSession(saved, { forcePaused: true });
+    else renderDashboard(container);
+  });
+  container.querySelector('#resumeBannerDelBtn')?.addEventListener('click', () => {
+    const card = openModal(`
+      <h3 class="card-title">Hapus sesi tersimpan?</h3>
+      <p class="small muted mt-1">Progres sesi yang belum dikirim akan dihapus permanen. Riwayat try out sebelumnya tetap aman.</p>
+      <div class="flex-between mt-3">
+        <button class="btn btn-secondary" id="mCancel">Batal</button>
+        <button class="btn btn-danger" id="mDelSes">Ya, Hapus Sesi</button>
+      </div>
+    `);
+    card.querySelector('#mCancel').onclick = closeModal;
+    card.querySelector('#mDelSes').onclick = () => {
+      clearActiveSession();
+      closeModal();
+      toast('Sesi tersimpan dihapus.');
+      renderDashboard(container);
+    };
+  });
   container.querySelector('#heroStartSkd').addEventListener('click', () => startPreset('skd_full'));
   container.querySelector('#heroStartSkb').addEventListener('click', () => startPreset('skb_60'));
   container.querySelector('#dashLearnSkd').addEventListener('click', () => {
@@ -661,6 +716,126 @@ async function persistStudyStatus(questionId, mode) {
   }
 }
 
+function startStudyFromSession(saved) {
+  if (typeof state.cleanupView === 'function') {
+    state.cleanupView();
+    state.cleanupView = null;
+  }
+  const onClose = () => {
+    state.cleanupView = null;
+    navigate(state.activeView);
+  };
+  state.cleanupView = launchStudySession({
+    title: saved.title || 'Mode Belajar',
+    questions: saved.questions || [],
+    overlay: document.getElementById('examOverlay'),
+    progress: state.progress,
+    formationKode: saved.formationKode || state.meta?.formation?.kode || 'JP4291044',
+    catLabels: CAT_LABELS,
+    catBadge: CAT_BADGE,
+    esc,
+    renderStem,
+    renderInline,
+    renderExplain: renderRichBlock,
+    openModal,
+    closeModal,
+    onSetStatus: persistStudyStatus,
+    onToggleBookmark: async (qid) => {
+      try {
+        const res = await api.toggleBookmark(qid);
+        state.progress.bookmarks = res.bookmarks;
+        toast(res.bookmarked ? 'Soal ditambahkan ke Bookmark' : 'Bookmark dihapus');
+      } catch (err) {
+        toast(err.message);
+      }
+    },
+    onClose,
+    resume: saved,
+    onSaveSession: (snap) => saveActiveSession(snap),
+    onClearSession: () => clearActiveSession()
+  });
+}
+
+function restoreActiveSession(saved, { forcePaused = false } = {}) {
+  if (!saved) return;
+  if (saved.kind === 'exam') {
+    let nextLeft = Number(saved.leftSec ?? saved.totalSec ?? 0);
+    let startPaused = forcePaused || !saved.strict;
+    if (saved.strict && !forcePaused) {
+      const elapsedAway = Math.max(0, Math.floor((Date.now() - Number(saved.savedAt || Date.now())) / 1000));
+      nextLeft = Math.max(0, nextLeft - elapsedAway);
+      startPaused = false;
+      if (nextLeft <= 0) {
+        const card = openModal(`
+          <h3 class="card-title">Waktu Mode Ketat Telah Habis</h3>
+          <p class="small muted mt-1">Sesi <strong>${esc(saved.title)}</strong> berjalan selama Anda meninggalkan halaman dan waktu tersisa sudah habis. Hitung nilai dari jawaban tersimpan?</p>
+          <div class="flex-between mt-3">
+            <button class="btn btn-danger" id="mExpDrop">Hapus Sesi</button>
+            <button class="btn btn-gold" id="mExpGrade">Hitung Nilai Tersimpan</button>
+          </div>
+        `);
+        card.querySelector('#mExpDrop').onclick = () => {
+          clearActiveSession();
+          closeModal();
+          renderDashboard(document.getElementById('viewContainer'));
+        };
+        card.querySelector('#mExpGrade').onclick = () => {
+          closeModal();
+          launchExam({
+            type: saved.type,
+            title: saved.title,
+            questions: saved.questions,
+            durationSec: saved.totalSec,
+            instant: Boolean(saved.instant),
+            strict: Boolean(saved.strict),
+            resume: { ...saved, leftSec: 0, paused: true }
+          });
+          finishExam();
+        };
+        return;
+      }
+    }
+    launchExam({
+      type: saved.type,
+      title: saved.title,
+      questions: saved.questions,
+      durationSec: saved.totalSec,
+      instant: Boolean(saved.instant),
+      strict: Boolean(saved.strict),
+      resume: { ...saved, leftSec: nextLeft, paused: startPaused }
+    });
+    toast(saved.strict && !forcePaused ? 'Sesi Mode Ketat dilanjutkan otomatis.' : 'Sesi ujian sebelumnya dipulihkan otomatis!');
+    return;
+  }
+  if (saved.kind === 'study') {
+    startStudyFromSession(saved);
+    toast('Sesi Mode Belajar dipulihkan otomatis!');
+    return;
+  }
+  if (saved.kind === 'psikotes') {
+    let nextLeft = Number(saved.totalLeftSec ?? saved.duration ?? 60);
+    let startPaused = forcePaused || !saved.strict;
+    if (saved.strict && !forcePaused) {
+      const elapsedAway = Math.max(0, Math.floor((Date.now() - Number(saved.savedAt || Date.now())) / 1000));
+      nextLeft = Math.max(0, nextLeft - elapsedAway);
+      startPaused = false;
+    }
+    startPsikotes(
+      saved.psikotesKind,
+      saved.config || {},
+      Boolean(saved.strict),
+      { ...saved, totalLeftSec: nextLeft, paused: startPaused }
+    );
+    toast('Sesi Psikotes dipulihkan otomatis!');
+  }
+}
+
+function checkAndRestoreActiveSession() {
+  const saved = loadActiveSession();
+  if (!saved) return;
+  restoreActiveSession(saved, { forcePaused: false });
+}
+
 function renderLearnView(container) {
   renderStudyHub(container, {
     questions: state.questions,
@@ -707,7 +882,9 @@ function renderLearnView(container) {
         onClose: () => {
           state.cleanupView = null;
           renderLearnView(container);
-        }
+        },
+        onSaveSession: (snap) => saveActiveSession(snap),
+        onClearSession: () => clearActiveSession()
       });
     },
     onQuickDrill: (category, topic) => {
@@ -1040,7 +1217,9 @@ async function renderPejuangView(container) {
         onClose: () => {
           state.cleanupView = null;
           renderPejuangView(container);
-        }
+        },
+        onSaveSession: (snap) => saveActiveSession(snap),
+        onClearSession: () => clearActiveSession()
       });
     },
     onQuickDrill: (category, topic, questions) => {
@@ -1285,26 +1464,52 @@ function shuffleQuestionOptions(q) {
 }
 
 // ===== 4. CAT EXAM ENGINE =====
-function launchExam({ type, title, questions, durationSec, instant = false, strict = false }) {
+function persistExamSession() {
+  const ex = state.exam;
+  if (!ex) return;
+  saveActiveSession({
+    kind: 'exam',
+    returnView: state.activeView,
+    type: ex.type,
+    title: ex.title,
+    questions: ex.questions,
+    answers: ex.answers,
+    doubts: [...ex.doubts],
+    idx: ex.idx,
+    totalSec: ex.totalSec,
+    leftSec: ex.leftSec,
+    paused: ex.paused,
+    instant: ex.instant,
+    strict: ex.strict,
+    startedAt: ex.startedAt
+  });
+}
+
+function launchExam({ type, title, questions, durationSec, instant = false, strict = false, resume = null }) {
+  if (state.exam) teardownExam({ keepSession: true });
   const overlay = document.getElementById('examOverlay');
   overlay.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 
-  const preparedQuestions = questions.map((q) => shuffleQuestionOptions(q));
+  const preparedQuestions = resume && Array.isArray(resume.questions) && resume.questions.length
+    ? resume.questions
+    : questions.map((q) => shuffleQuestionOptions(q));
 
   state.exam = {
     type,
     title,
     questions: preparedQuestions,
-    answers: new Array(preparedQuestions.length).fill(null),
-    doubts: new Set(),
-    idx: 0,
-    totalSec: durationSec,
-    leftSec: durationSec,
-    paused: false,
+    answers: resume && Array.isArray(resume.answers) && resume.answers.length === preparedQuestions.length
+      ? [...resume.answers]
+      : new Array(preparedQuestions.length).fill(null),
+    doubts: new Set(Array.isArray(resume?.doubts) ? resume.doubts : []),
+    idx: Number.isInteger(resume?.idx) ? Math.max(0, Math.min(preparedQuestions.length - 1, resume.idx)) : 0,
+    totalSec: Number(resume?.totalSec ?? durationSec),
+    leftSec: Number(resume?.leftSec ?? durationSec),
+    paused: resume ? Boolean(resume.paused) : false,
     instant,
     strict,
-    startedAt: Date.now(),
+    startedAt: Number(resume?.startedAt ?? Date.now()),
     timerId: null
   };
 
@@ -1317,6 +1522,9 @@ function launchExam({ type, title, questions, durationSec, instant = false, stri
       const ratio = state.exam.leftSec / Math.max(1, state.exam.totalSec);
       tEl.classList.toggle('danger', state.exam.leftSec <= 120 || ratio <= 0.05);
       tEl.classList.toggle('warn', state.exam.leftSec > 120 && ratio <= 0.15);
+    }
+    if (state.exam.leftSec > 0 && state.exam.leftSec % 5 === 0) {
+      persistExamSession();
     }
     if (state.exam.leftSec <= 0) {
       toast('Waktu habis! Jawaban dikirim otomatis.');
@@ -1338,9 +1546,32 @@ function launchExam({ type, title, questions, durationSec, instant = false, stri
     else if (k === 'B') { toggleExamBookmark(); }
   }
 
+  function onVisibility() {
+    const ex = state.exam;
+    if (!ex) return;
+    if (document.hidden) {
+      if (!ex.strict && !ex.paused) {
+        ex.paused = true;
+        persistExamSession();
+        renderExam();
+      } else {
+        persistExamSession();
+      }
+    }
+  }
+
+  function onPageHide() {
+    if (state.exam) persistExamSession();
+  }
+
   state.exam.onKey = onKey;
+  state.exam.onVisibility = onVisibility;
+  state.exam.onPageHide = onPageHide;
   state.exam.timerId = setInterval(tick, 1000);
   window.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', onPageHide);
+  persistExamSession();
   renderExam({ resetScroll: true });
 }
 
@@ -1348,6 +1579,7 @@ function selectAnswer(optIdx) {
   const ex = state.exam;
   if (!ex || ex.paused) return;
   ex.answers[ex.idx] = optIdx;
+  persistExamSession();
   renderExam();
 }
 
@@ -1355,10 +1587,11 @@ function moveTo(nextIdx) {
   const ex = state.exam;
   if (!ex || ex.paused || nextIdx < 0 || nextIdx >= ex.questions.length) return;
   ex.idx = nextIdx;
+  persistExamSession();
   renderExam({ resetScroll: true });
 }
 
-function startPsikotes(kind, config, strict = false) {
+function startPsikotes(kind, config, strict = false, resume = null) {
   const overlay = document.getElementById('examOverlay');
   if (typeof state.cleanupView === 'function') {
     state.cleanupView();
@@ -1368,12 +1601,15 @@ function startPsikotes(kind, config, strict = false) {
     kind,
     config,
     strict,
+    resume,
     overlay,
     profileName: state.progress.profile?.name || 'Peserta',
     formationKode: state.meta?.formation?.kode || 'JP4291044',
     formatClock,
     openModal,
     closeModal,
+    onSaveSession: (snap) => saveActiveSession(snap),
+    onClearSession: () => clearActiveSession(),
     onCancel: () => {
       state.cleanupView = null;
       navigate(state.activeView);
@@ -1460,6 +1696,7 @@ function toggleDoubt() {
   if (!ex || ex.paused || ex.instant) return;
   if (ex.doubts.has(ex.idx)) ex.doubts.delete(ex.idx);
   else ex.doubts.add(ex.idx);
+  persistExamSession();
   renderExam();
 }
 
@@ -1511,8 +1748,12 @@ function renderExam({ resetScroll = false } = {}) {
         <section class="exam-pause-card">
           <div class="badge badge-warn mb-2">TIMER DIHENTIKAN</div>
           <h3 class="card-title" style="font-size:1.3rem;">Ujian Sedang Dijeda</h3>
-          <p class="small muted mt-2">Soal dan pilihan jawaban disembunyikan sementara agar simulasi tetap adil. Klik tombol di bawah untuk melanjutkan sisa waktu <strong>${formatClock(ex.leftSec)}</strong>.</p>
-          <button class="btn btn-gold btn-lg mt-3" id="resumeExamBtn">Lanjutkan Ujian</button>
+          <p class="small muted mt-2">Dijawab: <strong>${answeredCount} / ${ex.questions.length} soal</strong> · Sisa waktu: <strong>${formatClock(ex.leftSec)}</strong>.</p>
+          <p class="xs soft mt-1">Progres sesi tersimpan otomatis di browser — aman bila pindah aplikasi atau tab ditutup di HP.</p>
+          <div class="flex-center flex-wrap gap-2 mt-3" style="justify-content:center;">
+            <button class="btn btn-gold btn-lg" id="resumeExamBtn">Lanjutkan Ujian</button>
+            <button class="btn btn-secondary" id="pauseSaveLaterBtn">Simpan &amp; Lanjut Nanti</button>
+          </div>
         </section>
       ` : `
       <section class="question-pane">
@@ -1613,7 +1854,15 @@ function renderExam({ resetScroll = false } = {}) {
 
   overlay.querySelector('#resumeExamBtn')?.addEventListener('click', () => {
     ex.paused = false;
+    persistExamSession();
     renderExam();
+  });
+  overlay.querySelector('#pauseSaveLaterBtn')?.addEventListener('click', () => {
+    ex.paused = true;
+    persistExamSession();
+    teardownExam({ keepSession: true });
+    toast('Sesi ujian disimpan. Anda bisa melanjutkannya kapan saja.');
+    navigate('dashboard');
   });
   overlay.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => selectAnswer(Number(b.dataset.opt))));
   overlay.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => moveTo(Number(b.dataset.jump))));
@@ -1625,19 +1874,36 @@ function renderExam({ resetScroll = false } = {}) {
   overlay.querySelector('#submitExamBtn').addEventListener('click', confirmSubmitExam);
   overlay.querySelector('#pauseBtn')?.addEventListener('click', () => {
     ex.paused = !ex.paused;
+    persistExamSession();
     renderExam();
   });
   overlay.querySelector('#exitExamBtn').addEventListener('click', () => {
     openModal(`
       <h3 class="card-title">Keluar dari simulasi?</h3>
-      <p class="small muted mt-1">Progres sesi ini belum disimpan sebagai hasil ujian selesai.</p>
-      <div class="flex-between mt-3">
+      <p class="small muted mt-1">Pilih <strong>Simpan &amp; Lanjut Nanti</strong> agar progres tidak hilang dan bisa diteruskan kapan saja, atau hapus sesi ini.</p>
+      <div class="flex flex-wrap gap-2 mt-3" style="justify-content:flex-end;">
         <button class="btn btn-secondary" id="mCancel">Lanjut Ujian</button>
-        <button class="btn btn-danger" id="mQuit">Ya, Keluar</button>
+        <button class="btn btn-gold" id="mSaveLater">Simpan &amp; Lanjut Nanti</button>
+        <button class="btn btn-danger" id="mQuit">Akhiri &amp; Hapus Sesi</button>
       </div>
     `);
     document.getElementById('mCancel').onclick = closeModal;
-    document.getElementById('mQuit').onclick = () => { closeModal(); teardownExam(); };
+    document.getElementById('mSaveLater').onclick = () => {
+      closeModal();
+      if (state.exam) {
+        state.exam.paused = true;
+        persistExamSession();
+      }
+      teardownExam({ keepSession: true });
+      toast('Sesi ujian disimpan. Anda bisa melanjutkannya kapan saja.');
+      navigate('dashboard');
+    };
+    document.getElementById('mQuit').onclick = () => {
+      closeModal();
+      clearActiveSession();
+      teardownExam();
+      navigate(state.activeView);
+    };
   });
 }
 
@@ -1663,11 +1929,16 @@ function confirmSubmitExam() {
   document.getElementById('mSubmit').onclick = () => { closeModal(); finishExam(); };
 }
 
-function teardownExam() {
+function teardownExam({ keepSession = false } = {}) {
   if (state.exam) {
     clearInterval(state.exam.timerId);
     window.removeEventListener('keydown', state.exam.onKey);
+    if (state.exam.onVisibility) document.removeEventListener('visibilitychange', state.exam.onVisibility);
+    if (state.exam.onPageHide) window.removeEventListener('pagehide', state.exam.onPageHide);
     state.exam = null;
+  }
+  if (!keepSession) {
+    // caller explicitly clears active session on finish/discard
   }
   document.getElementById('examOverlay').classList.add('hidden');
   document.body.style.overflow = '';
@@ -1777,6 +2048,7 @@ async function finishExam() {
     questionOutcomes
   };
 
+  clearActiveSession();
   teardownExam();
 
   try {
@@ -2142,7 +2414,8 @@ function renderBankView(container) {
             <option value="kustom" ${bf.source === 'kustom' ? 'selected' : ''}>Kustom / FR</option>
           </select>
         </div>
-        <div class="flex-center gap-2">
+        <div class="flex-center flex-wrap gap-2">
+          <button class="btn btn-sm btn-secondary" id="bkRefreshCacheBtn" title="Muat ulang bank soal terbaru dari server">Segarkan Cache</button>
           <button class="btn btn-sm btn-secondary" id="bkImportBtn">Impor JSON</button>
           <button class="btn btn-sm btn-secondary" id="bkExportBtn">Ekspor</button>
           <button class="btn btn-sm btn-primary" id="bkAddBtn">+ Tambah Soal</button>
@@ -2251,6 +2524,25 @@ function renderBankView(container) {
   container.querySelector('#bkDiff').addEventListener('change', (e) => { bf.difficulty = e.target.value; renderResults(); });
   container.querySelector('#bkSrc').addEventListener('change', (e) => { bf.source = e.target.value; renderResults(); });
 
+  container.querySelector('#bkRefreshCacheBtn')?.addEventListener('click', async () => {
+    try {
+      await api.clearLocalDataCache();
+      const [meta, qRes, mRes] = await Promise.all([
+        api.getMeta({ force: true }),
+        api.getQuestions('ALL'),
+        api.getMateri()
+      ]);
+      state.meta = meta;
+      state.questions = qRes.questions;
+      state.materi = mRes.modules;
+      state.pejuang.loaded = false;
+      syncBankMeta();
+      renderResults();
+      toast('Cache bank soal diperbarui dari server.');
+    } catch (err) {
+      toast(`Gagal menyegarkan cache: ${err.message}`);
+    }
+  });
   container.querySelector('#bkAddBtn').addEventListener('click', openAddQuestionModal);
   container.querySelector('#bkExportBtn').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(state.questions, null, 2)], { type: 'application/json' });
